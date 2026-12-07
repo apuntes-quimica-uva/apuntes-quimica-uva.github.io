@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Química Física III · Tema 5 · Gases reales (completo)</title>
+<style>
+:root{
+  --bg:#f6f4ef; --card:#ffffff; --ink:#1f2430; --soft:#5b6170; --line:#e4e0d6;
+  --accent:#c2410c; --accent2:#0e7490; --ok:#15803d; --bad:#b91c1c; --hl:#fff4d6;
+  --ideal:#64748b; --real:#c2410c; --third:#0e7490;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#1f2430 0%,#3b2a24 100%);color:#fff;padding:42px 20px 34px}
+header .wrap{max-width:980px;margin:0 auto}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.75}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.2}
+header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;z-index:5;background:rgba(246,244,239,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+section h2{margin:0 0 4px;font-size:25px}
+section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.lead{color:var(--soft);margin:2px 0 14px}
+.key{background:var(--hl);border-left:4px solid #e0a800;padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{background:#fdecec;border-left:4px solid var(--bad);padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:#faf9f6;border-radius:12px;border:1px dashed var(--line)}
+.fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr} header h1{font-size:27px} section{padding:20px 16px}}
+.lab{background:#f8f7f3;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.lab h3{margin:0 0 8px;font-size:16px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;display:block;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+.ctrl select,.ctrl button{font:inherit;font-size:15px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.out{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.read{font-size:15.5px;color:var(--soft);margin-top:8px;min-height:24px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;background:#fcfbf8}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.step{display:flex;gap:12px;margin:10px 0}
+.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.q button:hover{border-color:var(--accent2)}
+.q button.ok{background:#e9f7ee;border-color:var(--ok)}
+.q button.no{background:#fdecec;border-color:var(--bad)}
+.q .fb{font-size:15px;color:var(--soft);margin-top:6px;display:none}
+.score{font-weight:700;font-size:18px;margin-top:10px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent2);color:var(--accent2);background:#fff;cursor:pointer;white-space:nowrap}
+.pbtn:hover,.pbtn.on{background:var(--accent2);color:#fff}
+.prob{display:none;border:2px solid var(--accent2);border-radius:14px;padding:16px 18px;margin:14px 0;background:#f2f9fb}
+.prob.open{display:block}
+.prob h4{margin:0 0 6px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.prob .enun{font-weight:600;margin:0 0 10px}
+.prob .pstep{display:none;gap:12px;margin:10px 0}
+.prob .pstep.show{display:flex}
+.prob .pstep b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.prob .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prob .pbar button,.check button.go{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check{border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:18px 0 4px;background:#fffaf6}
+.check h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.check p.qq{margin:0 0 8px;font-weight:600}
+.check .opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check .opt.ok{background:#e9f7ee;border-color:var(--ok)} .check .opt.no{background:#fdecec;border-color:var(--bad)}
+.check .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check input.num{font:inherit;width:140px;padding:6px 10px;border-radius:8px;border:1px solid #c9c3b6;background:#fff;color:var(--ink)}
+.check .cfb{margin-top:8px;font-size:15px}
+.check .cfb.ok{color:var(--ok)} .check .cfb.no{color:var(--bad)}
+.check .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.check .qscore{font-size:14px;font-weight:700;color:var(--soft)}
+.check .dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.check .dot{font:inherit;font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.check .dot.cur{outline:2px solid var(--accent)} .check .dot.ok{background:#e9f7ee;border-color:var(--ok)} .check .dot.no{background:#fdecec;border-color:var(--bad)}
+.check .pbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.check .pbar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check button:disabled,.prob button:disabled{opacity:.45;cursor:default}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ptabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent2);background:#fff;color:var(--accent2);cursor:pointer}
+.ptabs button.on{background:var(--accent2);color:#fff}
+.exam{border-left:5px solid #7c3aed;background:#f6f2ff;border-radius:10px;padding:12px 16px;margin:18px 0 4px}
+.exam h4{margin:0 0 6px;color:#7c3aed;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.exam ul{margin:0;padding-left:20px} .exam li{margin:5px 0;font-size:15.5px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.extime{font-weight:700;color:var(--accent2)}
+.exq{border-top:1px solid var(--line);padding:12px 0}
+.check .opt.sel{border-color:var(--accent2);background:#eef7fa;font-weight:600}
+.exq.ok{background:#f3fbf6} .exq.no{background:#fef6f6}
+.nota{font-size:24px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.nota small{font-size:15px;font-weight:500}
+.check button.entregar{font-weight:700;border-color:var(--accent);color:var(--accent)}
+input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px solid #c9c3b6;border-radius:6px;background:#fff;color:var(--ink);margin-left:6px}
+</style>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">Química Física III · Tema 5 · Completo</div>
+  <h1>Gases reales: cuando el gas ideal deja de funcionar</h1>
+  <p>Del <span class="fi">pV<sub>m</sub> = RT</span> a los gases de verdad: el factor Z, van der Waals, el virial, las fuerzas intermoleculares, la integral de configuración y los potenciales de Lennard-Jones. Toca, mueve y mira qué pasa.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#s1">1 · Ideal vs real</a>
+  <a href="#s2">2 · Factor Z</a>
+  <a href="#s3">3 · van der Waals</a>
+  <a href="#s4">4 · Virial y B(T)</a>
+  <a href="#f1">5 · Fuerzas</a>
+  <a href="#f2">6 · Integral de config.</a>
+  <a href="#f3">7 · Potenciales</a>
+  <a href="#s5">Ejemplo</a>
+  <a href="#s6">Simulacro</a>
+  <a href="#exam">🎓 Examen final</a>
+</div></nav>
+
+<main>
+
+<!-- 1 -->
+<section id="s1">
+  <h2><span class="num">1</span>Gas ideal frente a gas real</h2>
+  <p class="lead">¿Qué suponemos en el gas ideal y por qué eso falla?</p>
+  <p>El modelo estadístico del gas ideal es una <b>asamblea aislada de partículas independientes</b>: no ocupan volumen, no se atraen ni se repelen y solo chocan de forma elástica. Con eso se deduce justo la ecuación de los gases ideales.</p>
+  <p>Pero en un gas real <b>siempre hay fuerzas intermoleculares</b>: a corta distancia las moléculas se repelen (no pueden solaparse) y a distancias mayores se atraen. Entonces la energía de una molécula depende de dónde están sus vecinas y ya no se puede tratar cada partícula por separado.</p>
+
+  <div class="lab">
+    <h3>Simulación · mira la diferencia</h3>
+    <canvas id="sim" height="300"></canvas>
+    <div class="ctrl">
+      <span class="seg"><button id="bIdeal" class="on">Gas ideal</button> <button id="bReal">Gas real</button></span>
+      <label>Temperatura <input id="tSim" type="range" min="0.15" max="2" step="0.01" value="1"> <span class="out" id="tSimV">media</span></label>
+    </div>
+    <div class="read" id="simRead">Gas ideal: puntos sin tamaño y sin fuerzas a distancia (solo choques elásticos). Prueba el gas real y baja la temperatura.</div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Un gas real se parece al ideal cuando las moléculas están <b>muy separadas</b> (presión baja) y van <b>rápido</b> (temperatura alta). A presión alta o cerca de la condensación, las fuerzas intermoleculares mandan.</div>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2><span class="num">2</span>El factor de compresibilidad Z</h2>
+  <p class="lead">La forma más rápida de ver cuánto se aleja un gas del comportamiento ideal.</p>
+  <span class="f">Z = pV<sub>m</sub> / RT = V<sub>m</sub> / V<sub>m,ideal</sub></span>
+  <div class="grid2">
+    <div>
+      <p><b>Z = 1</b> → se comporta como ideal.</p>
+      <p><b>Z &lt; 1</b> → ocupa <b>menos</b> volumen que el ideal: ganan las <b>atracciones</b>, que “juntan” las moléculas.</p>
+      <p><b>Z &gt; 1</b> → ocupa <b>más</b> volumen: ganan las <b>repulsiones</b>, porque las moléculas tienen tamaño propio.</p>
+    </div>
+    <div class="key" style="margin:0"><b>Truco para el examen.</b> Que Z baje de 1 y luego suba por encima es la prueba experimental de que existen <b>a la vez</b> fuerzas atractivas (presiones medias) y repulsivas (presiones altas).</div>
+  </div>
+
+  <div class="lab">
+    <h3>Gráfica interactiva · Z frente a p (modelo de van der Waals)</h3>
+    <canvas id="zc" height="340"></canvas>
+    <div class="ctrl">
+      <label>Gas <select id="zGas"></select></label>
+      <label>Temperatura <input id="zT" type="range" min="150" max="1200" step="1" value="273"> <span class="out" id="zTV"></span></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--ideal)"></i>Gas ideal (Z = 1)</span><span><i style="background:var(--real)"></i>Gas real (vdW)</span></div>
+    <div class="read" id="zRead"></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2><span class="num">3</span>Ecuación de van der Waals (1873)</h2>
+  <p class="lead">Una ecuación empírica con solo dos parámetros que corrige las dos hipótesis falsas del gas ideal.</p>
+  <span class="f">( p + a / V<sub>m</sub><sup>2</sup> ) ( V<sub>m</sub> − b ) = RT</span>
+  <div class="grid2">
+    <div class="step"><b class="n">b</b><div><b>Covolumen.</b> Volumen que las moléculas “quitan” por tener tamaño (repulsión). El volumen libre para moverse es <span class="fi">V<sub>m</sub> − b</span>.</div></div>
+    <div class="step"><b class="n">a</b><div><b>Presión de cohesión.</b> Mide las atracciones: reducen la fuerza con la que las moléculas golpean las paredes, así que la presión real es menor en <span class="fi">a / V<sub>m</sub><sup>2</sup></span>.</div></div>
+  </div>
+  <div class="warn"><b>Ojo con las letras.</b> En la diapositiva 8 del tema los nombres aparecen cruzados. Lo correcto es: <b>b = covolumen</b> (repulsiones) y <b>a = presión de cohesión</b> (atracciones), como en la tabla de valores.</div>
+
+  <div class="lab">
+    <h3>Isotermas · arrastra la temperatura y cruza el punto crítico</h3>
+    <canvas id="vc" height="340"></canvas>
+    <div class="ctrl">
+      <label>Gas <select id="vGas"></select></label>
+      <label>T / T<sub>c</sub> <input id="vT" type="range" min="0.60" max="2.0" step="0.01" value="1.3"> <span class="out" id="vTV"></span></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--ideal)"></i>Gas ideal a la misma T</span><span><i style="background:var(--real)"></i>van der Waals</span><span><i style="background:var(--third)"></i>Punto crítico</span></div>
+    <div class="read" id="vRead"></div>
+  </div>
+  <details><summary>¿Por qué sale ese “bucle” por debajo de T<sub>c</sub>?</summary>
+    <p>Por debajo de la temperatura crítica la ecuación da una curva con un máximo y un mínimo. En ese tramo la presión <i>subiría</i> al aumentar el volumen, algo físicamente imposible: en la realidad el gas <b>condensa</b> y la isoterma es una recta horizontal (líquido + vapor). Es una de las razones por las que el tema dice que van der Waals tiene “mal comportamiento”: es útil para entender, pero no es exacta.</p>
+    <p>Del punto crítico salen tres fórmulas que conviene saber: <span class="fi">T<sub>c</sub> = 8a / 27Rb</span>, <span class="fi">p<sub>c</sub> = a / 27b<sup>2</sup></span>, <span class="fi">V<sub>c</sub> = 3b</span>.</p>
+  </details>
+  <details><summary>Otras ecuaciones empíricas del tema (diapositiva 10)</summary>
+    <p><b>Berthelot:</b> <span class="fi">(p + a/TV<sub>m</sub>²)(V<sub>m</sub> − b) = RT</span> · <b>Dieterici:</b> <span class="fi">p·e<sup>a/V<sub>m</sub>RT</sup>(V<sub>m</sub> − b) = RT</span> · <b>Redlich-Kwong:</b> <span class="fi">[p + a/(√T·V<sub>m</sub>(V<sub>m</sub> + b))](V<sub>m</sub> − b) = RT</span>. Hay más (Peng-Robinson, Wohl, Benedict-Webb…). Todas son aproximaciones <b>sin base molecular</b>: sus parámetros se ajustan a datos.</p>
+    <p>En el laboratorio de arriba tienes el SF₆ del problema 1 de la hoja: baja T/T<sub>c</sub> hasta 0,63 (≈ 200 K) para ver la presión negativa.</p>
+  </details>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2><span class="num">4</span>Ecuación del virial y segundo coeficiente B(T)</h2>
+  <p class="lead">En vez de inventar una ecuación, se escribe Z como una serie y se van añadiendo correcciones.</p>
+  <span class="f">pV<sub>m</sub> / RT = 1 + B(T)/V<sub>m</sub> + C(T)/V<sub>m</sub><sup>2</sup> + …</span>
+  <p><b>B</b> es el segundo coeficiente del virial, <b>C</b> el tercero… Cada uno depende de la temperatura y del gas. Su gran ventaja frente a las ecuaciones empíricas: <b>se pueden relacionar con las fuerzas intermoleculares</b>. B recoge las interacciones entre <b>parejas</b> de moléculas; C, entre tríos.</p>
+
+  <div class="lab">
+    <h3>B(T) · ¿quién gana, la atracción o la repulsión?</h3>
+    <canvas id="bc" height="320"></canvas>
+    <div class="ctrl">
+      <label>Gas <select id="bGas"></select></label>
+      <label>Temperatura <input id="bT" type="range" min="60" max="1500" step="1" value="300"> <span class="out" id="bTV"></span></label>
+    </div>
+    <div class="read" id="bRead"></div>
+  </div>
+  <div class="key"><b>Conexión con van der Waals.</b> Si desarrollas la ecuación de van der Waals en serie sale <span class="fi">B(T) = b − a/RT</span>. A temperatura baja domina <span class="fi">−a/RT</span> (atracción, B &lt; 0); a temperatura alta domina <span class="fi">b</span> (tamaño, B &gt; 0). La temperatura a la que <b>B = 0</b> es la <b>temperatura de Boyle</b>: ahí el gas real se porta casi como ideal en un buen rango de presiones.</div>
+  <details><summary>¿Cuántos términos hacen falta? (datos del argón a 298 K)</summary>
+    <table>
+      <tr><th>p / atm</th><th>B/V<sub>m</sub></th><th>C/V<sub>m</sub><sup>2</sup></th><th>Resto</th></tr>
+      <tr><td>1</td><td>−0,00064</td><td>0,00000</td><td>0,00000</td></tr>
+      <tr><td>10</td><td>−0,00648</td><td>0,00020</td><td>−0,00007</td></tr>
+      <tr><td>100</td><td>−0,06754</td><td>0,02127</td><td>−0,00036</td></tr>
+      <tr><td>1000</td><td>−0,38404</td><td>0,68788</td><td>0,37232</td></tr>
+    </table>
+    <p>Hasta unas 100 atm bastan B y C (tres términos de la serie, como dice el tema). A 1000 atm la serie ya no converge bien: hacen falta muchos términos.</p>
+  </details>
+</section>
+
+<!-- 5 -->
+<section id="f1">
+  <h2><span class="num">5</span>Fuerzas intermoleculares</h2>
+  <p class="lead">¿De dónde salen esas atracciones y repulsiones? Todas son, en el fondo, fuerzas eléctricas.</p>
+  <p>Las propiedades que medimos (presión de vapor, punto de ebullición, viscosidad, tensión superficial, el propio Z) tienen un origen molecular: las <b>fuerzas intermoleculares</b>. De las cuatro fuerzas fundamentales, la única que importa en química es la <b>electromagnética</b>, que actúa entre cargas o distribuciones de carga y puede ser atractiva o repulsiva (la gravedad, siempre atractiva, es despreciable).</p>
+  <p>En un gas ideal la energía es la suma de las energías de cada partícula, <span class="fi">E = Σε<sub>i</sub></span>, y la función de partición se factoriza. En un gas real aparece una energía potencial que depende de las distancias entre partículas, <span class="fi">E = E<sub>interna</sub> + E<sub>pot,intermol</sub></span>, y las partículas quedan <b>acopladas</b>: <span class="fi">E ≠ Σε<sub>i</sub></span>.</p>
+  <div class="grid2">
+    <div class="step"><b class="n">−</b><div><b>Repulsión, corto alcance.</b> Aparece cuando las nubes electrónicas se solapan. Se conoce mal; se modela con potencias (<span class="fi">A/r<sup>n</sup></span>), exponenciales (<span class="fi">Ae<sup>−ar</sup></span>) o polinomios.</div></div>
+    <div class="step"><b class="n">+</b><div><b>Atracción, largo alcance.</b> Favorece el acercamiento. Es la que explica que un gas se licúe. Juntas dan el potencial total <span class="fi">U = U<sub>atract</sub> + U<sub>repuls</sub></span>, con un mínimo donde la fuerza <span class="fi">F = −dU/dr</span> se anula.</div></div>
+  </div>
+  <p><b>Desarrollo multipolar.</b> Cualquier distribución de carga se puede ver como una suma de carga (monopolo, escalar) + dipolo (vector, <span class="fi">p = Σq<sub>i</sub>r<sub>i</sub></span>) + cuadrupolo (tensor) + … Cuanto mayor es el multipolo, más rápido cae su potencial: carga <span class="fi">∝ 1/r</span>, dipolo <span class="fi">∝ 1/r²</span>, cuadrupolo <span class="fi">∝ 1/r³</span> (el campo cae una potencia más). Una molécula tiene momento dipolar solo si su simetría lo permite.</p>
+
+  <table>
+    <tr><th>Interacción</th><th>Dependencia con r</th><th>Energía típica / kJ mol⁻¹</th><th>Comentario</th></tr>
+    <tr><td>Ion–ion</td><td><span class="fi">q₁q₂/4πε₀r</span></td><td>250–400</td><td>Muy fuerte; sólidos iónicos</td></tr>
+    <tr><td>Ion–dipolo</td><td><span class="fi">qμ cosθ/4πε₀r²</span></td><td>15–40</td><td>Disolución de sales en agua</td></tr>
+    <tr><td>Dipolo–dipolo (Keesom), fijos</td><td><span class="fi">μ₁μ₂F(θ,φ)/4πε₀r³</span></td><td>5–25</td><td>Atractiva o repulsiva según la orientación</td></tr>
+    <tr><td>Dipolo–dipolo (Keesom), rotando</td><td><span class="fi">−2μ₁²μ₂²/3kT(4πε₀)²r⁶</span></td><td>≈ 0,6</td><td>Promedio de Boltzmann: depende de 1/T</td></tr>
+    <tr><td>Dipolo–dipolo inducido (Debye)</td><td><span class="fi">−μ²α′/4πε₀r⁶</span></td><td>1–10</td><td>Siempre atractiva; no aditiva</td></tr>
+    <tr><td>Dispersión (London)</td><td><span class="fi">−(3/2)·I₁I₂/(I₁+I₂)·α′₁α′₂/r⁶</span></td><td>0,05–20</td><td>En <b>todas</b> las moléculas; crece con la polarizabilidad</td></tr>
+    <tr><td>Enlace de hidrógeno</td><td>direccional</td><td>1–160 (normalmente &lt; 25)</td><td>X–H···Y, X e Y electronegativos</td></tr>
+  </table>
+  <div class="key"><b>La idea que une todo.</b> Entre moléculas <b>neutras</b>, las tres atracciones promediadas (Keesom con rotación, Debye y London) caen como <span class="fi">1/r⁶</span>. Por eso los potenciales modelo (Sutherland, Lennard-Jones) usan un término atractivo <span class="fi">−C/r⁶</span>.</div>
+
+  <div class="lab">
+    <h3>Calculadora · ¿cuánto pesa cada interacción frente a la agitación térmica?</h3>
+    <canvas id="fic" height="340"></canvas>
+    <div class="ctrl"><label>Distancia r <input id="fiR" type="range" min="2.5" max="8" step="0.01" value="3"> <span class="out" id="fiRV"></span></label></div>
+    <div class="legend"><span><i style="background:#7c3aed"></i>Ion–ion (±1)</span><span><i style="background:#c2410c"></i>Ion–dipolo (H₂O)</span><span><i style="background:#0e7490"></i>Dipolo–dipolo alineado (H₂O)</span><span><i style="background:#16a34a"></i>Dispersión Ar–Ar</span><span><i style="background:#9aa0ab"></i>3/2·RT a 298 K</span></div>
+    <div class="read" id="fiRead"></div>
+  </div>
+
+  <p><b>Dispersión y propiedades.</b> Más electrones → nube más deformable (mayor α′) → más dispersión → mayor punto de ebullición: Ne 27 K, Ar 87 K, Kr 121 K, Xe 166 K; F₂ 85 K frente a I₂ 458 K. La forma también cuenta: el n-pentano (309 K) hierve por encima del neopentano (283 K) porque, al ser alargado, tiene más superficie de contacto.</p>
+  <p><b>Polaridad.</b> Con masa parecida, más momento dipolar → mayor ebullición: propano (0,1 D, 231 K), dimetil éter (1,3 D, 248 K), acetaldehído (2,7 D, 294 K), acetonitrilo (3,9 D, 355 K).</p>
+  <p><b>Enlace de hidrógeno.</b> Interacción atractiva entre un H unido a un átomo más electronegativo (X–H) y otro átomo o grupo; predominantemente electrostática y <b>direccional</b>. Explica las anomalías de H₂O, HF y NH₃ en la gráfica de ebullición de los hidruros, que el agua sea líquida y el H₂S gas (dímero en fase gas: ≈ 13,2 frente a ≈ 7 kJ mol⁻¹), y la estructura del hielo y del ADN. El ácido acético (391 K) hierve más que el 1-propanol (370 K), con la misma masa, porque forma dos enlaces de H por pareja.</p>
+  <p><b>Fuerzas de van der Waals</b> (definición IUPAC): dipolo–dipolo, dipolo–dipolo inducido y London. No incluyen los enlaces ni las interacciones con iones. Son poco direccionales y débiles (1–10 kJ mol⁻¹).</p>
+  <details><summary>¿Qué contribución domina en cada molécula? (tabla del tema, E·r⁶ en 10⁻⁷⁸ J m⁶)</summary>
+    <table>
+      <tr><th>Pareja</th><th>Dipolo–dipolo</th><th>Dipolo–dip. inducido</th><th>Dispersión</th></tr>
+      <tr><td>Ar···Ar</td><td>0</td><td>0</td><td>5</td></tr>
+      <tr><td>C₆H₆···C₆H₆</td><td>0</td><td>0</td><td>109</td></tr>
+      <tr><td>CO···CO</td><td>0,0002</td><td>0,005</td><td>6,4</td></tr>
+      <tr><td>HCl···HCl</td><td>2,2</td><td>0,6</td><td>10,6</td></tr>
+      <tr><td>NH₃···NH₃</td><td>7,6</td><td>1,2</td><td>10,2</td></tr>
+      <tr><td>H₂O···H₂O</td><td>19</td><td>1,1</td><td>3,8</td></tr>
+    </table>
+    <p>La dispersión domina casi siempre, incluso en moléculas polares como el HCl. Solo en el agua gana el término dipolar (y además está el enlace de hidrógeno). Debye es siempre pequeño.</p>
+  </details>
+  <details><summary>Completa la teoría: campo, multipolos y detalles que también entran</summary>
+    <ul>
+      <li><b>Fuerza, energía potencial, campo y potencial:</b> <span class="fi">F = −∇E<sub>p</sub></span>, <span class="fi">E<sub>p</sub> = −∫F dr</span>; campo <span class="fi">ε = F/q</span>, potencial <span class="fi">U = E<sub>p</sub>/q</span>, <span class="fi">ε = −∇U</span>. Coulomb: <span class="fi">E<sub>p</sub> = q₁q₂/4πε₀r</span>, con ε₀ = 8,854·10⁻¹² F m⁻¹.</li>
+      <li><b>Cuadrupolo:</b> <span class="fi">Q = ½Σq<sub>i</sub>(3z<sub>i</sub>² − r<sub>i</sub>²)</span> (tensor de 2.º rango). Potencial de dipolo <span class="fi">p cosθ/4πε₀r²</span>; de cuadrupolo <span class="fi">Q(3cos²θ − 1)/(4πε₀·2r³)</span>.</li>
+      <li><b>¿Tiene dipolo la molécula?</b> Solo si su grupo puntual lo permite: alguna de x, y, z pertenece a la representación totalmente simétrica (Γ(x,y,z) ⊃ A₁). Notación: en química la flecha va de + a −; en física, de − a +.</li>
+      <li><b>Más interacciones de la tabla:</b> ion–cuadrupolo e ion–dipolo inducido (débiles); dipolo–cuadrupolo <span class="fi">∝ 1/r⁴</span>; cuadrupolo–cuadrupolo <span class="fi">∝ 1/r⁵</span> (débiles).</li>
+      <li><b>Aditividad:</b> las interacciones entre dipolos permanentes no deforman las nubes y se pueden sumar; las inducidas (Debye, London) no son aditivas.</li>
+      <li><b>Debye sin promediar:</b> <span class="fi">E = −μ²α(1 + 3cos²θ)/[2(4πε₀r³)²]</span>; promediada, <span class="fi">−μ²α/(4πε₀)²r⁶</span> (con α′ = α/4πε₀ queda la fórmula de la tabla).</li>
+      <li><b>London completa:</b> <span class="fi">E = −(3/2)·I₁I₂/(I₁+I₂)·α′₁α′₂/r⁶ − C/r⁸ − D/r¹⁰</span>; los términos superiores son pequeños.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 6 -->
+<section id="f2">
+  <h2><span class="num">6</span>Del potencial a B(T): la integral de configuración</h2>
+  <p class="lead">El puente entre las moléculas y la ecuación de estado. Es la parte «estadística» del tema.</p>
+  <p><b>¿Por qué una función de partición clásica?</b> En un gas real lo que importa son las fuerzas intermoleculares, no la estructura interna. Nos quedamos con la traslación (niveles tan juntos que pueden tratarse como continuos) y la energía potencial de interacción. En mecánica clásica el estado es un punto <span class="fi">(p, r)</span> del espacio de fases, la energía es el hamiltoniano <span class="fi">H = T + U</span>, la degeneración pasa a ser <span class="fi">dV/h<sup>f</sup></span> y la suma se convierte en integral:</p>
+  <span class="f">Z(N,V,T) = (1/N!) (1/h<sup>3N</sup>) ∫∫ e<sup>−H(p,r)/kT</sup> dp<sub>1</sub>…dp<sub>N</sub> dr<sub>1</sub>…dr<sub>N</sub></span>
+  <div class="grid2">
+    <div class="step"><b class="n">1</b><div><b>Los momentos se integran siempre igual</b> (integrales gaussianas, <span class="fi">∫e<sup>−ax²</sup>dx = √(π/a)</span>) y dan <span class="fi">(2πmkT/h²)<sup>3N/2</sup> = 1/Λ<sup>3N</sup></span>.</div></div>
+    <div class="step"><b class="n">2</b><div><b>Las posiciones dan la integral de configuración</b> <span class="fi">Q = ∫ e<sup>−U(r)/kT</sup> dr<sub>1</sub>…dr<sub>N</sub></span>, así que <span class="fi">Z = (1/N!)·(1/Λ³)<sup>N</sup>·Q</span>.</div></div>
+  </div>
+  <div class="key"><b>Comprobación clave.</b> Sin interacciones, U = 0 y <span class="fi">Q = V<sup>N</sup></span> → <span class="fi">Z = z<sub>tras</sub><sup>N</sup>/N!</span>: el gas ideal de siempre. Todo lo «real» está dentro de Q.</div>
+  <p>Q se factoriza en contribuciones de 1, 2, 3… partículas (<span class="fi">Q₁ = ∫dr₁ = V</span>, <span class="fi">Q₂ = ∬e<sup>−U₂/kT</sup>dr₁dr₂</span>, …). Se demuestra que <b>B depende de Q₂ y Q₁</b> (parejas) y <b>C de Q₃, Q₂ y Q₁</b> (tríos): un problema de N cuerpos se reduce a problemas de 2, 3… cuerpos.</p>
+  <span class="f">B = −(N<sub>A</sub>/2V)(Q₂ − Q₁²) &nbsp;⟹&nbsp; B(T) = −2πN<sub>A</sub> ∫₀^∞ (e<sup>−U(r)/kT</sup> − 1) r² dr</span>
+  <p>Para llegar a la segunda forma se supone que el potencial de un par depende solo de la distancia, <span class="fi">U₂(r₁,r₂) = U(r₁₂)</span>; una integral da V y la otra se pasa a esféricas (jacobiano <span class="fi">r² sen θ</span>, de ahí el <span class="fi">4πr²</span>).</p>
+
+  <div class="lab">
+    <h3>Función de Mayer · de dónde sale el signo de B</h3>
+    <canvas id="mc" height="320"></canvas>
+    <div class="ctrl"><label>Temperatura reducida T* = kT/ε <input id="mT" type="range" min="0.7" max="8" step="0.01" value="1.5"> <span class="out" id="mTV"></span></label></div>
+    <div class="legend"><span><i style="background:var(--real)"></i>f(r) = e<sup>−U/kT</sup> − 1 (Lennard-Jones)</span><span><i style="background:var(--ideal)"></i>U(r)/ε</span></div>
+    <div class="read" id="mRead"></div>
+  </div>
+  <p><b>Energía del gas real.</b> Con la misma Z clásica, <span class="fi">E = kT²(∂lnZ/∂T)</span> se separa en una parte ideal y otra de interacción:</p>
+  <span class="f">E = (3/2)NkT + (N/2V) ∫₀^∞ 4πr² U(r) e<sup>−U(r)/kT</sup> dr</span>
+  <p style="font-size:15px;color:var(--soft)">Nota: así aparece en clase y en la hoja. En rigor el prefactor es N²/2V (para que E sea extensiva); en el examen usa la forma de clase.</p>
+  <p><b>Cómo se usa todo esto:</b> se propone un potencial U(r), se calcula B(T) y se compara con el experimento. Si no coincide, se cambia el potencial. Es lo que hace el apartado siguiente.</p>
+  <details><summary>Completa la teoría: más fórmulas de esta parte</summary>
+    <ul>
+      <li><b>Propiedades desde Z:</b> <span class="fi">E = kT²(∂lnZ/∂T)</span>, <span class="fi">F = −kT lnZ</span>, <span class="fi">p = kT(∂lnZ/∂V)<sub>T</sub></span> (esta última es la que se usa para sacar la ecuación de estado, por ejemplo en el problema 10).</li>
+      <li><b>Tercer coeficiente:</b> <span class="fi">C = −(N<sub>A</sub>²/3V²)[V(Q₃ − 3Q₂Q₁ + 2Q₁³) − 3(Q₂ − Q₁²)²]</span>.</li>
+      <li><b>Notación del jacobiano:</b> aquí θ es el ángulo polar (<span class="fi">r² sen θ</span>); en la diapositiva 66 el polar es φ (<span class="fi">r² sen φ</span>). Es lo mismo.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 7 -->
+<section id="f3">
+  <h2><span class="num">7</span>Potenciales intermoleculares modelo</h2>
+  <p class="lead">Fórmulas sencillas que imitan U(r) y se pueden meter en la integral de B.</p>
+  <p>Un buen potencial modelo debe ser <b>realista</b> (recoger lo que se sabe de las fuerzas), <b>integrable</b> (que la integral de B se pueda hacer) y <b>general</b> (que prediga muchas propiedades). Se comprueba con datos de equilibrio (virial, Joule-Thomson), de transporte (viscosidad, conductividad térmica), de cristales y de haces moleculares.</p>
+  <div class="grid2">
+    <div class="step"><b class="n">1</b><div><b>Esferas rígidas.</b> <span class="fi">U = ∞</span> si r ≤ σ; <span class="fi">U = 0</span> si r &gt; σ. Da <span class="fi">B = 2πN<sub>A</sub>σ³/3 = b₀</span> = 4 veces el volumen de un mol de esferas. Falla: <b>no depende de T</b> y nunca es negativo.</div></div>
+    <div class="step"><b class="n">2</b><div><b>Foso cuadrado.</b> Esfera rígida σ₁ + pozo de profundidad w hasta σ₂. <span class="fi">B = −(2πN<sub>A</sub>/3)[e<sup>w/kT</sup>(σ₂³ − σ₁³) − σ₂³]</span>. Ya depende de T, pero es muy tosco.</div></div>
+    <div class="step"><b class="n">3</b><div><b>Sutherland.</b> Pared vertical en σ + atracción <span class="fi">−b/r⁶</span>. Su B(T) es analítico, con la función error <b>imaginaria</b>: <span class="fi">B/b₀ = e<sup>x</sup> − √(πx)·erfi(√x)</span>, con x = ε/kT (ojo: la diapositiva 72 pone «Erf» y un σ³ que sobra). Ya depende de T, aunque la pared vertical sigue siendo poco realista.</div></div>
+    <div class="step"><b class="n">4</b><div><b>Lennard-Jones 6-12 (1924).</b> Caso del potencial de Mie <span class="fi">a/r<sup>n</sup> − b/r<sup>m</sup></span> con m = 6 (dispersión, con base teórica) y n = 12 (sin base teórica: cómodo y funciona).</div></div>
+  </div>
+  <span class="f">U(r) = 4ε [ (σ/r)<sup>12</sup> − (σ/r)<sup>6</sup> ]</span>
+  <p><b>σ</b>: distancia a la que U = 0 (máximo acercamiento). <b>ε</b>: profundidad del pozo (energía de disociación del par). <b>Mínimo</b> en <span class="fi">r₀ = 2<sup>1/6</sup>σ ≈ 1,122σ</span>, donde <span class="fi">U = −ε</span> y la fuerza es nula.</p>
+  <p><b>B de Lennard-Jones en variables reducidas.</b> Con <span class="fi">r* = r/σ</span>, <span class="fi">T* = kT/ε</span> y <span class="fi">b₀ = 2πN<sub>A</sub>σ³/3</span>, todos los gases caen en la <b>misma curva</b>: <span class="fi">B*(T*) = B/b₀ = F₃(T*)</span>, que se lee en tablas (la «Tabla F(T*)» del tema) o se calcula numéricamente. Su temperatura de Boyle reducida es <span class="fi">T*<sub>B</sub> ≈ 3,42</span> (la diapositiva 80 redondea a 3,41). Cualitativamente coincide con el experimento para He, Ne, Ar, Kr, Xe, N₂, O₂, CO, CH₄…</p>
+
+  <div class="lab">
+    <h3>Laboratorio Lennard-Jones · del potencial a B(T)</h3>
+    <canvas id="ljU" height="280"></canvas>
+    <canvas id="ljB" height="300" style="margin-top:10px"></canvas>
+    <div class="ctrl">
+      <label>Molécula <select id="ljG"></select></label>
+      <label>Temperatura <input id="ljT" type="range" min="100" max="2000" step="1" value="298"> <span class="out" id="ljTV"></span></label>
+    </div>
+    <div class="read" id="ljRead"></div>
+  </div>
+  <div class="grid2">
+    <div class="step"><b class="n">5</b><div><b>Buckingham (exp-6, 1938).</b> <span class="fi">U = Ae<sup>−Br</sup> − C/r⁶</span>. La repulsión exponencial es más realista (solapamiento de capas), pero la curva tiene un máximo sin sentido físico a distancias muy cortas.</div></div>
+    <div class="step"><b class="n">6</b><div><b>Stockmayer.</b> Lennard-Jones + término dipolo–dipolo, para moléculas polares: <span class="fi">U = 4ε[(σ/r)¹² − (σ/r)⁶] + U(μ₁,μ₂)</span> (la diapositiva 86 pone «−2(σ/r)⁶»: es una errata). <b>Coulomb-Buckingham</b>: exp-6 + término de cargas.</div></div>
+  </div>
+  <div class="key"><b>¿Y el futuro?</b> Todos estos potenciales son empíricos: siempre dan una solución aproximada. Hoy se calculan potenciales muy precisos resolviendo numéricamente la ecuación de Schrödinger (métodos <i>ab initio</i>, por ejemplo para el dímero de metanol), a cambio de perder una fórmula sencilla que se pueda visualizar.</div>
+  <details><summary>Completa la teoría: deducciones y comparaciones que también entran</summary>
+    <ul>
+      <li><b>Deducción de la forma con σ y ε</b> (diapositiva 76): partiendo de <span class="fi">U = a/r¹² − b/r⁶</span>, el mínimo da <span class="fi">a = b·r₀⁶/2</span>; imponiendo U(r₀) = −ε, <span class="fi">b = 2εr₀⁶</span> → <span class="fi">U = ε[(r₀/r)¹² − 2(r₀/r)⁶]</span>; y U(σ) = 0 da <span class="fi">r₀⁶ = 2σ⁶</span> → <span class="fi">U = 4ε[(σ/r)¹² − (σ/r)⁶]</span>.</li>
+      <li><b>B integrado por partes:</b> <span class="fi">B = −(2πN<sub>A</sub>/3kT)∫₀^∞ r³(dU/dr)e<sup>−U/kT</sup>dr</span>. Desarrollando la exponencial en serie sale <span class="fi">F₃(T*)</span> como una suma con funciones Γ (por eso se tabula).</li>
+      <li><b>Sutherland en reducidas:</b> <span class="fi">T* = kT/ε</span> con <span class="fi">ε = b/σ⁶</span> (profundidad del pozo en r = σ) y <span class="fi">B* = 3B/2πN<sub>A</sub>σ³</span>.</li>
+      <li><b>Comparación de potenciales</b> (Ar₂, neopentano): Lennard-Jones, Kihara, exp-6 y foso cuadrado dan pozos de distinta profundidad y posición. Con el <b>tercer coeficiente C(T)</b> (Ar, Kr): tiene un máximo a T baja, L-J lo sobreestima y hace falta una corrección de no aditividad (las fuerzas a tres cuerpos no son suma de pares).</li>
+      <li><b>B real a T alta:</b> pasa por un máximo (F₃ es máximo hacia T* ≈ 20–25) y luego baja ligeramente, porque a energías muy altas las moléculas se «aplastan» un poco al chocar.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- Ejemplo -->
+<section id="s5">
+  <h2><span class="num">✎</span>Ejemplo resuelto</h2>
+  <p class="lead">CO<sub>2</sub> a 300 K con V<sub>m</sub> = 0,500 L mol<sup>−1</sup>. ¿Qué presión da el gas ideal y cuál van der Waals? ¿Cuánto vale Z?</p>
+  <p>Datos: <span class="fi">a = 3,66 bar L<sup>2</sup> mol<sup>−2</sup></span>, <span class="fi">b = 0,0429 L mol<sup>−1</sup></span>, <span class="fi">R = 0,08314 L bar K<sup>−1</sup> mol<sup>−1</sup></span>.</p>
+  <div class="step"><b class="n">1</b><div><b>Gas ideal:</b> <span class="fi">p = RT/V<sub>m</sub> = (0,08314 · 300) / 0,500 = 24,94 / 0,500 ≈ 49,9 bar</span></div></div>
+  <div class="step"><b class="n">2</b><div><b>Despeja van der Waals:</b> <span class="fi">p = RT/(V<sub>m</sub> − b) − a/V<sub>m</sub><sup>2</sup></span></div></div>
+  <div class="step"><b class="n">3</b><div><b>Término de repulsión:</b> <span class="fi">24,94 / (0,500 − 0,0429) = 24,94 / 0,4571 ≈ 54,6 bar</span> (más que el ideal: el tamaño empuja hacia arriba)</div></div>
+  <div class="step"><b class="n">4</b><div><b>Término de atracción:</b> <span class="fi">a/V<sub>m</sub><sup>2</sup> = 3,66 / 0,250 = 14,6 bar</span> (resta: la atracción tira hacia abajo)</div></div>
+  <div class="step"><b class="n">5</b><div><b>Resultado:</b> <span class="fi">p ≈ 54,6 − 14,6 = 39,9 bar</span> → <span class="fi">Z = pV<sub>m</sub>/RT = (39,9 · 0,500) / 24,94 ≈ 0,80</span></div></div>
+  <div class="key"><b>Interpretación.</b> Z = 0,80 &lt; 1: a esta presión ganan claramente las atracciones. Por eso el ideal sobreestima la presión un 25 %. Puedes comprobarlo en la gráfica del apartado 2 eligiendo CO<sub>2</sub> y 300 K (verás el aviso de T<sub>c</sub> = 304 K: el punto de unos 40 bar aparece antes de que se corte la curva).</div>
+</section>
+
+<!-- Test -->
+<section id="s6">
+  <h2><span class="num">?</span>Simulacro del tema</h2>
+  <p class="lead">Diez preguntas al azar de las 70 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
+  <div id="quiz"></div>
+</section>
+
+<!-- Examen final -->
+<section id="exam">
+  <h2><span class="num">🎓</span>Examen final del Tema 5</h2>
+  <p class="lead">Como el de verdad: 21 preguntas (3 de cada apartado), 45 minutos y ninguna pista hasta que entregues. Después te doy la nota sobre 10, la explicación de cada pregunta y qué apartados repasar.</p>
+  <p style="font-size:15px;color:var(--soft)">Ten a mano papel, calculadora y las constantes: R = 0,08314 L bar K⁻¹ mol⁻¹ = 8,314 J K⁻¹ mol⁻¹, k = 1,381·10⁻²³ J K⁻¹, N<sub>A</sub> = 6,022·10²³ mol⁻¹, 1/(4πε₀) = 8,988·10⁹ N m² C⁻². En los resultados numéricos puedes usar coma decimal.</p>
+  <div class="check" id="examen"></div>
+</section>
+
+</main>
+<footer>Material de estudio · Química Física III (UVa) · Tema 5 completo · 7 apartados, 70 preguntas, 24 problemas resueltos (incluidos los 15 de la hoja del profesor) y examen final · revisado 3 veces contra las diapositivas</footer>
+
+<script>
+"use strict";
+const R = 0.083145; // L bar K-1 mol-1
+const GASES = {
+  "Ne":{a:0.208,b:0.0167}, "N₂":{a:1.37,b:0.0387}, "CO":{a:1.47,b:0.0395},
+  "CO₂":{a:3.66,b:0.0429}, "H₂O":{a:5.54,b:0.0304}, "CH₃OH":{a:9.47,b:0.0658}, "C₆H₆":{a:18.82,b:0.1193}, "SF₆":{a:7.857,b:0.08786}
+};
+const Tc = g => 8*g.a/(27*R*g.b), Pc = g => g.a/(27*g.b*g.b), TB = g => g.a/(R*g.b);
+const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+function fillSelect(id, def){ const s=document.getElementById(id); for(const k in GASES){const o=document.createElement('option');o.textContent=k;s.appendChild(o);} s.value=def; return s; }
+
+/* ---------- gráfica genérica ---------- */
+function setup(cv){ const r=window.devicePixelRatio||1, w=cv.clientWidth, h=cv.getAttribute('height')*1;
+  cv.width=w*r; cv.height=h*r; cv.style.height=h+'px'; const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); return {c,w,h}; }
+function nice(span){ const p=Math.pow(10,Math.floor(Math.log10(span/5))); const m=span/5/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function plot(cv,o){
+  const {c,w,h}=setup(cv), L=62,Rt=18,T=16,B=46, W=w-L-Rt, H=h-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*W, Y=y=>T+(1-(y-o.ymin)/(o.ymax-o.ymin))*H;
+  c.font='13px Segoe UI, sans-serif'; c.fillStyle='#5b6170'; c.strokeStyle='#ece8de'; c.lineWidth=1;
+  const sx=nice(o.xmax-o.xmin), sy=nice(o.ymax-o.ymin);
+  for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(fmt(x,sx<1?(sx<0.1?2:1):0),X(x),T+H+18);}
+  for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax+1e-9;y+=sy){c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+W,Y(y));c.stroke();c.textAlign='right';c.fillText(fmt(y,sy<1?(sy<0.1?2:1):0),L-8,Y(y)+4);}
+  c.strokeStyle='#9aa0ab'; c.strokeRect(L,T,W,H);
+  if(o.ymin<0&&o.ymax>0){c.strokeStyle='#9aa0ab';c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+W,Y(0));c.stroke();}
+  c.fillStyle='#1f2430'; c.textAlign='center'; c.fillText(o.xlabel,L+W/2,h-8);
+  c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillText(o.ylabel,0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,W,H); c.clip();
+  for(const s of o.series){ c.strokeStyle=s.color; c.lineWidth=s.width||2.5; c.setLineDash(s.dash||[]); c.beginPath(); let first=true;
+    for(const [x,y] of s.pts){ if(!isFinite(y)){first=true;continue;} if(first){c.moveTo(X(x),Y(y));first=false;} else c.lineTo(X(x),Y(y)); } c.stroke(); }
+  c.setLineDash([]);
+  for(const m of (o.marks||[])){ c.fillStyle=m.color; c.beginPath(); c.arc(X(m.x),Y(m.y),m.r||6,0,7); c.fill(); if(m.label){c.fillStyle='#1f2430';c.textAlign='left';c.fillText(m.label,X(m.x)+9,Y(m.y)-8);} }
+  for(const v of (o.vlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(X(v.x),T); c.lineTo(X(v.x),T+H); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,X(v.x)+6,T+16);} }
+  c.restore();
+}
+
+/* ---------- 1. simulación ---------- */
+(function(){
+  const cv=document.getElementById('sim'); let real=false, Tset=1, parts=[];
+  const N=42;
+  function init(){ const w=cv.clientWidth||600, h=300; parts=[]; for(let i=0;i<N;i++){ let x,y,ok; do{ x=20+Math.random()*(w-40); y=20+Math.random()*(h-40); ok=parts.every(p=>Math.hypot(p.x-x,p.y-y)>20);}while(!ok);
+    const a=Math.random()*6.283; parts.push({x,y,vx:Math.cos(a)*2,vy:Math.sin(a)*2}); } }
+  init();
+  const bI=document.getElementById('bIdeal'), bR=document.getElementById('bReal'), rd=document.getElementById('simRead');
+  function txt(){ if(!real) rd.textContent='Gas ideal: puntos sin tamaño y sin fuerzas a distancia. Solo tienen choques elásticos, que no cambian nada (por eso no se dibujan).';
+    else rd.textContent = Tset<0.45 ? 'Gas real a baja temperatura: las atracciones (líneas) ganan a la agitación térmica y las moléculas se agrupan. Así empieza la condensación.'
+      : 'Gas real: las moléculas tienen tamaño (rebotan entre sí) y se atraen cuando están cerca (líneas punteadas). Baja la temperatura y mira.'; }
+  bI.onclick=()=>{real=false;bI.classList.add('on');bR.classList.remove('on');txt();};
+  bR.onclick=()=>{real=true;bR.classList.add('on');bI.classList.remove('on');txt();};
+  const ts=document.getElementById('tSim'), tv=document.getElementById('tSimV');
+  ts.oninput=()=>{Tset=+ts.value; tv.textContent=Tset<0.45?'baja':Tset<1.3?'media':'alta'; txt();};
+  function step(){
+    const {c,w,h}=setup(cv); const rad=real?8:2.5, target=2.2*Math.sqrt(Tset);
+    if(real){ for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){ const p=parts[i],q=parts[j]; const dx=q.x-p.x, dy=q.y-p.y, d=Math.hypot(dx,dy)||0.01;
+        if(d<70){ const f=0.07*(1-d/70); p.vx+=f*dx/d; p.vy+=f*dy/d; q.vx-=f*dx/d; q.vy-=f*dy/d; }
+        if(d<2*rad){ const nx=dx/d, ny=dy/d, rel=(q.vx-p.vx)*nx+(q.vy-p.vy)*ny; if(rel<0){p.vx+=rel*nx;p.vy+=rel*ny;q.vx-=rel*nx;q.vy-=rel*ny;}
+          const ov=(2*rad-d)/2; p.x-=nx*ov; p.y-=ny*ov; q.x+=nx*ov; q.y+=ny*ov; } } }
+    let ke=0; for(const p of parts) ke+=p.vx*p.vx+p.vy*p.vy; const vr=Math.sqrt(ke/N)||1, k=1+0.06*(target/vr-1);
+    for(const p of parts){ p.vx*=k; p.vy*=k; p.x+=p.vx; p.y+=p.vy;
+      if(p.x<rad){p.x=rad;p.vx=Math.abs(p.vx);} if(p.x>w-rad){p.x=w-rad;p.vx=-Math.abs(p.vx);}
+      if(p.y<rad){p.y=rad;p.vy=Math.abs(p.vy);} if(p.y>h-rad){p.y=h-rad;p.vy=-Math.abs(p.vy);} }
+    c.clearRect(0,0,w,h);
+    if(real){ c.strokeStyle='rgba(194,65,12,.45)'; c.setLineDash([3,3]); c.lineWidth=1.3; for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){const p=parts[i],q=parts[j]; if(Math.hypot(q.x-p.x,q.y-p.y)<34){c.beginPath();c.moveTo(p.x,p.y);c.lineTo(q.x,q.y);c.stroke();}} c.setLineDash([]); }
+    for(const p of parts){ c.beginPath(); c.arc(p.x,p.y,rad,0,7); c.fillStyle=real?css('--real'):css('--ideal'); c.fill(); }
+    requestAnimationFrame(step);
+  }
+  txt(); requestAnimationFrame(step);
+})();
+
+/* ---------- 2. Z frente a p ---------- */
+(function(){
+  const sg=fillSelect('zGas','N₂'), sT=document.getElementById('zT'), cv=document.getElementById('zc');
+  function draw(){
+    const g=GASES[sg.value], T=+sT.value; document.getElementById('zTV').textContent=T+' K ('+fmt(T-273.15,0)+' °C)';
+    const pts=[]; let lastP=-1, cut=false;
+    for(let i=0;i<=3000;i++){ const Vm=g.b*1.0005*Math.pow(60/g.b/1.0005,1-i/3000); const P=R*T/(Vm-g.b)-g.a/(Vm*Vm);
+      if(P<lastP){cut=true;break;} lastP=P; if(P>1000)break; pts.push([P,P*Vm/(R*T)]); }
+    plot(cv,{xmin:0,xmax:1000,ymin:0,ymax:2,xlabel:'p / bar',ylabel:'Z = pVm / RT',
+      series:[{pts:[[0,1],[1000,1]],color:css('--ideal'),dash:[6,5],width:2},{pts,color:css('--real')}]});
+    let zmin=Infinity,pmin=0; for(const [p,z] of pts) if(z<zmin){zmin=z;pmin=p;}
+    const rd=document.getElementById('zRead');
+    if(cut) rd.innerHTML='<b>'+sg.value+' a '+T+' K está por debajo de su temperatura crítica ('+fmt(Tc(g),0)+' K):</b> al comprimir, el gas condensa a líquido y la curva se corta. Sube la temperatura.';
+    else if(zmin<0.995) rd.innerHTML='Z baja hasta <span class="out">'+fmt(zmin,2)+'</span> hacia '+fmt(pmin,0)+' bar (dominan las atracciones) y luego sube por encima de 1 (dominan las repulsiones).';
+    else if(T<TB(g)) rd.innerHTML='Hay un mínimo muy poco profundo (Z ≈ '+fmt(zmin,3)+'): estás justo por debajo de la temperatura de Boyle ('+fmt(TB(g),0)+' K en vdW). Por encima de ella Z ya no baja de 1.';
+    else rd.innerHTML='Z ya no baja de 1: a esta temperatura las moléculas van tan rápido que casi no notan la atracción; solo se nota su tamaño. Estás por encima de la temperatura de Boyle (≈ '+fmt(TB(g),0)+' K en vdW).';
+  }
+  sg.onchange=draw; sT.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ---------- 3. isotermas vdW ---------- */
+(function(){
+  const sg=fillSelect('vGas','CO₂'), sT=document.getElementById('vT'), cv=document.getElementById('vc');
+  function draw(){
+    const g=GASES[sg.value], tc=Tc(g), pc=Pc(g), r=+sT.value, T=r*tc, Vc=3*g.b;
+    document.getElementById('vTV').textContent=fmt(r,2)+' → '+fmt(T,0)+' K';
+    const xmax=12*g.b, real=[], ideal=[];
+    for(let i=0;i<=600;i++){ const Vm=g.b*1.08+(xmax-g.b*1.08)*i/600; real.push([Vm,R*T/(Vm-g.b)-g.a/(Vm*Vm)]); ideal.push([Vm,R*T/Vm]); }
+    plot(cv,{xmin:0,xmax:xmax,ymin:-0.6*pc,ymax:3*pc,xlabel:'Vm / L mol⁻¹',ylabel:'p / bar',
+      series:[{pts:ideal,color:css('--ideal'),dash:[6,5],width:2},{pts:real,color:css('--real')}],
+      marks:[{x:Vc,y:pc,color:css('--third'),label:'Punto crítico'}]});
+    const rd=document.getElementById('vRead');
+    let txt='T<sub>c</sub> = '+fmt(tc,0)+' K · p<sub>c</sub> = '+fmt(pc,1)+' bar · V<sub>c</sub> = 3b = '+fmt(Vc,3)+' L/mol. ';
+    if(r<0.995) txt+='<b>Por debajo de T<sub>c</sub>:</b> aparece el bucle con un máximo y un mínimo. En la realidad ahí el gas condensa (zona líquido + vapor).';
+    else if(r<1.03) txt+='<b>Justo en T<sub>c</sub>:</b> la isoterma tiene un punto de inflexión horizontal. Por encima ya no hay líquido, por mucho que comprimas.';
+    else txt+='Por encima de T<sub>c</sub> la curva se parece cada vez más a la del gas ideal, sobre todo a volúmenes grandes.';
+    rd.innerHTML=txt;
+  }
+  sg.onchange=draw; sT.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ---------- 4. B(T) ---------- */
+(function(){
+  const sg=fillSelect('bGas','N₂'), sT=document.getElementById('bT'), cv=document.getElementById('bc');
+  function draw(){
+    const g=GASES[sg.value], T=+sT.value, B=t=>(g.b-g.a/(R*t))*1000, tb=TB(g);
+    document.getElementById('bTV').textContent=T+' K';
+    const pts=[]; for(let t=60;t<=1500;t+=5) pts.push([t,B(t)]);
+    const bT=B(T), ymin=Math.max(-400, Math.min(-50,B(60)*1.1)), ymax=g.b*1000*1.25;
+    plot(cv,{xmin:60,xmax:1500,ymin:ymin,ymax:ymax,xlabel:'T / K',ylabel:'B / cm³ mol⁻¹',
+      series:[{pts,color:css('--real')},{pts:[[60,g.b*1000],[1500,g.b*1000]],color:css('--ideal'),dash:[4,4],width:1.5}],
+      marks:[{x:T,y:Math.max(ymin,bT),color:css('--accent2'),r:7}],
+      vlines: tb<1500?[{x:tb,color:css('--third'),label:'T Boyle ≈ '+fmt(tb,0)+' K'}]:[]});
+    document.getElementById('bRead').innerHTML='A '+T+' K: B = <span class="out">'+fmt(bT,1)+' cm³/mol</span>. '+
+      (bT<0?'B &lt; 0 → <b>dominan las atracciones</b>: el gas es más compresible que el ideal (Z &lt; 1).':'B &gt; 0 → <b>domina el tamaño molecular</b>: Z &gt; 1.')+
+      ' La línea gris punteada es b: el valor al que tiende B a T muy alta en vdW (el B real pasa por un máximo y luego baja un poco, como el He de la diapositiva 13).';
+  }
+  sg.onchange=draw; sT.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ---------- contenido por apartado: pistas de examen, 10 preguntas, 3 problemas ---------- */
+const mc=(q,o,k,e)=>({type:'mc',q,o,k,e}), num=(q,v,tol,unit,e,hint,abs)=>({type:'num',q,v,tol,unit,e,hint,abs});
+const EXTRA = {
+ s1:{
+  tips:`<li><b>Te pueden pedir:</b> enumerar las hipótesis del gas ideal estadístico y decir cuál falla en un gas real (partículas independientes y no interaccionantes).</li>
+   <li><b>Frase clave:</b> en un gas real la energía <i>no</i> es suma de energías individuales: <span class="fi">E ≠ Σε<sub>i</sub></span>, porque aparece un término de energía potencial intermolecular que depende de las posiciones.</li>
+   <li><b>Distingue:</b> gas real <i>termodinámico</i> = correcciones empíricas a la ecuación de estado; gas real <i>estadístico</i> = correcciones a la función de partición (integral de configuración).</li>
+   <li><b>Error típico:</b> decir que un gas ideal «no tiene choques». Sí los tiene: solo choques elásticos, sin fuerzas a distancia.</li>`,
+  quiz:[
+   mc('¿Cuál de estas hipótesis NO forma parte del modelo de gas ideal?',['Las partículas son independientes','Solo hay colisiones elásticas','Las moléculas se atraen a larga distancia','Las partículas son indistinguibles'],2,'En el gas ideal no hay interacciones a distancia: solo choques elásticos. Las atracciones son justo lo que añade el gas real.'),
+   mc('El gas ideal <i>termodinámico</i>…',['Explica el comportamiento a partir de las moléculas','Cumple pV<sub>m</sub> = RT pero no da ninguna explicación molecular','Solo vale a presiones muy altas'],1,'Es una ley empírica: funciona a presiones y temperaturas moderadas, pero no dice nada de las moléculas. El modelo estadístico sí da esa explicación.'),
+   mc('En el gas ideal estadístico, la función de partición (no confundir con el factor de compresibilidad) es <span class="fi">Z = z<sup>N</sup>/N!</span>. ¿Por qué se divide entre N!?',['Porque las partículas son indistinguibles','Porque las partículas interaccionan','Porque la energía está cuantizada'],0,'Es la corrección de indiscernibilidad (estadística de Maxwell-Boltzmann corregida): intercambiar dos partículas idénticas no da un microestado nuevo.'),
+   mc('¿Por qué en un gas real no se puede asignar una energía propia a cada partícula?',['Porque las partículas no tienen energía cinética','Porque la energía potencial de cada una depende de dónde están sus vecinas','Porque son distinguibles'],1,'La energía potencial intermolecular acopla las partículas: lo que le pasa a una afecta a las demás. Ya no hay «partículas independientes».'),
+   mc('¿En qué situación es más importante tener en cuenta el comportamiento real?',['Presión baja y temperatura alta','Presión alta, cerca del punto crítico o de la condensación','Siempre da igual'],1,'Cuando las moléculas están cerca (p alta) o se mueven despacio (cerca de la condensación) las fuerzas intermoleculares se notan mucho.'),
+   mc('¿Qué corrige el tratamiento <i>estadístico</i> del gas real?',['La ecuación de estado, con parámetros empíricos','La función de partición de la asamblea','La masa de las moléculas'],1,'El gas real estadístico modifica la función de partición (aparece la integral de configuración). El termodinámico, en cambio, corrige la ecuación de estado de forma empírica.'),
+   mc('Las fuerzas intermoleculares repulsivas son de…',['Largo alcance','Corto alcance','Alcance infinito, como la gravedad'],1,'Las repulsiones solo actúan cuando las nubes electrónicas casi se tocan (corto alcance); las atracciones actúan a distancias mayores (largo alcance).'),
+   mc('Comparadas con un enlace covalente, las interacciones intermoleculares son…',['Más fuertes','Del mismo orden','Mucho más débiles, pero no despreciables'],2,'Intermoleculares ≈ 1–60 kJ/mol frente a 50–200 kJ/mol de un enlace covalente (diapositiva 20). Débiles, pero responsables de la condensación, la tensión superficial, etc.'),
+   num('Calcula el volumen molar de un gas ideal a 298,15 K y 1 bar (en L mol⁻¹).',24.79,0.01,'L mol⁻¹','V<sub>m</sub> = RT/p = 0,08314 · 298,15 / 1 = 24,79 L mol⁻¹.','Usa R = 0,08314 L bar K⁻¹ mol⁻¹.'),
+   num('Con b = 0,0429 L mol⁻¹ para el CO₂, ¿qué porcentaje del volumen molar ocupan las propias moléculas a 298 K y 1 bar? (en %)',0.173,0.03,'%','b/V<sub>m</sub> = 0,0429 / 24,79 = 0,00173 → 0,17 %. Despreciable: por eso a 1 bar el CO₂ se parece mucho a un gas ideal.','Primero calcula V<sub>m</sub> ideal a 298 K y 1 bar; luego divide b entre V<sub>m</sub> y multiplica por 100.')
+  ],
+  probs:[
+   {t:'¿Por qué el N₂ es casi ideal a 1 bar y no a 300 bar?',
+    enun:'Compara el volumen que ocupan las propias moléculas de N₂ (aprox. b = 0,0387 L mol⁻¹) con el volumen molar del gas a 298 K y a) 1 bar, b) 300 bar (usa la ecuación ideal para estimar V<sub>m</sub>). ¿Qué conclusión sacas?',
+    steps:['Calcula RT: <span class="fi">RT = 0,08314 · 298,15 = 24,79 L bar mol⁻¹</span>',
+      'a) A 1 bar: <span class="fi">V<sub>m</sub> ≈ 24,79 L mol⁻¹</span> → <span class="fi">b/V<sub>m</sub> = 0,0387 / 24,79 ≈ 0,16 %</span>',
+      'b) A 300 bar: <span class="fi">V<sub>m</sub> ≈ 24,79 / 300 = 0,0826 L mol⁻¹</span> → <span class="fi">b/V<sub>m</sub> = 0,0387 / 0,0826 ≈ 47 %</span>',
+      '<b>Conclusión:</b> a 1 bar las moléculas ocupan una fracción despreciable y están muy lejos: el modelo ideal funciona. A 300 bar ocupan casi la mitad del volumen: el tamaño y las fuerzas intermoleculares ya no se pueden ignorar.']},
+   {t:'Distancia media entre moléculas',
+    enun:'Estima la distancia media entre moléculas de un gas a 298 K a) a 1 bar y b) a 300 bar, suponiendo que cada molécula ocupa un cubo de volumen V<sub>m</sub>/N<sub>A</sub>. Compárala con el diámetro de una molécula de N₂ (≈ 0,37 nm).',
+    steps:['Volumen por molécula a 1 bar: <span class="fi">v = V<sub>m</sub>/N<sub>A</sub> = 24,79·10⁻³ m³ / 6,022·10²³ = 4,12·10⁻²⁶ m³</span>',
+      'Distancia media (arista del cubo): <span class="fi">d = v<sup>1/3</sup> ≈ 3,45·10⁻⁹ m = 3,45 nm</span> → unas <b>9 veces</b> el diámetro molecular.',
+      'A 300 bar el volumen es 300 veces menor, así que la distancia se divide por <span class="fi">300<sup>1/3</sup> ≈ 6,69</span>: <span class="fi">d ≈ 0,52 nm</span> → apenas <b>1,4 diámetros</b>.',
+      '<b>Conclusión:</b> a 300 bar las moléculas están prácticamente en contacto, dentro del alcance de las fuerzas intermoleculares (atractivas y repulsivas). A 1 bar casi nunca se «sienten».']},
+   {t:'Energía térmica frente a energía de interacción',
+    enun:'Calcula la energía cinética media de traslación por mol a 298 K (<span class="fi">3/2 RT</span>) y compárala con: a) una interacción dipolo-dipolo entre moléculas que rotan (≈ 0,6 kJ mol⁻¹), b) un enlace de hidrógeno típico (≈ 20 kJ mol⁻¹). ¿Qué interacción puede ignorarse en un gas a temperatura ambiente?',
+    steps:['<span class="fi">E<sub>tras</sub> = 3/2 · 8,314 · 298,15 = 3718 J mol⁻¹ ≈ 3,7 kJ mol⁻¹</span>',
+      'a) 0,6 kJ mol⁻¹ es unas 6 veces menor que la energía térmica: la agitación térmica la «rompe» continuamente → en un gas apenas se nota.',
+      'b) 20 kJ mol⁻¹ es unas 5 veces mayor que la energía térmica: las moléculas tienden a quedarse unidas → favorece la condensación (por eso el agua es líquida y el H₂S gas).',
+      '<b>Regla de examen:</b> compara siempre la energía de interacción con <span class="fi">kT</span> (o RT por mol). Si es mucho menor, el comportamiento es casi ideal; si es comparable o mayor, domina la interacción.']}
+  ]},
+ s2:{
+  tips:`<li><b>Fórmula que no puede faltar:</b> <span class="fi">Z = pV<sub>m</sub>/RT = V<sub>m</sub>/V<sub>m,ideal</sub> = p/p<sub>ideal</sub></span>.</li>
+   <li><b>Interpretación (pregunta fija):</b> Z &lt; 1 → dominan atracciones; Z &gt; 1 → dominan repulsiones; Z → 1 cuando p → 0 para cualquier gas.</li>
+   <li><b>Gráfica Z–p del tema:</b> sabe explicar por qué el H₂ tiene Z &gt; 1 desde el principio (atracciones muy débiles, su T de Boyle está muy por debajo de 0 °C) y por qué el CO₂ baja tanto (está cerca de su T<sub>c</sub>, atracciones fuertes).</li>
+   <li><b>Errores típicos:</b> usar °C en vez de K; mezclar R = 8,314 J K⁻¹ mol⁻¹ con presiones en bar y volúmenes en L (usa 0,08314 L bar K⁻¹ mol⁻¹ o 0,08206 L atm K⁻¹ mol⁻¹).</li>`,
+  quiz:[
+   mc('Un gas tiene Z = 0,85 a cierta presión. ¿Qué fuerzas dominan?',['Las repulsivas','Las atractivas','Ninguna: es un gas ideal'],1,'Z &lt; 1: ocupa menos volumen que el ideal porque las atracciones «juntan» las moléculas.'),
+   mc('¿Cuál de estas expresiones NO es igual a Z?',['pV<sub>m</sub>/RT','V<sub>m</sub>/V<sub>m,ideal</sub>','p/p<sub>ideal</sub>','V<sub>m,ideal</sub>/V<sub>m</sub>'],3,'Z = V<sub>m</sub>/V<sub>m,ideal</sub>, no al revés. Las otras tres son equivalentes.'),
+   mc('Cuando la presión tiende a cero, el factor Z de cualquier gas tiende a…',['0','1','∞'],1,'A presión nula las moléculas están infinitamente separadas: todo gas se comporta como ideal.'),
+   mc('En la gráfica Z–p a 0 °C, el H₂ tiene Z &gt; 1 desde presiones bajas. ¿Por qué?',['Porque sus atracciones son muy débiles y ya domina su tamaño','Porque es muy pesado','Porque está por debajo de su temperatura crítica'],0,'El H₂ tiene pocos electrones y es muy poco polarizable: sus fuerzas de dispersión son débiles. A 0 °C está muy por encima de su temperatura de Boyle (≈ 110 K) y solo «se nota» la repulsión.'),
+   mc('Si Z &gt; 1, el volumen molar real es…',['Mayor que el ideal','Menor que el ideal','Igual al ideal'],0,'Z = V<sub>m</sub>/V<sub>m,ideal</sub> &gt; 1 → V<sub>m</sub> &gt; V<sub>m,ideal</sub>: el tamaño de las moléculas «ocupa sitio».'),
+   mc('De los gases de la gráfica Z–p a 0 °C (H₂, N₂, CH₄, CO₂), ¿cuál tiene el mínimo de Z más profundo?',['H₂','N₂','CH₄','CO₂'],3,'El CO₂: a 0 °C está por debajo de su temperatura crítica (304 K) y tiene atracciones fuertes (a grande), así que Z cae mucho.'),
+   mc('A presiones muy altas Z crece casi en línea recta con p. ¿Qué lo causa?',['Las atracciones','El volumen propio de las moléculas (repulsión)','La cuantización de la energía'],1,'A densidades muy altas domina el covolumen: Z ≈ 1 + bp/RT, una recta con pendiente positiva.'),
+   mc('Un gas tiene Z = 1 a ciertas p y T. ¿Es necesariamente ideal?',['Sí, siempre','No: atracciones y repulsiones pueden compensarse en ese punto','Solo si es monoatómico'],1,'Z = 1 puede ser una compensación (por ejemplo, donde la curva Z–p cruza la línea 1, o a la temperatura de Boyle). No implica que no haya fuerzas.'),
+   num('Un gas a 250 bar y 300 K tiene un volumen molar de 0,0850 L mol⁻¹. Calcula Z.',0.852,0.02,'','Z = pV<sub>m</sub>/RT = (250 · 0,0850) / (0,08314 · 300) = 21,25 / 24,94 ≈ 0,85 → dominan las atracciones.','Usa Z = pV<sub>m</sub>/RT con R = 0,08314 L bar K⁻¹ mol⁻¹.'),
+   num('El N₂ a 300 K y 400 bar tiene Z = 1,10. Calcula su volumen molar (L mol⁻¹).',0.0686,0.02,'L mol⁻¹','V<sub>m</sub> = Z·RT/p = 1,10 · 0,08314 · 300 / 400 = 0,0686 L mol⁻¹ (un 10 % más que el ideal: dominan las repulsiones).','Despeja V<sub>m</sub> de Z = pV<sub>m</sub>/RT.')
+  ],
+  probs:[
+   {t:'Volumen real a partir de Z',
+    enun:'A 0 °C y 200 bar, el metano tiene Z ≈ 0,80. Calcula su volumen molar real y el error que se cometería usando la ecuación del gas ideal.',
+    steps:['Volumen ideal: <span class="fi">V<sub>m,ideal</sub> = RT/p = (0,08314 · 273,15) / 200 = 22,71 / 200 = 0,1136 L mol⁻¹</span>',
+      'Volumen real: <span class="fi">V<sub>m</sub> = Z · V<sub>m,ideal</sub> = 0,80 · 0,1136 = 0,0909 L mol⁻¹</span>',
+      'Error del modelo ideal: <span class="fi">(0,1136 − 0,0909) / 0,0909 ≈ 25 %</span>',
+      '<b>Interpretación:</b> el gas ideal sobreestima el volumen un 25 %; Z &lt; 1 indica que dominan las atracciones del metano.']},
+   {t:'Bombona de metano: ¿cuántos moles hay de verdad?',
+    enun:'Una bombona de 40,0 L contiene metano a 25 °C y 150 bar. Si en esas condiciones Z = 0,86, calcula los moles de gas y el error que comete la ecuación ideal.',
+    steps:['De <span class="fi">pV = ZnRT</span>: <span class="fi">n = pV / (ZRT)</span>',
+      'Real: <span class="fi">n = (150 · 40,0) / (0,86 · 0,08314 · 298,15) = 6000 / 21,32 ≈ 281 mol</span>',
+      'Ideal (Z = 1): <span class="fi">n = 6000 / 24,79 ≈ 242 mol</span>',
+      '<b>Conclusión:</b> el modelo ideal <i>subestima</i> el gas que cabe en la bombona en un 14 %. Como Z &lt; 1, las atracciones permiten «meter» más gas del que predice la ecuación ideal. Es un ejemplo de aplicación práctica muy típico.']},
+   {t:'Z del N₂ con van der Waals: ¿atracción o repulsión?',
+    enun:'Calcula con la ecuación de van der Waals la presión y el factor Z del N₂ a 0 °C cuando V<sub>m</sub> = 0,100 L mol⁻¹ (a = 1,37 bar L² mol⁻², b = 0,0387 L mol⁻¹). Comenta el resultado con la gráfica Z–p.',
+    steps:['<span class="fi">RT = 0,08314 · 273,15 = 22,71 L bar mol⁻¹</span>',
+      'Término repulsivo: <span class="fi">RT/(V<sub>m</sub> − b) = 22,71 / 0,0613 = 370,5 bar</span>',
+      'Término atractivo: <span class="fi">a/V<sub>m</sub>² = 1,37 / 0,0100 = 137,0 bar</span> → <span class="fi">p = 233,5 bar</span>',
+      '<span class="fi">Z = pV<sub>m</sub>/RT = 233,5 · 0,100 / 22,71 ≈ 1,03</span>',
+      '<b>Comentario:</b> Z ≈ 1,03 a unos 230 bar: estamos justo por encima del punto donde la curva del N₂ cruza la línea Z = 1 (en vdW, hacia 210 bar). Atracciones y repulsiones casi se compensan; a más presión ganarán las repulsiones.']}
+  ]},
+ s3:{
+  tips:`<li><b>Tienes que saber:</b> la ecuación, el significado de <b>a</b> (atracciones, presión de cohesión) y <b>b</b> (covolumen, repulsiones), y sus unidades (bar L² mol⁻² y L mol⁻¹).</li>
+   <li><b>Fórmulas del punto crítico</b> (se deducen con <span class="fi">∂p/∂V<sub>m</sub> = 0</span> y <span class="fi">∂²p/∂V<sub>m</sub>² = 0</span>): <span class="fi">V<sub>c</sub> = 3b</span>, <span class="fi">T<sub>c</sub> = 8a/27Rb</span>, <span class="fi">p<sub>c</sub> = a/27b²</span>, <span class="fi">Z<sub>c</sub> = 3/8</span>.</li>
+   <li><b>Pregunta típica (ejercicio 1 de la hoja):</b> representar isotermas ideal y vdW a varias T y comentar: por debajo de T<sub>c</sub> aparece el bucle (y hasta presiones negativas), que en la realidad es coexistencia líquido-vapor.</li>
+   <li><b>Limitaciones que debes nombrar:</b> Z<sub>c</sub> = 0,375 para todos los gases (real ≈ 0,27–0,29), bucles sin sentido físico, parámetros sin base molecular. Otras ecuaciones empíricas: Berthelot, Dieterici, Redlich-Kwong, Peng-Robinson.</li>
+   <li><b>Ojo:</b> en la diapositiva 8 los nombres de a y b están cruzados. b = covolumen, a = presión de cohesión.</li>`,
+  quiz:[
+   mc('En la ecuación de van der Waals, ¿qué representa b?',['La presión de cohesión (atracciones)','El covolumen (volumen excluido por repulsión)','La temperatura crítica'],1,'b es el covolumen: el volumen que las moléculas no dejan libre por tener tamaño.'),
+   mc('¿Qué representa el parámetro a?',['El efecto de las fuerzas atractivas','El volumen de las moléculas','La energía cinética'],0,'a mide la intensidad de las atracciones: reduce la presión en a/V<sub>m</sub>².'),
+   mc('¿Por qué la corrección de presión es a/V<sub>m</sub>² (al cuadrado)?',['Por casualidad empírica','Porque depende de pares de moléculas: tanto el número de choques como la «frenada» de cada choque son proporcionales a la densidad','Porque el volumen es una magnitud cuadrática'],1,'La reducción de presión es proporcional al cuadrado de la densidad (n/V)², es decir, a 1/V<sub>m</sub>².'),
+   mc('Según la tabla del tema, ¿qué sustancia tiene atracciones más intensas?',['Ne (a = 0,208)','N₂ (a = 1,37)','CO₂ (a = 3,66)','C₆H₆ (a = 18,82)'],3,'El benceno: a más grande. Es una molécula grande y muy polarizable, con fuerzas de dispersión intensas.'),
+   mc('¿Qué condiciones definen el punto crítico en una isoterma?',['p = 0 y V = 0','(∂p/∂V<sub>m</sub>)<sub>T</sub> = 0 y (∂²p/∂V<sub>m</sub>²)<sub>T</sub> = 0','T = 0'],1,'Es un punto de inflexión con tangente horizontal: primera y segunda derivadas nulas.'),
+   mc('¿Qué factor de compresibilidad crítico predice van der Waals?',['Z<sub>c</sub> = 1','Z<sub>c</sub> = 3/8 para todos los gases','Depende de a y b'],1,'Z<sub>c</sub> = p<sub>c</sub>V<sub>c</sub>/RT<sub>c</sub> = 3/8 = 0,375, igual para todos. Los gases reales dan ≈ 0,27–0,29: es una limitación del modelo.'),
+   mc('Por debajo de T<sub>c</sub>, la isoterma de vdW tiene un tramo donde la presión sube al aumentar el volumen. ¿Qué significa?',['Que el gas se expande espontáneamente','Que es una zona sin sentido físico: en la realidad coexisten líquido y vapor a presión constante','Que hay un error en la ecuación'],1,'Esa zona es mecánicamente inestable. La isoterma real es un tramo horizontal (construcción de Maxwell).'),
+   mc('¿En qué se diferencia la ecuación de Berthelot de la de van der Waals?',['El término atractivo es a/(T·V<sub>m</sub>²): la atracción pesa menos a alta temperatura','No tiene covolumen','Es exacta'],0,'Berthelot divide el término de cohesión por T. Otras variantes: Dieterici (exponencial) y Redlich-Kwong (con √T).'),
+   num('Con a = 1,37 bar L² mol⁻² y b = 0,0387 L mol⁻¹ (N₂), calcula la temperatura crítica (en K).',126.2,0.02,'K','T<sub>c</sub> = 8a/27Rb = 8 · 1,37 / (27 · 0,08314 · 0,0387) = 10,96 / 0,08688 ≈ 126 K. Coincide muy bien con el valor experimental (126,2 K).','Usa T<sub>c</sub> = 8a/27Rb.'),
+   num('Calcula la presión crítica del CO₂ con van der Waals (a = 3,66; b = 0,0429), en bar.',73.7,0.02,'bar','p<sub>c</sub> = a/27b² = 3,66 / (27 · 0,0429²) = 3,66 / 0,04969 ≈ 73,7 bar (experimental: 73,8 bar).','Usa p<sub>c</sub> = a/27b².')
+  ],
+  probs:[
+   {t:'Parámetros a y b a partir del punto crítico',
+    enun:'El CO₂ tiene T<sub>c</sub> = 304,1 K y p<sub>c</sub> = 73,8 bar. a) Obtén a y b de van der Waals. b) Calcula V<sub>c</sub> y el Z<sub>c</sub> que predice el modelo.',
+    steps:['En el punto crítico: <span class="fi">(∂p/∂V<sub>m</sub>)<sub>T</sub> = 0</span> y <span class="fi">(∂²p/∂V<sub>m</sub>²)<sub>T</sub> = 0</span>. Con vdW: <span class="fi">V<sub>c</sub> = 3b, T<sub>c</sub> = 8a/27Rb, p<sub>c</sub> = a/27b²</span>',
+      'Despejando: <span class="fi">b = RT<sub>c</sub>/8p<sub>c</sub></span> y <span class="fi">a = 27R²T<sub>c</sub>²/64p<sub>c</sub></span>',
+      '<span class="fi">RT<sub>c</sub> = 0,08314 · 304,1 = 25,28 L bar mol⁻¹</span> → <span class="fi">b = 25,28 / (8 · 73,8) = 0,0428 L mol⁻¹</span>',
+      '<span class="fi">a = 27 · 25,28² / (64 · 73,8) = 17 256 / 4723 ≈ 3,65 bar L² mol⁻²</span> (tabla: 3,66)',
+      'b) <span class="fi">V<sub>c</sub> = 3b = 0,128 L mol⁻¹</span>; <span class="fi">Z<sub>c</sub> = 3/8 = 0,375</span> para cualquier gas de vdW.',
+      '<b>Comentario de examen:</b> el Z<sub>c</sub> experimental del CO₂ es ≈ 0,27. vdW es cualitativamente correcta pero no cuantitativa.']},
+   {t:'Isotermas del SF₆: ideal frente a van der Waals (ejercicio 1 de la hoja)',
+    enun:'Para el SF₆ (a = 7,857 bar L² mol⁻², b = 0,08786 L mol⁻¹), calcula la presión con la ecuación ideal y con vdW cuando V<sub>m</sub> = 0,200 L mol⁻¹ a 200, 300 y 500 K. Calcula T<sub>c</sub> y comenta los resultados.',
+    steps:['Término atractivo (igual para las tres T): <span class="fi">a/V<sub>m</sub>² = 7,857 / 0,0400 = 196,4 bar</span>; volumen libre: <span class="fi">V<sub>m</sub> − b = 0,1121 L mol⁻¹</span>',
+      '200 K: ideal <span class="fi">16,63/0,200 = 83,1 bar</span>; vdW <span class="fi">16,63/0,1121 − 196,4 = −48,1 bar</span> (¡negativa!)',
+      '300 K: ideal <span class="fi">124,7 bar</span>; vdW <span class="fi">24,94/0,1121 − 196,4 = 26,0 bar</span>',
+      '500 K: ideal <span class="fi">207,9 bar</span>; vdW <span class="fi">41,57/0,1121 − 196,4 = 174,3 bar</span>',
+      '<span class="fi">T<sub>c</sub> = 8a/27Rb = 62,86 / 0,1972 ≈ 319 K</span> (experimental: 318,7 K)',
+      '<b>Comentario:</b> a 200 y 300 K estamos <i>por debajo</i> de T<sub>c</sub>: la isoterma de vdW tiene bucle y puede dar presiones negativas, sin sentido físico (el gas condensa). A 500 K (por encima de T<sub>c</sub>) vdW y el ideal se parecen más, aunque las atracciones aún bajan la presión un 16 %.']},
+   {t:'Volumen molar con van der Waals por iteración',
+    enun:'Calcula el volumen molar del CO₂ a 320 K y 50 bar con la ecuación de van der Waals (a = 3,66; b = 0,0429) y su factor Z. Compara con el ideal.',
+    steps:['vdW es cúbica en V<sub>m</sub>; se resuelve bien reescribiéndola como <span class="fi">V<sub>m</sub> = RT/(p + a/V<sub>m</sub>²) + b</span> e iterando.',
+      'Valor inicial (ideal): <span class="fi">V<sub>m</sub> = RT/p = 0,08314 · 320 / 50 = 0,532 L mol⁻¹</span>',
+      'Iteración 1: <span class="fi">26,61/(50 + 3,66/0,532²) + 0,0429 = 0,466</span>; iteración 2: <span class="fi">0,441</span>; iteración 3: <span class="fi">0,429</span>… converge a <span class="fi">V<sub>m</sub> ≈ 0,418 L mol⁻¹</span>',
+      '<span class="fi">Z = pV<sub>m</sub>/RT = 50 · 0,418 / 26,61 ≈ 0,79</span>',
+      '<b>Conclusión:</b> el volumen real es un 21 % menor que el ideal. A 320 K (justo por encima de T<sub>c</sub> = 304 K) el CO₂ está lejos del comportamiento ideal. Truco: con calculadora, repite la fórmula hasta que no cambie la tercera cifra.']}
+  ]},
+ s4:{
+  tips:`<li><b>Ecuación:</b> <span class="fi">pV<sub>m</sub>/RT = 1 + B/V<sub>m</sub> + C/V<sub>m</sub>² + …</span> y la versión en presión <span class="fi">1 + B′p + C′p² + …</span> con <span class="fi">B′ = B/RT</span>, <span class="fi">C′ = (C − B²)/(RT)²</span>.</li>
+   <li><b>Idea central:</b> B sale de interacciones entre <b>pares</b>, C de <b>tríos</b>. Por eso el virial tiene base molecular y las ecuaciones empíricas no. B tiene unidades de volumen/mol (cuidado: cm³ mol⁻¹ ↔ L mol⁻¹).</li>
+   <li><b>Signo de B:</b> B &lt; 0 → atracciones (T baja); B &gt; 0 → repulsiones (T alta); B = 0 → temperatura de Boyle. Con vdW: <span class="fi">B = b − a/RT</span> y <span class="fi">T<sub>B</sub> = a/Rb</span>.</li>
+   <li><b>Problema clásico (ejercicio 5 de la hoja):</b> a partir de datos p–densidad, representa p/ρ frente a p: la ordenada en el origen da RT/M (masa molar) y la pendiente da B/M.</li>
+   <li><b>Error típico:</b> truncar la serie a presiones muy altas. Con el Ar a 1000 atm los términos de orden superior son tan grandes como B.</li>`,
+  quiz:[
+   mc('A 200 K el segundo coeficiente del virial del N₂ es negativo. ¿Qué esperas para Z a presiones moderadas?',['Z &gt; 1','Z &lt; 1','Z = 1 exactamente'],1,'Con Z ≈ 1 + B/V<sub>m</sub>, si B &lt; 0 entonces Z &lt; 1: ganan las atracciones.'),
+   mc('El segundo coeficiente del virial B recoge las interacciones entre…',['Moléculas aisladas','Pares de moléculas','Tríos de moléculas'],1,'B depende de Q₂ (dos partículas); C, de Q₃ (tres partículas).'),
+   mc('¿Qué unidades tiene B?',['Adimensional','Volumen/mol (cm³ mol⁻¹ o L mol⁻¹)','Presión'],1,'B/V<sub>m</sub> debe ser adimensional, así que B tiene unidades de volumen molar.'),
+   mc('A la temperatura de Boyle…',['B = 0','B = b','B es máximo siempre'],0,'Por definición, B(T<sub>B</sub>) = 0: atracción y repulsión se compensan.'),
+   mc('Si la serie se escribe en presión, <span class="fi">pV<sub>m</sub>/RT = 1 + B′p + …</span>, ¿cómo se relacionan B′ y B?',['B′ = B·RT','B′ = B/RT','B′ = B²'],1,'B′ = B/RT (y B = RT·B′).'),
+   mc('Para el argón a 1000 atm, ¿basta con truncar la serie en B?',['Sí, B siempre es suficiente','No: los términos superiores son tan grandes como B','Solo si T &gt; 1000 K'],1,'Según la tabla del tema, a 1000 atm C/V<sub>m</sub>² (0,69) supera a B/V<sub>m</sub> (−0,38) y el resto (0,37) es del mismo orden. Hasta ~100 atm bastan tres términos.'),
+   mc('¿Qué ventaja tiene el virial frente a las ecuaciones empíricas?',['Tiene menos parámetros','Sus coeficientes se relacionan con las fuerzas intermoleculares','No depende de la temperatura'],1,'Los coeficientes del virial se calculan a partir de la integral de configuración y del potencial intermolecular.'),
+   mc('Desarrollando vdW en serie, ¿qué segundo coeficiente del virial predice?',['B = a − b/RT','B = b − a/RT','B = ab/RT'],1,'B = b − a/RT: negativo a T baja (domina a) y positivo a T alta (domina b).'),
+   num('Calcula la temperatura de Boyle del CO₂ con van der Waals (a = 3,66; b = 0,0429), en K.',1026,0.02,'K','T<sub>B</sub> = a/Rb = 3,66 / (0,08314 · 0,0429) ≈ 1026 K. (vdW la sobreestima: el valor real ronda los 715 K.)','B = b − a/RT = 0 → T<sub>B</sub> = a/(Rb).'),
+   num('Para el N₂ a 300 K, B ≈ −4,2 cm³ mol⁻¹. Calcula Z cuando V<sub>m</sub> = 0,500 L mol⁻¹ (serie truncada en B). Da 4 decimales.',0.9916,0,'','Z = 1 + B/V<sub>m</sub> = 1 + (−0,0042)/0,500 = 0,9916. Atención a pasar B a L mol⁻¹.','Pasa B a L mol⁻¹ (÷1000) antes de dividir por V<sub>m</sub>.',0.0006)
+  ],
+  probs:[
+   {t:'Presión con la ecuación del virial truncada',
+    enun:'Para el argón a 298 K, B = −15,8 cm³ mol⁻¹. Calcula la presión cuando V<sub>m</sub> = 1,00 L mol⁻¹ con la serie truncada en B y compárala con la del gas ideal.',
+    steps:['Unidades: <span class="fi">B = −15,8 cm³ mol⁻¹ = −0,0158 L mol⁻¹</span>',
+      '<span class="fi">Z = 1 + B/V<sub>m</sub> = 1 − 0,0158 = 0,9842</span>',
+      '<span class="fi">p = Z·RT/V<sub>m</sub> = 0,9842 · 24,79 ≈ 24,40 bar</span>; ideal: <span class="fi">24,79 bar</span> → diferencia ≈ 1,6 %',
+      '<b>Para pensar:</b> vdW (a = 1,355; b = 0,0320) daría <span class="fi">B = 0,0320 − 1,355/24,79 = −0,0227 L mol⁻¹</span>, más negativo que el real: vdW es solo aproximada.']},
+   {t:'Masa molar y B de la trimetilamina (ejercicio 5 de la hoja)',
+    enun:'A 0 °C la trimetilamina gaseosa tiene: p (atm) = 0,2 · 0,4 · 0,6 · 0,8 y ρ (g L⁻¹) = 0,5336 · 1,0790 · 1,6363 · 2,2054. Calcula el segundo coeficiente del virial y la masa molar.',
+    steps:['Con <span class="fi">V<sub>m</sub> = M/ρ</span> y la serie en presión <span class="fi">pV<sub>m</sub>/RT = 1 + Bp/RT</span>: <span class="fi">p/ρ = RT/M + (B/M)·p</span> → recta de p/ρ frente a p.',
+      'Calcula p/ρ (atm L g⁻¹): <span class="fi">0,37481 · 0,37071 · 0,36668 · 0,36275</span>',
+      'Ajuste por mínimos cuadrados: pendiente <span class="fi">= −0,02012 L g⁻¹</span>; ordenada en el origen <span class="fi">= 0,37880 atm L g⁻¹</span>',
+      'Masa molar: <span class="fi">M = RT/ordenada = 0,08206 · 273,15 / 0,37880 ≈ 59,2 g mol⁻¹</span> (N(CH₃)₃ = 59,1 ✓)',
+      'B: <span class="fi">B = pendiente · M = −0,02012 · 59,2 ≈ −1,19 L mol⁻¹ = −1190 cm³ mol⁻¹</span>',
+      '<b>Interpretación:</b> B muy negativo → atracciones intensas (molécula polar, cerca de su punto de ebullición, 276 K). Ojo: aquí R va en L atm K⁻¹ mol⁻¹ porque p está en atm.']},
+   {t:'Temperatura de Boyle del N₂: modelo frente a experimento',
+    enun:'a) Calcula la temperatura de Boyle del N₂ con vdW (a = 1,37; b = 0,0387) y compárala con la experimental (≈ 327 K). b) Calcula B a 0 °C con vdW y di qué fuerzas dominan.',
+    steps:['a) <span class="fi">T<sub>B</sub> = a/Rb = 1,37 / (0,08314 · 0,0387) = 1,37 / 0,003218 ≈ 426 K</span>',
+      'Frente a 327 K experimentales: vdW la sobreestima un 30 %.',
+      'b) <span class="fi">B(273 K) = b − a/RT = 0,0387 − 1,37/22,71 = 0,0387 − 0,0603 = −0,0216 L mol⁻¹ ≈ −21,6 cm³ mol⁻¹</span>',
+      '<b>Conclusión:</b> a 0 °C (por debajo de T<sub>B</sub>) B &lt; 0 → dominan las atracciones, coherente con el pequeño mínimo de Z del N₂ en la gráfica Z–p. Los modelos empíricos dan la tendencia correcta pero no los valores exactos: por eso se usan potenciales intermoleculares (siguiente parte del tema).']}
+  ]}
+};
+
+/* ---------- 5. calculadora de interacciones ---------- */
+const KC=8.98755e9, QE=1.602e-19, NAV=6.02214e23, KB=1.380649e-23, MUW=1.855*3.33564e-30;
+const IAR=363.3*4184/NAV, AAR=1.63e-30, ETR=1.5*KB*298.15*NAV/1000;
+const EINT={
+  ii:r=>KC*QE*QE/r*NAV/1000, id:r=>KC*QE*MUW/(r*r)*NAV/1000,
+  dd:r=>2*KC*MUW*MUW/(r*r*r)*NAV/1000, lo:r=>0.75*IAR*AAR*AAR/Math.pow(r,6)*NAV/1000 };
+(function(){
+  const cv=document.getElementById('fic'), sR=document.getElementById('fiR');
+  const cols={ii:'#7c3aed',id:'#c2410c',dd:'#0e7490',lo:'#16a34a'};
+  function draw(){
+    const rA=+sR.value, r=rA*1e-10; document.getElementById('fiRV').textContent=fmt(rA,2)+' Å';
+    const series=Object.keys(EINT).map(k=>{const pts=[]; for(let x=2.5;x<=8.001;x+=0.05) pts.push([x,Math.log10(EINT[k](x*1e-10))]); return {pts,color:cols[k]};});
+    series.push({pts:[[2.5,Math.log10(ETR)],[8,Math.log10(ETR)]],color:'#9aa0ab',dash:[6,5],width:2});
+    plot(cv,{xmin:2.5,xmax:8,ymin:-2,ymax:3,xlabel:'r / Å',ylabel:'log₁₀ ( |E| / kJ mol⁻¹ )',series,vlines:[{x:rA,color:'#1f2430'}]});
+    const v=k=>EINT[k](r), f=x=>x>=10?fmt(x,0):x>=1?fmt(x,1):fmt(x,2);
+    document.getElementById('fiRead').innerHTML='A '+fmt(rA,2)+' Å: ion–ion <b>'+f(v('ii'))+'</b> · ion–dipolo <b>'+f(v('id'))+'</b> · dipolo–dipolo <b>'+f(v('dd'))+'</b> · dispersión Ar <b>'+f(v('lo'))+'</b> kJ mol⁻¹, frente a 3/2·RT = '+fmt(ETR,2)+'. '+
+      'Cada eje vertical es una potencia de 10: fíjate en lo rápido que cae la dispersión (1/r⁶: al duplicar r se divide entre 64) frente a la dipolo–dipolo alineada (1/r³), la ion–dipolo (1/r²) y la ion–ion (1/r).';
+  }
+  sR.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ---------- Lennard-Jones: B*(T*) por integración numérica ---------- */
+function Bstar(Ts){ const a=0.5,b=8,n=1000,h=(b-a)/n; let s=0;
+  for(let i=0;i<=n;i++){ const x=a+i*h, u=4*(Math.pow(x,-12)-Math.pow(x,-6)), g=(1-Math.exp(-u/Ts))*x*x; s+=(i===0||i===n?1:i%2?4:2)*g; }
+  return 0.125+s*h-4/(512*Ts); }
+
+/* ---------- 6. función de Mayer ---------- */
+(function(){
+  const cv=document.getElementById('mc'), sT=document.getElementById('mT');
+  function draw(){
+    const Ts=+sT.value; document.getElementById('mTV').textContent=fmt(Ts,2);
+    const f=[],u=[]; for(let x=0.85;x<=3.0001;x+=0.005){ const U=4*(Math.pow(x,-12)-Math.pow(x,-6)); f.push([x,Math.exp(-U/Ts)-1]); u.push([x,U]); }
+    plot(cv,{xmin:0.85,xmax:3,ymin:-1.3,ymax:3.5,xlabel:'r / σ',ylabel:'f(r)   y   U/ε',
+      series:[{pts:u,color:css('--ideal'),dash:[6,5],width:2},{pts:f,color:css('--real')}],
+      vlines:[{x:1,color:'#9aa0ab',label:'r = σ'}]});
+    const B=Bstar(Ts), fmax=Math.exp(1/Ts)-1;
+    document.getElementById('mRead').innerHTML='B* = B/b₀ = <span class="out">'+fmt(B,3)+'</span>. Para r &lt; σ, f ≈ −1 (repulsión: suma a B un valor positivo). En el pozo, f &gt; 0 y llega a '+fmt(fmax,2)+' (atracción: resta). '+
+      (B<-0.02?'<b>A esta T gana el pozo → B &lt; 0.</b> Baja aún más T* y verás crecer el pico.':B>0.02?'<b>A esta T casi no se nota el pozo → B &gt; 0.</b> Gana el tamaño.':'<b>Estás en la temperatura de Boyle (T* ≈ 3,42): las dos áreas se compensan y B ≈ 0.</b>');
+  }
+  sT.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ---------- 7. laboratorio Lennard-Jones ---------- */
+(function(){
+  const LJ={'CO (problema 14)':{e:134.95,s:3.101},'CH₄ (problema 12)':{e:150.84,s:3.8},'n-hexano (problema 15)':{e:1250.48,s:3.037,exp:[500,-490]}};
+  const sg=document.getElementById('ljG'), sT=document.getElementById('ljT'); for(const k in LJ){const o=document.createElement('option');o.textContent=k;sg.appendChild(o);}
+  const b0=g=>2*Math.PI/3*NAV*Math.pow(g.s*1e-8,3);
+  function setRange(){ const g=LJ[sg.value]; sT.min=Math.ceil(0.35*g.e); sT.max=Math.min(3000,Math.round(15*g.e)); sT.value=g.exp?g.exp[0]:298; }
+  function draw(){
+    const g=LJ[sg.value], T=+sT.value, B0=b0(g); document.getElementById('ljTV').textContent=T+' K';
+    const U=[]; for(let r=0.9*g.s;r<=3*g.s;r+=0.01*g.s) U.push([r,4*g.e*(Math.pow(g.s/r,12)-Math.pow(g.s/r,6))]);
+    const r0=Math.pow(2,1/6)*g.s;
+    plot(document.getElementById('ljU'),{xmin:0.9*g.s,xmax:3*g.s,ymin:-1.3*g.e,ymax:1.5*g.e,xlabel:'r / Å',ylabel:'U(r)/k  /  K',
+      series:[{pts:U,color:css('--real')}],marks:[{x:r0,y:-g.e,color:css('--third'),label:'mínimo: r₀ = '+fmt(r0,2)+' Å, U = −ε'}],vlines:[{x:g.s,color:'#9aa0ab',label:'σ'}]});
+    const Bc=[], tmin=+sT.min, tmax=+sT.max; let ymin=0,ymax=0;
+    for(let i=0;i<=140;i++){ const t=tmin+(tmax-tmin)*i/140, b=Bstar(t/g.e)*B0; Bc.push([t,b]); ymin=Math.min(ymin,b); ymax=Math.max(ymax,b); }
+    const BT=Bstar(T/g.e)*B0, marks=[{x:T,y:BT,color:css('--real')}];
+    if(g.exp) marks.push({x:g.exp[0],y:g.exp[1],color:'#1f2430',r:5,label:'experimental'});
+    const pad=(ymax-ymin)*0.08;
+    plot(document.getElementById('ljB'),{xmin:tmin,xmax:tmax,ymin:ymin-pad,ymax:ymax+pad,xlabel:'T / K',ylabel:'B / cm³ mol⁻¹',series:[{pts:Bc,color:css('--accent2')}],marks,
+      vlines:3.42*g.e<tmax?[{x:3.42*g.e,color:css('--third'),label:'T_Boyle'}]:[]});
+    let t='ε/k = '+fmt(g.e,2)+' K (ε = '+fmt(g.e*8.314462/1000,2)+' kJ mol⁻¹) · σ = '+fmt(g.s,3)+' Å · b₀ = '+fmt(B0,1)+' cm³ mol⁻¹. ';
+    t+='A '+T+' K: T* = '+fmt(T/g.e,3)+', B* = '+fmt(BT/B0,3)+' → <b>B = '+fmt(BT,1)+' cm³ mol⁻¹</b>. T<sub>Boyle</sub> ≈ 3,42·ε/k = '+fmt(3.42*g.e,0)+' K.';
+    if(g.exp) t+=' Experimental a 500 K: −490 cm³ mol⁻¹.';
+    document.getElementById('ljRead').innerHTML=t;
+  }
+  sg.onchange=()=>{setRange();draw();}; sT.oninput=draw; addEventListener('resize',draw); setRange(); draw();
+})();
+
+/* ---------- contenido de los apartados 5-7 ---------- */
+Object.assign(EXTRA,{
+ f1:{
+  tips:`<li><b>Teoría que cae seguro:</b> clasificar las interacciones (ion–ion, ion–dipolo, Keesom, Debye, London, enlace de H, vdW), con su dependencia en r y su orden de magnitud. Aprende la tabla.</li>
+   <li><b>Frase de examen:</b> entre moléculas neutras todas las atracciones promediadas van como <span class="fi">1/r⁶</span>; la de Keesom con rotación, además, como <span class="fi">1/T</span>.</li>
+   <li><b>Problemas tipo (2, 3 y 4 de la hoja):</b> calcula la energía y compárala siempre con la energía térmica (<span class="fi">3/2 kT</span> por molécula o <span class="fi">3/2 RT</span> por mol ≈ 3,7 kJ mol⁻¹ a 298 K) y saca la conclusión física.</li>
+   <li><b>Errores típicos:</b> no pasar Debye a C m (1 D = 3,336·10⁻³⁰ C m), Å a m, kcal a J (×4184) o cm³ de polarizabilidad a m³ (×10⁻⁶); olvidar multiplicar por N<sub>A</sub> para pasar a kJ mol⁻¹.</li>
+   <li><b>Explica tendencias</b> con la polarizabilidad (gases nobles, halógenos), la forma (pentano/neopentano), la polaridad y el enlace de H (anomalía de H₂O, HF, NH₃).</li>`,
+  quiz:[
+   mc('¿Qué interacción fundamental está detrás de todas las fuerzas intermoleculares?',['La gravitatoria','La electromagnética','La nuclear fuerte'],1,'Todas las interacciones químicas son eléctricas: entre cargas, dipolos, cuadrupolos y dipolos inducidos.'),
+   mc('El potencial eléctrico creado por un dipolo disminuye con la distancia como…',['1/r','1/r²','1/r³'],1,'Carga: 1/r; dipolo: 1/r²; cuadrupolo: 1/r³. El campo cae una potencia más (1/r², 1/r³, 1/r⁴).'),
+   mc('¿Qué tienen en común la interacción de Keesom promediada, la de Debye y la de London?',['Son repulsivas','Todas dependen de 1/r⁶','Solo existen entre iones'],1,'Las tres son atractivas y van como −1/r⁶. Es la justificación del término atractivo de Lennard-Jones.'),
+   mc('Las fuerzas de dispersión de London aparecen…',['Solo entre moléculas polares','Solo entre iones','En todas las moléculas, polares o no'],2,'Se deben a dipolos instantáneos por fluctuaciones de la nube electrónica, que existen en cualquier átomo o molécula. Son las que licúan los gases nobles.'),
+   mc('¿Por qué el Xe (166 K) hierve a mucha más temperatura que el Ne (27 K)?',['Porque el Xe es polar','Porque tiene más electrones y es más polarizable: más dispersión','Porque forma enlaces de hidrógeno'],1,'Más electrones, más alejados del núcleo → nube más deformable (α′ mayor) → fuerzas de London más intensas.'),
+   mc('El n-pentano (309 K) y el neopentano (283 K) tienen la misma fórmula. ¿Por qué hierve antes el neopentano?',['Por su forma esférica: menos superficie de contacto y menos dispersión','Porque es más polar','Porque pesa menos'],0,'La molécula alargada tiene más superficie de contacto con sus vecinas, lo que aumenta las fuerzas de dispersión.'),
+   mc('¿Por qué el agua es líquida a temperatura ambiente y el H₂S es gas?',['Porque el H₂S pesa menos','Por los enlaces de hidrógeno O–H···O, mucho más fuertes que los del H₂S','Por la dispersión, mayor en el agua'],1,'El dímero de agua en fase gas tiene ≈ 13,2 kJ mol⁻¹ frente a ≈ 7 del de H₂S, y en el líquido el agua forma una red de enlaces de H. Además el H₂S, más pesado, tiene más dispersión, así que esta no puede ser la explicación.'),
+   mc('Según la IUPAC, las fuerzas de van der Waals incluyen…',['Dipolo–dipolo, dipolo–dipolo inducido y London','Ion–ion y enlace covalente','Solo el enlace de hidrógeno'],0,'Quedan fuera los enlaces y las interacciones con iones. Son débiles (1–10 kJ mol⁻¹) y poco direccionales.'),
+   mc('Según la tabla del tema, ¿qué contribución domina la atracción entre dos moléculas de HCl?',['Dipolo–dipolo','Dipolo–dipolo inducido','Dispersión'],2,'Para el HCl: dispersión 10,6 frente a dipolo–dipolo 2,2 (unidades de 10⁻⁷⁸ J m⁶). Aunque sea polar, gana la dispersión. Solo en el agua domina el término dipolar (19 frente a 3,8).'),
+   num('Calcula la energía de interacción entre dos iones de carga +1 y −1 separados 3 Å, en kJ mol⁻¹ (valor absoluto).',463,0.02,'kJ mol⁻¹','|E| = q²/(4πε₀r) = (1,602·10⁻¹⁹)² · 8,988·10⁹ / 3·10⁻¹⁰ = 7,69·10⁻¹⁹ J; × N<sub>A</sub> = 463 kJ mol⁻¹. Es unas 125 veces la energía térmica (3,7 kJ mol⁻¹).','1/(4πε₀) = 8,988·10⁹ N m² C⁻²; pasa Å a m y multiplica por N<sub>A</sub>.')
+  ],
+  probs:[
+   {t:'Interacción ion–ion (problema 2 de la hoja)',
+    enun:'Dos iones de carga ±1 (1,602·10⁻¹⁹ C) están separados 3 Å. Calcula su energía de interacción y compárala con la energía de traslación a temperatura ambiente. ¿Qué se deduce para los sólidos iónicos?',
+    steps:['<span class="fi">E = (1/4πε₀)·q₁q₂/r = 8,988·10⁹ · (1,602·10⁻¹⁹)·(−1,602·10⁻¹⁹) / 3·10⁻¹⁰ = −7,69·10⁻¹⁹ J</span> (≈ −4,8 eV)',
+      'Por mol: <span class="fi">−7,69·10⁻¹⁹ · 6,022·10²³ = −463 kJ mol⁻¹</span> (algo por encima del intervalo típico de 250–400 de la tabla: a 3 Å los iones están muy juntos)',
+      'Energía de traslación a 298 K: <span class="fi">3/2 kT = 1,5 · 1,381·10⁻²³ · 298,15 = 6,17·10⁻²¹ J</span> (3,72 kJ mol⁻¹)',
+      'Cociente: <span class="fi">7,69·10⁻¹⁹ / 6,17·10⁻²¹ ≈ 125</span>',
+      '<b>Conclusión:</b> la atracción es más de cien veces mayor que la agitación térmica: los iones quedan fijos en la red. Por eso los sólidos iónicos tienen puntos de fusión muy altos y estas interacciones casi solo aparecen en fases condensadas.']},
+   {t:'Dipolo–dipolo en el agua (problema 3 de la hoja)',
+    enun:'Dos moléculas de agua (μ = 1,855 D) están alineadas y separadas 3 Å. Calcula la energía dipolo–dipolo instantánea y la promediada para moléculas que rotan, y compáralas con la energía de traslación a 298 K.',
+    steps:['Unidades: <span class="fi">μ = 1,855 · 3,336·10⁻³⁰ = 6,19·10⁻³⁰ C m</span>; <span class="fi">r³ = 2,7·10⁻²⁹ m³</span>',
+      'Alineados (cabeza con cola): <span class="fi">E = −2μ²/(4πε₀r³) = −2 · 8,988·10⁹ · (6,19·10⁻³⁰)² / 2,7·10⁻²⁹ = −2,55·10⁻²⁰ J</span> → <span class="fi">−15,3 kJ mol⁻¹</span>',
+      'Promedio con rotación: <span class="fi">⟨E⟩ = −(2/3kT)·μ⁴/[(4πε₀)²r⁶] = −2,63·10⁻²⁰ J</span> → <span class="fi">−15,8 kJ mol⁻¹</span>',
+      'Frente a <span class="fi">3/2 kT = 6,17·10⁻²¹ J</span>: unas 4 veces mayor.',
+      '<b>Conclusión (lo que busca el profesor):</b> la fórmula promediada da casi lo mismo que la de dipolos alineados, algo absurdo. Ocurre porque esa fórmula solo vale si |E| ≪ kT, y aquí es al revés: a 3 Å las moléculas de agua no giran libremente, sino que se orientan y se asocian. Es el origen de la cohesión del agua líquida (junto con el enlace de H).']},
+   {t:'Fuerzas de London en Ne, Ar y Kr (problema 4 de la hoja)',
+    enun:'Calcula la energía de dispersión entre dos átomos idénticos separados 3 Å para Ne (α′ = 0,392·10⁻²⁴ cm³, I = 497,2 kcal mol⁻¹), Ar (1,63·10⁻²⁴ cm³; 363,3 kcal mol⁻¹) y Kr (2,46·10⁻²⁴ cm³; 322,7 kcal mol⁻¹). Relaciónala con sus temperaturas de ebullición (27,3; 87,3 y 119,9 K).',
+    steps:['Fórmula de London para partículas iguales: <span class="fi">E = −(3/2)·I²/(2I)·α′²/r⁶ = −(3/4)·I·α′²/r⁶</span>',
+      'Unidades: α′ en m³ (×10⁻⁶): Ne <span class="fi">0,392·10⁻³⁰ m³</span>; I por molécula: <span class="fi">497,2 · 4184 / N<sub>A</sub> = 3,45·10⁻¹⁸ J</span>; <span class="fi">r⁶ = 7,29·10⁻⁵⁸ m⁶</span>',
+      'Ne: <span class="fi">E = −0,75 · 3,45·10⁻¹⁸ · (0,392·10⁻³⁰)² / 7,29·10⁻⁵⁸ = −5,5·10⁻²² J ≈ −0,33 kJ mol⁻¹</span>',
+      'Ar: <span class="fi">≈ −6,9·10⁻²¹ J ≈ −4,2 kJ mol⁻¹</span>; Kr: <span class="fi">≈ −1,40·10⁻²⁰ J ≈ −8,4 kJ mol⁻¹</span>',
+      'Frente a la energía de traslación 3/2·kT (3,72 kJ mol⁻¹ a 298 K): Ne 0,09 veces, Ar 1,1 veces, Kr 2,3 veces.',
+      '<b>Conclusión:</b> la energía crece mucho con α′ (va al cuadrado), aunque I disminuya. A más dispersión, más energía térmica hace falta para separar los átomos: T<sub>eb</sub> sigue el mismo orden Ne &lt; Ar &lt; Kr. (Las fuerzas de London son dipolos instantáneos correlacionados por las fluctuaciones de la nube electrónica.)']}
+  ]},
+ f2:{
+  tips:`<li><b>Deducciones que pueden pedir:</b> de la Z clásica a <span class="fi">Z = (1/N!)(1/Λ³)<sup>N</sup>Q</span>; que con U = 0 sale <span class="fi">Q = V<sup>N</sup></span> (gas ideal); y de <span class="fi">B = −(N<sub>A</sub>/2V)(Q₂ − Q₁²)</span> a la integral en r (potencial central + esféricas).</li>
+   <li><b>Fórmula estrella:</b> <span class="fi">B(T) = −2πN<sub>A</sub>∫₀^∞(e<sup>−U/kT</sup> − 1)r²dr</span>. Todo el apartado 7 consiste en meter un U(r) aquí.</li>
+   <li><b>Interpretación del integrando:</b> donde U &gt; 0 (repulsión) el paréntesis es negativo y B aumenta; donde U &lt; 0 (pozo) es positivo y B disminuye, sobre todo a T baja.</li>
+   <li><b>Problemas tipo (6, 7, 8 y 10 de la hoja):</b> integrar por tramos el potencial (esferas rígidas, foso cuadrado, lineal) y escribir la ecuación de estado <span class="fi">pV<sub>m</sub>/RT = 1 + B(T)/V<sub>m</sub></span>. Si el enunciado dice kT ≫ U, usa <span class="fi">e<sup>−U/kT</sup> ≈ 1 − U/kT</span>.</li>
+   <li><b>Error típico:</b> olvidar el tramo r &lt; σ (donde e<sup>−∞</sup> − 1 = −1) o el factor 4π del cambio a esféricas.</li>`,
+  quiz:[
+   mc('¿Por qué se usa una función de partición clásica para tratar las interacciones en un gas real?',['Porque la mecánica cuántica no vale para gases','Porque los niveles de traslación están tan juntos que se pueden tratar como continuos, y lo importante son las interacciones','Porque así no hace falta dividir por N!'],1,'Se conserva la corrección 1/N! y solo se tratan la traslación y el potencial intermolecular; el tratamiento clásico es mucho más sencillo de integrar.'),
+   mc('Si no hay interacciones (U = 0), la integral de configuración vale…',['0','V<sup>N</sup>','1'],1,'Cada posición se integra sobre todo el volumen: Q = V<sup>N</sup>, y se recupera Z = z<sub>tras</sub><sup>N</sup>/N! del gas ideal.'),
+   mc('La integral de configuración Q depende…',['Solo de los momentos de las partículas','Solo de las posiciones (a través de la energía potencial)','De la estructura electrónica'],1,'Los momentos se separan y dan 1/Λ³ por partícula; en Q queda solo e<sup>−U(r)/kT</sup> integrado sobre las posiciones.'),
+   mc('El segundo coeficiente del virial B se obtiene a partir de…',['Q₁ y Q₂ (parejas de partículas)','Q₃ (tríos)','Solo de Q₁'],0,'B = −(N<sub>A</sub>/2V)(Q₂ − Q₁²). El tercero, C, necesita Q₃, Q₂ y Q₁.'),
+   mc('En la integral de B, la zona r &lt; σ (U → ∞) contribuye a B de forma…',['Positiva: el paréntesis vale −1 y el signo menos de delante lo vuelve positivo','Negativa','Nula'],0,'e<sup>−∞</sup> − 1 = −1, y con el −2πN<sub>A</sub> de delante sale una contribución positiva: es el «tamaño» de las moléculas.'),
+   mc('¿Por qué B es más negativo a temperatura baja?',['Porque en el pozo (U &lt; 0) el factor e<sup>−U/kT</sup> crece mucho al bajar T','Porque σ disminuye al enfriar','Porque Q₁ se hace cero'],0,'Al bajar T, e<sup>|U|/kT</sup> − 1 se dispara en el pozo y la contribución atractiva (negativa) gana a la repulsiva.'),
+   mc('¿Qué hipótesis permite reducir B a una integral en una sola variable r?',['Que el gas sea monoatómico ideal','Que el potencial de un par dependa solo de la distancia entre las dos partículas','Que T sea muy alta'],1,'Con U₂(r₁,r₂) = U(r₁₂) una integral da V y la otra se pasa a esféricas, de donde sale el 4πr².'),
+   mc('En la expresión de la energía de un gas real, ¿qué representa el segundo término (N/2V)∫4πr²U e<sup>−U/kT</sup>dr?',['La energía cinética','La contribución de las interacciones intermoleculares (es negativa si dominan las atracciones)','La energía de rotación'],1,'E = E<sub>ideal</sub> + E<sub>real</sub>; el primer término 3/2 NkT es el del gas ideal monoatómico.'),
+   mc('¿Cómo se comprueba si un potencial intermolecular es bueno?',['Calculando B(T) con él y comparándolo con los datos experimentales','Midiendo la masa molar','No se puede comprobar'],0,'Potencial → B(T) teórico → comparar con el experimento → si no coincide, se cambia el potencial.'),
+   num('Para esferas rígidas de diámetro σ = 3,0 Å, B = 2πN<sub>A</sub>σ³/3. Calcula B en cm³ mol⁻¹.',34.1,0.02,'cm³ mol⁻¹','σ = 3,0·10⁻⁸ cm → σ³ = 2,7·10⁻²³ cm³; B = 2,094 · 6,022·10²³ · 2,7·10⁻²³ ≈ 34,1 cm³ mol⁻¹, independiente de T.','Pasa σ a cm: 1 Å = 10⁻⁸ cm.')
+  ],
+  probs:[
+   {t:'Ecuación de estado con esferas rígidas y foso cuadrado (problema 6 de la hoja)',
+    enun:'Obtén B(T) y la ecuación de estado (virial truncada en B) para a) el potencial de esferas rígidas y b) el foso cuadrado: U = ∞ (r ≤ σ₁), U = −w (σ₁ &lt; r &lt; σ₂), U = 0 (r ≥ σ₂).',
+    steps:['Punto de partida: <span class="fi">B = −2πN<sub>A</sub>∫₀^∞(e<sup>−U/kT</sup> − 1)r²dr</span> y <span class="fi">pV<sub>m</sub>/RT = 1 + B/V<sub>m</sub></span>',
+      'a) Para r ≤ σ el paréntesis vale −1; para r &gt; σ vale 0: <span class="fi">B = −2πN<sub>A</sub>∫₀^σ(−1)r²dr = 2πN<sub>A</sub>σ³/3 = b₀</span>',
+      'Ecuación de estado: <span class="fi">pV<sub>m</sub>/RT = 1 + b₀/V<sub>m</sub></span> → siempre Z &gt; 1 y sin dependencia con T: el modelo no explica las atracciones.',
+      'b) Tres tramos: <span class="fi">B = −2πN<sub>A</sub>[∫₀^σ₁(−1)r²dr + ∫σ₁^σ₂(e<sup>w/kT</sup> − 1)r²dr]</span>',
+      '<span class="fi">B = (2πN<sub>A</sub>/3)[σ₁³ − (e<sup>w/kT</sup> − 1)(σ₂³ − σ₁³)] = −(2πN<sub>A</sub>/3)[e<sup>w/kT</sup>(σ₂³ − σ₁³) − σ₂³]</span>',
+      'Ecuación de estado: <span class="fi">pV<sub>m</sub>/RT = 1 + B(T)/V<sub>m</sub></span> con ese B(T).',
+      '<b>Comprobaciones que dan nota:</b> si w → 0 o T → ∞, B → 2πN<sub>A</sub>σ₁³/3 (esferas rígidas). A T baja, B &lt; 0. Temperatura de Boyle: <span class="fi">e<sup>w/kT<sub>B</sub></sup> = σ₂³/(σ₂³ − σ₁³)</span> → <span class="fi">T<sub>B</sub> = w / [k ln(σ₂³/(σ₂³ − σ₁³))]</span>.']},
+   {t:'Potencial con atracción lineal (problema 7 de la hoja)',
+    enun:'Obtén B para U = ∞ (r ≤ σ₁), U = ε(r − σ₂)/(σ₂ − σ₁) (σ₁ &lt; r &lt; σ₂), U = 0 (r ≥ σ₂), suponiendo kT ≫ |U|, de modo que <span class="fi">e<sup>−U/kT</sup> ≈ 1 − U/kT</span>. (La hoja pone e<sup>U/kT</sup> ≈ 1 + U/kT: es una errata de signo.)',
+    steps:['El potencial es negativo en el pozo: vale −ε en σ₁ y sube linealmente hasta 0 en σ₂.',
+      'Tramo r ≤ σ₁: igual que las esferas rígidas → <span class="fi">2πN<sub>A</sub>σ₁³/3</span>',
+      'Tramo del pozo: <span class="fi">e<sup>−U/kT</sup> − 1 ≈ −U/kT</span> → <span class="fi">−2πN<sub>A</sub>∫σ₁^σ₂(−U/kT)r²dr = (2πN<sub>A</sub>ε/[kT(σ₂ − σ₁)])·∫σ₁^σ₂(r − σ₂)r²dr</span>',
+      '<span class="fi">∫σ₁^σ₂(r³ − σ₂r²)dr = [r⁴/4 − σ₂r³/3]σ₁^σ₂ = −(σ₂ − σ₁)²(σ₂² + 2σ₁σ₂ + 3σ₁²)/12</span>',
+      'Resultado: <span class="fi">B = 2πN<sub>A</sub>σ₁³/3 − (πN<sub>A</sub>ε/6kT)(σ₂ − σ₁)(σ₂² + 2σ₁σ₂ + 3σ₁²)</span>',
+      '<b>Interpretación:</b> tiene la misma forma que vdW, <span class="fi">B = b − a/RT</span>: un término de tamaño positivo y uno atractivo que va como 1/T. (Comprobado numéricamente.)']},
+   {t:'Energía con el foso cuadrado (problema 8 de la hoja)',
+    enun:'La energía de un gas real es <span class="fi">E = (3/2)NkT + (N/2V)∫₀^∞4πr²U(r)e<sup>−U(r)/kT</sup>dr</span>. Calcúlala para el foso cuadrado (σ₁, σ₂, w).',
+    steps:['Tramo r ≤ σ₁: <span class="fi">U·e<sup>−U/kT</sup> → ∞·e<sup>−∞</sup> → 0</span> (la exponencial gana): no contribuye.',
+      'Tramo r ≥ σ₂: U = 0 → no contribuye.',
+      'Tramo del pozo (U = −w): <span class="fi">∫σ₁^σ₂ 4πr²(−w)e<sup>w/kT</sup>dr = −(4π/3)w e<sup>w/kT</sup>(σ₂³ − σ₁³)</span>',
+      '<span class="fi">E = (3/2)NkT − (2πN/3V)·w·e<sup>w/kT</sup>(σ₂³ − σ₁³)</span>',
+      '<b>Interpretación:</b> la corrección es negativa (las atracciones bajan la energía), proporcional a la densidad N/V (desaparece en el gas diluido) y crece al bajar T.']}
+  ]},
+ f3:{
+  tips:`<li><b>Lennard-Jones de memoria:</b> <span class="fi">U = 4ε[(σ/r)¹² − (σ/r)⁶]</span>; U = 0 en r = σ; mínimo en <span class="fi">r₀ = 2<sup>1/6</sup>σ</span> con U = −ε; fuerza <span class="fi">F = −dU/dr = (24ε/r)[2(σ/r)¹² − (σ/r)⁶]</span> (positiva = repulsiva). Son los problemas 11 (mínimo y cero) y 12 (fuerza) de la hoja.</li>
+   <li><b>Cálculo de B con L-J (problemas 13, 14 y 15):</b> <span class="fi">T* = T/(ε/k)</span> → busca F₃(T*) en la tabla (interpola si hace falta) → <span class="fi">B = F₃·b₀</span>, con <span class="fi">b₀ = 2πN<sub>A</sub>σ³/3</span> (σ en cm para tener cm³ mol⁻¹). T*<sub>Boyle</sub> ≈ 3,42.</li>
+   <li><b>Saber comparar modelos:</b> esferas rígidas (B constante), foso cuadrado (tosco), Sutherland, L-J (r⁻⁶ con base teórica, r⁻¹² empírico), Buckingham (máximo espurio), Stockmayer (polar). Y por qué el futuro son los métodos <i>ab initio</i>.</li>
+   <li><b>Errores típicos:</b> dar ε en eV o en K sin pasar (ε/k está en K; ε = 0,013 eV → ε/k = 151 K); usar σ en Å dentro de b₀ sin pasar a cm; confundir r₀ (mínimo) con σ (cero).</li>`,
+  quiz:[
+   mc('¿Qué falla del potencial de esferas rígidas?',['Da B negativo siempre','Da un B independiente de la temperatura y nunca negativo','No tiene parte repulsiva'],1,'B = 2πN<sub>A</sub>σ³/3 = b₀, constante. No hay atracción, así que no puede explicar B &lt; 0 a temperaturas bajas.'),
+   mc('Con esferas rígidas, b₀ = 2πN<sub>A</sub>σ³/3 equivale a…',['El volumen de un mol de esferas','Cuatro veces el volumen de un mol de esferas','La mitad del volumen de un mol de esferas'],1,'El volumen de una esfera de diámetro σ es πσ³/6; 4·N<sub>A</sub>·πσ³/6 = 2πN<sub>A</sub>σ³/3. Es el volumen excluido por pareja.'),
+   mc('En Lennard-Jones 6-12, ¿qué término tiene justificación teórica?',['El r⁻¹² (repulsión)','El r⁻⁶ (atracción por dispersión)','Ninguno'],1,'El r⁻⁶ sale de la teoría de London. El r⁻¹² se elige porque funciona bien y es cómodo (es el cuadrado de r⁻⁶).'),
+   mc('¿A qué distancia tiene su mínimo el potencial de Lennard-Jones?',['r = σ','r = 2<sup>1/6</sup>σ ≈ 1,12σ','r = 2σ'],1,'dU/dr = 0 → r₀⁶ = 2σ⁶. En r = σ el potencial vale cero, no es el mínimo.'),
+   mc('¿Qué representa el parámetro ε de Lennard-Jones?',['El diámetro molecular','La profundidad del pozo (energía para separar el par desde el mínimo)','La polarizabilidad'],1,'U(r₀) = −ε. En las tablas se da ε/k, en kelvin.'),
+   mc('Al usar variables reducidas (T* = kT/ε, B* = B/b₀), los datos de muchos gases…',['Caen sobre la misma curva B*(T*) = F₃(T*)','Se separan más','Dejan de depender de T'],0,'Es una forma de estados correspondientes: con su ε y su σ, todos los gases que siguen L-J comparten la misma curva universal.'),
+   mc('La temperatura de Boyle reducida de Lennard-Jones es aproximadamente…',['T* ≈ 1','T* ≈ 3,4','T* ≈ 10'],1,'F₃(T*) = 0 para T* ≈ 3,42 (en la tabla, F₃ cambia de signo entre 3,40 y 3,50).'),
+   mc('¿Qué problema tiene el potencial de Buckingham (exp-6)?',['No tiene atracción','Presenta un máximo sin sentido físico a distancias muy cortas','Es idéntico a Lennard-Jones'],1,'Al ser la repulsión exponencial (finita en r = 0) y la atracción −C/r⁶ (infinita), a r muy pequeño gana la atracción. Por eso se corta en r<sub>max</sub>.'),
+   mc('¿Para qué tipo de moléculas se diseñó el potencial de Stockmayer?',['Gases nobles','Moléculas polares (L-J + término dipolo–dipolo)','Iones en disolución'],1,'Añade a Lennard-Jones la interacción entre dipolos permanentes, que depende de la orientación.'),
+   num('Para el metano (σ = 3,8 Å), ¿a qué distancia está el mínimo del potencial de Lennard-Jones? (en Å)',4.27,0.01,'Å','r₀ = 2<sup>1/6</sup>·σ = 1,1225 · 3,8 = 4,27 Å.','r₀ = 2^(1/6)·σ.')
+  ],
+  probs:[
+   {t:'Lennard-Jones del metano: mínimo, cero y fuerza (problemas 11 y 12 de la hoja)',
+    enun:'Para el metano, ε = 0,013 eV y σ = 3,8 Å. a) Obtén la distancia del mínimo, el valor del potencial en él y la distancia a la que U = 0. b) Deduce la fuerza, di cuándo es atractiva o repulsiva y calcúlala a 5 Å.',
+    steps:['U = 0: <span class="fi">(σ/r)¹² = (σ/r)⁶ → r = σ = 3,8 Å</span>',
+      'Mínimo: <span class="fi">dU/dr = 4ε[−12σ¹²/r¹³ + 6σ⁶/r⁷] = 0 → r₀⁶ = 2σ⁶ → r₀ = 2<sup>1/6</sup>σ = 4,27 Å</span>; ahí <span class="fi">U(r₀) = 4ε(1/4 − 1/2) = −ε = −0,013 eV</span> (ε/k = 151 K)',
+      'Fuerza: <span class="fi">F = −dU/dr = (24ε/r)[2(σ/r)¹² − (σ/r)⁶]</span>. F &gt; 0 (repulsiva) si r &lt; r₀; F &lt; 0 (atractiva) si r &gt; r₀; F = 0 en r₀ y cuando r → ∞.',
+      'A 5 Å: <span class="fi">σ/r = 0,76</span> → <span class="fi">(σ/r)⁶ = 0,193</span>, <span class="fi">(σ/r)¹² = 0,0371</span>; <span class="fi">ε = 0,013 · 1,602·10⁻¹⁹ = 2,08·10⁻²¹ J</span>',
+      '<span class="fi">F = (24 · 2,08·10⁻²¹ / 5·10⁻¹⁰)·(0,0742 − 0,193) ≈ −1,18·10⁻¹¹ N</span> → atractiva (5 Å &gt; r₀), y U(5 Å) = −0,0081 eV.']},
+   {t:'B del CO a temperatura ambiente (problema 14 de la hoja)',
+    enun:'Calcula el segundo coeficiente del virial del CO (ε/k = 134,95 K, σ = 3,101 Å) a 298 K con Lennard-Jones y escribe su ecuación de estado. Datos de la tabla: F₃(2,2) = −0,4817; F₃(2,3) = −0,4197.',
+    steps:['<span class="fi">T* = 298,15 / 134,95 = 2,209</span>',
+      'Interpolación lineal: <span class="fi">F₃(2,209) = −0,4817 + 0,093 · (−0,4197 + 0,4817) = −0,476</span>',
+      '<span class="fi">b₀ = (2π/3)·6,022·10²³·(3,101·10⁻⁸ cm)³ = 37,6 cm³ mol⁻¹</span>',
+      '<span class="fi">B = F₃ · b₀ = −0,476 · 37,6 ≈ −17,9 cm³ mol⁻¹</span> (con integración numérica, igual: −17,9)',
+      'Ecuación de estado: <span class="fi">pV<sub>m</sub>/RT = 1 − 0,0179/V<sub>m</sub></span> (V<sub>m</sub> en L mol⁻¹) → <span class="fi">p = (RT/V<sub>m</sub>)(1 − 0,0179/V<sub>m</sub>)</span>. La isoterma queda un poco por debajo de la ideal: a 298 K el CO está por debajo de su T<sub>Boyle</sub> (≈ 3,42 · 135 ≈ 460 K).']},
+   {t:'n-hexano a 500 K: teoría frente a experimento (problema 15 de la hoja)',
+    enun:'Calcula B del n-hexano a 500 K con Lennard-Jones (ε/k = 1250,48 K, σ = 3,037 Å) y compáralo con el experimental (−490 cm³ mol⁻¹). F₃(0,35) = −18,7548; F₃(0,40) = −13,7988.',
+    steps:['<span class="fi">T* = 500 / 1250,48 = 0,3998</span> → prácticamente 0,40',
+      'Interpolando: <span class="fi">F₃(0,3998) ≈ −13,81</span>',
+      '<span class="fi">b₀ = (2π/3)·6,022·10²³·(3,037·10⁻⁸)³ = 35,3 cm³ mol⁻¹</span>',
+      '<span class="fi">B = −13,81 · 35,3 ≈ −488 cm³ mol⁻¹</span>',
+      '<b>Comparación:</b> frente a −490 experimental, el error es inferior al 0,5 %. B es muy negativo porque T* es pequeña: a 500 K el hexano está muy por debajo de su temperatura de Boyle (≈ 4300 K), así que dominan por completo las atracciones (molécula grande y polarizable). Puedes comprobarlo en el laboratorio Lennard-Jones de arriba.']}
+  ]}
+});
+
+EXTRA.f2.probs.push({t:'Ecuación de estado con Sutherland (problema 10 de la hoja)',
+  enun:'Con <span class="fi">Z = V<sup>N</sup>[1 + (2πN²/V)∫₀^∞ r²(e<sup>−U/kT</sup> − 1)dr]</span> y el potencial de Sutherland (U = ∞ si r &lt; r₀; U = −U₀(r₀/r)⁶ si r ≥ r₀), obtén la ecuación de estado desarrollando la exponencial en serie. (En la hoja r₀ y U₀ hacen el papel de σ y ε.)',
+  steps:['Llama <span class="fi">I = ∫₀^∞ r²(e<sup>−U/kT</sup> − 1)dr</span>. Como el término es pequeño: <span class="fi">lnZ ≈ N lnV + 2πN²I/V</span>',
+   '<span class="fi">p = kT(∂lnZ/∂V)<sub>T</sub> = NkT/V − 2πN²kT·I/V²</span> → por mol: <span class="fi">pV<sub>m</sub>/RT = 1 + B/V<sub>m</sub></span> con <span class="fi">B = −2πN<sub>A</sub>I</span>',
+   'Tramo r &lt; r₀: <span class="fi">∫₀^r₀ r²(−1)dr = −r₀³/3</span>',
+   'Tramo r ≥ r₀, con <span class="fi">x = (U₀/kT)(r₀/r)⁶</span> y <span class="fi">e<sup>x</sup> − 1 = Σ xⁿ/n!</span>: cada término da <span class="fi">(U₀/kT)ⁿ r₀<sup>6n</sup>∫r<sup>2−6n</sup>dr/n! = (U₀/kT)ⁿ r₀³/[3·n!(2n − 1)]</span>',
+   'Resultado: <span class="fi">B(T) = (2πN<sub>A</sub>r₀³/3)[1 − U₀/kT − (U₀/kT)²/6 − (U₀/kT)³/30 − …]</span>',
+   '<b>Lectura de examen:</b> quedándote con el primer término, <span class="fi">B ≈ b − a/RT</span> con <span class="fi">b = 2πN<sub>A</sub>r₀³/3</span> y <span class="fi">a = N<sub>A</sub>U₀b</span>: es van der Waals a primer orden. Este potencial da <b>base molecular</b> a los parámetros a y b.']});
+EXTRA.f3.probs.push({t:'El potencial de Sutherland (problema 9 de la hoja)',
+  enun:'Representa el potencial de Sutherland, U = ∞ (r &lt; r₀), U = −U₀(r₀/r)⁶ (r ≥ r₀), e indica el sentido físico de U₀ y r₀.',
+  steps:['Para r &lt; r₀: pared vertical (U = ∞), las moléculas no pueden acercarse más.',
+   'En r = r₀ el potencial salta a su valor mínimo <span class="fi">−U₀</span> (es discontinuo).',
+   'Para r &gt; r₀ sube sin cruzar el cero hacia U → 0: por ejemplo <span class="fi">U(2r₀) = −U₀/64</span>; la atracción es la de dispersión, ∝ 1/r⁶.',
+   '<b>r₀</b>: diámetro de colisión (distancia de máximo acercamiento), que aquí coincide con la posición del mínimo. <b>U₀</b>: profundidad del pozo, la energía necesaria para separar hasta el infinito un par en contacto.',
+   'Relación con la notación de clase: r₀ ↔ σ, U₀ ↔ ε y <span class="fi">U₀r₀⁶ = b</span> (coeficiente de −b/r⁶). Ojo: en Lennard-Jones, r₀ es otra cosa (la posición del mínimo, 2<sup>1/6</sup>σ).']},
+ {t:'B*(T*) de Lennard-Jones y temperatura de Boyle (problema 13 de la hoja)',
+  enun:'Con el potencial de Lennard-Jones, representa B*(T*) entre T* = 2 y 5 usando la tabla de F₃(T*) y obtén la temperatura de Boyle reducida.',
+  steps:['Con L-J, <span class="fi">B*(T*) = F₃(T*)</span>. Valores de la tabla: 2,2 → −0,4817; 2,5 → −0,3126; 3,0 → −0,1152; 3,4 → −0,0043; 3,5 → +0,0190; 4,0 → +0,1154; 4,5 → +0,1876; 5,0 → +0,2433 (para 2,0 la tabla no llega; con ordenador sale −0,628).',
+   'La gráfica es creciente y curvada hacia abajo, y corta el eje entre 3,40 y 3,50.',
+   'Interpolación lineal para B* = 0: <span class="fi">T*<sub>B</sub> = 3,40 + 0,1 · 0,0043/(0,0043 + 0,0190) ≈ 3,418 ≈ 3,42</span>',
+   'En unidades reales, <span class="fi">T<sub>B</sub> ≈ 3,42·ε/k</span>: CO ≈ 461 K, n-hexano ≈ 4280 K. Compruébalo en el laboratorio Lennard-Jones o en la función de Mayer (T* = 3,42 → B* ≈ 0).']});
+
+/* ---------- componentes ---------- */
+function mkQ(c,onRes){
+  const d=document.createElement('div'); d.className='qitem';
+  d.innerHTML='<p class="qq">'+c.q+'</p>'; const fb=document.createElement('div'); fb.className='cfb';
+  if(c.type==='mc'){
+    c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1; const ok=j===c.k;
+      if(ok){b.classList.add('ok');fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e;}
+      else{b.classList.add('no');d.querySelectorAll('.opt')[c.k].classList.add('ok');fb.className='cfb no';fb.innerHTML='✘ No es esa. '+c.e;}
+      onRes&&onRes(ok); };
+      d.appendChild(b); });
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+c.unit+'</span> <button class="go">Comprobar</button> <button class="go">Ver solución</button>';
+    const inp=row.children[0], bOk=row.children[2], bSol=row.children[3]; let tries=0;
+    const check=()=>{ const x=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
+      tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
+      if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa las unidades y vuelve a probar.');} };
+    bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
+    d.appendChild(row);
+  }
+  d.appendChild(fb); return d;
+}
+function mkQuiz(list,title){
+  const box=document.createElement('div'); box.className='check';
+  box.innerHTML='<div class="qhead"><h4>'+title+'</h4><span class="qscore"></span></div><div class="dots"></div><div class="qbody"></div><div class="pbar"><button>◂ Anterior</button><button>Siguiente ▸</button><button>Empezar de nuevo</button></div>';
+  const dots=box.querySelector('.dots'), body=box.querySelector('.qbody'), sc=box.querySelector('.qscore'), [bP,bN,bR]=box.querySelectorAll('.pbar button');
+  let items=[], res=[], cur=0;
+  function build(){ body.innerHTML=''; dots.innerHTML=''; res=list.map(()=>null);
+    items=list.map((c,i)=>{ const it=mkQ(c,ok=>{res[i]=ok;paint();}); body.appendChild(it);
+      const dt=document.createElement('button'); dt.className='dot'; dt.textContent=i+1; dt.onclick=()=>go(i); dots.appendChild(dt); return it; });
+    go(0); }
+  function paint(){ const a=res.filter(x=>x!==null).length, o=res.filter(x=>x===true).length;
+    sc.textContent='Aciertos: '+o+' / '+a+' respondidas de '+list.length;
+    [...dots.children].forEach((d,i)=>{d.className='dot'+(i===cur?' cur':'')+(res[i]===true?' ok':res[i]===false?' no':'');});
+    if(a===list.length) sc.textContent+=o===list.length?' · ¡Perfecto!':o>=list.length*0.7?' · ¡Bien!':' · Repasa este apartado'; }
+  function go(i){ cur=Math.max(0,Math.min(list.length-1,i)); items.forEach((it,j)=>it.style.display=j===cur?'block':'none'); bP.disabled=cur===0; bN.disabled=cur===list.length-1; paint(); }
+  bP.onclick=()=>go(cur-1); bN.onclick=()=>go(cur+1); bR.onclick=build; build(); return box;
+}
+function mkProbs(sec,probs){
+  const h2=sec.querySelector('h2'), head=document.createElement('div'); head.className='shead';
+  h2.parentNode.insertBefore(head,h2); head.appendChild(h2);
+  const btn=document.createElement('button'); btn.className='pbtn'; btn.textContent='📘 Problemas tipo examen ('+probs.length+')'; head.appendChild(btn);
+  const box=document.createElement('div'); box.className='prob'; head.after(box);
+  const tabs=document.createElement('div'); tabs.className='ptabs'; box.appendChild(tabs); const panes=[];
+  probs.forEach((p,k)=>{ const tb=document.createElement('button'); tb.textContent='Problema '+(k+1); tabs.appendChild(tb);
+    const pane=document.createElement('div'); pane.innerHTML='<h4>'+p.t+'</h4><p class="enun">'+p.enun+'</p><p style="font-size:15px;color:var(--soft);margin:0">Inténtalo primero en papel. Luego ve abriendo la solución paso a paso.</p>'+
+      p.steps.map((s,i)=>'<div class="pstep"><b class="n">'+(i+1)+'</b><div>'+s+'</div></div>').join('')+'<div class="pbar"><button>Siguiente paso ▸</button><button>Ver todo</button><button>Ocultar solución</button></div>';
+    box.appendChild(pane); panes.push([tb,pane]);
+    const st=[...pane.querySelectorAll('.pstep')], [bN,bA,bH]=pane.querySelectorAll('.pbar button'); let n=0;
+    const upd=()=>{st.forEach((x,i)=>x.classList.toggle('show',i<n)); bN.disabled=n>=st.length; bN.textContent=n>=st.length?'Solución completa ✓':'Siguiente paso ▸';};
+    bN.onclick=()=>{n=Math.min(n+1,st.length);upd();}; bA.onclick=()=>{n=st.length;upd();}; bH.onclick=()=>{n=0;upd();}; upd();
+    tb.onclick=()=>panes.forEach(([t,pn],j)=>{t.classList.toggle('on',j===k); pn.style.display=j===k?'block':'none';}); });
+  panes[0][0].onclick(); btn.onclick=()=>{box.classList.toggle('open'); btn.classList.toggle('on');};
+}
+for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
+  mkProbs(sec,e.probs);
+  const t=document.createElement('div'); t.className='exam'; t.innerHTML='<h4>🎯 Para el examen</h4><ul>'+e.tips+'</ul>'; sec.appendChild(t);
+  sec.appendChild(mkQuiz(e.quiz,'✓ Comprueba que lo has entendido · '+e.quiz.length+' preguntas')); }
+
+/* ---------- simulacro: 10 preguntas al azar de todo el tema ---------- */
+(function(){
+  const all=[].concat(...Object.values(EXTRA).map(e=>e.quiz)), host=document.getElementById('quiz');
+  function nuevo(){ const pick=all.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    host.innerHTML=''; host.appendChild(mkQuiz(pick,'Simulacro · 10 preguntas al azar')); }
+  document.getElementById('nuevoSim').onclick=nuevo; nuevo();
+})();
+
+/* ---------- examen final del tema ---------- */
+(function(){
+  const host=document.getElementById('examen'), MIN=45;
+  const NOMBRE={}; document.querySelectorAll('nav a').forEach(a=>NOMBRE[a.getAttribute('href').slice(1)]=a.textContent);
+  let timer=null;
+  function ok(c,a){ if(a==null||a==='') return false; if(c.type==='mc') return a===c.k;
+    const x=parseFloat(String(a).replace(/\s/g,'').replace(',','.')); return isFinite(x)&&Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol); }
+  function nuevo(){
+    clearInterval(timer);
+    let pick=[]; for(const id in EXTRA){ pick.push(...EXTRA[id].quiz.map(c=>[Math.random(),{id,c}]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])); }
+    pick=pick.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    host.innerHTML='<div class="exhead"><span class="extime" id="exTime"></span><button class="pbtn" id="exNew">🔀 Nuevo examen</button></div><div class="nota" id="exNota" style="display:none"></div>';
+    const items=pick.map((p,i)=>{
+      const d=document.createElement('div'); d.className='exq'; d.innerHTML='<p class="qq"><b>'+(i+1)+'.</b> '+p.c.q+'</p>'; let ans=null;
+      if(p.c.type==='mc') p.c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t;
+        b.onclick=()=>{ if(d.dataset.done)return; ans=j; d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; d.appendChild(b); });
+      else { const row=document.createElement('div'); row.className='numrow'; row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+p.c.unit+'</span>';
+        row.firstChild.oninput=e=>{ans=e.target.value;}; d.appendChild(row); }
+      host.appendChild(d); return {p,d,get:()=>ans};
+    });
+    const bar=document.createElement('div'); bar.className='pbar'; bar.innerHTML='<button class="go entregar">✅ Entregar examen</button>'; host.appendChild(bar);
+    let left=MIN*60; const tEl=document.getElementById('exTime');
+    const tick=()=>{ tEl.textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' · '+pick.length+' preguntas · sin pistas hasta entregar'; if(left--<=0) entregar(); };
+    tick(); timer=setInterval(tick,1000);
+    function entregar(){
+      clearInterval(timer); let n=0; const mal={};
+      items.forEach(({p,d,get})=>{ d.dataset.done=1; const a=get(), good=ok(p.c,a); if(good) n++; else mal[p.id]=(mal[p.id]||0)+1;
+        d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
+        if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
+        const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmt(p.c.v,p.c.v<1?4:p.c.v<100?2:0)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        d.appendChild(fb); });
+      const nota=n/items.length*10, nb=document.getElementById('exNota');
+      const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');
+      nb.innerHTML='Nota: '+fmt(nota,1)+' / 10 <small>('+n+' de '+items.length+' correctas)</small><br><small>'+(nota>=9?'¡Sobresaliente! ':nota>=7?'¡Notable! ':nota>=5?'Aprobado, pero hay que afinar. ':'Suspenso: repasa antes de volver a intentarlo. ')+(rep.length?'Repasa: '+rep.join(' · ')+'.':'Sin fallos.')+'</small>';
+      nb.style.display='block'; bar.innerHTML=''; tEl.textContent='Examen corregido · abajo tienes la explicación de cada pregunta'; nb.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    bar.querySelector('button').onclick=()=>{ const sin=items.filter(x=>x.get()==null||x.get()==='').length; if(!sin||confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?')) entregar(); };
+    document.getElementById('exNew').onclick=nuevo;
+  }
+  nuevo();
+})();
+
+/* ---------- casillas para escribir un valor exacto en cada deslizador ---------- */
+document.querySelectorAll('.ctrl input[type=range]').forEach(r=>{
+  const n=document.createElement('input'); n.className='exact'; n.inputMode='decimal'; n.value=r.value; n.title='Escribe un valor exacto y pulsa Intro';
+  r.after(n);
+  const aplica=()=>{ let v=parseFloat(n.value.replace(/\s/g,'').replace(',','.')); if(!isFinite(v)){n.value=r.value;return;}
+    v=Math.min(+r.max,Math.max(+r.min,v)); r.value=v; r.oninput&&r.oninput(); n.value=String(+r.value).replace('.',','); };
+  n.onchange=aplica; n.onkeydown=e=>{if(e.key==='Enter')aplica();};
+  r.addEventListener('input',()=>{n.value=String(+r.value).replace('.',',');});
+  const sel=r.closest('.ctrl').querySelector('select'); if(sel) sel.addEventListener('change',()=>{n.value=String(+r.value).replace('.',',');});
+});
+</script>
+</body>
+</html>
