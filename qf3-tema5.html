@@ -29,7 +29,9 @@ section h2{margin:0 0 4px;font-size:25px}
 section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
 .lead{color:var(--soft);margin:2px 0 14px}
 .key{background:var(--hl);border-left:4px solid #e0a800;padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
-.warn{background:#fdecec;border-left:4px solid var(--bad);padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn{background:#faff3c;border-left:5px solid #d6c600;color:#1f2600;box-shadow:0 0 0 1px #e8de00 inset;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn *,mark.ojo *{color:#1f2600 !important}
+mark.ojo{background:#faff3c;color:#1f2600;padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:#faf9f6;border-radius:12px;border:1px dashed var(--line)}
 .fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -170,6 +172,7 @@ canvas{touch-action:pan-y}
   </div>
 
   <div class="key"><b>Idea clave.</b> Un gas real se parece al ideal cuando las moléculas están <b>muy separadas</b> (presión baja) y van <b>rápido</b> (temperatura alta). A presión alta o cerca de la condensación, las fuerzas intermoleculares mandan.</div>
+  <div class="key" style="margin-top:14px"><b>⏱ Resumen en 1 minuto.</b><ul style="margin:6px 0 0;padding-left:20px"><li>Gas ideal: partículas independientes, sin volumen y sin fuerzas a distancia (solo choques elásticos).</li><li>Gas real: hay fuerzas intermoleculares → la energía ya no es suma de energías individuales (E ≠ Σε<sub>i</sub>).</li><li>Se parece al ideal a p baja y T alta; falla a p alta y cerca de la condensación.</li><li>Termodinámico = corregir la ecuación de estado; estadístico = corregir la función de partición.</li></ul></div>
 </section>
 
 <!-- 2 -->
@@ -196,6 +199,7 @@ canvas{touch-action:pan-y}
     <div class="legend"><span><i style="background:var(--ideal)"></i>Gas ideal (Z = 1)</span><span><i style="background:var(--real)"></i>Gas real (vdW)</span></div>
     <div class="read" id="zRead"></div>
   </div>
+  <div class="key" style="margin-top:14px"><b>⏱ Resumen en 1 minuto.</b><ul style="margin:6px 0 0;padding-left:20px"><li>Z = pV<sub>m</sub>/RT = V<sub>m</sub>/V<sub>m,ideal</sub>.</li><li>Z &lt; 1 → atracciones; Z &gt; 1 → repulsiones; Z → 1 si p → 0.</li><li>El mínimo de Z y su subida posterior prueban que hay atracción y repulsión a la vez.</li><li>Unidades: R = 0,08314 L bar K⁻¹ mol⁻¹ con bar y L; T siempre en K.</li></ul></div>
 </section>
 
 <!-- 3 -->
@@ -227,6 +231,7 @@ canvas{touch-action:pan-y}
     <p><b>Berthelot:</b> <span class="fi">(p + a/TV<sub>m</sub>²)(V<sub>m</sub> − b) = RT</span> · <b>Dieterici:</b> <span class="fi">p·e<sup>a/V<sub>m</sub>RT</sup>(V<sub>m</sub> − b) = RT</span> · <b>Redlich-Kwong:</b> <span class="fi">[p + a/(√T·V<sub>m</sub>(V<sub>m</sub> + b))](V<sub>m</sub> − b) = RT</span>. Hay más (Peng-Robinson, Wohl, Benedict-Webb…). Todas son aproximaciones <b>sin base molecular</b>: sus parámetros se ajustan a datos.</p>
     <p>En el laboratorio de arriba tienes el SF₆ del problema 1 de la hoja: baja T/T<sub>c</sub> hasta 0,63 (≈ 200 K) para ver la presión negativa.</p>
   </details>
+  <div class="key" style="margin-top:14px"><b>⏱ Resumen en 1 minuto.</b><ul style="margin:6px 0 0;padding-left:20px"><li>(p + a/V<sub>m</sub>²)(V<sub>m</sub> − b) = RT: a = atracciones (cohesión), b = covolumen (repulsiones).</li><li>Punto crítico: V<sub>c</sub> = 3b, T<sub>c</sub> = 8a/27Rb, p<sub>c</sub> = a/27b², Z<sub>c</sub> = 3/8 (real ≈ 0,27–0,29).</li><li>Bajo T<sub>c</sub> salen bucles (y hasta p &lt; 0) sin sentido físico: en realidad hay líquido + vapor.</li><li>Es empírica: sin base molecular (igual que Berthelot, Dieterici, Redlich-Kwong).</li></ul></div>
 </section>
 
 <!-- 4 -->
@@ -256,6 +261,7 @@ canvas{touch-action:pan-y}
     </table>
     <p>Hasta unas 100 atm bastan B y C (tres términos de la serie, como dice el tema). A 1000 atm la serie ya no converge bien: hacen falta muchos términos.</p>
   </details>
+  <div class="key" style="margin-top:14px"><b>⏱ Resumen en 1 minuto.</b><ul style="margin:6px 0 0;padding-left:20px"><li>pV<sub>m</sub>/RT = 1 + B/V<sub>m</sub> + C/V<sub>m</sub>² + …; B′ = B/RT.</li><li>B: parejas; C: tríos. Por eso el virial sí tiene base molecular.</li><li>B &lt; 0 (T baja, atracción), B &gt; 0 (T alta, tamaño), B = 0 en T<sub>Boyle</sub>.</li><li>vdW: B = b − a/RT y T<sub>B</sub> = a/Rb. B en volumen/mol: ojo cm³ ↔ L.</li></ul></div>
 </section>
 
 <!-- 5 -->
@@ -317,6 +323,7 @@ canvas{touch-action:pan-y}
       <li><b>London completa:</b> <span class="fi">E = −(3/2)·I₁I₂/(I₁+I₂)·α′₁α′₂/r⁶ − C/r⁸ − D/r¹⁰</span>; los términos superiores son pequeños.</li>
     </ul>
   </details>
+  <div class="key" style="margin-top:14px"><b>⏱ Resumen en 1 minuto.</b><ul style="margin:6px 0 0;padding-left:20px"><li>Todo es electromagnético: carga (1/r), dipolo (1/r²), cuadrupolo (1/r³) en el potencial.</li><li>Entre neutras, Keesom (rotando, además ∝ 1/T), Debye y London van como −1/r⁶.</li><li>London existe en todas las moléculas y suele dominar (salvo en el agua).</li><li>Compara siempre la energía con 3/2 RT ≈ 3,7 kJ mol⁻¹ a 298 K.</li></ul></div>
 </section>
 
 <!-- 6 -->
@@ -343,7 +350,7 @@ canvas{touch-action:pan-y}
   </div>
   <p><b>Energía del gas real.</b> Con la misma Z clásica, <span class="fi">E = kT²(∂lnZ/∂T)</span> se separa en una parte ideal y otra de interacción:</p>
   <span class="f">E = (3/2)NkT + (N/2V) ∫₀^∞ 4πr² U(r) e<sup>−U(r)/kT</sup> dr</span>
-  <p style="font-size:15px;color:var(--soft)">Nota: así aparece en clase y en la hoja. En rigor el prefactor es N²/2V (para que E sea extensiva); en el examen usa la forma de clase.</p>
+  <p style="font-size:15px"><mark class="ojo">⚠️ Nota: así aparece en clase y en la hoja. En rigor el prefactor es N²/2V (para que E sea extensiva); en el examen usa la forma de clase.</mark></p>
   <p><b>Cómo se usa todo esto:</b> se propone un potencial U(r), se calcula B(T) y se compara con el experimento. Si no coincide, se cambia el potencial. Es lo que hace el apartado siguiente.</p>
   <details><summary>Completa la teoría: más fórmulas de esta parte</summary>
     <ul>
@@ -352,6 +359,7 @@ canvas{touch-action:pan-y}
       <li><b>Notación del jacobiano:</b> aquí θ es el ángulo polar (<span class="fi">r² sen θ</span>); en la diapositiva 66 el polar es φ (<span class="fi">r² sen φ</span>). Es lo mismo.</li>
     </ul>
   </details>
+  <div class="key" style="margin-top:14px"><b>⏱ Resumen en 1 minuto.</b><ul style="margin:6px 0 0;padding-left:20px"><li>Z clásica = (1/N!)(1/Λ³)<sup>N</sup>·Q; con U = 0, Q = V<sup>N</sup> (gas ideal).</li><li>B depende de Q₁ y Q₂ (parejas); C de Q₁, Q₂ y Q₃.</li><li>B = −2πN<sub>A</sub>∫₀^∞(e<sup>−U/kT</sup> − 1)r²dr: la zona r &lt; σ suma, el pozo resta.</li><li>Se valida un potencial comparando su B(T) con el experimento.</li></ul></div>
 </section>
 
 <!-- 7 -->
@@ -362,12 +370,12 @@ canvas{touch-action:pan-y}
   <div class="grid2">
     <div class="step"><b class="n">1</b><div><b>Esferas rígidas.</b> <span class="fi">U = ∞</span> si r ≤ σ; <span class="fi">U = 0</span> si r &gt; σ. Da <span class="fi">B = 2πN<sub>A</sub>σ³/3 = b₀</span> = 4 veces el volumen de un mol de esferas. Falla: <b>no depende de T</b> y nunca es negativo.</div></div>
     <div class="step"><b class="n">2</b><div><b>Foso cuadrado.</b> Esfera rígida σ₁ + pozo de profundidad w hasta σ₂. <span class="fi">B = −(2πN<sub>A</sub>/3)[e<sup>w/kT</sup>(σ₂³ − σ₁³) − σ₂³]</span>. Ya depende de T, pero es muy tosco.</div></div>
-    <div class="step"><b class="n">3</b><div><b>Sutherland.</b> Pared vertical en σ + atracción <span class="fi">−b/r⁶</span>. Su B(T) es analítico, con la función error <b>imaginaria</b>: <span class="fi">B/b₀ = e<sup>x</sup> − √(πx)·erfi(√x)</span>, con x = ε/kT (ojo: la diapositiva 72 pone «Erf» y un σ³ que sobra). Ya depende de T, aunque la pared vertical sigue siendo poco realista.</div></div>
+    <div class="step"><b class="n">3</b><div><b>Sutherland.</b> Pared vertical en σ + atracción <span class="fi">−b/r⁶</span>. Su B(T) es analítico, con la función error <b>imaginaria</b>: <span class="fi">B/b₀ = e<sup>x</sup> − √(πx)·erfi(√x)</span>, con x = ε/kT <mark class="ojo">⚠️ la diapositiva 72 pone «Erf» (debe ser erfi) y un factor (2π/3)σ³ que sobra, porque B* ya está dividido entre b₀</mark>. Ya depende de T, aunque la pared vertical sigue siendo poco realista.</div></div>
     <div class="step"><b class="n">4</b><div><b>Lennard-Jones 6-12 (1924).</b> Caso del potencial de Mie <span class="fi">a/r<sup>n</sup> − b/r<sup>m</sup></span> con m = 6 (dispersión, con base teórica) y n = 12 (sin base teórica: cómodo y funciona).</div></div>
   </div>
   <span class="f">U(r) = 4ε [ (σ/r)<sup>12</sup> − (σ/r)<sup>6</sup> ]</span>
   <p><b>σ</b>: distancia a la que U = 0 (máximo acercamiento). <b>ε</b>: profundidad del pozo (energía de disociación del par). <b>Mínimo</b> en <span class="fi">r₀ = 2<sup>1/6</sup>σ ≈ 1,122σ</span>, donde <span class="fi">U = −ε</span> y la fuerza es nula.</p>
-  <p><b>B de Lennard-Jones en variables reducidas.</b> Con <span class="fi">r* = r/σ</span>, <span class="fi">T* = kT/ε</span> y <span class="fi">b₀ = 2πN<sub>A</sub>σ³/3</span>, todos los gases caen en la <b>misma curva</b>: <span class="fi">B*(T*) = B/b₀ = F₃(T*)</span>, que se lee en tablas (la «Tabla F(T*)» del tema) o se calcula numéricamente. Su temperatura de Boyle reducida es <span class="fi">T*<sub>B</sub> ≈ 3,42</span> (la diapositiva 80 redondea a 3,41). Cualitativamente coincide con el experimento para He, Ne, Ar, Kr, Xe, N₂, O₂, CO, CH₄…</p>
+  <p><b>B de Lennard-Jones en variables reducidas.</b> Con <span class="fi">r* = r/σ</span>, <span class="fi">T* = kT/ε</span> y <span class="fi">b₀ = 2πN<sub>A</sub>σ³/3</span>, todos los gases caen en la <b>misma curva</b>: <span class="fi">B*(T*) = B/b₀ = F₃(T*)</span>, que se lee en tablas (la «Tabla F(T*)» del tema) o se calcula numéricamente. Su temperatura de Boyle reducida es <span class="fi">T*<sub>B</sub> ≈ 3,42</span> <mark class="ojo">⚠️ la diapositiva 80 redondea a 3,41</mark>. Cualitativamente coincide con el experimento para He, Ne, Ar, Kr, Xe, N₂, O₂, CO, CH₄…</p>
 
   <div class="lab">
     <h3>Laboratorio Lennard-Jones · del potencial a B(T)</h3>
@@ -381,7 +389,7 @@ canvas{touch-action:pan-y}
   </div>
   <div class="grid2">
     <div class="step"><b class="n">5</b><div><b>Buckingham (exp-6, 1938).</b> <span class="fi">U = Ae<sup>−Br</sup> − C/r⁶</span>. La repulsión exponencial es más realista (solapamiento de capas), pero la curva tiene un máximo sin sentido físico a distancias muy cortas.</div></div>
-    <div class="step"><b class="n">6</b><div><b>Stockmayer.</b> Lennard-Jones + término dipolo–dipolo, para moléculas polares: <span class="fi">U = 4ε[(σ/r)¹² − (σ/r)⁶] + U(μ₁,μ₂)</span> (la diapositiva 86 pone «−2(σ/r)⁶»: es una errata). <b>Coulomb-Buckingham</b>: exp-6 + término de cargas.</div></div>
+    <div class="step"><b class="n">6</b><div><b>Stockmayer.</b> Lennard-Jones + término dipolo–dipolo, para moléculas polares: <span class="fi">U = 4ε[(σ/r)¹² − (σ/r)⁶] + U(μ₁,μ₂)</span> <mark class="ojo">⚠️ la diapositiva 86 pone «−2(σ/r)⁶»: es una errata</mark>. <b>Coulomb-Buckingham</b>: exp-6 + término de cargas <span class="fi">q₁q₂/4πε₀r</span>. <mark class="ojo">⚠️ la diapositiva 86 lo describe como «L-J con un término dipolo-dipolo» y escribe r₀/r⁶: lo correcto es exp-6 (−C/r⁶) + Coulomb</mark>.</div></div>
   </div>
   <div class="key"><b>¿Y el futuro?</b> Todos estos potenciales son empíricos: siempre dan una solución aproximada. Hoy se calculan potenciales muy precisos resolviendo numéricamente la ecuación de Schrödinger (métodos <i>ab initio</i>, por ejemplo para el dímero de metanol), a cambio de perder una fórmula sencilla que se pueda visualizar.</div>
   <details><summary>Completa la teoría: deducciones y comparaciones que también entran</summary>
@@ -393,6 +401,7 @@ canvas{touch-action:pan-y}
       <li><b>B real a T alta:</b> pasa por un máximo (F₃ es máximo hacia T* ≈ 20–25) y luego baja ligeramente, porque a energías muy altas las moléculas se «aplastan» un poco al chocar.</li>
     </ul>
   </details>
+  <div class="key" style="margin-top:14px"><b>⏱ Resumen en 1 minuto.</b><ul style="margin:6px 0 0;padding-left:20px"><li>Esferas rígidas: B = b₀ = 2πN<sub>A</sub>σ³/3, constante y positivo.</li><li>Foso cuadrado y Sutherland: ya dependen de T; Sutherland da a y b de vdW a primer orden.</li><li>L-J: U = 4ε[(σ/r)¹² − (σ/r)⁶], U(σ) = 0, mínimo −ε en 2<sup>1/6</sup>σ.</li><li>B = F₃(T*)·b₀ con T* = kT/ε; T*<sub>Boyle</sub> ≈ 3,42. σ en cm dentro de b₀.</li></ul></div>
 </section>
 
 <!-- Ejemplo -->
@@ -574,7 +583,7 @@ const EXTRA = {
    mc('¿En qué situación es más importante tener en cuenta el comportamiento real?',['Presión baja y temperatura alta, cuando las moléculas se mueven muy deprisa','Siempre da igual','Presión alta, cerca del punto crítico o de la condensación'],2,'Cuando las moléculas están cerca (p alta) o se mueven despacio (cerca de la condensación) las fuerzas intermoleculares se notan mucho.'),
    mc('¿Qué corrige el tratamiento <i>estadístico</i> del gas real?',['La función de partición de la asamblea','La ecuación de estado, con parámetros empíricos','La masa de las moléculas'],0,'El gas real estadístico modifica la función de partición (aparece la integral de configuración). El termodinámico, en cambio, corrige la ecuación de estado de forma empírica.'),
    mc('Las fuerzas intermoleculares repulsivas son de…',['Largo alcance','Corto alcance','Alcance infinito, como la gravedad'],1,'Las repulsiones solo actúan cuando las nubes electrónicas casi se tocan (corto alcance); las atracciones actúan a distancias mayores (largo alcance).'),
-   mc('Comparadas con un enlace covalente, las interacciones intermoleculares son…',['Más fuertes','Mucho más débiles, pero no despreciables','Del mismo orden, porque ambas son de origen electrostático'],1,'Intermoleculares ≈ 1–60 kJ/mol frente a 50–200 kJ/mol de un enlace covalente (diapositiva 20). Débiles, pero responsables de la condensación, la tensión superficial, etc.'),
+   mc('Comparadas con un enlace covalente, las interacciones intermoleculares son…',['Más fuertes','Mucho más débiles, pero no despreciables','Del mismo orden, porque ambas son de origen electrostático'],1,'Intermoleculares ≈ 1–60 kJ/mol frente a cientos de kJ/mol de un enlace covalente. <mark class="ojo">⚠️ La diapositiva 20 da 50–200 kJ/mol para el covalente; en realidad suele ser más (H–Cl ≈ 431, C–C ≈ 350 kJ/mol).</mark> Débiles, pero responsables de la condensación, la tensión superficial, etc.'),
    num('Calcula el volumen molar de un gas ideal a 298,15 K y 1 bar (en L mol⁻¹).',24.79,0.01,'L mol⁻¹','V<sub>m</sub> = RT/p = 0,08314 · 298,15 / 1 = 24,79 L mol⁻¹.','Usa R = 0,08314 L bar K⁻¹ mol⁻¹.'),
    num('Con b = 0,0429 L mol⁻¹ para el CO₂, ¿qué porcentaje del volumen molar ocupan las propias moléculas a 298 K y 1 bar? (en %)',0.173,0.03,'%','b/V<sub>m</sub> = 0,0429 / 24,79 = 0,00173 → 0,17 %. Despreciable: por eso a 1 bar el CO₂ se parece mucho a un gas ideal.','Primero calcula V<sub>m</sub> ideal a 298 K y 1 bar; luego divide b entre V<sub>m</sub> y multiplica por 100.')
   ],
@@ -641,7 +650,7 @@ const EXTRA = {
    <li><b>Fórmulas del punto crítico</b> (se deducen con <span class="fi">∂p/∂V<sub>m</sub> = 0</span> y <span class="fi">∂²p/∂V<sub>m</sub>² = 0</span>): <span class="fi">V<sub>c</sub> = 3b</span>, <span class="fi">T<sub>c</sub> = 8a/27Rb</span>, <span class="fi">p<sub>c</sub> = a/27b²</span>, <span class="fi">Z<sub>c</sub> = 3/8</span>.</li>
    <li><b>Pregunta típica (ejercicio 1 de la hoja):</b> representar isotermas ideal y vdW a varias T y comentar: por debajo de T<sub>c</sub> aparece el bucle (y hasta presiones negativas), que en la realidad es coexistencia líquido-vapor.</li>
    <li><b>Limitaciones que debes nombrar:</b> Z<sub>c</sub> = 0,375 para todos los gases (real ≈ 0,27–0,29), bucles sin sentido físico, parámetros sin base molecular. Otras ecuaciones empíricas: Berthelot, Dieterici, Redlich-Kwong, Peng-Robinson.</li>
-   <li><b>Ojo:</b> en la diapositiva 8 los nombres de a y b están cruzados. b = covolumen, a = presión de cohesión.</li>`,
+   <li><mark class="ojo">⚠️ <b>Ojo:</b> en la diapositiva 8 los nombres de a y b están cruzados.</mark> b = covolumen, a = presión de cohesión.</li>`,
   quiz:[
    mc('En la ecuación de van der Waals, ¿qué representa b?',['La presión de cohesión debida a las atracciones entre pares','La temperatura crítica','El covolumen (volumen excluido por repulsión)'],2,'b es el covolumen: el volumen que las moléculas no dejan libre por tener tamaño.'),
    mc('¿Qué representa el parámetro a?',['El efecto de las fuerzas atractivas','El volumen que ocupan las propias moléculas en un mol','La energía cinética'],0,'a mide la intensidad de las atracciones: reduce la presión en a/V<sub>m</sub>².'),
@@ -711,7 +720,7 @@ const EXTRA = {
       'Ajuste por mínimos cuadrados: pendiente <span class="fi">= −0,02012 L g⁻¹</span>; ordenada en el origen <span class="fi">= 0,37880 atm L g⁻¹</span>',
       'Masa molar: <span class="fi">M = RT/ordenada = 0,08206 · 273,15 / 0,37880 ≈ 59,2 g mol⁻¹</span> (N(CH₃)₃ = 59,1 ✓)',
       'B: <span class="fi">B = pendiente · M = −0,02012 · 59,2 ≈ −1,19 L mol⁻¹ = −1190 cm³ mol⁻¹</span>',
-      '<b>Interpretación:</b> B muy negativo → atracciones intensas (molécula polar, cerca de su punto de ebullición, 276 K). Ojo: aquí R va en L atm K⁻¹ mol⁻¹ porque p está en atm.']},
+      '<b>Interpretación:</b> B muy negativo → atracciones intensas (molécula polar, cerca de su punto de ebullición, 276 K). <mark class="ojo">⚠️ Aquí R va en L atm K⁻¹ mol⁻¹ porque p está en atm.</mark>']},
    {t:'Temperatura de Boyle del N₂: modelo frente a experimento',
     enun:'a) Calcula la temperatura de Boyle del N₂ con vdW (a = 1,37; b = 0,0387) y compárala con la experimental (≈ 327 K). b) Calcula B a 0 °C con vdW y di qué fuerzas dominan.',
     steps:['a) <span class="fi">T<sub>B</sub> = a/Rb = 1,37 / (0,08314 · 0,0387) = 1,37 / 0,003218 ≈ 426 K</span>',
@@ -799,7 +808,7 @@ Object.assign(EXTRA,{
    <li><b>Errores típicos:</b> no pasar Debye a C m (1 D = 3,336·10⁻³⁰ C m), Å a m, kcal a J (×4184) o cm³ de polarizabilidad a m³ (×10⁻⁶); olvidar multiplicar por N<sub>A</sub> para pasar a kJ mol⁻¹.</li>
    <li><b>Explica tendencias</b> con la polarizabilidad (gases nobles, halógenos), la forma (pentano/neopentano), la polaridad y el enlace de H (anomalía de H₂O, HF, NH₃).</li>`,
   quiz:[
-   mc('¿Qué interacción fundamental está detrás de todas las fuerzas intermoleculares?',['La electromagnética','La gravitatoria','La nuclear fuerte, entre los núcleos de moléculas vecinas'],0,'Todas las interacciones químicas son eléctricas: entre cargas, dipolos, cuadrupolos y dipolos inducidos.'),
+   num('Dos moléculas de agua (μ = 1,855 D) están alineadas cabeza con cola a 4 Å. Calcula |E| dipolo–dipolo, <span class="fi">2μ²/(4πε₀r³)</span>, en kJ mol⁻¹.',6.48,0.03,'kJ mol⁻¹','μ = 1,855 · 3,336·10⁻³⁰ = 6,19·10⁻³⁰ C m; |E| = 2 · 8,988·10⁹ · (6,19·10⁻³⁰)² / (4·10⁻¹⁰)³ = 1,08·10⁻²⁰ J; × N<sub>A</sub> = 6,48 kJ mol⁻¹. Al pasar de 3 a 4 Å cae como (3/4)³: de 15,3 a 6,5 kJ mol⁻¹.','1 D = 3,336·10⁻³⁰ C m; r³ en m³; multiplica por N<sub>A</sub> y divide entre 1000.'),
    mc('El potencial eléctrico creado por un dipolo disminuye con la distancia como…',['1/r','1/r²','1/r³'],1,'Carga: 1/r; dipolo: 1/r²; cuadrupolo: 1/r³. El campo cae una potencia más (1/r², 1/r³, 1/r⁴).'),
    mc('¿Qué tienen en común la interacción de Keesom promediada, la de Debye y la de London?',['Son repulsivas','Solo existen entre iones','Todas dependen de 1/r⁶'],2,'Las tres son atractivas y van como −1/r⁶. Es la justificación del término atractivo de Lennard-Jones.'),
    mc('Las fuerzas de dispersión de London aparecen…',['Solo entre moléculas polares, cuyos dipolos se orientan','En todas las moléculas, polares o no','Solo entre iones'],1,'Se deben a dipolos instantáneos por fluctuaciones de la nube electrónica, que existen en cualquier átomo o molécula. Son las que licúan los gases nobles.'),
@@ -849,7 +858,7 @@ Object.assign(EXTRA,{
    mc('¿Por qué B es más negativo a temperatura baja?',['Porque en el pozo (U &lt; 0) el factor e<sup>−U/kT</sup> crece mucho al bajar T','Porque σ disminuye al enfriar y las moléculas se pueden acercar más entre sí','Porque Q₁ se hace cero'],0,'Al bajar T, e<sup>|U|/kT</sup> − 1 se dispara en el pozo y la contribución atractiva (negativa) gana a la repulsiva.'),
    mc('¿Qué hipótesis permite reducir B a una integral en una sola variable r?',['Que el gas sea monoatómico ideal, sin energía potencial entre partículas','Que el potencial de un par dependa solo de la distancia','Que T sea muy alta'],1,'Con U₂(r₁,r₂) = U(r₁₂) una integral da V y la otra se pasa a esféricas, de donde sale el 4πr².'),
    mc('En la expresión de la energía de un gas real, ¿qué representa el segundo término (N/2V)∫4πr²U e<sup>−U/kT</sup>dr?',['La energía cinética','La contribución de las interacciones intermoleculares','La energía de rotación de las moléculas, que depende de kT'],1,'Es negativa si dominan las atracciones. E = E<sub>ideal</sub> + E<sub>real</sub>; el primer término 3/2 NkT es el del gas ideal monoatómico.'),
-   mc('¿Cómo se comprueba si un potencial intermolecular es bueno?',['Calculando B(T) con él y comparándolo con los datos experimentales','Midiendo la masa molar y comparándola con la que predice el potencial','No se puede comprobar'],0,'Potencial → B(T) teórico → comparar con el experimento → si no coincide, se cambia el potencial.'),
+   num('Foso cuadrado con σ₂ = 1,5σ₁ y w/k = 100 K. Calcula su temperatura de Boyle (en K).',284.6,0.02,'K','B = 0 ⇔ e<sup>w/kT</sup>(σ₂³ − σ₁³) = σ₂³ → T<sub>B</sub> = (w/k) / ln[σ₂³/(σ₂³ − σ₁³)] = 100 / ln(3,375/2,375) = 100 / 0,3514 ≈ 285 K.','Iguala B = 0 en la fórmula del foso cuadrado y despeja T; σ₂³ = 3,375σ₁³.'),
    num('Para esferas rígidas de diámetro σ = 3,0 Å, B = 2πN<sub>A</sub>σ³/3. Calcula B en cm³ mol⁻¹.',34.1,0.02,'cm³ mol⁻¹','σ = 3,0·10⁻⁸ cm → σ³ = 2,7·10⁻²³ cm³; B = 2,094 · 6,022·10²³ · 2,7·10⁻²³ ≈ 34,1 cm³ mol⁻¹, independiente de T.','Pasa σ a cm: 1 Å = 10⁻⁸ cm.')
   ],
   probs:[
@@ -863,7 +872,7 @@ Object.assign(EXTRA,{
       'Ecuación de estado: <span class="fi">pV<sub>m</sub>/RT = 1 + B(T)/V<sub>m</sub></span> con ese B(T).',
       '<b>Comprobaciones que dan nota:</b> si w → 0 o T → ∞, B → 2πN<sub>A</sub>σ₁³/3 (esferas rígidas). A T baja, B &lt; 0. Temperatura de Boyle: <span class="fi">e<sup>w/kT<sub>B</sub></sup> = σ₂³/(σ₂³ − σ₁³)</span> → <span class="fi">T<sub>B</sub> = w / [k ln(σ₂³/(σ₂³ − σ₁³))]</span>.']},
    {t:'Potencial con atracción lineal (problema 7 de la hoja)',
-    enun:'Obtén B para U = ∞ (r ≤ σ₁), U = ε(r − σ₂)/(σ₂ − σ₁) (σ₁ &lt; r &lt; σ₂), U = 0 (r ≥ σ₂), suponiendo kT ≫ |U|, de modo que <span class="fi">e<sup>−U/kT</sup> ≈ 1 − U/kT</span>. (La hoja pone e<sup>U/kT</sup> ≈ 1 + U/kT: es una errata de signo.)',
+    enun:'Obtén B para U = ∞ (r ≤ σ₁), U = ε(r − σ₂)/(σ₂ − σ₁) (σ₁ &lt; r &lt; σ₂), U = 0 (r ≥ σ₂), suponiendo kT ≫ |U|, de modo que <span class="fi">e<sup>−U/kT</sup> ≈ 1 − U/kT</span>. <mark class="ojo">⚠️ La hoja escribe e<sup>U/kT</sup> ≈ 1 + U/kT y «kT ≫ U»; en la integral aparece e<sup>−U/kT</sup>, así que se usa 1 − U/kT (mismo desarrollo, signo cambiado), y la condición correcta es kT ≫ |U|.</mark>',
     steps:['El potencial es negativo en el pozo: vale −ε en σ₁ y sube linealmente hasta 0 en σ₂.',
       'Tramo r ≤ σ₁: igual que las esferas rígidas → <span class="fi">2πN<sub>A</sub>σ₁³/3</span>',
       'Tramo del pozo: <span class="fi">e<sup>−U/kT</sup> − 1 ≈ −U/kT</span> → <span class="fi">−2πN<sub>A</sub>∫σ₁^σ₂(−U/kT)r²dr = (2πN<sub>A</sub>ε/[kT(σ₂ − σ₁)])·∫σ₁^σ₂(r − σ₂)r²dr</span>',
@@ -890,7 +899,7 @@ Object.assign(EXTRA,{
    mc('¿A qué distancia tiene su mínimo el potencial de Lennard-Jones?',['r = σ','r = 2<sup>1/6</sup>σ ≈ 1,12σ','r = 2σ'],1,'dU/dr = 0 → r₀⁶ = 2σ⁶. En r = σ el potencial vale cero, no es el mínimo.'),
    mc('¿Qué representa el parámetro ε de Lennard-Jones?',['El diámetro molecular (distancia a la que U se anula)','La profundidad del pozo de potencial','La polarizabilidad'],1,'U(r₀) = −ε: es la energía para separar el par desde el mínimo. En las tablas se da ε/k, en kelvin.'),
    mc('Al usar variables reducidas (T* = kT/ε, B* = B/b₀), los datos de muchos gases…',['Dejan de depender de T','Se separan más, porque cada gas tiene su propio ε y su σ','Caen sobre la misma curva B*(T*) = F₃(T*)'],2,'Es una forma de estados correspondientes: con su ε y su σ, todos los gases que siguen L-J comparten la misma curva universal.'),
-   mc('La temperatura de Boyle reducida de Lennard-Jones es aproximadamente…',['T* ≈ 1','T* ≈ 3,4','T* ≈ 10'],1,'F₃(T*) = 0 para T* ≈ 3,42 (en la tabla, F₃ cambia de signo entre 3,40 y 3,50).'),
+   num('Argón con Lennard-Jones: ε/k = 120 K, σ = 3,40 Å. Calcula B a 360 K (en cm³ mol⁻¹) con F₃(3,00) = −0,1152.',-5.71,0.05,'cm³ mol⁻¹','T* = 360/120 = 3,00 → F₃ = −0,1152; b₀ = (2π/3)·6,022·10²³·(3,40·10⁻⁸ cm)³ = 49,6 cm³ mol⁻¹; B = −0,1152 · 49,6 ≈ −5,7 cm³ mol⁻¹ (negativo: T* &lt; 3,42, por debajo de la temperatura de Boyle).','Calcula T* = T/(ε/k), luego b₀ con σ en cm y multiplica B = F₃·b₀.'),
    mc('¿Qué problema tiene el potencial de Buckingham (exp-6)?',['Presenta un máximo sin sentido físico a distancias muy cortas','No tiene atracción: solo contiene el término exponencial repulsivo','Es idéntico a Lennard-Jones'],0,'Al ser la repulsión exponencial (finita en r = 0) y la atracción −C/r⁶ (infinita), a r muy pequeño gana la atracción. Por eso se corta en r<sub>max</sub>.'),
    mc('¿Para qué tipo de moléculas se diseñó el potencial de Stockmayer?',['Gases nobles','Moléculas polares (L-J + término dipolo–dipolo)','Iones en disolución, con un término carga–carga añadido a L-J'],1,'Añade a Lennard-Jones la interacción entre dipolos permanentes, que depende de la orientación.'),
    num('Para el metano (σ = 3,8 Å), ¿a qué distancia está el mínimo del potencial de Lennard-Jones? (en Å)',4.27,0.01,'Å','r₀ = 2<sup>1/6</sup>·σ = 1,1225 · 3,8 = 4,27 Å.','r₀ = 2^(1/6)·σ.')
@@ -916,7 +925,7 @@ Object.assign(EXTRA,{
       'Interpolando: <span class="fi">F₃(0,3998) ≈ −13,81</span>',
       '<span class="fi">b₀ = (2π/3)·6,022·10²³·(3,037·10⁻⁸)³ = 35,3 cm³ mol⁻¹</span>',
       '<span class="fi">B = −13,81 · 35,3 ≈ −488 cm³ mol⁻¹</span>',
-      '<b>Comparación:</b> frente a −490 experimental, el error es inferior al 0,5 %. B es muy negativo porque T* es pequeña: a 500 K el hexano está muy por debajo de su temperatura de Boyle (≈ 4300 K), así que dominan por completo las atracciones (molécula grande y polarizable). Puedes comprobarlo en el laboratorio Lennard-Jones de arriba.']}
+      '<b>Comparación:</b> frente a −490 experimental, el error es inferior al 0,5 %. B es muy negativo porque T* es pequeña: a 500 K el hexano está muy por debajo de su temperatura de Boyle (≈ 4280 K), así que dominan por completo las atracciones (molécula grande y polarizable). Puedes comprobarlo en el laboratorio Lennard-Jones de arriba.']}
   ]}
 });
 
@@ -934,7 +943,7 @@ EXTRA.f3.probs.push({t:'El potencial de Sutherland (problema 9 de la hoja)',
    'En r = r₀ el potencial salta a su valor mínimo <span class="fi">−U₀</span> (es discontinuo).',
    'Para r &gt; r₀ sube sin cruzar el cero hacia U → 0: por ejemplo <span class="fi">U(2r₀) = −U₀/64</span>; la atracción es la de dispersión, ∝ 1/r⁶.',
    '<b>r₀</b>: diámetro de colisión (distancia de máximo acercamiento), que aquí coincide con la posición del mínimo. <b>U₀</b>: profundidad del pozo, la energía necesaria para separar hasta el infinito un par en contacto.',
-   'Relación con la notación de clase: r₀ ↔ σ, U₀ ↔ ε y <span class="fi">U₀r₀⁶ = b</span> (coeficiente de −b/r⁶). Ojo: en Lennard-Jones, r₀ es otra cosa (la posición del mínimo, 2<sup>1/6</sup>σ).']},
+   'Relación con la notación de clase: r₀ ↔ σ, U₀ ↔ ε y <span class="fi">U₀r₀⁶ = b</span> (coeficiente de −b/r⁶). <mark class="ojo">⚠️ En Lennard-Jones, r₀ es otra cosa (la posición del mínimo, 2<sup>1/6</sup>σ).</mark>']},
  {t:'B*(T*) de Lennard-Jones y temperatura de Boyle (problema 13 de la hoja)',
   enun:'Con el potencial de Lennard-Jones, representa B*(T*) entre T* = 2 y 5 usando la tabla de F₃(T*) y obtén la temperatura de Boyle reducida.',
   steps:['Con L-J, <span class="fi">B*(T*) = F₃(T*)</span>. Valores de la tabla: 2,2 → −0,4817; 2,5 → −0,3126; 3,0 → −0,1152; 3,4 → −0,0043; 3,5 → +0,0190; 4,0 → +0,1154; 4,5 → +0,1876; 5,0 → +0,2433 (para 2,0 la tabla no llega; con ordenador sale −0,628).',
@@ -1043,7 +1052,7 @@ for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
         d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
         if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
         const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
-        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmt(p.c.v,p.c.v<1?4:p.c.v<100?2:0)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmt(p.c.v,Math.abs(p.c.v)<1?4:Math.abs(p.c.v)<100?2:0)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
         d.appendChild(fb); });
       const nota=n/items.length*10, nb=document.getElementById('exNota');
       const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');

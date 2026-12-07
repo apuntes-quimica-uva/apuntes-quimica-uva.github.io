@@ -29,7 +29,9 @@ section h2{margin:0 0 4px;font-size:25px}
 section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
 .lead{color:var(--soft);margin:2px 0 14px}
 .key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
-.warn{background:#fdecec;border-left:4px solid var(--bad);padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn{background:#faff3c;border-left:5px solid #d6c600;color:#1f2600;box-shadow:0 0 0 1px #e8de00 inset;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn *,mark.ojo *{color:#1f2600 !important}
+mark.ojo{background:#faff3c;color:#1f2600;padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:21px;margin:14px 0;padding:12px;background:#f5fcfb;border-radius:12px;border:1px dashed var(--line)}
 .fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -116,6 +118,9 @@ svg.mol .t{fill:var(--accent2);font-size:13px}
 .bars .bar.o{background:var(--accent2)}
 .cs td.on{background:var(--hl);font-weight:700;color:var(--accent)}
 .cs td.off{color:#9fb3b6}
+.resumen{background:#f0f8fc;border-left:4px solid var(--accent2);padding:10px 16px;border-radius:0 10px 10px 0;margin:16px 0}
+.resumen h4{margin:0 0 4px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.05em}
+.resumen ul{margin:0;padding-left:20px} .resumen li{margin:3px 0;font-size:15.5px}
 
 /* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
 html,body{max-width:100%;overflow-x:hidden}
@@ -212,6 +217,7 @@ canvas{touch-action:pan-y}
       <li><b>Enlace C–M:</b> cuanto más electropositivo es el metal (Li, Na, K &gt; Mg &gt; Zn, Cd &gt; Cu), más iónico el enlace, más «carbanión libre», más básico y más «duro».</li>
     </ul>
   </details>
+  <div class="resumen"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Carbanión = carbono nucleófilo: se genera desprotonando un C–H (base) o rompiendo un C–X con un metal.</li><li><b>Estabilizado</b>: carga deslocalizada (C=O, CN, NO₂, SO₂R, S). <b>No estabilizado</b>: carga localizada (RLi, RMgX).</li><li>Más carácter s, más estable: sp (pKa ≈ 25) &gt; sp² (≈ 44) &gt; sp³ (≈ 50).</li><li>Una base sirve si pKa(B–H) &gt; pKa(C–H): log K = pKa(B–H) − pKa(C–H).</li><li>Para enolatos, base fuerte y no nucleófila (LDA, NaH), nunca n-BuLi.</li></ul></div>
 </section>
 
 <!-- 2 -->
@@ -255,6 +261,7 @@ canvas{touch-action:pan-y}
       <li><b>Alquenos no activados:</b> n-BuLi/TMEDA arranca con más facilidad H alílicos; un H vinílico directo necesita bases muy fuertes.</li>
     </ul>
   </details>
+  <div class="resumen"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Inserción en éter anhidro: R–X + 2 Li, Mg o Zn activado (Reformatsky con el bromoacetato).</li><li>Intercambio Br/I–Li con n-BuLi o t-BuLi para vinilos y arilos: gana el carbanión más estable.</li><li>Transmetalación con sales (CuI, CdCl₂, ZnCl₂, SiCl₄): el R pasa al metal menos electropositivo → reactivo más suave.</li><li>Cupratos: 2 RLi + CuI → R₂CuLi; orden superior con CuCN o 3 RLi.</li><li>Ácido–base (alquinos con n-BuLi, EtMgCl o AlMe₃; alílicos con n-BuLi/TMEDA) y orto-metalación dirigida (OMe, SO₂NR₂).</li></ul></div>
 </section>
 
 <!-- 3 -->
@@ -329,10 +336,11 @@ canvas{touch-action:pan-y}
       <li><b>Cloruros de ácido:</b> con R₂CuLi, R₂Cd o RZnX se para en la cetona porque no atacan a cetonas; con RLi o RMgX sigue hasta el alcohol terciario.</li>
       <li><b>Regla de Cram:</b> solo hace falta si el C<sub>α</sub> es estereogénico; la cara elegida es la del sustituyente pequeño. El modelo moderno (Felkin–Anh) pone G perpendicular al C=O, con el ataque de Bürgi–Dunitz (≈ 107°) junto a P, y llega a la misma predicción en estos casos.</li>
       <li><b>Cram quelado:</b> α-alcoxi o α-hidroxicarbonilos con Mg²⁺ o Zn²⁺ → quelato de cinco eslabones (C=O y OR eclipsados) → ataque por la cara del sustituyente pequeño; resultado contrario al de Felkin–Anh.</li>
-      <li><b>Carbonato de dialquilo</b> (RO)₂CO + 3 RM → R₃C–OH (en los apuntes aparece como «Cd3R2»).</li>
+      <li><b>Carbonato de dialquilo</b> (RO)₂CO + 3 RM → R₃C–OH <mark class="ojo">⚠️ en los apuntes aparece como «Cd3R2»</mark>.</li>
       <li><b>Bicíclicos:</b> el nucleófilo ataca por la cara menos impedida; el OH queda en la cara contraria.</li>
     </ul>
   </details>
+  <div class="resumen"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Aldehído → alcohol 2.º; cetona → 3.º; éster (2 eq) → 3.º con dos R iguales; lactona → diol.</li><li>Para quedarse en la cetona: amida de Weinreb, nitrilo, cloruro de ácido + R₂CuLi/R₂Cd, o ácido + 2 RLi.</li><li>CO₂ + RMgX → ácido; DMF → aldehído; carbonato (3 eq) → R₃C–OH.</li><li>C<sub>α</sub> estereogénico: Cram / Felkin–Anh → el Nu entra junto a P; con α-OR y Mg²⁺/Zn²⁺, quelato → al revés.</li><li>Bicíclicos: cara menos impedida (norcanfor exo, alcanfor endo).</li></ul></div>
 </section>
 
 <!-- 4 -->
@@ -388,6 +396,7 @@ canvas{touch-action:pan-y}
       <li><b>Diastereoselectividad:</b> el E⁺ entra trans al grupo voluminoso del C quiral vecino.</li>
     </ul>
   </details>
+  <div class="resumen"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Enona: dos electrófilos, el C=O (1,2) y el C<sub>β</sub> (1,4).</li><li>RLi, duro → 1,2 (alcohol alílico). R₂CuLi o RMgX + CuI cat., blandos → 1,4 (cetona con R en β).</li><li>Del cuprato solo se transfiere un R.</li><li>La 1,4 deja un enolato regioespecífico que se atrapa con H₃O⁺, D₂O, MeI, Me₃SiCl…</li><li>Estereoquímica: el cuprato y luego el E⁺ entran trans al grupo del estereocentro vecino.</li></ul></div>
 </section>
 
 <!-- 5 -->
@@ -430,6 +439,7 @@ canvas{touch-action:pan-y}
       <li><b>Fürst–Plattner:</b> en ciclohexanos, los epóxidos se abren dando productos trans-diaxiales.</li>
     </ul>
   </details>
+  <div class="resumen"><h4>⏱ Resumen en 1 minuto</h4><ul><li>D₂O → R–D; Me₃SiCl → R–SiMe₃; SCl₂ o R′SCl → sulfuros.</li><li>Epóxido: S<sub>N</sub>2 en el C menos sustituido, con inversión; óxido de etileno = cadena + 2 C con OH al final.</li><li>HC(OEt)₃ → acetal → (H₃O⁺) aldehído.</li><li>Con haluros de alquilo o alilo, mejor cupratos o Cu(I) catalítico.</li><li>Epóxidos en anillos: apertura trans-diaxial (Fürst–Plattner).</li></ul></div>
 </section>
 
 <!-- 6 -->
@@ -480,6 +490,7 @@ canvas{touch-action:pan-y}
       <li><b>Cianhidrina:</b> el TMS (Me₃Si) se pone con TMSCl/Et₃N; el H₃O⁺ final quita el TMS y la cianhidrina libre pierde HCN para dar la cetona.</li>
     </ul>
   </details>
+  <div class="resumen"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Un grupo W (C=O, CN, NO₂, SO₂R, S) acidifica el C–H vecino.</li><li>OH⁻: poco enolato en equilibrio (aldólica posible). LDA: enolato completo, sin condensación.</li><li>Bases por familias: hidróxidos, alcóxidos, amiduros (LDA), organometálicos, hidruros.</li><li>Umpolung: el C del aldehído pasa a ser nucleófilo («anión acilo»).</li><li>Cianhidrina (NaCN → TMSCl → LDA → R′Br → H₃O⁺) o ditiano (HS(CH₂)₃SH → n-BuLi → E⁺ → Hg²⁺): R–CHO + R′X → R–CO–R′.</li></ul></div>
 </section>
 
 <!-- 7 -->
@@ -500,7 +511,7 @@ canvas{touch-action:pan-y}
     <tr><td>Me</td><td>Et</td><td>LDA</td><td>9 : 91</td></tr>
     <tr><td>Me</td><td>Et</td><td>LDA/HMPA</td><td>84 : 16</td></tr>
     <tr><td>t-Bu</td><td>Et</td><td>LDA</td><td>5 : 95</td></tr>
-    <tr><td>t-Bu</td><td>Et</td><td>LDA/HMPA</td><td>77 : 13 (así en los apuntes)</td></tr>
+    <tr><td>t-Bu</td><td>Et</td><td>LDA/HMPA</td><td>77 : 13 <mark class="ojo">⚠️ así en los apuntes</mark></td></tr>
   </table>
   <div class="warn"><b>⚠️ Ojo, en los apuntes pone</b> 77 : 13 en la última fila, que no suma 100. Lo que importa es el sentido: con HMPA domina claramente el enolato Z. Lo mismo pasa en la tabla de C/O-alquilación con DMF y n-BuBr: «67 : 37» suma 104. Si te lo preguntan con números, comprueba los datos con tu profesor.</div>
 
@@ -541,6 +552,7 @@ canvas{touch-action:pan-y}
       <li><b>Alquilación de cíclicos:</b> el E⁺ entra trans al grupo β más voluminoso (exo- y endocíclicos).</li>
     </ul>
   </details>
+  <div class="resumen"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Cinético (LDA, −78 °C, THF, corto): C<sub>α</sub> menos sustituido. Termodinámico (alcóxido o NaH, T alta, equilibrio): el más sustituido.</li><li>Cetonas con LDA/THF → E; ésteres LDA/THF → E y con HMPA → Z; amidas → Z (modelo de Ireland).</li><li>Enolato ambidente: O-alquilación con disolvente polar aprótico, K⁺ y electrófilo duro (Me₃SiCl, Cl, OTs); C-alquilación con Li⁺ y yoduros.</li><li>Enolatos cíclicos: el E⁺ entra trans al grupo β más voluminoso.</li></ul></div>
 </section>
 
 <!-- 8 -->
@@ -580,6 +592,7 @@ canvas{touch-action:pan-y}
       <li><b>Grupos de bloqueo:</b> formilación + n-BuSH; alquilar en el otro α; retirar el grupo (hidrólisis básica, retro-Claisen).</li>
     </ul>
   </details>
+  <div class="resumen"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Malónica: R–X → R–CH₂–CO₂H. Acetilacética: R–X → CH₃CO–CH₂R.</li><li>EtONa/EtOH y haluros de S<sub>N</sub>2 (nunca terciarios).</li><li>Descarboxilación al calentar en ácido, por un ET cíclico de seis (β-cetoácidos y malónicos).</li><li>Br(CH₂)ₙBr → ciclos de n + 1; dianión (NaH + LDA) → alquila el CH₃ terminal.</li><li>Bloqueo: formilar el CH₂, pasarlo a =CH–SBu, alquilar el otro C<sub>α</sub> y retirar el grupo.</li></ul></div>
 </section>
 
 <!-- 9 -->
@@ -610,7 +623,7 @@ canvas{touch-action:pan-y}
     <li>Tratamiento: H₂O₂ (oxidativo) para romper el enlace B–O.</li>
   </ul>
   <p><b>Reacción de Mukaiyama.</b> Silil enol éter + aldehído + ácido de Lewis (TiCl₄, CH₂Cl₂): <span class="rx">PhCOCH₃ →(1. LDA; 2. Me₃SiCl)→ Ph–C(OSiMe₃)=CH₂ →(1. TiCl₄; 2. PhCH₂CHO; 3. H₃O⁺)→ Ph–CO–CH₂–CH(OH)–CH₂Ph</span> Da la β-hidroxicetona sin autocondensación (el silil enol éter no se enoliza ni ataca sin ácido de Lewis). Es un estado de transición <b>abierto</b> (sin quelato de seis eslabones), así que no hay el control de Zimmerman–Traxler.</p>
-  <p style="font-size:15px;color:var(--soft)">Los apuntes dicen que la Mukaiyama «no es diastereoselectiva, mezcla 50 %». En el ejemplo concreto solo se crea un estereocentro: lo que sale es un <b>racemato</b> (50 : 50 de enantiómeros).</p>
+  <div class="warn"><b>⚠️ Ojo, en los apuntes pone</b> que la Mukaiyama «no es diastereoselectiva, mezcla 50 %». En el ejemplo concreto solo se crea <b>un</b> estereocentro: no puede haber diastereómeros, y lo que sale es un <b>racemato</b> (50 : 50 de enantiómeros). Con un silil enol éter sustituido en C<sub>α</sub> sí habría sin/anti, pero sin el control de la silla de Zimmerman–Traxler.</div>
   <p><b>Enolato cíclico (ejemplo de los apuntes).</b> La 3-etoxi-5,5-dimetilciclohex-2-enona con LDA se desprotona en C6 (el CH₂ entre el C=O y el CMe₂) y el enolato se suma al crotonaldehído: se forman dos estereocentros (C6 y el C del OH) y salen los aldoles anti y sin, cada uno racémico.</p>
   <div class="warn"><b>⚠️ Ojo, en los apuntes pone</b> «ANTI = E» y «SIN = Z» debajo de los dos productos, como si cada uno viniera de un enolato distinto. El enolato de una cetona cíclica es necesariamente <b>E</b> (el C=C está dentro del anillo y no puede ser Z). Los dos aldoles salen del <b>mismo enolato E</b>: según Zimmerman–Traxler el <b>anti</b> es el mayoritario; el sin aparece porque con litio la selectividad es baja.</div>
 
@@ -643,6 +656,7 @@ canvas{touch-action:pan-y}
       <li><b>Diastereoselectividad y racemato:</b> si sustrato y reactivo son aquirales, el aldol sin (o anti) sale racémico; la reacción es diastereoselectiva, no enantioselectiva. Ejemplo de los apuntes: enolato de 3-etoxi-5,5-dimetilciclohex-2-enona + crotonaldehído (1. LDA; 2. aldehído; 3. H₃O⁺): el enolato cíclico es necesariamente <b>E</b>; Zimmerman–Traxler predice <b>anti</b> mayoritario, pero con litio la selectividad es baja y sale también algo de <b>sin</b>; cada diastereómero, racémico.</li>
     </ul>
   </details>
+  <div class="resumen"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Enolato Z → aldol sin; enolato E → aldol anti (silla de Zimmerman–Traxler con R³ ecuatorial).</li><li>Manda la 1,3-diaxial R³/R¹: R¹ voluminoso → más selectividad (t-Bu, 98 : 2); los E son peores (gauche R²/R³).</li><li>Boro: Bu₂BOTf/DIPEA → Z → sin; Cy₂BCl/Et₃N → E → anti; tratamiento con H₂O₂.</li><li>Mukaiyama: silil enol éter + aldehído + TiCl₄, ET abierto, sin autocondensación.</li><li>Con reactivos aquirales, cada diastereómero sale racémico.</li></ul></div>
 </section>
 
 <!-- Ejemplo / síntesis -->
@@ -661,7 +675,7 @@ canvas{touch-action:pan-y}
 <!-- Simulacro -->
 <section id="sim">
   <h2><span class="num">?</span>Simulacro del tema</h2>
-  <p class="lead">Diez preguntas al azar de las 92 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <p class="lead">Diez preguntas al azar de las 90 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
   <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
   <div id="quiz"></div>
 </section>
@@ -675,7 +689,7 @@ canvas{touch-action:pan-y}
 </section>
 
 </main>
-<footer>Material de estudio · Química Orgánica III (UVa) · Tema 4 · 9 apartados, 92 preguntas, 31 problemas resueltos y examen final</footer>
+<footer>Material de estudio · Química Orgánica III (UVa) · Tema 4 · 9 apartados, 90 preguntas, 32 problemas resueltos y examen final</footer>
 <script>
 "use strict";
 const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -723,8 +737,8 @@ function fillOpts(sel,list){ const s=$(sel); list.forEach((t,i)=>{const o=docume
     if(lk>=3) t+='desprotonación <b>prácticamente completa</b> (K ≈ 10<sup>'+fmt(lk,1)+'</sup>).';
     else if(lk>-3) t+='<b>equilibrio</b>: solo se forma parte del carbanión (útil si el carbanión reacciona y se va consumiendo, como en la aldólica clásica o en la malónica con EtONa).';
     else t+='la base es <b>demasiado débil</b>: casi no se forma carbanión.';
-    if(b[2]&&+sa.value<=3) t+=' <b>Pero ojo:</b> '+b[0].split(' ')[0]+' es también un nucleófilo fuerte y atacaría al C=O de este compuesto (adición). Para enolatos se usan bases no nucleófilas como LDA o NaH.';
-    if(+sb.value===0&&(+sa.value===0||+sa.value===1||+sa.value===3)) t+=' Además el NaOH saponificaría el éster.';
+    if(b[2]&&+sa.value<=3) t+=' <mark class="ojo">⚠️ <b>Pero ojo:</b> '+b[0].split(' ')[0]+' es también un nucleófilo fuerte y atacaría al C=O de este compuesto (adición). Para enolatos se usan bases no nucleófilas como LDA o NaH.</mark>';
+    if(+sb.value===0&&(+sa.value===0||+sa.value===1||+sa.value===3)) t+=' <mark class="ojo">⚠️ Además el NaOH saponificaría el éster.</mark>';
     $('pkRead').innerHTML=t;
   }
   sa.onchange=draw; sb.onchange=draw; addEventListener('resize',draw); draw();
@@ -759,7 +773,7 @@ function fillOpts(sel,list){ const s=$(sel); list.forEach((t,i)=>{const o=docume
    ['Diol: R₂C(OH)–(CH₂)₄–OH (2 eq). El anillo se abre y la cetona intermedia vuelve a ser atacada.','Diol R₂C(OH)–(CH₂)₄–OH (2 eq).','No reaccionan.'],
    ['Cetona R′–CO–R con <b>2 eq</b>: el 1.<sup>er</sup> RLi forma el carboxilato de litio; el 2.º se suma y da un dianión tetraédrico estable que solo colapsa al añadir H₃O⁺.','✘ Solo desprotona: queda R′CO₂MgX y R–H. No sigue.','✘ Solo ácido–base.'],
    ['Cetona R₂CO (con exceso de RLi el carboxilato vuelve a ser atacado).','Ácido carboxílico R–CO₂H (tras H₃O⁺): carboxilación de Grignard.','No es el método.'],
-   ['Alcohol terciario <b>R₃C–OH</b> con <b>3 eq</b>: el 1.<sup>er</sup> R sustituye un OR′ (sale un éster RCO₂R′), el 2.º sustituye el otro (sale la cetona R₂CO) y el 3.º se suma a la cetona. Los tres R son iguales. (En los apuntes aparece como «Cd3R2»; interpretación probable.)','Igual que con Li: R₃C–OH (3 eq).','No es el método.'],
+   ['Alcohol terciario <b>R₃C–OH</b> con <b>3 eq</b>: el 1.<sup>er</sup> R sustituye un OR′ (sale un éster RCO₂R′), el 2.º sustituye el otro (sale la cetona R₂CO) y el 3.º se suma a la cetona. Los tres R son iguales. <mark class="ojo">⚠️ En los apuntes aparece como «Cd3R2»; interpretación probable.</mark>','Igual que con Li: R₃C–OH (3 eq).','No es el método.'],
    ['Imina metalada → (H₃O⁺) cetona R–CO–R′. Con MeOH se aísla la imina R(R′)C=NH.','Igual: cetona tras hidrólisis.','No reaccionan de forma útil.'],
    ['Amina R–C(NHR′)R″R‴ (la imina es menos electrófila que el C=O).','Amina, igual que con Li.','No.'],
    ['Amida secundaria R′NH–CO–R.','Amida secundaria R′NH–CO–R.','No es el método.'],
@@ -834,7 +848,7 @@ mkMech('mc5',[
   const s=fillOpts('caSel',D.map(d=>d[0]));
   const up=()=>{ $('caBars').innerHTML=D.map((d,i)=>'<div style="'+(i==s.value?'font-weight:700':'opacity:.65')+'"><span class="l">'+d[0]+'</span><span class="bar" style="width:'+d[1]*3+'px"></span><span>C '+(i===5?'&gt; 99':d[1])+'</span><span class="bar o" style="width:'+Math.max(d[2],1)*3+'px"></span><span>O '+(i===5?'&lt; 1':d[2])+'</span></div>').join('');
     const d=D[s.value]; let t='<b>'+d[0]+':</b> C-alquilación '+(+s.value===5?'&gt; 99 %':d[1]+' %')+', O-alquilación '+(+s.value===5?'&lt; 1 %':d[2]+' %')+'. ';
-    t+=[ 'Disolvente poco polar: el enolato está agregado y el O, bloqueado por el catión → casi todo C.','Más polar → el O empieza a quedar libre.','DMSO, muy polar aprótico: O⁻ «desnudo» → casi mitad O-alquilación.','DMF se comporta como el DMSO con el cloruro.','Mismo disolvente, Br: grupo saliente más blando → sube la C-alquilación. (Ojo: 67 + 37 = 104 en los apuntes.)','Yoduro: el electrófilo más blando → todo C. El C es el extremo blando del enolato; el O, el duro.'][s.value];
+    t+=[ 'Disolvente poco polar: el enolato está agregado y el O, bloqueado por el catión → casi todo C.','Más polar → el O empieza a quedar libre.','DMSO, muy polar aprótico: O⁻ «desnudo» → casi mitad O-alquilación.','DMF se comporta como el DMSO con el cloruro.','Mismo disolvente, Br: grupo saliente más blando → sube la C-alquilación. <mark class="ojo">⚠️ Ojo: 67 + 37 = 104 en los apuntes.</mark>','Yoduro: el electrófilo más blando → todo C. El C es el extremo blando del enolato; el O, el duro.'][s.value];
     $('caRead').innerHTML=t; };
   s.onchange=up; up();
   const C=[['LDA, THF, −78 °C, base en ligero exceso, poco tiempo','<b>Enolato cinético</b>: se arranca el H del C6 (CH₂, más accesible). Con MeI → <b>2,6-dimetilciclohexanona</b>.'],
@@ -892,7 +906,7 @@ const EXTRA = {
   tips:`<li><b>Saber de memoria:</b> pKa aproximados: β-dicarbonilos 9–13, cetonas ≈ 17–20, ésteres ≈ 25, alquinos 25, ditiano ≈ 31, NH de la diisopropilamina 36, arilo/vinilo 43–44, alcanos ≈ 50.</li>
    <li><b>Pregunta típica:</b> «¿Qué base usarías para…?» Responde con la diferencia de pKa y fíjate en si la base es además nucleófila.</li>
    <li><b>Error típico:</b> llamar «estabilizado» a cualquier carbanión con heteroátomos cerca. Lo que cuenta es que la carga se <b>deslocalice</b> (C=O, CN, NO₂, SO₂, S).</li>
-   <li><b>Trampa:</b> n-BuLi es base fortísima pero también nucleófilo: con una cetona se suma al C=O en vez de formar el enolato. Para enolatos, LDA.</li>`,
+   <li><mark class="ojo">⚠️ <b>Trampa:</b> n-BuLi es base fortísima pero también nucleófilo: con una cetona se suma al C=O en vez de formar el enolato. Para enolatos, LDA.</mark></li>`,
   quiz:[
    mc('¿Qué es un carbanión «estabilizado»?',['Uno con la carga localizada en un carbono sp³, protegida por grupos alquilo voluminosos','Uno cuya carga se deslocaliza sobre un grupo atractor (C=O, CN, NO₂…)','Uno que lleva un metal de transición unido covalentemente al carbono de la carga','Uno que no puede actuar como base'],1,'La estabilización viene de la deslocalización de la carga (resonancia) sobre grupos insaturados o átomos como S, P o Si.'),
    mc('¿Cuál de estos es un carbanión NO estabilizado?',['El enolato de la acetona','El anión del malonato de dietilo','El n-butil-litio','El anión del 1,3-ditiano'],2,'En el n-BuLi la carga está en un C sp³ sin ningún grupo que la deslocalice. Los otros tres están estabilizados (C=O, dos C=O, dos S).'),
@@ -919,7 +933,7 @@ const EXTRA = {
     steps:['(a) Alquino terminal, pKa ≈ 25: sirve <b>n-BuLi</b> (log K ≈ 25) o <b>EtMgBr</b> (sale etano). También NaNH₂ (pKa NH₃ ≈ 38).',
      '(b) pKa ≈ 13: basta <b>EtONa en EtOH</b> (log K ≈ 3). Se usa el etóxido para no transesterificar el éster etílico.',
      '(c) pKa ≈ 17–20: <b>LDA</b> en THF a −78 °C. log K ≈ 36 − 17 = 19: no queda cetona libre y no hay aldólica. LDA es voluminosa: no se suma al C=O.',
-     '<b>Trampa:</b> n-BuLi en (c) se sumaría al C=O (alcohol terciario); NaOH en (b) saponificaría los ésteres.']},
+     '<mark class="ojo">⚠️ <b>Trampa:</b> n-BuLi en (c) se sumaría al C=O (alcohol terciario); NaOH en (b) saponificaría los ésteres.</mark>']},
    {t:'Ciclohexanona con OH⁻ o con LDA (ejemplo de los apuntes)',
     enun:'Con los pKa de los apuntes (cetona 17; agua 15,7; diisopropilamina 36), calcula K para la desprotonación de la ciclohexanona con OH⁻ y con LDA y explica por qué con OH⁻ puede haber condensación aldólica.',
     steps:['Con OH⁻: <span class="fi">log K = 15,7 − 17 = −1,3 → K ≈ 0,05</span>.',
@@ -931,7 +945,7 @@ const EXTRA = {
   tips:`<li><b>Reactivos que hay que saberse:</b> Li, Mg, Zn (Reformatsky), n-BuLi (intercambio y desprotonación), t-BuLi, EtMgCl, AlMe₃, CuI, CuCN, TMEDA, ZnCl₂, CdCl₂.</li>
    <li><b>Pregunta típica:</b> «¿cómo preparas X–M?» Decide entre inserción (haluro + metal), intercambio (arilo/vinilo + n-BuLi), desprotonación (alquinos, posiciones orto) o transmetalación (para Cu, Zn, Cd).</li>
    <li><b>Errores típicos:</b> preparar un Grignard en presencia de agua, OH, NH o C=O en la misma molécula; olvidar que hacen falta 2 Li por R–X; escribir RMgX con dos equivalentes.</li>
-   <li><b>Trampa:</b> en el 3-bromoanisol, n-BuLi hace <b>intercambio</b> (Li donde estaba el Br), no orto-metalación. En el anisol sin halógeno, sí orto-metalación.</li>`,
+   <li><mark class="ojo">⚠️ <b>Trampa:</b> en el 3-bromoanisol, n-BuLi hace <b>intercambio</b> (Li donde estaba el Br), no orto-metalación. En el anisol sin halógeno, sí orto-metalación.</mark></li>`,
   quiz:[
    mc('¿Por qué un reactivo de Grignard se prepara en THF o éter anhidros?',['Porque el agua lo destruye: RMgX + H₂O → R–H + Mg(OH)X','Porque el agua lo oxida a alcohol','Porque el Mg no se disuelve en agua','Porque el THF participa como reactivo y queda en el producto'],0,'El carbanión es una base fortísima y se protona con agua. El éter, además, coordina el Mg y estabiliza el reactivo.'),
    mc('n-BuLi + bromobenceno en THF a −78 °C da…',['Butilbenceno, por acoplamiento directo de tipo Wurtz','PhLi + n-BuBr (intercambio halógeno–metal)','Benceno + 1-bromobutano','No reacciona'],1,'El intercambio va hacia el carbanión más estable: arilo (sp²) más estable que butilo (sp³).'),
@@ -963,23 +977,29 @@ const EXTRA = {
     steps:['(a) El SO₂NMe₂ es un grupo director fuerte: sus O coordinan el Li y el n-BuLi arranca el H en <b>orto</b>.',
      'El aril-litio en orto + D₂O → <b>2-deuterio-N,N-dimetilbencenosulfonamida</b> (D en orto al SO₂NMe₂).',
      '(b) Reacción ácido–base: el metilo del Al arranca el H del alquino y sale metano.',
-     '<span class="fi">R–C≡C–H + AlMe₃ → R–C≡C–AlMe₂ + CH₄</span>. Ojo: los apuntes escriben «AlMe₃» en el producto, pero un metilo se ha ido como CH₄.']}
+     '<span class="fi">R–C≡C–H + AlMe₃ → R–C≡C–AlMe₂ + CH₄</span>. <mark class="ojo">⚠️ Ojo: los apuntes escriben «AlMe₃» en el producto, pero un metilo se ha ido como CH₄.</mark>']},
+   {t:'Intercambios y transmetalaciones de los apuntes',
+    enun:'Completa y explica: (a) EtO–CH=CH–Br + n-BuLi (THF); (b) 4 n-BuLi + (CH₂=CH)₄Sn; (c) 3 MeMgCl + SiCl₄ y, después, CH₂=CH–CH₂–MgCl; (d) 2 RMgCl + CdCl₂ y el uso del producto con un cloruro de ácido.',
+    steps:['(a) <b>Intercambio halógeno–metal</b>: EtO–CH=CH–Br + n-BuLi → <b>EtO–CH=CH–Li</b> + n-BuBr. Va porque el carbanión vinílico (sp²) es más estable que el n-butilo (sp³). El vinil-litio conserva la geometría del doble enlace.',
+     '(b) <b>Transmetalación</b>: 4 n-BuLi + (CH₂=CH)₄Sn → n-Bu₄Sn + <b>4 CH₂=CH–Li</b>. El carbanión más estable (vinilo, sp²) se queda con el metal más electropositivo (Li); el butilo pasa al Sn. Es una forma de hacer vinil-litio sin haluro.',
+     '(c) Con la sal, el haluro se va con el Mg y el R pasa al Si: 3 MeMgCl + SiCl₄ → <b>Me₃SiCl</b> + 3 MgCl₂ (3 eq: queda un Si–Cl). Ese Si–Cl sigue siendo electrófilo: Me₃SiCl + CH₂=CH–CH₂–MgCl → <b>Me₃Si–CH₂–CH=CH₂</b> (aliltrimetilsilano) + MgCl₂.',
+     '(d) 2 RMgCl + CdCl₂ → <b>R₂Cd</b> + 2 MgCl₂. El organocadmio es blando y poco reactivo: con un cloruro de ácido da la <b>cetona</b> (R₂Cd + 2 R′COCl → 2 R′COR + CdCl₂) y no sigue hasta el alcohol, porque no ataca a las cetonas.',
+     'Regla para todas: el intercambio va hacia el carbanión más estable; con una sal metálica (SiCl₄, CdCl₂, ZnCl₂, CuI), el R pasa al metal <b>menos</b> electropositivo y sale un reactivo más suave y selectivo.']}
   ]},
  a3:{
   tips:`<li><b>Tabla que hay que dominar:</b> qué da cada electrófilo con RLi/RMgX (aldehído → 2ario, cetona → 3ario, éster → 3ario con 2 R, ácido + 2 RLi → cetona, CO₂ → ácido, nitrilo → cetona, Weinreb → cetona, DMF → aldehído, cloruro + cuprato → cetona).</li>
    <li><b>Pregunta típica:</b> «¿cómo preparas esta cetona sin que pase a alcohol?» → Weinreb, nitrilo, cloruro de ácido + R₂CuLi, o ácido + 2 RLi.</li>
    <li><b>Errores típicos:</b> poner 1 eq de Grignard con un éster; olvidar el R″OH que sale del éster; usar Grignard con un ácido carboxílico (solo lo desprotona).</li>
+   <li><mark class="ojo">⚠️ <b>Trampa:</b> con un éster y RMgX nunca te quedas en la cetona; con un nitrilo, sí (la imina metalada no se vuelve a atacar). Y en Cram/Felkin–Anh el Nu entra junto al sustituyente <b>pequeño</b>, no lejos del grande «por simetría».</mark></li>
    <li><b>Estereoquímica:</b> Cram (G antiperiplanar al C=O, ataque por el lado de P), Felkin–Anh (G perpendicular, Bürgi–Dunitz ≈ 107° junto a P), Cram quelado (α-OR con Mg²⁺/Zn²⁺: resultado contrario) y bicíclicos (cara menos impedida; norcanfor exo, alcanfor endo).</li>`,
   quiz:[
    mc('Propanal + PhMgBr y, después, H₃O⁺ da…',['1-Fenilpropan-1-ol (alcohol secundario)','1-Fenilpropan-2-ol','Propiofenona (el alcóxido se oxida durante el tratamiento)','2-Fenilpropan-2-ol'],0,'El Ph se une al C del aldehído: CH₃CH₂–CH(OH)–Ph, un alcohol secundario.'),
    mc('Benzoato de etilo + exceso de MeMgBr y, después, H₃O⁺ da…',['Acetofenona','2-Fenilpropan-2-ol','1-Feniletanol','Ácido benzoico'],1,'Doble adición: la acetofenona intermedia es más reactiva que el éster y se suma otro Me: PhC(OH)(CH₃)₂ + EtOH.'),
    mc('Una amida de Weinreb R′CON(Me)OMe + RMgX y, después, H₃O⁺ da…',['Alcohol terciario','Cetona R′COR','Aldehído','Amina'],1,'El intermedio tetraédrico queda quelado por el Mg (O⁻ y OMe) y no colapsa hasta el tratamiento: solo una adición.'),
-   mc('DMF + PhLi y, después, H₃O⁺ da…',['Benzaldehído','Benzofenona','N,N-Dimetilbenzamida','Fenol'],0,'HCONMe₂ actúa como «HCO⁺»: el intermedio tetraédrico es estable y al hidrolizar sale PhCHO + Me₂NH.'),
    mc('Benzonitrilo + EtMgBr y, después, H₃O⁺ da…',['Propilbenceno','Propiofenona (PhCOCH₂CH₃)','Ácido benzoico','Bencilamina, por reducción del nitrilo'],1,'Se forma la sal de imina, que no se vuelve a atacar; la hidrólisis ácida da la cetona.'),
    mc('Cloruro de benzoílo + Me₂CuLi da…',['2-Fenilpropan-2-ol','Acetofenona','Benzaldehído','Benzoato de metilo'],1,'El cuprato reacciona con el cloruro de ácido pero no con la cetona formada: la reacción se para en la cetona.'),
    mc('Norcanfor (biciclo[2.2.1]heptan-2-ona) + MeMgBr. ¿Por qué cara entra el Me y dónde queda el OH?',['Entra por endo, la cara cóncava del biciclo; el OH queda exo','Entra por exo (menos impedida); el OH queda endo','Mezcla 50 : 50','No reacciona por impedimento estérico'],1,'En el norbornano la cara exo es la menos impedida. En el alcanfor es al revés: los metilos del C7 tapan la cara exo.'),
-   mc('Según la regla de Cram, el nucleófilo ataca al carbonilo…',['Por el lado del sustituyente grande del C<sub>α</sub>','Por el lado del sustituyente mediano','Por el lado del sustituyente pequeño','Perpendicular a los tres sustituyentes por igual'],2,'Conformación de referencia: G y C=O en el mismo plano, anti. El nucleófilo se acerca por la cara menos impedida, la de P.'),
-   mc('En el modelo de Felkin–Anh, ¿cómo se coloca el sustituyente grande (G) del C<sub>α</sub> y por dónde entra el nucleófilo?',['G perpendicular al C=O; el Nu entra anti a G, junto a P','G en el plano del C=O y eclipsado con el O; el Nu entra junto a M','G perpendicular al C=O; el Nu entra por la misma cara que G','G en el plano del C=O; el Nu entra a 90° del C=O junto a M'],0,'Felkin–Anh: G perpendicular al C=O, ataque anti a G por la trayectoria de Bürgi–Dunitz (≈ 107°) y por el lado del sustituyente pequeño.'),
+   mc('En el modelo de Felkin–Anh, ¿cómo se coloca el sustituyente grande (G) del C<sub>α</sub> y por dónde entra el nucleófilo?',['G perpendicular al C=O; el Nu entra anti a G, junto a P','G en el plano del C=O y eclipsado con el O; el Nu entra junto a M','G perpendicular al C=O; el Nu entra por la misma cara que G','G en el plano del C=O; el Nu entra a 90° del C=O junto a M'],0,'Felkin–Anh: G perpendicular al C=O, ataque anti a G por la trayectoria de Bürgi–Dunitz (≈ 107°) y por el lado del sustituyente pequeño. La regla de Cram de los apuntes (G en el plano del C=O y antiperiplanar a él) llega a la misma conclusión: el Nu entra junto a P.'),
    mc('Una α-alcoxicetona (con un OCH₂Ph en el C<sub>α</sub>) se trata con MeMgBr. Según el modelo de Cram quelado…',['El Mg²⁺ quela el O del C=O y el del alcoxi, y el Me entra por la cara menos impedida del quelato','El alcoxi se coloca perpendicular al C=O y el resultado coincide siempre con Felkin–Anh','Se forma un quelato de seis eslabones con el Mg²⁺ que bloquea las dos caras del carbonilo e impide la adición','El Mg²⁺ solo coordina el O del alcoxi, así que no hay diastereoselectividad'],0,'Mg²⁺ y Zn²⁺ quelan el C=O y el OR del C<sub>α</sub> (anillo de cinco: M, O, C, C<sub>α</sub>, O): la conformación queda fija y el Nu entra por el lado del sustituyente pequeño. Sale el diastereómero «anti-Felkin».'),
    num('¿Cuántos equivalentes de PhMgBr se consumen por mol de benzoato de etilo para formar trifenilmetanol?',2,0,'eq','Uno sustituye al OEt (da benzofenona) y otro se suma a la benzofenona: 2 eq.','El éster pierde el OR″ y la cetona formada vuelve a reaccionar.',0.01),
    num('Con 5,00 g de benzoato de etilo (150,18 g mol⁻¹) y exceso de PhMgBr se obtiene trifenilmetanol (260,34 g mol⁻¹) con un 80 % de rendimiento. ¿Cuántos gramos?',6.93,0.02,'g','n = 5,00/150,18 = 0,03329 mol; masa teórica = 0,03329 × 260,34 = 8,67 g; × 0,80 = 6,93 g.','Relación 1 : 1 entre éster y alcohol; aplica el rendimiento al final.')
@@ -1009,7 +1029,7 @@ const EXTRA = {
   tips:`<li><b>Regla de oro:</b> RLi (duro) → 1,2; R₂CuLi o RMgX + Cu(I) cat. (blandos) → 1,4.</li>
    <li><b>Pregunta típica:</b> «¿Qué producto da la ciclohexenona con MeLi y con Me₂CuLi?» y «atrapa el enolato con MeI: estereoquímica».</li>
    <li><b>Errores típicos:</b> olvidar el tratamiento ácido; pensar que los dos R del cuprato se transfieren; atrapar el enolato con MeLi en vez de MeI.</li>
-   <li><b>Trampa de estereoquímica:</b> el E⁺ entra trans al sustituyente más voluminoso del C quiral vecino; si el C<sub>β</sub> tiene Ph y Me, manda el Ph.</li>`,
+   <li><mark class="ojo">⚠️ <b>Trampa de estereoquímica:</b> el E⁺ entra trans al sustituyente más voluminoso del C quiral vecino; si el C<sub>β</sub> tiene Ph y Me, manda el Ph.</mark></li>`,
   quiz:[
    mc('Ciclohex-2-enona + MeLi y, después, H₃O⁺ da…',['3-Metilciclohexanona','1-Metilciclohex-2-en-1-ol','2-Metilciclohexanona','Metilciclohexano'],1,'El organolítico, duro, ataca al C=O (adición 1,2): alcohol alílico terciario.'),
    mc('Ciclohex-2-enona + Me₂CuLi y, después, H₃O⁺ da…',['3-Metilciclohexanona','1-Metilciclohex-2-en-1-ol','2-Metilciclohex-2-enona','Ciclohexanol'],0,'El cuprato, blando, ataca al C<sub>β</sub> (adición 1,4); el enolato se protona en el α.'),
@@ -1034,7 +1054,7 @@ const EXTRA = {
     steps:['Las dos adiciones 1,4 crean el mismo C3 cuaternario (Me y Ph) y un enolato de litio C1=C2.',
      'En el atrapado, el MeI entra en C2 <b>trans al sustituyente más voluminoso del C3</b>, que es el Ph en ambos casos.',
      'Producto: <b>3-fenil-2,3-dimetilciclohexan-1-ona</b> con el Me de C2 trans al Ph (y cis al Me de C3).',
-     'Como todo es aquiral, sale racémico («+ en.»). <b>Ojo:</b> los apuntes ponen «MeLi» para el atrapado; tiene que ser <b>MeI</b> (el enolato necesita un electrófilo).']},
+     'Como todo es aquiral, sale racémico («+ en.»). <mark class="ojo">⚠️ <b>Ojo:</b> los apuntes ponen «MeLi» para el atrapado; tiene que ser <b>MeI</b> (el enolato necesita un electrófilo).</mark>']},
    {t:'3-Metilciclohexanona: cantidades',
     enun:'Quieres preparar 3-metilciclohexanona a partir de 10,0 mmol de ciclohex-2-enona (96,13 g mol⁻¹) con 1,0 eq de Me₂CuLi. Calcula la masa de enona, de CuI y de MeLi, y los gramos de producto con un 90 % de rendimiento.',
     steps:['Enona: 10,0 mmol × 96,13 = <b>0,961 g</b>.',
@@ -1053,7 +1073,8 @@ const EXTRA = {
   tips:`<li><b>Saberse:</b> D₂O → R–D; óxido de etileno → R–CH₂CH₂OH; epóxido → C menos sustituido con inversión; Me₃SiCl → R–SiMe₃; HC(OEt)₃ → acetal → aldehído.</li>
    <li><b>Pregunta típica:</b> «alarga la cadena en dos carbonos con un OH al final» → Grignard + óxido de etileno.</li>
    <li><b>Errores típicos:</b> poner el OH en el carbono atacado; olvidar la inversión; pensar que RLi/RMgX acoplan bien con haluros de alquilo (mejor cupratos).</li>
-   <li><b>Estereoquímica:</b> apertura de epóxidos en ciclohexanos → trans-diaxial (Fürst–Plattner).</li>`,
+   <li><b>Estereoquímica:</b> apertura de epóxidos en ciclohexanos → trans-diaxial (Fürst–Plattner).</li>
+   <li><mark class="ojo">⚠️ <b>Trampa:</b> el OH queda en el carbono que <b>no</b> se ataca, y ese estereocentro conserva su disposición; el descriptor R/S hay que reasignarlo, no «invertirlo» por costumbre.</mark></li>`,
   quiz:[
    mc('n-BuLi + D₂O da…',['Butan-1-ol deuterado (BuOD)','1-Deuteriobutano (CH₃CH₂CH₂CH₂D)','Butano sin deuterio (el D se queda en el LiOD)','Octano'],1,'El carbanión se protona (deutera) donde estaba el metal: R–D + LiOD.'),
    mc('PhMgBr + óxido de etileno y, después, H₃O⁺ da…',['1-Feniletanol','2-Feniletanol','Fenol','Estireno'],1,'Ataque S<sub>N</sub>2 a un CH₂ del epóxido: Ph–CH₂–CH₂–O⁻ → PhCH₂CH₂OH.'),
@@ -1090,7 +1111,7 @@ const EXTRA = {
   tips:`<li><b>Bases que hay que saberse</b> por familias (hidróxidos, alcóxidos, amiduros con LDA, organometálicos, hidruros) y para qué se usa cada una.</li>
    <li><b>Pregunta típica:</b> «Sintetiza R–CO–R′ a partir de R–CHO y R′–Br» → ditiano (o cianhidrina sililada): umpolung.</li>
    <li><b>Errores típicos:</b> olvidar la desprotección con Hg²⁺; desprotonar el ditiano con una base débil (hace falta n-BuLi); no proteger el OH de la cianhidrina.</li>
-   <li><b>Trampa:</b> el ditiano solo sirve con aldehídos (necesita el C–H en C2). Una cetona da un ditiano sin H ácido.</li>`,
+   <li><mark class="ojo">⚠️ <b>Trampa:</b> el ditiano solo sirve con aldehídos (necesita el C–H en C2). Una cetona da un ditiano sin H ácido.</mark></li>`,
   quiz:[
    mc('¿Por qué con LDA no hay condensación aldólica y con NaOH sí puede haberla?',['LDA es nucleófila y ataca al C=O antes de que lo haga el enolato; NaOH no es nucleófila','LDA desprotona la cetona por completo y no queda C=O libre; con NaOH hay equilibrio','NaOH es más fuerte que LDA','LDA reduce la cetona'],1,'pKa de la diisopropilamina ≈ 36 frente a ≈ 17–20 de la cetona. Con OH⁻ coexisten enolato y cetona: el enolato ataca a la cetona. Con LDA todo es enolato.'),
    mc('¿Qué significa «umpolung»?',['Invertir la polaridad natural de un átomo','Polimerizar un carbonilo por ataque de un enolato a otra molécula','Reducir un carbonilo a alcohol','Un tipo de catálisis ácida'],0,'En alemán, inversión de polaridad. El C=O es electrófilo; en un ditiano litiado, ese mismo C es nucleófilo.'),
@@ -1099,7 +1120,7 @@ const EXTRA = {
    mc('2-Litio-2-fenil-1,3-ditiano + CH₃CH₂Br y, después, HgCl₂/H₂O da…',['Propiofenona (PhCOCH₂CH₃)','1-Fenilpropan-1-ol','Benzaldehído','Etilbenceno'],0,'Alquilación en C2 → 2-Et-2-Ph-ditiano → desprotección → PhCO–Et.'),
    mc('En la vía de la cianhidrina, ¿para qué se convierte el OH en OTMS antes de añadir LDA?',['Para que LDA no arranque el H del OH y el carbanión se forme en el C','Para hacer más electrófilo el CN y que la LDA ataque al nitrilo en vez de desprotonar','Para poder hidrolizar el nitrilo','Para que la molécula sea quiral'],0,'Un O–H (pKa ≈ 16) se desprotonaría antes que el C–H. Protegido como silil éter, LDA arranca el H del C, estabilizado por el CN.'),
    mc('Anión de 2-R-1,3-ditiano + CO₂ y, después, Hg²⁺/H₂O da…',['Un ácido R–CO₂H','Un α-cetoácido R–CO–CO₂H','Un aldehído R–CHO (el CO₂ se pierde al desproteger)','Un éster'],1,'El CO₂ se incorpora en C2; al quitar el tioacetal, el C2 vuelve a ser C=O, al lado del CO₂H.'),
-   mc('¿Cuál de estas NO es un alcóxido metálico?',['EtONa','t-BuOK','t-BuLi','t-BuOLi'],2,'t-BuLi es un organolítico (enlace C–Li). Los apuntes lo meten por error en la lista de alcóxidos.'),
+   mc('¿Cuál de estas NO es un alcóxido metálico?',['EtONa','t-BuOK','t-BuLi','t-BuOLi'],2,'t-BuLi es un organolítico (enlace C–Li). <mark class="ojo">⚠️ Los apuntes lo meten por error en la lista de alcóxidos.</mark>'),
    num('0,050 mol de 2-metil-1,3-ditiano → n-BuLi → n-BuBr → HgCl₂/H₂O dan hexan-2-ona (100,16 g mol⁻¹) con un 75 %. ¿Cuántos gramos?',3.76,0.02,'g','0,050 × 100,16 = 5,01 g teóricos × 0,75 = 3,76 g.','Un ditiano da una cetona.'),
    num('¿Cuántos gramos de propano-1,3-ditiol (108,22 g mol⁻¹) necesitas para convertir 0,050 mol de un aldehído en su ditiano (1,0 eq)?',5.41,0.02,'g','0,050 mol × 108,22 = 5,41 g.','Un ditiol por aldehído.')
   ],
@@ -1123,14 +1144,15 @@ const EXTRA = {
     steps:['(a) CO₂ → ácido ditiano-2-carboxílico → <b>R–CO–CO₂H</b> (α-cetoácido).',
      '(b) Ciclohexanona → adición al C=O → R–C(S₂)–C(OH)(CH₂)₅ → <b>α-hidroxicetona</b> R–CO–C₆H₁₀(OH).',
      '(c) Óxido de etileno → R–C(S₂)–CH₂CH₂OH → <b>β-hidroxicetona</b> R–CO–CH₂CH₂OH.',
-     '(d) El reactivo correcto es <b>CH₃SSCH₃</b> (no CH₃SCH₃, como ponen los apuntes) → 2-R-2-SCH₃-ditiano.']}
+     '(d) El reactivo correcto es <b>CH₃SSCH₃</b> <mark class="ojo">⚠️ no CH₃SCH₃, como ponen los apuntes</mark> → 2-R-2-SCH₃-ditiano.']}
   ]},
  a7:{
   tips:`<li><b>Cinético:</b> LDA, −78 °C, THF, corto, Li. <b>Termodinámico:</b> alcóxido o NaH, T alta, prótico, largo, Na/K, exceso de cetona.</li>
    <li><b>Pregunta típica:</b> «2-metilciclohexanona → 2,2- o 2,6-dimetilciclohexanona: elige condiciones».</li>
-   <li><b>E/Z:</b> ésteres LDA/THF → E; con HMPA → Z; amidas → Z (modelo de Ireland). Ojo a la convención: en enolatos de éster el O–metal tiene prioridad sobre el OR′ (E = R² trans al OLi); por CIP estricto la etiqueta se invierte.</li>
+   <li><b>E/Z:</b> ésteres LDA/THF → E; con HMPA → Z; amidas → Z (modelo de Ireland). <mark class="ojo">⚠️ Ojo a la convención: en enolatos de éster el O–metal tiene prioridad sobre el OR′ (E = R² trans al OLi); por CIP estricto la etiqueta se invierte.</mark></li>
    <li><b>C/O:</b> O-alquilación con disolventes polares apróticos, cationes grandes y electrófilos duros (Me₃SiCl, cloruros, sulfatos); C con yoduros.</li>
-   <li><b>Error típico:</b> confundir «cinético = más sustituido». Es al revés: el cinético es el <b>menos</b> sustituido.</li>`,
+   <li><b>Error típico:</b> confundir «cinético = más sustituido». Es al revés: el cinético es el <b>menos</b> sustituido.</li>
+   <li><mark class="ojo">⚠️ <b>Trampa:</b> si sobra cetona (o hay un disolvente prótico) el enolato cinético se equilibra y acaba saliendo el termodinámico; y protonar un enolato 2,3-disustituido da el isómero <b>cis</b>, el menos estable.</mark></li>`,
   quiz:[
    mc('¿Qué condiciones dan el enolato cinético de una cetona asimétrica?',['t-BuOK, t-BuOH, 25 °C, 24 h','LDA, THF, −78 °C, tiempo corto','NaOH acuoso a reflujo','NaH en exceso de cetona a reflujo'],1,'Base fuerte, voluminosa y no nucleófila, T baja, aprótico y sin equilibración.'),
    mc('2-Metilciclohexanona + LDA (THF, −78 °C) y, después, MeI da…',['2,2-Dimetilciclohexanona','2,6-Dimetilciclohexanona','3-Metilciclohexanona','El metil enol éter'],1,'LDA arranca el H del CH₂ (C6), más accesible: enolato cinético → alquilación en C6.'),
@@ -1139,7 +1161,7 @@ const EXTRA = {
    mc('Según los apuntes, las amidas con LDA dan…',['Siempre el enolato E','Siempre el enolato Z','Mezcla 50 : 50','Solo dianiones'],1,'El NR₂ es tan voluminoso que el sustituyente del C<sub>α</sub> se coloca lejos de él: enolato Z.'),
    mc('¿Qué combinación favorece más la O-alquilación de un enolato?',['THF, Li⁺, MeI','DMSO o HMPA, K⁺ y un electrófilo duro','Etanol (prótico), Li⁺ y un yoduro de alquilo como electrófilo','Acetona, Li⁺, yoduro'],1,'Disolvente polar aprótico + catión grande no coordinante → O⁻ «desnudo»; electrófilo duro (cloruro, sulfato, tosilato) → ataque por el O, que es el extremo duro.'),
    mc('Acetofenona + LDA y, después, Me₃SiCl da…',['PhCO–CH₂SiMe₃','Ph–C(OSiMe₃)=CH₂ (silil enol éter)','PhCH(OSiMe₃)CH₃','PhSiMe₃'],1,'El Si es muy oxófilo (enlace Si–O fuerte) y es un electrófilo duro: O-sililación.'),
-   mc('En la tabla de los apuntes (n-BuX en DMF), ¿qué grupo saliente da casi solo C-alquilación?',['Cl','Br','I','Todos igual'],2,'Con I: &gt; 99 % C. El yoduro es el electrófilo más blando y el C es el extremo blando del enolato.'),
+   mc('En la tabla de los apuntes (n-BuX en DMF), ¿qué grupo saliente da casi solo C-alquilación?',['Cl','Br','I','OTs (tosilato)'],2,'Con I: &gt; 99 % C. El yoduro es el electrófilo más blando y el C es el extremo blando del enolato. Un tosilato, duro, empujaría hacia la O-alquilación.'),
    num('Según la tabla (DMSO, X = Cl: 53 % C, 47 % O), ¿cuántos mmol de producto O-alquilado se forman a partir de 10,0 mmol de enolato (conversión completa)?',4.7,0,'mmol','10,0 × 0,47 = 4,7 mmol de enol éter (y 5,3 mmol del C-alquilado).','Aplica el porcentaje de O-alquilación.',0.1),
    num('Para el propanoato de metilo con LDA (THF) la relación es Z : E = 5 : 95. ¿Cuántas veces más enolato E que Z se forma?',19,0.02,'veces','95/5 = 19.','Divide los dos porcentajes.')
   ],
@@ -1153,7 +1175,7 @@ const EXTRA = {
    {t:'C- frente a O-alquilación: lee la tabla',
     enun:'Con los datos de los apuntes (acetoacetato + n-BuX), explica la tendencia de la C/O-alquilación al cambiar el disolvente (acetona → CH₃CN → DMSO) y el halógeno en DMF (Cl → Br → I).',
     steps:['Disolvente: acetona 90 : 10, CH₃CN 81 : 19, DMSO 53 : 47 (C : O). Al aumentar la polaridad del disolvente aprótico, el catión se solvata y el O⁻ queda libre: <b>sube la O-alquilación</b>.',
-     'Halógeno (DMF): Cl 54 : 46, Br 67 : 37 (así en los apuntes; no suma 100), I &gt; 99 : &lt; 1.',
+     'Halógeno (DMF): Cl 54 : 46, Br 67 : 37 <mark class="ojo">⚠️ así en los apuntes; no suma 100</mark>, I &gt; 99 : &lt; 1.',
      'Cuanto más blando el electrófilo (I &gt; Br &gt; Cl), más C-alquilación: el C es el centro blando del enolato; el O, el duro (TABD).',
      'Conclusión de examen: para C-alquilar, yoduros, Li⁺ y disolventes poco polares o próticos; para O, cloruros/sulfatos/Me₃SiCl, K⁺ y DMSO/HMPA.']},
    {t:'Alquilación de enolatos cíclicos (apuntes)',
@@ -1167,7 +1189,8 @@ const EXTRA = {
   tips:`<li><b>Saberse las dos recetas:</b> malónica → R–CH₂–CO₂H; acetilacética → CH₃CO–CH₂R. Base EtONa/EtOH, R–X de S<sub>N</sub>2, hidrólisis y descarboxilación (H₃O⁺, Δ).</li>
    <li><b>Pregunta típica:</b> retrosíntesis: «¿qué R–X y qué éster usarías para preparar X?». Quita 2 C (ácido) o 3 C (metilcetona) y lo que sobra es el R.</li>
    <li><b>Errores típicos:</b> usar haluros terciarios (eliminación); usar MeONa con ésteres etílicos (transesterificación); olvidar el CO₂ que se pierde.</li>
-   <li><b>Dianión:</b> primero NaH (H central), luego LDA (H terminal); se alquila el C terminal.</li>`,
+   <li><b>Dianión:</b> primero NaH (H central), luego LDA (H terminal); se alquila el C terminal.</li>
+   <li><mark class="ojo">⚠️ <b>Trampa:</b> malónica → ácido (el sustrato aporta 2 C); acetilacética → metilcetona (aporta 3 C). Con 2 eq de EtONa las dos alquilaciones van al C central; solo el dianión alquila el CH₃ terminal.</mark></li>`,
   quiz:[
    mc('Malonato de dietilo → 1. EtONa/EtOH; 2. n-BuBr; 3. NaOH; 4. H₃O⁺, Δ da…',['Ácido pentanoico','Ácido hexanoico','Hexan-2-ona','Ácido heptanoico'],1,'Bu (4 C) + CH₂–CO₂H (2 C) = ácido hexanoico.'),
    mc('Acetoacetato de etilo → 1. EtONa; 2. PhCH₂Br; 3. H₃O⁺, Δ da…',['4-Fenilbutan-2-ona','3-Fenilpropanal','1-Fenilbutan-2-ona','Ácido 3-fenilpropanoico'],0,'CH₃–CO–CH₂–CH₂Ph: la metilcetona con el bencilo en el CH₂.'),
@@ -1196,7 +1219,7 @@ const EXTRA = {
      'Masa: 13,0/130,14 = 0,0999 mol × 112,17 = 11,20 g × 0,60 = <b>6,72 g</b>.']},
    {t:'Monoanión frente a dianión',
     enun:'Con acetoacetato de etilo, PhCH₂Br y MeI, ¿qué cetona obtienes (tras H₃O⁺/Δ) si (a) usas EtONa para las dos alquilaciones; (b) formas el dianión (NaH y luego LDA), añades PhCH₂Br y después MeI?',
-    steps:['(a) Monoanión dos veces: las dos alquilaciones van al C central → CH₃CO–C(CH₂Ph)(CH₃)–CO₂Et → descarboxilación → <b>3-metil-4-fenilbutan-2-ona</b>, CH₃CO–CH(CH₃)CH₂Ph.',
+    steps:['(a) Monoanión dos veces: las dos alquilaciones van al C central → CH₃CO–C(CH₂Ph)(CH₃)–CO₂Et → descarboxilación → <b>4-fenil-3-metilbutan-2-ona</b>, CH₃CO–CH(CH₃)CH₂Ph.',
      '(b) Dianión: el PhCH₂Br alquila el <b>C terminal</b> → PhCH₂CH₂–CO–CH⁻–CO₂Et (queda el anión central).',
      'El MeI alquila después el C central → PhCH₂CH₂–CO–CH(CH₃)–CO₂Et.',
      'Descarboxilación → <b>1-fenilpentan-3-ona</b>, PhCH₂CH₂–CO–CH₂CH₃ (C₁₁H₁₄O, 162,23 g mol⁻¹). Mismos reactivos, otra cetona: así se alquila el C<sub>α′</sub>.']},
@@ -1205,14 +1228,15 @@ const EXTRA = {
     steps:['Problema: con una base y MeI directamente, el CH₂ de C2 (más accesible) también se alquila y salen mezclas y polialquilaciones. Hay que «tapar» C2.',
      '1. <b>Formilación</b> (condensación de Claisen cruzada) con HCO₂Et/MeONa en el CH₂ de C2 → 2-(hidroximetilen)-1-decalona (=CH–OH). Va a C2 porque el producto, un 1,3-dicarbonilo, tiene un H muy ácido que la base arranca y eso desplaza el equilibrio; en C8a no quedaría ese H.',
      '2. <b>n-BuSH, p-TsOH</b> → el =CH–OH pasa a <b>=CH–SBu</b> (n-butiltiometileno): C2 ya no tiene H y no puede formar enolato.',
-     '3. <b>t-BuOK/t-BuOH</b> forma el único enolato posible, hacia C8a, y el <b>MeI</b> lo metila → 8a-metil-2-(butiltiometilen)-1-decalona. (En la primera línea de esa página los apuntes ponen «MeLi»; como en el apartado 4, para alquilar un enolato hace falta un electrófilo: MeI.)',
+     '3. <b>t-BuOK/t-BuOH</b> forma el único enolato posible, hacia C8a, y el <b>MeI</b> lo metila → 2-(butiltiometiliden)-8a-metil-1-decalona. <mark class="ojo">⚠️ <b>Ojo:</b> en la primera línea de esa página los apuntes ponen «MeLi»; como en el apartado 4, para alquilar un enolato hace falta un electrófilo: MeI.</mark>',
      '4. Se retira el grupo de bloqueo por hidrólisis básica (retro-Claisen, por ejemplo KOH acuosa en dietilenglicol a reflujo) y se recupera el CH₂ → <b>8a-metil-1-decalona</b> (C₁₁H₁₈O, 166,26 g mol⁻¹).']}
   ]},
  a9:{
   tips:`<li><b>Reglas:</b> Z → sin; E → anti. Bu₂BOTf/DIPEA → Z → sin; Cy₂BCl/Et₃N → E → anti. Mukaiyama: silil enol éter + TiCl₄.</li>
    <li><b>Pregunta típica:</b> dibujar la silla de Zimmerman–Traxler para un enolato Z o E y deducir el diastereómero.</li>
    <li><b>Errores típicos:</b> poner R³ axial; confundir sin/anti al pasar de la silla al zigzag; decir que el producto es ópticamente activo (sale racémico si todo es aquiral).</li>
-   <li><b>Para razonar la selectividad:</b> la interacción 1,3-diaxial R³/R¹ manda; un R¹ grande (t-Bu) da 98 : 2, uno pequeño baja la selectividad; los E son peores (gauche R²/R³).</li>`,
+   <li><b>Para razonar la selectividad:</b> la interacción 1,3-diaxial R³/R¹ manda; un R¹ grande (t-Bu) da 98 : 2, uno pequeño baja la selectividad; los E son peores (gauche R²/R³).</li>
+   <li><mark class="ojo">⚠️ <b>Trampa:</b> el enolato de una cetona cíclica es siempre E (no existe el Z); y «muy diastereoselectiva» no significa «ópticamente activa»: con reactivos aquirales sale un racemato.</mark></li>`,
   quiz:[
    mc('Según Zimmerman–Traxler, un enolato Z con un aldehído da mayoritariamente…',['El aldol anti','El aldol sin','Una mezcla 1 : 1','El producto de condensación (enona)'],1,'En la silla con R³ ecuatorial, el enolato Z coloca R² y OH del mismo lado en el zigzag.'),
    mc('Un enolato E da mayoritariamente…',['El aldol sin','El aldol anti','Un solo enantiómero','Nada: los E no reaccionan'],1,'Misma silla con R³ ecuatorial; el R² ocupa la otra posición y sale el anti.'),
@@ -1231,7 +1255,7 @@ const EXTRA = {
     steps:['(a) Bu₂BOTf/DIPEA, Et₂O, −78 °C → enolato <b>Z</b> de boro (CH₃–CH=C(OBBu₂)–Et).',
      'Silla de Zimmerman–Traxler con Ph ecuatorial → <b>aldol sin</b>: Ph–CH(OH)–CH(CH₃)–CO–CH₂CH₃ (OH y CH₃ del mismo lado en el zigzag), racémico.',
      '(b) Cy₂BCl/Et₃N → enolato <b>E</b> → <b>aldol anti</b> (OH y CH₃ en lados opuestos).',
-     'El H₂O₂ oxida el boro y libera la β-hidroxicetona. Los dos son 1-hidroxi-2-metil-1-fenilpentan-3-ona, diastereómeros entre sí.']},
+     'El H₂O₂ oxida el boro y libera la β-hidroxicetona. Los dos son 1-fenil-1-hidroxi-2-metilpentan-3-ona, diastereómeros entre sí.']},
    {t:'Por qué 98 : 2 y por qué 55 : 45',
     enun:'Con los datos de los apuntes, explica con el modelo de Zimmerman–Traxler por qué el enolato Z de la 2,2-dimetilpentan-3-ona da 98 : 2 (sin) y el enolato E de la 2-metilpentan-3-ona apenas es selectivo.',
     steps:['En la silla, R³ (Ph) puede ir axial o ecuatorial. Si va axial, choca 1,3-diaxial con R¹ (el grupo del enolato).',
@@ -1249,7 +1273,7 @@ const EXTRA = {
     steps:['1. LDA arranca un H del CH₃ (único C<sub>α</sub>) → enolato de litio; 2. Me₃SiCl, electrófilo duro y oxófilo, lo atrapa por el O → <b>silil enol éter</b> Ph–C(OSiMe₃)=CH₂.',
      'El silil enol éter es un nucleófilo débil: no ataca al aldehído por sí solo ni se autocondensa.',
      'El TiCl₄ (ácido de Lewis) se coordina al O del PhCH₂CHO y lo activa; el silil enol éter ataca al C del aldehído por un estado de transición <b>abierto</b> (sin silla de Zimmerman–Traxler).',
-     'H₃O⁺ libera el OH → <b>3-hidroxi-1,4-difenilbutan-1-ona</b>, Ph–CO–CH₂–CH(OH)–CH₂Ph, una β-hidroxicetona (C₁₆H₁₆O₂, 240,30 g mol⁻¹).',
+     'H₃O⁺ libera el OH → <b>1,4-difenil-3-hidroxibutan-1-ona</b>, Ph–CO–CH₂–CH(OH)–CH₂Ph, una β-hidroxicetona (C₁₆H₁₆O₂, 240,30 g mol⁻¹).',
      'Solo se crea <b>un</b> estereocentro (el C del OH): no hay diastereómeros, sale un <b>racemato</b> 50 : 50. Eso es lo que los apuntes llaman «mezcla 50 %».']},
    {t:'Enolato cíclico + crotonaldehído (apuntes)',
     enun:'La 3-etoxi-5,5-dimetilciclohex-2-enona se trata con 1. LDA (THF, −78 °C), 2. crotonaldehído (CH₃–CH=CH–CHO) y 3. H₃O⁺. ¿Dónde se forma el enolato, qué geometría tiene y qué productos salen?',
@@ -1257,7 +1281,7 @@ const EXTRA = {
      'Ese enolato está dentro del anillo: es necesariamente <b>E</b> (el O–Li y el C5 del anillo quedan en trans sobre el C=C).',
      'El enolato se suma al C=O del crotonaldehído (adición 1,2 de la aldólica): se crean dos estereocentros, C6 y el C del OH → 3-etoxi-6-(1-hidroxibut-2-en-1-il)-5,5-dimetilciclohex-2-en-1-ona (C₁₄H₂₂O₃, 238,33 g mol⁻¹).',
      'Zimmerman–Traxler con enolato E → <b>anti</b> mayoritario; con litio la selectividad es baja y sale también algo de <b>sin</b>. Cada diastereómero, <b>racémico</b>.',
-     '<b>Ojo:</b> los apuntes etiquetan «ANTI = E» y «SIN = Z», pero los dos aldoles salen del mismo enolato E.']}
+     '<mark class="ojo">⚠️ <b>Ojo:</b> los apuntes etiquetan «ANTI = E» y «SIN = Z», pero los dos aldoles salen del mismo enolato E.</mark>']}
   ]}
 };
 

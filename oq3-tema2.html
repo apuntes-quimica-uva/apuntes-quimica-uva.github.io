@@ -29,7 +29,9 @@ section h2{margin:0 0 4px;font-size:25px}
 section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
 .lead{color:var(--soft);margin:2px 0 14px}
 .key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
-.warn{background:#fdecec;border-left:4px solid var(--bad);padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn{background:#faff3c;border-left:5px solid #d6c600;color:#1f2600;box-shadow:0 0 0 1px #e8de00 inset;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn *,mark.ojo *{color:#1f2600 !important}
+mark.ojo{background:#faff3c;color:#1f2600;padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:#f4fbfa;border-radius:12px;border:1px dashed var(--line)}
 .fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -115,6 +117,7 @@ table.chemo{margin-top:10px} table.chemo td.y{background:#dcf5ec;color:#14532d;f
 svg.mol{display:block;margin:10px auto;max-width:100%;height:auto} svg .lbl,svg.hexs .lbl{font:13px "Segoe UI",sans-serif;fill:var(--ink)}
 svg.hexs{vertical-align:middle} .hx{display:inline-block;vertical-align:middle}
 h3{color:var(--accent2)}
+.res1{background:#eef6fb;border:1px solid #bcdcef;border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0} .res1 h4{margin:0 0 4px;color:var(--accent2);font-size:14px;text-transform:uppercase;letter-spacing:.06em} .res1 ul{margin:0;padding-left:20px} .res1 li{margin:3px 0;font-size:15.5px}
 
 /* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
 html,body{max-width:100%;overflow-x:hidden}
@@ -245,6 +248,7 @@ canvas{touch-action:pan-y}
       <li><b>Ni Raney y halógenos:</b> el yoduro primario de un azúcar (C–I) pasa a CH₃ con H₂, Ni Raney en MeOH a 25 °C, sin tocar el resto.</li>
     </ul>
   </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>H₂ + metal = <b>sin-adición</b> por la cara menos impedida (alqueno cis con extremos iguales → meso).</li><li>Rápido: C≡C y C=C poco sustituido; lento: C=O de cetona (PtO₂); a 1 atm no: ésteres, ácidos, arenos.</li><li>Paran a mitad (Pd «envenenado»): <b>Lindlar</b> → alqueno Z; <b>Rosenmund</b> (Pd/BaSO₄) → aldehído.</li><li><b>Wilkinson</b>: solo C=C mono/disustituidos; tolera S y NO₂. Pd/C rompe N–Bn y O–Bn; Ni Raney, C–S y C–I.</li><li><mark class="ojo">⚠️ Trampa: Rosenmund es Pd, no Pb; el S envenena Pd y Pt.</mark></li></ul></div>
 </section>
 
 <!-- 2 -->
@@ -273,7 +277,7 @@ canvas{touch-action:pan-y}
   <div class="warn">⚠️ <b>Ojo, en los apuntes</b> el radical expulsa directamente el Cl⁻ tras la protonación. Falta un paso: el radical recibe antes un <b>segundo electrón</b> del Zn y es el carbanión (enolato) el que expulsa el Cl⁻. Se gastan <b>2 e⁻</b> por cada grupo eliminado (Zn → Zn²⁺).</div>
   <p><b>B. Carbonilos en alcoholes</b> (Na, EtOH): cetona → alcohol. El producto es el <b>termodinámico</b>: la 4-metilciclohexanona da el trans-4-metilciclohexanol, con el OH y el CH₃ <b>ecuatoriales</b> (lo contrario de un hidruro voluminoso, apartado 4).</p>
   <p><b>Sin protones</b> (Mg(Hg), Al(Hg) o Na en tolueno; después H₃O⁺): <b>acoplamiento pinacolínico</b>. La acetofenona da 2,3-difenilbutano-2,3-diol como mezcla de <b>meso + racémico</b>.</p>
-  <p><b>Enonas (α,β-insaturadas):</b> con Li o Na en NH₃(l) se reduce el <b>C=C conjugado</b> y queda la cetona saturada. En la octalona (Δ¹⁽⁹⁾-octal-2-ona) el C-β se protona por abajo y se forma la <b>trans-decalona</b>: radical anión → H⁺ en β → 2.º e⁻ → enolato → H₃O⁺ → cetona.</p>
+  <p><b>Enonas (α,β-insaturadas):</b> con Li o Na en NH₃(l) se reduce el <b>C=C conjugado</b> y queda la cetona saturada. En la octalona (Δ¹⁽⁹⁾-octal-2-ona) el C-β (C9, de la unión de anillos) se protona en <b>axial</b> y se forma la <b>trans-decalona</b>: radical anión → H⁺ en β → 2.º e⁻ → enolato → H₃O⁺ → cetona.</p>
   <p><b>C. Ésteres.</b></p>
   <span class="rx">R–CO–OEt  →(Na, EtOH)→  R–CH₂–OH + EtOH      reducción de Bouveault–Blanc</span>
   <span class="rx">2 R–CO–OEt  →(1. Na, tolueno; 2. H₃O⁺)→  R–CO–CH(OH)–R      condensación aciloínica</span>
@@ -294,6 +298,7 @@ canvas{touch-action:pan-y}
       <li><b>Estequiometría:</b> cetona → alcohol, 2 e⁻ (2 Na); éster → alcohol (Bouveault–Blanc), 4 e⁻; 2 ésteres → aciloína, 4 e⁻.</li>
     </ul>
   </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>El metal cede e⁻ de uno en uno → radical anión (cetilo).</li><li><b>Con H⁺</b>: alcohol (Na/EtOH, el más estable) o CH₂ (Clemmensen, Zn(Hg)/HCl).</li><li><b>Sin H⁺</b>: acoplamiento C–C → pinacol (cetonas) o aciloína (ésteres, Na/tolueno).</li><li>Zn/AcOH quita X, OH, OR, OCOR en α (2 e⁻, vía enolato). Enona + Li/NH₃ → trans-decalona.</li><li>Electrones: cetona → alcohol 2; éster → alcohol 4; 2 ésteres → aciloína 4.</li></ul></div>
 </section>
 
 <!-- 3 -->
@@ -341,6 +346,7 @@ canvas{touch-action:pan-y}
       <li><b>Comparación de la desbencilación:</b> H₂/Pd (hidrogenólisis) o Na/NH₃ (reducción disolviendo metal). Elige según lo que tolere el resto de la molécula (S, C=C, halógenos…).</li>
     </ul>
   </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Birch (Li o Na, NH₃(l), ROH) → 1,4-dieno <b>no conjugado</b>.</li><li>Truco «<b>D</b>ador en el <b>D</b>oble enlace»; el aceptor (CO₂H) queda en el C sp³.</li><li>Varios anillos: se reduce el más pobre (1-naftol → 5,8-dihidro-1-naftol).</li><li>Alquino + Na/NH₃ → <b>E</b>; + Lindlar → <b>Z</b>; el terminal se salva como acetiluro.</li><li>NO₂ + metal/HCl → NH₂ (6 e⁻); Zn/NH₄Cl → NHOH (4 e⁻).</li></ul></div>
 </section>
 
 <!-- 4 -->
@@ -417,6 +423,7 @@ canvas{touch-action:pan-y}
       <li><b>Datos de Cram de los apuntes:</b> Ph–CH(Me)–CO–Me: LiAlH₄ 74 : 26, Selectride &gt; 99 : &lt; 1. Ph–CH(Me)–CO–R con LiAlH₄: R = Me 74 : 26, Et 76 : 24, i-Pr 83 : 17, t-Bu 98 : 2.</li>
     </ul>
   </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>NaBH₄: aldehídos y cetonas. LiAlH₄: casi todo (amidas, nitrilos → aminas). BH₃: ácidos antes que ésteres.</li><li>Aldehído: éster + DIBAL −78 °C; RCOCl + LiAlH(Ot-Bu)₃; amida de Weinreb + LiAlH₄/DIBAL.</li><li>Ciclohexanonas: hidruro pequeño → OH ecuatorial; voluminoso (Selectride) → OH axial.</li><li>Acíclicas: Felkin–Anh (L a 90°, H⁻ anti a L junto a S); más volumen, más selectividad.</li><li><mark class="ojo">⚠️ Trampa: LiAlH₄ con éster o cloruro de ácido da alcohol, no aldehído.</mark></li></ul></div>
 </section>
 
 <!-- 5 -->
@@ -462,11 +469,12 @@ canvas{touch-action:pan-y}
   <details><summary>Completa la teoría: estequiometría y por qué no hay carbocatión</summary>
     <ul>
       <li><b>BH₃ tiene 3 H:</b> puede hidroborar hasta tres alquenos poco impedidos (trialquilborano). Los dialquilboranos (9-BBN, Sia₂BH) solo uno.</li>
-      <li><b>Sin carbocatión libre:</b> el paso es concertado, así que no hay transposiciones (a diferencia de la hidratación ácida o de la oximercuriación con sustratos propensos).</li>
+      <li><b>Sin carbocatión libre:</b> el paso es concertado, así que no hay transposiciones (a diferencia de la hidratación con ácido, que pasa por un carbocatión).</li>
       <li><b>Oxidación con H₂O₂/NaOH:</b> el HOO⁻ se une al B, un grupo alquilo migra del B al O (con retención) y sale OH⁻; se hidroliza el borato a alcohol.</li>
-      <li><b>Tabla completa de los apuntes</b> (% de B en el C más sustituido o impedido : en el menos): 1-hexeno: BH₃ 6 : 94, Sia₂BH 1 : 99, 9-BBN 0,1 : 99,9. Estireno: BH₃ 19 : 81, Sia₂BH 2 : 98. (<i>Z</i>)-4-metilpent-2-eno (C3 : C2): BH₃ 43 : 57, Sia₂BH 5 : 95, 9-BBN 0,2 : 99,8. 2-metilbut-1-eno (BH₃): 1 : 99. 2-metilbut-2-eno (BH₃): 2 : 98.</li>
+      <li><b>Tabla completa de los apuntes</b> (% de B en el C más sustituido o impedido : en el menos): 1-hexeno: BH₃ 6 : 94, Sia₂BH 1 : 99, 9-BBN 0,1 : 99,9. Estireno: BH₃ 19 : 81, Sia₂BH 2 : 98. (<i>Z</i>)-4-metilpent-2-eno (C3 : C2): BH₃ 43 : 57, Sia₂BH 5 : 95, 9-BBN 0,2 : 99,8. 2-metilbut-1-eno (BH₃): 1 : 99. 2-metilbut-2-eno (BH₃): 2 : 98. <mark class="ojo">⚠️ En los apuntes la cabecera pone «C₄H₉CH₂=CH₂», que es imposible (ese CH₂ tendría cinco enlaces): es el hex-1-eno, C₄H₉–CH=CH₂.</mark></li>
     </ul>
   </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>B al C menos sustituido; H y B por la misma cara; sin carbocatión (sin transposiciones).</li><li>Más volumen, más regioselectividad: 9-BBN &gt; Sia₂BH &gt; BH₃.</li><li>C–B → OH (H₂O₂/NaOH), H (AcOH) o NH₂ (NH₂Cl) con retención.</li><li>Alquino terminal + Sia₂BH; H₂O₂/NaOH → aldehído.</li><li>1-Metilciclohexeno → trans-2-metilciclohexanol.</li></ul></div>
 </section>
 
 <!-- 6 -->
@@ -498,6 +506,7 @@ canvas{touch-action:pan-y}
       <li><b>Desulfuración:</b> también elimina tioéteres y tioles (C–S → C–H). El Ni Raney ya contiene el H₂ necesario.</li>
     </ul>
   </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>C=O → CH₂: Clemmensen (ácido), Wolff–Kishner (base, Δ, sale N₂), tioacetal + Ni Raney (neutro).</li><li>Elige por lo que no aguanta la molécula: acetal → Wolff–Kishner; éster → Clemmensen o tioacetal.</li><li>Diimida: solo C=C, sin-adición; no toca C=O ni NO₂.</li><li>Bu₃SnH (o R₃SiH) + AIBN: R–X → R–H por radicales (C–I &gt; C–Br &gt; C–Cl).</li></ul></div>
 </section>
 
 <!-- 7 -->
@@ -536,6 +545,7 @@ canvas{touch-action:pan-y}
       <li><b>Toxicidad:</b> los compuestos de Se son tóxicos y huelen mal; se trabajan en vitrina.</li>
     </ul>
   </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>SeO₂ + alqueno → alcohol alílico; el C=C acaba donde estaba (eno + [2,3]).</li><li>Reglas: extremo más sustituido; CH₂ &gt; CH₃ &gt; CH; prefiere el ciclo; alcohol E.</li><li>SeO₂ + cetona → 1,2-dicarbonilo (por el enol más sustituido).</li><li>KMnO₄ caliente: cadena con H bencílico → ArCO₂H; el t-Bu no se oxida; la piridina se conserva.</li></ul></div>
 </section>
 
 <!-- 8 -->
@@ -579,6 +589,7 @@ canvas{touch-action:pan-y}
       <li><b>Toxicidad:</b> el Cr(VI) es cancerígeno; por eso hoy se prefieren Swern, DMP, TEMPO/NaOCl o Parikh–Doering.</li>
     </ul>
   </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>1.º → aldehído (sin agua): PCC, Collins, PDC/CH₂Cl₂, Swern, Parikh–Doering, DMP.</li><li>1.º → ácido: Jones, KMnO₄, PDC/DMF, RuO₄, HNO₃ (agua → hidrato → ácido).</li><li>2.º → cetona con todos; 3.º no se oxida. MnO₂: solo alílicos y bencílicos.</li><li><mark class="ojo">⚠️ Trampa: Collins se para en el aldehído (los apuntes dicen «igual que Jones»).</mark></li></ul></div>
 </section>
 
 <!-- 9 -->
@@ -613,11 +624,12 @@ canvas{touch-action:pan-y}
     <ul>
       <li><b>mCPBA comercial:</b> suele venir al 70–77 % (estabilizada con ácido m-clorobenzoico y agua); hay que corregir la masa por la pureza.</li>
       <li><b>Sin-estereoespecificidad:</b> la geometría del alqueno se conserva en el epóxido (cis → cis, trans → trans).</li>
-      <li><b>Alcoholes homoalílicos</b> y amidas alílicas también dirigen, pero menos.</li>
+      <li><b>Alcoholes homoalílicos:</b> también dirigen la epoxidación, aunque menos que los alílicos.</li>
       <li><b>Baeyer–Villiger:</b> transcurre por el intermedio de Criegee (adición del peroxiácido al C=O y migración con retención de configuración del grupo que migra).</li>
       <li><b>Sulfuros:</b> con 1 equivalente se para en el sulfóxido; el exceso lleva a la sulfona.</li>
     </ul>
   </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Peroxiácido = O electrófilo, un paso, estereoespecífico (cis → cis).</li><li>Antes el C=C más rico (más sustituido, enol éter); la enona, con H₂O₂/NaOH (vía enolato).</li><li>Cara menos impedida, salvo OH alílico libre → cis al OH (91 : 9); con OAc se pierde.</li><li>También: cetona → éster (Baeyer–Villiger), amina 3.ª → N-óxido, sulfuro → sulfóxido → sulfona.</li></ul></div>
 </section>
 
 <!-- 10 -->
@@ -647,7 +659,7 @@ canvas{touch-action:pan-y}
     <tr><td>Hidruro metálico (NaBH₄, LiAlH₄)</td><td>alcoholes</td></tr>
     <tr><td>Oxidante (H₂O₂)</td><td>cetonas y ácidos carboxílicos (los aldehídos se oxidan)</td></tr>
   </table>
-  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que con un 2.º paso <b>oxidante</b> se obtienen «cetona/aldehído». Con H₂O₂ los aldehídos no sobreviven: se obtienen <b>cetonas y ácidos carboxílicos</b>. Aldehídos y cetonas salen con el tratamiento <b>reductor suave</b> (Me₂S, Zn/AcOH).</div>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que con un 2.º paso <b>oxidante</b> se obtienen «cetona/aldehído». Con H₂O₂ los aldehídos no sobreviven: se obtienen <b>cetonas y ácidos carboxílicos</b>. Aldehídos y cetonas salen con el tratamiento <b>reductor suave</b> (Me₂S, Zn/AcOH). Además, «Zn(CH₃)₂S» son dos reductores alternativos (Zn/AcOH <i>o</i> Me₂S), y en «H₂/CaCO₃» falta el paladio: H₂, Pd/CaCO₃.</div>
   <p>El ozono es electrófilo: rompe primero el doble enlace <b>más rico en electrones</b>. En el 1-metoxi-4-metilciclohexa-1,4-dieno (producto de Birch del 4-metilanisol) se rompe el enol éter y el otro C=C se conserva.</p>
   <div class="warn">⚠️ <b>Ojo, en los apuntes</b> ese producto se dibuja con un <b>CO₂H</b>. El carbono que llevaba el OCH₃ conserva el metoxilo: al romperse el C=C queda como <b>éster metílico, –CO₂CH₃</b>. Sale (<i>Z</i>)-4-metil-6-oxohex-3-enoato de metilo (el aldehído en el otro extremo).</div>
   <p><b>Ruptura en dos etapas:</b> diol (KMnO₄ u OsO₄) y después <b>NaIO₄</b> (H₂O) o <b>Pb(OAc)₄</b> (benceno): el diol vecinal se rompe por un éster cíclico de I(VII) o Pb(IV) → dos carbonilos. Si en un carbono había un H, sale aldehído.</p>
@@ -665,6 +677,7 @@ canvas{touch-action:pan-y}
       <li><b>KMnO₄ caliente/concentrado:</b> rompe el C=C directamente (cetonas y ácidos).</li>
     </ul>
   </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>cis-Diol: OsO₄, KMnO₄ frío, Woodward. trans-Diol: epóxido + H₃O⁺, Prévost.</li><li>Alqueno cis + sin → meso; cis + anti → (±). Con el trans, al revés.</li><li>OsO₄ va anti al OH alílico (el mCPBA, syn).</li><li>O₃: Me₂S o Zn → C=O; NaBH₄ → alcoholes; H₂O₂ → ácidos. Rompe antes el C=C más rico.</li><li>Truco: Prévost en seco → trans; Woodward con agua → cis.</li></ul></div>
 </section>
 
 <!-- Ejemplo -->
@@ -696,7 +709,7 @@ canvas{touch-action:pan-y}
 </section>
 
 </main>
-<footer>Material de estudio · Química Orgánica III (UVa) · Tema 2 completo · 10 apartados, 100 preguntas, 38 problemas resueltos y examen final · basado en los apuntes del tema, con los huecos completados con Clayden y Carey–Sundberg</footer>
+<footer>Material de estudio · Química Orgánica III (UVa) · Tema 2 completo · 10 apartados, 100 preguntas, 40 problemas resueltos y examen final · basado en los apuntes del tema, con los huecos completados con Clayden y Carey–Sundberg</footer>
 
 <script>
 "use strict";
@@ -1058,7 +1071,7 @@ const EXTRA = {
      '<b>Conclusión:</b> ninguno tiene actividad óptica neta: el meso por su simetría interna y el racémico por ser mezcla 1 : 1. Es el ejemplo del mecanismo de los apuntes.']},
    {t:'Quimioselectividad con catalizadores distintos',
     enun:'La 2-bencilidenciclohexanona (Ph–CH= unido al C2 de la ciclohexanona) se trata con: a) H₂, Pd/C 10 %, MeOH, t.a., 1 atm; b) H₂, PtO₂ en exceso. ¿Qué sale en cada caso?',
-    steps:['a) Pd/C reduce el <b>C=C</b> (conjugado, disustituido en el lado bencílico) y no la cetona (se reducen mal con Pd). Producto: <b>2-bencilciclohexanona</b>.',
+    steps:['a) Pd/C reduce el <b>C=C</b> (conjugado con el C=O; los C=C se hidrogenan mucho antes que las cetonas) y no la cetona (se reducen mal con Pd). Producto: <b>2-bencilciclohexanona</b>.',
      'El C2 pasa a ser estereocentro; el H entra por cualquiera de las dos caras con igual probabilidad: <b>racemato</b> (como dicen los apuntes).',
      'Si el anillo tuviera además un sustituyente (p. ej., un CH₃ en el C3, como en el segundo ejemplo de los apuntes), el H entraría por la <b>cara menos impedida</b> y saldría un diastereómero mayoritario.',
      'b) PtO₂ es más activo y sí reduce cetonas: con exceso de H₂ se reducen el C=C y el C=O → <b>2-bencilciclohexanol</b> (mezcla de diastereómeros). El anillo aromático sigue intacto a 1 atm.']},
@@ -1089,7 +1102,7 @@ const EXTRA = {
    mc('¿Qué hace Zn en AcOH sobre la 2-clorociclohexanona?',['Reduce el C=O a CH₂ y deja clorociclohexano','Elimina el Cl en α y da ciclohexanona','Da el pinacol','Da 2-clorociclohexanol'],1,'El Zn cede 2 e⁻ (el segundo al radical) y el enolato expulsa el Cl⁻; el enol resultante tautomeriza a la cetona. Sirve para OH, X, OCOR y OR en α.'),
    mc('¿Qué producto da un éster R–CO–OEt con Na en EtOH (Bouveault–Blanc)?',['R–CHO','R–CH₂–OH + EtOH','R–CO–CH(OH)–R','R–CH₃'],1,'El éster se reduce al aldehído y este al alcohol primario; el EtOH es la fuente de protones.'),
    mc('Un éster R–CO–OEt con Na en tolueno (sin protones) y después H₃O⁺ da…',['Alcohol primario (Bouveault–Blanc)','α-Hidroxicetona (aciloína)','Ácido carboxílico','1,2-Diol por acoplamiento pinacolínico'],1,'Condensación aciloínica: dos radicales aniones se acoplan, pierden EtO⁻, la dicetona coge 2 e⁻ más y, tras la hidrólisis del enodiol, sale la aciloína.'),
-   mc('La octalona (enona bicíclica) con Li/NH₃(l) y después H₃O⁺ da…',['cis-Decalona','trans-Decalona','Decalina','Un alcohol alílico'],1,'Se reduce el C=C conjugado; el C-β se protona dando la unión de anillos trans, más estable. El C=O se regenera desde el enolato.'),
+   mc('La octalona (enona bicíclica) con Li/NH₃(l) y después H₃O⁺ da…',['cis-Decalona','trans-Decalona','Decalina','Un alcohol alílico'],1,'Se reduce el C=C conjugado; el C-β se protona en posición axial (control estereoelectrónico) y la unión de anillos queda trans. El C=O se regenera desde el enolato.'),
    num('Clemmensen de 5,00 g de ácido 4-oxo-4-fenilbutanoico (C₁₀H₁₀O₃, M = 178,19 g mol⁻¹) con un rendimiento del 85 %. ¿Cuántos gramos de ácido 4-fenilbutanoico (C₁₀H₁₂O₂, M = 164,20 g mol⁻¹) se obtienen?',3.92,0.02,'g','n = 5,00/178,19 = 28,06 mmol; × 0,85 = 23,85 mmol; × 164,20 = 3,92 g.','Pasa a moles, multiplica por 0,85 y por la masa molar del producto (no la del reactivo).'),
    num('¿Cuántos moles de Na hacen falta como mínimo para reducir 1 mol de éster a alcohol primario (Bouveault–Blanc)?',4,0,'mol Na','Éster → aldehído (2 e⁻) y aldehído → alcohol (2 e⁻): 4 electrones, cada Na cede 1.','Cuenta los electrones de cada etapa: éster → aldehído → alcohol.',0.01)
   ],

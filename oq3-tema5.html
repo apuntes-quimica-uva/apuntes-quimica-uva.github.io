@@ -29,7 +29,9 @@ section h2{margin:0 0 4px;font-size:25px}
 section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
 .lead{color:var(--soft);margin:2px 0 14px}
 .key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
-.warn{background:#fdecec;border-left:4px solid var(--bad);padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn{background:#faff3c;border-left:5px solid #d6c600;color:#1f2600;box-shadow:0 0 0 1px #e8de00 inset;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn *,mark.ojo *{color:#1f2600 !important}
+mark.ojo{background:#faff3c;color:#1f2600;padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:#f4fbfa;border-radius:12px;border:1px dashed var(--line)}
 .fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
@@ -109,6 +111,8 @@ input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px so
 .sv.dash{stroke-dasharray:5 4;stroke:var(--accent)}
 .sva{fill:var(--accent2)}
 section h3{color:var(--accent2)}
+.r1{background:#f0f7fc;border:1px solid #cfe3f1;border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0}
+.r1 h4{margin:0 0 4px;font-size:14px;text-transform:uppercase;letter-spacing:.06em} .r1 ul{margin:0;padding-left:20px} .r1 li{margin:3px 0;font-size:15.5px}
 .lab h3{color:var(--accent2)}
 
 /* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
@@ -183,7 +187,7 @@ canvas{touch-action:pan-y}
     <text x="265" y="104">R</text><text x="382" y="104">H</text><text x="266" y="170">H</text><text x="382" y="170">R′</text>
     <text x="420" y="136" class="sva" font-weight="700">alqueno trans (E): vía radical anión</text>
   </svg>
-  <p>El catalizador de Lindlar está «envenenado» (Pb, quinoleína): reduce el triple enlace pero <b>no</b> el alqueno, y los dos H entran por la misma cara de la superficie → <b>cis</b>. Con Na en amoniaco líquido el alquino acepta un electrón, se protona, acepta otro y se vuelve a protonar; el anión vinílico intermedio prefiere la geometría <b>trans</b>, con los grupos R alejados.</p>
+  <p>El catalizador de Lindlar está «envenenado» (Pb, quinoleína): reduce el triple enlace pero <b>no</b> el alqueno, y los dos H entran por la misma cara de la superficie → <b>cis</b>. Con Na en amoniaco líquido el alquino acepta un electrón, se protona, acepta otro y se vuelve a protonar; el radical vinílico (y después el anión vinílico) adopta la geometría <b>trans</b>, con los grupos R alejados, y así queda fijada.</p>
 
   <div class="lab">
     <h3>Selector de reactivos · elige sustrato y reactivo</h3>
@@ -205,6 +209,7 @@ canvas{touch-action:pan-y}
       <li><b>Fuentes del relleno:</b> Clayden, <i>Organic Chemistry</i>, caps. de eliminación y de reducción de alquinos.</li>
     </ul>
   </details>
+  <div class="r1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Deshidratación ácida (E1): alqueno más sustituido, pero el carbocatión puede <b>transponerse</b>.</li><li>E2 con base: H y X <b>antiperiplanares</b> (trans-diaxiales en ciclohexanos); base pequeña → Zaitsev, voluminosa → Hofmann.</li><li>OH → OMs/OTs y luego base: E2 limpia, sin carbocatión ni transposición.</li><li>Alquinos: <b>Lindlar → Z</b> (1 H₂); <b>Na/NH₃(l) → E</b>; Pd/C sin envenenar → alcano.</li></ul></div>
 </section>
 
 <!-- 2 -->
@@ -278,6 +283,7 @@ canvas{touch-action:pan-y}
       <li><b>Fuentes del relleno:</b> Clayden; Carey–Sundberg, parte B (eliminaciones térmicas sin); March (mecanismo E<sub>i</sub>). Las temperaturas de la gráfica son órdenes de magnitud típicos, no valores exactos.</li>
     </ul>
   </details>
+  <div class="r1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Pirolíticas = E<sub>i</sub>: intramoleculares, sin base externa, H β y grupo saliente <b>sinperiplanares</b>.</li><li>Estereoespecíficas: en Newman eclipsa el H con el grupo saliente; lo que queda eclipsado acaba <b>cis</b>.</li><li>ET de 6: acetatos (≈ 400–500 °C), Chugaev (≈ 100–250 °C), Burgess (t. a.); ET de 5: Cope (≈ 100–150 °C), selenóxidos (≤ t. a.).</li><li>Hofmann (CH₃I en exceso, Ag₂O, Δ): E2 <b>anti</b> → alqueno <b>menos sustituido</b>.</li><li>En anillos: la sin necesita un H <b>cis</b>; la E2, uno trans-diaxial.</li></ul></div>
 </section>
 
 <!-- 3 -->
@@ -346,6 +352,7 @@ canvas{touch-action:pan-y}
       <li><b>Metilenación:</b> Ph₃P=CH₂ transforma C=O en C=CH₂ incluso en cetonas impedidas (p. ej. ciclohexanona → metilenciclohexano, el mecanismo de los apuntes).</li>
     </ul>
   </details>
+  <div class="r1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Ph₃P + RCH₂X → sal; base → iluro Ph₃P=CHR; + C=O → oxafosfetano → alqueno + Ph₃P=O.</li><li>El C=C queda <b>exactamente</b> donde estaba el C=O.</li><li><b>Truco:</b> iluro <b>E</b>stabilizado → <b>E</b> (termodinámico); no estabilizado → <b>Z</b> (cinético, sin Li⁺, en frío).</li><li>Schlosser (2 PhLi, tBuOH, tBuOK) → <b>E</b> con iluros no estabilizados.</li><li>Los iluros estabilizados casi no reaccionan con cetonas: ahí se usa HWE.</li></ul></div>
 </section>
 
 <!-- 4 -->
@@ -388,6 +395,7 @@ canvas{touch-action:pan-y}
       <li><b>Fuentes del relleno:</b> Clayden; Carey–Sundberg, parte B (olefinación con fosfonatos). Masas molares calculadas con las masas atómicas IUPAC.</li>
     </ul>
   </details>
+  <div class="r1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Arbuzov: P(OEt)₃ + R–X → (EtO)₂P(O)R + EtX.</li><li>HWE: fosfonato + NaH + aldehído → alqueno <b>E</b> (adición reversible).</li><li>El carbanión del fosfonato es más nucleófilo que el iluro estabilizado: vale también con cetonas.</li><li>Subproducto (EtO)₂PO₂⁻ Na⁺, <b>soluble en agua</b>: se quita lavando (Wittig deja Ph₃P=O).</li><li>Bencilfosfonato → E mayoritario; β-cetofosfonato → enonas E.</li></ul></div>
 </section>
 
 <!-- 5 -->
@@ -428,9 +436,10 @@ canvas{touch-action:pan-y}
       <li><b>Contraión:</b> con Mg²⁺ (y con Li⁺ a baja temperatura) el β-hidroxisilano se aísla; con K⁺ (KH) el alcóxido es «desnudo» y elimina enseguida (sin).</li>
       <li><b>Por qué el Si permite la vía sin:</b> el silicio tiene gran afinidad por el oxígeno (enlace Si–O fuerte) y puede hipercoordinarse (pentacoordinado), así que el O⁻ lo ataca intramolecularmente.</li>
       <li><b>Lógica de la secuencia de los estabilizados</b> (apuntes): enolato Z → (Zimmerman–Traxler) aldol <b>sin</b> → eliminación <b>sin</b> → alqueno <b>E</b>. En la práctica, con ésteres la selectividad E/Z puede ser moderada (Carey–Sundberg).</li>
-      <li><b>Comparación:</b> Wittig (P, Ph₃P=O), HWE (P, fosfato soluble), Peterson (Si, silanol volátil). Los tres pasan por un anillo de 4 eslabones (oxafosfetano u oxasiletano) que se rompe por sin-eliminación.</li>
+      <li><b>Comparación:</b> Wittig (P, Ph₃P=O), HWE (P, fosfato soluble), Peterson (Si, silanol volátil). Los tres pueden pasar por un anillo de 4 eslabones (oxafosfetano u oxasiletano) que se rompe por sin-eliminación; en Peterson, solo en la vía básica (la ácida es anti, sin anillo).</li>
     </ul>
   </details>
+  <div class="r1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>α-Sililcarbanión + aldehído → <b>β-hidroxisilano</b> (aislable si no está estabilizado).</li><li><b>Truco:</b> <b>A</b>cido → <b>A</b>nti; ba<b>S</b>e → <b>S</b>in. El mismo diastereómero da alquenos opuestos en cada medio.</li><li>Lo decide el diastereómero y el medio, no el tamaño de los restos (error de los apuntes).</li><li>Estabilizados (éster): eliminación espontánea sin → alqueno E.</li><li>Subproducto: silanol o siloxano, volátil.</li></ul></div>
 </section>
 
 <!-- Ejemplo -->
@@ -442,7 +451,7 @@ canvas{touch-action:pan-y}
   <div class="step"><b class="n">3</b><div><b>Isómero Z (Wittig normal):</b> <span class="fi">NaN(SiMe₃)₂, THF; luego CH₃CH₂CH₂CHO a −78 °C → (Z)-oct-4-eno + Ph₃P=O</span>. Iluro no estabilizado, sin litio, aldehído → Z.</div></div>
   <div class="step"><b class="n">4</b><div><b>Isómero E (Schlosser):</b> <span class="fi">PhLi (THF); butanal a −78 °C; 2.º equiv. de PhLi; tBuOH; tBuOK → (E)-oct-4-eno</span>.</div></div>
   <div class="step"><b class="n">5</b><div><b>Alternativa por Peterson</b> (necesita un reactivo extra, el α-sililcarbanión): <span class="fi">EtLi + CH₂=CH–SiMe₃ → EtCH₂–CH(Li)SiMe₃ = Pr–CH(Li)SiMe₃</span> (adición del organolítico al viniltrimetilsilano; también sale de Pr–CH(Cl)SiMe₃ con Li o Mg). Luego <span class="fi">Pr–CH(Li)SiMe₃ + butanal → Pr–CH(SiMe₃)–CH(OH)–Pr</span>, que sale como <b>mezcla de diastereómeros</b>: hay que separarlos <b>antes</b> de eliminar y elegir el medio (ácido = anti, KH = sin) para cada uno, como en el laboratorio del apartado 5.</div></div>
-  <div class="step"><b class="n">6</b><div><b>Enona por selenóxido:</b> <span class="fi">ciclohexanona →(LDA, −78 °C)→ enolato →(PhSeBr)→ 2-(fenilseleno)ciclohexanona →(mCPBA o H₂O₂)→ selenóxido →(t. a., sin)→ ciclohex-2-en-1-ona + PhSeOH</span>. El único H β que puede salir hacia el C=O es el del C3: el doble enlace queda conjugado.</div></div>
+  <div class="step"><b class="n">6</b><div><b>Enona por selenóxido:</b> <span class="fi">ciclohexanona →(LDA, −78 °C)→ enolato →(PhSeBr)→ 2-(fenilseleno)ciclohexanona →(mCPBA o H₂O₂)→ selenóxido →(t. a., sin)→ ciclohex-2-en-1-ona + PhSeOH</span>. El único carbono β con H es el C3 (el C1 es el carbonilo): el doble enlace sale entre C2 y C3, conjugado con el C=O.</div></div>
   <div class="key"><b>Moraleja.</b> Para el examen, decide primero <b>dónde</b> va el C=C (desconexión por el doble enlace: carbonilo + iluro/fosfonato/silano) y luego <b>qué geometría</b> quieres: Z → Wittig no estabilizado; E → HWE, iluro estabilizado o Schlosser; las dos desde un mismo intermedio → Peterson.</div>
 </section>
 
@@ -500,7 +509,7 @@ function plot(cv,o){
    'hex-3-ino (Et–C≡C–Et)':{
      'H₂, Lindlar':'<b>(Z)-hex-3-eno</b> (cis). Adición <b>sin</b> de 1 H₂ sobre la superficie del catalizador envenenado, que no reduce el alqueno formado.',
      'Na, NH₃(l)':'<b>(E)-hex-3-eno</b> (trans). Reducción por transferencia de electrones: radical anión → radical vinílico → anión vinílico <b>trans</b> (los Et lejos) → protonación.',
-     'H₂ (exceso), Pd/C':'<b>Hexano</b>. ¡Trampa! Sin envenenar, el Pd reduce el alquino y luego el alqueno: se consumen <b>2 H₂</b> y no queda doble enlace.'},
+     'H₂ (exceso), Pd/C':'<b>Hexano</b>. <mark class="ojo">⚠️ ¡Trampa!</mark> Sin envenenar, el Pd reduce el alquino y luego el alqueno: se consumen <b>2 H₂</b> y no queda doble enlace.'},
    '2-metilbutan-2-ol':{
      'H₂SO₄, Δ':'<b>2-metilbut-2-eno</b> (mayoritario, trisustituido, Zaitsev) + 2-metilbut-1-eno (minoritario). E1 por el carbocatión terciario.',
      'Burgess (t. a.)':'Con alcoholes terciarios el Burgess suele ir por <b>par iónico</b> (carácter E1) y da sobre todo el más sustituido, <b>2-metilbut-2-eno</b>; la eliminación sin limpia (ET cíclico) es típica de los alcoholes secundarios (apartado 2).'},
@@ -508,7 +517,7 @@ function plot(cv,o){
      'EtONa, EtOH':'<b>2-metilbut-2-eno</b> mayoritario (Zaitsev): base pequeña, E2 hacia el alqueno más sustituido.',
      'tBuOK, tBuOH':'<b>2-metilbut-1-eno</b> mayoritario (Hofmann): la base voluminosa arranca el H del CH₃, el más accesible.'},
    '3,3-dimetilbutan-2-ol':{
-     'H₂SO₄, Δ':'<b>2,3-dimetilbut-2-eno</b> mayoritario. ¡Trampa! El carbocatión secundario se <b>transpone</b> (migra un CH₃) al terciario, y luego se pierde el H. El esqueleto cambia.',
+     'H₂SO₄, Δ':'<b>2,3-dimetilbut-2-eno</b> mayoritario. <mark class="ojo">⚠️ ¡Trampa!</mark> El carbocatión secundario se <b>transpone</b> (migra un CH₃) al terciario, y luego se pierde el H. El esqueleto cambia.',
      'MsCl, Et₃N; luego tBuOK':'<b>3,3-dimetilbut-1-eno</b>. El mesilato hace una E2 sin carbocatión: no hay transposición. El único carbono con H β es el CH₃ (el otro vecino es cuaternario).',
      'Burgess (t. a.)':'<b>3,3-dimetilbut-1-eno</b>: eliminación sin, sin carbocatión ni transposición; el único H β está en el CH₃.'}
   };
@@ -649,16 +658,16 @@ const EXTRA = {
  s1:{
   tips:`<li><b>Reactivos que hay que saberse:</b> H⁺/Δ (deshidratación, E1); base + R–X o R–OTs/OMs/OTf (E2 anti); H₂/Lindlar (cis); Na/NH₃(l) (trans); MsCl o TsCl + Et₃N para activar el OH.</li>
    <li><b>Preguntas típicas:</b> «¿Cómo obtienes el alqueno Z/E a partir de este alquino?», «¿Qué alqueno sale mayoritario?», «¿Por qué esta deshidratación da un esqueleto distinto?».</li>
-   <li><b>Trampas:</b> H₂/Pd-C sin envenenar lleva hasta alcano; la deshidratación ácida de alcoholes secundarios con C cuaternario vecino <b>transpone</b>; tBuOK da el alqueno menos sustituido.</li>
+   <li><mark class="ojo">⚠️ <b>Trampas:</b> H₂/Pd-C sin envenenar lleva hasta alcano; la deshidratación ácida de alcoholes secundarios con C cuaternario vecino <b>transpone</b>; tBuOK da el alqueno menos sustituido.</mark></li>
    <li><b>Estereoquímica:</b> en ciclohexanos la E2 exige H y X <b>trans-diaxiales</b>.</li>`,
   quiz:[
    mc('¿Qué producto da el pent-2-ino con H₂ y catalizador de Lindlar?',['(E)-pent-2-eno','(Z)-pent-2-eno','Pentano','Mezcla 1:1 de E y Z'],1,'Lindlar adiciona un H₂ por la misma cara (sin) y no sigue reduciendo: alqueno cis (Z).'),
-   mc('¿Qué producto da el pent-2-ino con Na en NH₃ líquido?',['(E)-pent-2-eno','(Z)-pent-2-eno','Pent-1-eno','Pentano'],0,'Reducción por electrones: el anión vinílico intermedio adopta la geometría trans → (E).'),
+   mc('¿Qué producto da el pent-2-ino con Na en NH₃ líquido?',['(E)-pent-2-eno','(Z)-pent-2-eno','Pent-1-eno','Pentano'],0,'Reducción por electrones: el radical vinílico (y luego el anión) adopta la geometría trans → (E).'),
    mc('¿Por qué el catalizador de Lindlar no reduce el alqueno formado?',['Porque está envenenado (Pb, quinoleína) y es menos activo','Porque el alqueno no puede adsorberse en ningún metal de transición','Porque se trabaja sin H₂: el hidrógeno lo aporta la quinoleína','Porque el alqueno trans es inerte frente al Pd'],0,'El veneno baja la actividad del Pd: el alquino, que se adsorbe más fuerte, se reduce; el alqueno no.'),
    mc('El 3,3-dimetilbutan-2-ol con H₂SO₄ caliente da mayoritariamente…',['3,3-dimetilbut-1-eno','2,3-dimetilbut-2-eno','2,3-dimetilbut-1-eno','3,3-dimetilbutan-2-ona'],1,'El carbocatión secundario se transpone (desplazamiento 1,2 de metilo) al terciario y luego se pierde un H → el tetrasustituido 2,3-dimetilbut-2-eno.'),
    mc('¿Qué conseguimos al pasar un alcohol a mesilato antes de eliminar con base?',['Un grupo saliente peor, que frena la E1','Una E2 sin carbocatión ni transposiciones','Invertir el carbono del OH antes de eliminar','Una eliminación sin, como en la pirólisis de ésteres'],1,'El OMs es buen grupo saliente y la base hace una E2 concertada: no hay carbocatión que pueda transponerse. Al formar el mesilato el C del OH no se toca.'),
    mc('El 2-bromo-2-metilbutano con tBuOK en tBuOH da como mayoritario…',['2-metilbut-2-eno','2-metilbut-1-eno','2-metilbutan-2-ol','3-metilbut-1-eno'],1,'Base voluminosa: arranca el H más accesible (del CH₃) y sale el alqueno menos sustituido (Hofmann).'),
-   mc('En una E2 sobre un ciclohexano, el H β y el grupo saliente deben estar…',['Cis, uno axial y otro ecuatorial','Trans-diecuatoriales','Trans-diaxiales','Da igual'],2,'La E2 es antiperiplanar: en la silla eso solo se cumple si ambos son axiales y trans.'),
+   mc('En una E2 sobre un ciclohexano, el H β y el grupo saliente deben estar…',['Cis, uno axial y otro ecuatorial','Trans-diecuatoriales','Trans-diaxiales','Gauche, a 60° el uno del otro'],2,'La E2 es antiperiplanar: en la silla eso solo se cumple si ambos son axiales y trans.'),
    mc('¿Cuál de estos NO es un grupo saliente típico para la E2 de los apuntes?',['OTs','OTf','OMs','OH'],3,'OH⁻ es mal grupo saliente; hay que protonarlo (medio ácido) o convertirlo en sulfonato (Ts, Ms, Tf).'),
    num('¿Qué volumen de H₂ (L, a 298,15 K y 1 bar) consume la reducción con Lindlar de 4,11 g de hex-3-ino (C₆H₁₀) a (Z)-hex-3-eno?',1.24,0.02,'L','n = 4,11 / 82,15 = 0,0500 mol de alquino → 0,0500 mol de H₂ (un solo equivalente). V = nRT/p = 0,0500 · 0,083145 · 298,15 = 1,24 L.','M(C₆H₁₀) = 82,15 g mol⁻¹; Lindlar consume 1 H₂ por triple enlace.'),
    num('Al deshidratar 8,81 g de 2-metilbutan-2-ol (88,15 g mol⁻¹) se aíslan 5,61 g de 2-metilbut-2-eno (70,13 g mol⁻¹). ¿Rendimiento en %?',80.0,0.01,'%','n(alcohol) = 0,09995 mol; n(alqueno) = 0,08000 mol → 80,0 %.','Pasa las dos masas a moles y divide.')
@@ -667,7 +676,7 @@ const EXTRA = {
    {t:'Alquino → alqueno Z o E (introducción de los apuntes)',
     enun:'A partir del hex-3-ino, prepara a) (Z)-hex-3-eno y b) (E)-hex-3-eno. c) ¿Qué pasa si usas H₂ en exceso con Pd/C?',
     steps:['a) <span class="fi">Et–C≡C–Et →(H₂, Pd/CaCO₃/Pb, quinoleína)→ (Z)-Et–CH=CH–Et</span>: adición sin de 1 H₂ en la superficie.',
-     'b) <span class="fi">Et–C≡C–Et →(Na, NH₃(l))→ (E)-Et–CH=CH–Et</span>: e⁻, H⁺, e⁻, H⁺; el anión vinílico se coloca trans.',
+     'b) <span class="fi">Et–C≡C–Et →(Na, NH₃(l))→ (E)-Et–CH=CH–Et</span>: e⁻, H⁺, e⁻, H⁺; el radical vinílico (y luego el anión) se coloca trans.',
      'c) Con Pd/C normal se reduce también el alqueno: <span class="fi">hexano</span>, 2 H₂ consumidos. Por eso se envenena el catalizador.']},
    {t:'Deshidratación con transposición',
     enun:'Indica el alqueno mayoritario al tratar 3,3-dimetilbutan-2-ol con a) H₂SO₄ y calor; b) MsCl/Et₃N y después tBuOK. Explica la diferencia.',
@@ -685,19 +694,19 @@ const EXTRA = {
  s2:{
   tips:`<li><b>Lo que hay que saberse:</b> los seis métodos de los apuntes con su reactivo, sus condiciones y su subproducto: acetato (CH₃COCl/Et₃N; Δ fuerte), Chugaev (KH o NaH, CS₂, CH₃I; Δ), Burgess (t. a.), Cope (mCPBA; Δ), Hofmann (CH₃I exceso, Ag₂O/H₂O, Δ) y selenóxido (mCPBA o H₂O₂; t. a.).</li>
    <li><b>Pregunta estrella:</b> «marca la estereoquímica del producto final». Dibuja Newman con el H β <b>eclipsado</b> con el grupo saliente: los grupos que quedan eclipsados entre sí acaban <b>cis</b>.</li>
-   <li><b>Trampa:</b> Hofmann es <b>E2 anti</b> (no sin) y da el alqueno <b>menos sustituido</b>. En anillos, la sin-eliminación solo puede usar un H <b>cis</b> al grupo saliente; la E2 solo uno trans-diaxial.</li>
-   <li><b>Errores típicos:</b> olvidar el CH₃I del xantato, decir que el acetato se elimina a temperatura ambiente o confundir el subproducto (COS + CH₃SH en Chugaev; Me₂NOH en Cope; PhSeOH en selenóxidos).</li>`,
+   <li><mark class="ojo">⚠️ <b>Trampa:</b> Hofmann es <b>E2 anti</b> (no sin) y da el alqueno <b>menos sustituido</b>. En anillos, la sin-eliminación solo puede usar un H <b>cis</b> al grupo saliente; la E2 solo uno trans-diaxial.</mark></li>
+   <li><mark class="ojo">⚠️ <b>Errores típicos:</b> olvidar el CH₃I del xantato, decir que el acetato se elimina a temperatura ambiente o confundir el subproducto (COS + CH₃SH en Chugaev; Me₂NOH en Cope; PhSeOH en selenóxidos).</mark></li>`,
   quiz:[
    mc('En las eliminaciones pirolíticas, el H β y el grupo saliente salen…',['Antiperiplanares, como en la E2 de los haluros de alquilo','Sinperiplanares, por un estado de transición cíclico','Por un carbocatión intermedio, como en la E1','En pasos separados: primero el H, luego el grupo saliente'],1,'Mecanismo E<sub>i</sub>: concertado, intramolecular y sin (ET de 5 o 6 eslabones).'),
    mc('¿Qué reactivos transforman un alcohol en el xantato de la reacción de Chugaev?',['CH₃COCl, Et₃N','KH (o NaH); CS₂; CH₃I','COS y CH₃SH, con piridina','Me₂NH; H₂O₂; después Δ'],1,'Alcóxido + CS₂ → ditiocarbonato; S-metilación con CH₃I → R–O–C(=S)–SCH₃.'),
    mc('¿Qué subproductos se forman en la reacción de Chugaev?',['CH₃CO₂H, como en la pirólisis de acetatos','COS y CH₃SH (vía CH₃S–C(O)–SH)','Me₂NOH (de un N-óxido)','CS₂ y CH₃OH'],1,'Sale CH₃S–C(O)–SH, que se descompone en sulfuro de carbonilo y metanotiol.'),
-   mc('Ordena de MENOR a MAYOR temperatura necesaria:',['Acetato < Chugaev < selenóxido','Selenóxido < Chugaev < acetato','Chugaev < acetato < selenóxido','Las tres a la misma temperatura'],1,'Selenóxidos a t. a. o menos; xantatos ≈ 100–250 °C; acetatos ≈ 400–500 °C.'),
-   mc('¿Qué tamaño tiene el estado de transición cíclico de la eliminación de Cope?',['4 eslabones','5 eslabones','6 eslabones','No es cíclico'],1,'Cα, Cβ, H, O⁻ y N⁺: cinco átomos. Los selenóxidos también; acetatos, xantatos y Burgess, seis.'),
+   mc('Ordena de MENOR a MAYOR temperatura necesaria:',['Acetato < Chugaev < selenóxido','Selenóxido < Chugaev < acetato','Chugaev < acetato < selenóxido','Chugaev < selenóxido < acetato'],1,'Selenóxidos a t. a. o menos; xantatos ≈ 100–250 °C; acetatos ≈ 400–500 °C.'),
+   mc('¿Qué tamaño tiene el estado de transición cíclico de la eliminación de Cope?',['4 eslabones','5 eslabones','6 eslabones','3 eslabones'],1,'Cα, Cβ, H, O⁻ y N⁺: cinco átomos. Los selenóxidos también; acetatos, xantatos y Burgess, seis.'),
    mc('En la eliminación de Hofmann el alqueno mayoritario es…',['El más sustituido','El menos sustituido','Siempre el Z','El que tiene el C=C en el anillo'],1,'Grupo saliente –NMe₃⁺ grande y cargado + base que coge el H más accesible y ácido → regla de Hofmann.'),
    mc('cis-2-Metilciclohexil xantato se calienta. ¿Qué alqueno sale?',['Solo 1-metilciclohexeno','Solo 3-metilciclohexeno','Metilenciclohexano','Mezcla 1:1 de 1- y 3-metilciclohexeno'],1,'En el isómero cis, el H del C2 está trans al grupo saliente: no puede salir sin. Solo puede salir un H del C6 (que tiene uno cis) → 3-metilciclohexeno.'),
    mc('¿Qué afirmación sobre el reactivo de Burgess es correcta?',['Necesita 400 °C, como la pirólisis de acetatos','Deshidrata alcoholes en condiciones suaves, por eliminación sin','Es una base externa que hace E2 anti sobre el sulfamato','Oxida el alcohol a cetona, como el reactivo de Swern'],1,'Forma un sulfamato con el OH y el N⁻ arranca el H β sin (ET de 6) a t. a. o con calor suave.'),
    num('¿Qué masa de CH₃I (141,94 g mol⁻¹) hace falta, como mínimo, para metilar exhaustivamente 7,31 g de butan-2-amina (C₄H₁₁N, 73,14 g mol⁻¹) hasta la sal de trimetilamonio? (en g)',42.56,0.01,'g','n(amina) = 7,31/73,14 = 0,0999 mol. Una amina primaria necesita 3 CH₃I → 0,300 mol · 141,94 = 42,6 g.','Cuenta cuántos H tiene el NH₂ y añade el metilo que forma la sal: 3 equivalentes.'),
-   num('En la eliminación de Cope, ¿cuánto cambia el estado de oxidación del nitrógeno al pasar de la amina terciaria R–NMe₂ al óxido de amina R–N⁺(O⁻)Me₂? (escribe el cambio con signo)',2,0,'unidades','En R₃N el N vale −3 (tres enlaces con C, menos electronegativo). En R₃N⁺–O⁻ el enlace N–O cuenta a favor del O: −3 + 1 (carga formal +) + 1 (enlace con O) = −1. Cambio: +2 (es una oxidación, hecha con mCPBA).','Cuenta los enlaces del N con átomos más y menos electronegativos y la carga formal.',0.01)
+   num('En la eliminación de Cope, ¿cuánto cambia el estado de oxidación del nitrógeno al pasar de la amina terciaria R–NMe₂ al óxido de amina R–N⁺(O⁻)Me₂? (escribe el cambio con signo)',2,0,'unidades','En R₃N el N vale −3 (tres enlaces con C, menos electronegativo, y su par libre). En R₃N⁺–O⁻ el N tiene 3 enlaces con C (−3) y 1 con O, más electronegativo (+1), y ya no tiene par libre: 5 − 6 = −1. Cambio: +2 (es una oxidación, hecha con mCPBA).','Cuenta los enlaces del N con átomos más y menos electronegativos y la carga formal.',0.01)
   ],
   probs:[
    {t:'Marca la estereoquímica del producto (acetato de los apuntes)',
@@ -741,14 +750,14 @@ const EXTRA = {
  s3:{
   tips:`<li><b>Lo que hay que saberse:</b> formación de la sal (Ph₃P + RCH₂X) y del iluro (base adecuada), mecanismo hasta oxafosfetano y Ph₃P=O, y la regla: no estabilizado → Z, estabilizado → E, Schlosser → E.</li>
    <li><b>Preguntas típicas:</b> «sintetiza este alqueno Z (o E)» (desconecta por el C=C), «¿qué base usarías?», «explica la selectividad E de los estabilizados» (reversibilidad), «pasos de Schlosser».</li>
-   <li><b>Trampas:</b> escribir el iluro como Ph₃P=CH₂R (es Ph₃P=CHR); iluros estabilizados con cetonas (casi no reaccionan: HWE); creer que Schlosser vale con 1 equiv. de PhLi (son 2).</li>
+   <li><mark class="ojo">⚠️ <b>Trampas:</b> escribir el iluro como Ph₃P=CH₂R (es Ph₃P=CHR); iluros estabilizados con cetonas (casi no reaccionan: HWE); creer que Schlosser vale con 1 equiv. de PhLi (son 2).</mark></li>
    <li><b>Estereoquímica:</b> los grupos cis en el oxafosfetano acaban cis en el alqueno (la descomposición es una sin-eliminación).</li>`,
   quiz:[
    mc('¿Cuál es la fuerza motriz de la reacción de Wittig?',['La formación del enlace P=O, muy fuerte','La pérdida de N₂ gas, que desplaza el equilibrio','La formación de un carbocatión estable','La aromaticidad del anillo de oxafosfetano'],0,'El Ph₃P=O tiene un enlace P=O muy fuerte; su formación arrastra la descomposición del oxafosfetano.'),
-   mc('¿Cómo se escribe correctamente el iluro que se forma a partir de Ph₃P⁺–CH₂R?',['Ph₃P=CH₂R (sin cargas)','Ph₃P⁺–C⁻HR ⇄ Ph₃P=CHR','Ph₃P⁻–C⁺HR ⇄ Ph₃P=CHR','Ph₃P–CH₃ + R⁻'],1,'La base quita un H: el carbono pasa de CH₂ a CH. (Los apuntes escriben Ph₃P=CH₂R: es un error.)'),
+   mc('¿Cómo se escribe correctamente el iluro que se forma a partir de Ph₃P⁺–CH₂R?',['Ph₃P=CH₂R (sin cargas)','Ph₃P⁺–C⁻HR ⇄ Ph₃P=CHR','Ph₃P⁻–C⁺HR ⇄ Ph₃P=CHR','Ph₃P–CH₃ + R⁻'],1,'La base quita un H: el carbono pasa de CH₂ a CH. <mark class="ojo">⚠️ Los apuntes escriben Ph₃P=CH₂R: es un error.</mark>'),
    mc('Un iluro no estabilizado y un aldehído, sin sales de litio, dan mayoritariamente…',['El alqueno E','El alqueno Z','Una mezcla 1:1','Un epóxido'],1,'Control cinético: el oxafosfetano cis se forma más rápido y se descompone sin equilibrarse → Z.'),
    mc('¿Por qué los iluros estabilizados dan el alqueno E?',['Porque reaccionan por un carbocatión, que gira al rotámero trans','Porque el primer paso es reversible (control termodinámico)','Porque usan 2 equiv de base, como en la modificación de Schlosser','Porque el oxafosfetano cis precipita y se retira del medio'],1,'Control termodinámico: el primer paso es reversible; el aducto «Z» vuelve atrás o se invierte y el sistema se va al oxafosfetano trans, más estable.'),
-   mc('¿Qué base basta para generar Ph₃P=CHCO₂Et a partir de su sal de fosfonio?',['n-BuLi obligatoriamente','K₂CO₃','LDA a −78 °C obligatoriamente','Ninguna: la sal ya es el iluro'],1,'El carbanión se deslocaliza en el C=O del éster: el H es bastante ácido y basta una base débil (K₂CO₃, NaOH).'),
+   mc('¿Qué base basta para generar Ph₃P=CHCO₂Et a partir de su sal de fosfonio?',['n-BuLi obligatoriamente','K₂CO₃','LDA a −78 °C obligatoriamente','NaNH₂ en NH₃(l) obligatoriamente'],1,'El carbanión se deslocaliza en el C=O del éster: el H es bastante ácido y basta una base débil (K₂CO₃, NaOH).'),
    mc('En la modificación de Schlosser, ¿para qué sirve el segundo equivalente de PhLi?',['Para formar más iluro y completar la conversión del aldehído','Para desprotonar el aducto en α al P y poder llevarlo a treo','Para reducir el aldehído que sobra y que no epimerice','Para atrapar el Ph₃P=O y que no revierta el oxafosfetano'],1,'Desprotona el carbono unido al P del aducto: se forma el β-oxido iluro, que puede invertirse; tras protonar con tBuOH queda el diastereómero treo, que con tBuOK da el E.'),
    mc('Ph₃P=CH₂ con ciclohexanona da…',['Ciclohexeno','Metilenciclohexano','1-Metilciclohexanol','No reacciona'],1,'Metilenación: el C=O pasa a C=CH₂. Es el ejemplo del mecanismo de los apuntes.'),
    mc('¿Qué intermedio de 4 eslabones se descompone para dar el alqueno?',['Oxirano (epóxido)','Oxafosfetano','Ciclobutano','β-Lactona'],1,'Anillo P–C–C–O; se rompe por sin-eliminación (C=C + P=O).'),
@@ -761,7 +770,7 @@ const EXTRA = {
     steps:['NaN(SiMe₃)₂ (base fuerte, sódica, no nucleófila) forma el iluro <b>no estabilizado</b> <span class="fi">Ph₃P=CH–CH₂CH₂CH₃</span>.',
      'El iluro ataca al CHO (el éster es menos electrófilo y no reacciona) → oxafosfetano cis, formado más rápido a −78 °C.',
      'Sin Li⁺ y a baja temperatura no hay equilibrio: la descomposición da el alqueno <b>Z</b> y Ph₃P=O.',
-     'Producto: <span class="fi">(Z)-CH₃CH₂CH₂–CH=CH–(CH₂)₃–CO₂Et</span>, el <b>(Z)-non-5-enoato de etilo</b> (98 % según los apuntes; ojo, allí la cadena del producto aparece como (CH₂)₆, que no cuadra con el aldehído). Es la forma clásica de construir dobles enlaces cis de feromonas y ácidos grasos.']},
+     'Producto: <span class="fi">(Z)-CH₃CH₂CH₂–CH=CH–(CH₂)₃–CO₂Et</span>, el <b>(Z)-non-5-enoato de etilo</b> (98 % según los apuntes; <mark class="ojo">⚠️ ojo, allí la cadena del producto aparece como (CH₂)₆, que no cuadra con el aldehído</mark>). Es la forma clásica de construir dobles enlaces cis de feromonas y ácidos grasos.']},
    {t:'Schlosser paso a paso',
     enun:'Escribe la secuencia de Schlosser para transformar Ph₃P⁺–CH₂R y R′CHO en el alqueno E, con todos los reactivos.',
     steps:['<span class="fi">Ph₃P⁺–CH₂R + PhLi (THF) → Ph₃P=CHR</span>',
@@ -785,14 +794,14 @@ const EXTRA = {
  s4:{
   tips:`<li><b>Lo que hay que saberse:</b> Arbuzov (P(OEt)₃ + R–X → fosfonato + EtX), HWE (NaH; aldehído → E), el mecanismo con su equilibrio, y las variantes con bencilfosfonato (E mayoritario) y β-cetofosfonatos (enonas E).</li>
    <li><b>Preguntas típicas:</b> «compara Wittig y HWE», «¿por qué HWE da E?», «¿cómo preparas el fosfonato?», «sintetiza esta enona».</li>
-   <li><b>Trampas:</b> escribir P(OEt)₃ en el fosfonato (es P(O)(OEt)₂); olvidar el EtBr de Arbuzov; decir que el subproducto es Ph₃P=O (es un fosfato dialquílico soluble en agua).</li>
+   <li><mark class="ojo">⚠️ <b>Trampas:</b> escribir P(OEt)₃ en el fosfonato (es P(O)(OEt)₂); olvidar el EtBr de Arbuzov; decir que el subproducto es Ph₃P=O (es un fosfato dialquílico soluble en agua).</mark></li>
    <li><b>Estereoquímica:</b> HWE con ésteres y aldehídos → <b>E</b>, por control termodinámico.</li>`,
   quiz:[
    mc('¿Qué se forma en la reacción de Arbuzov entre P(OEt)₃ y BrCH₂CO₂Et?',['Ph₃P=CHCO₂Et + EtBr','(EtO)₂P(O)CH₂CO₂Et + EtBr','Sal de fosfonio [P(OEt)₃CH₂CO₂Et]⁺Br⁻ estable','Un iluro de fósforo, (EtO)₃P=CHCO₂Et'],1,'S<sub>N</sub>2 del P sobre el C–Br → sal de fosfonio; el Br⁻ desalquila un OEt → fosfonato + EtBr.'),
    mc('¿Cuál es la principal ventaja práctica de HWE frente a Wittig?',['No necesita base: el fosfonato ya es nucleófilo','Su subproducto, un fosfato sódico, se quita lavando con agua','Da siempre el Z, incluso con fosfonatos estabilizados','Funciona sin aldehído: basta un éster como electrófilo'],1,'El subproducto, (EtO)₂PO₂⁻ Na⁺, es soluble en agua y se va al lavar; el Ph₃P=O de Wittig cuesta separarlo (cromatografía).'),
    mc('Con el fosfonoacetato de trietilo, NaH y un aldehído, el alqueno mayoritario es…',['Z','E','Una mezcla 1:1','No se forma alqueno'],1,'Adición reversible + equilibrio entre aductos → control termodinámico → E.'),
    mc('¿Qué base se usa típicamente para desprotonar (EtO)₂P(O)CH₂CO₂Et?',['NaH','H₂SO₄','mCPBA','Ag₂O'],0,'El CH₂ entre P=O y C=O es ácido: NaH en THF basta (se desprende H₂).'),
-   mc('¿Qué fórmula es la correcta del fosfonato de HWE?',['EtO₂C–CH₂–P(O)(OEt)₃','EtO₂C–CH₂–P(O)(OEt)₂','EtO₂C–CH₂–PPh₃','EtO₂C–CH₂–P(OEt)₂'],1,'Fósforo(V) con P=O, dos OEt y el CH₂. Los apuntes ponen (OEt)₃ en un esquema: error.'),
+   mc('¿Qué fórmula es la correcta del fosfonato de HWE?',['EtO₂C–CH₂–P(O)(OEt)₃','EtO₂C–CH₂–P(O)(OEt)₂','EtO₂C–CH₂–PPh₃','EtO₂C–CH₂–P(OEt)₂'],1,'Fósforo(V) con P=O, dos OEt y el CH₂. <mark class="ojo">⚠️ Los apuntes ponen (OEt)₃ en un esquema: error.</mark>'),
    mc('PhCH₂P(O)(OEt)₂ + n-BuLi y luego RCHO dan…',['RCH=CHPh, mayoritariamente E','RCH=CHPh, solo Z (control cinético)','PhCHO, por oxidación del bencilo','RCH₂OH (reducción)'],0,'Es el ejemplo de «otros fosfonatos»: el bencilfosfonato da el estilbeno sustituido E mayoritario (algo de Z).'),
    mc('¿Cómo se prepara un β-cetofosfonato RCOCH₂P(O)(OEt)₂ según los apuntes?',['RCO₂Et + LiCH₂P(O)(OEt)₂','RCHO + P(OEt)₃, luego oxidación','RCOCl + Ph₃P y después EtOH','RCO₂Et + Ph₃P=CH₂'],0,'El carbanión del metilfosfonato ataca al éster (acilación). Después NaH + R′CHO → enona E.'),
    mc('Frente al iluro de Wittig estabilizado, el carbanión del fosfonato es…',['Menos nucleófilo: solo reacciona con aldehídos','Más nucleófilo: reacciona incluso con cetonas','Igual de reactivo, porque el carbanión es el mismo','Más básico, pero menos nucleófilo'],1,'Está menos estabilizado que el iluro: no tiene el P⁺ con tres Ph que deslocaliza la carga; por eso es más nucleófilo y olefina también cetonas.'),
@@ -828,14 +837,14 @@ const EXTRA = {
  s5:{
   tips:`<li><b>Lo que hay que saberse:</b> α-sililcarbanión + aldehído → β-hidroxisilano; <b>ácido → eliminación anti</b>, <b>base (KH) → eliminación sin</b>; un mismo diastereómero da Z en un medio y E en el otro. Estabilizados: eliminación espontánea sin; enolato Z → aldol sin → E.</li>
    <li><b>Preguntas típicas:</b> «a partir de este β-hidroxisilano, ¿qué alqueno da en ácido y en base?» (dibuja Newman), «explica por qué en base es sin», «compara con Wittig».</li>
-   <li><b>Trampas:</b> la geometría <b>no</b> depende del tamaño de los restos (como dicen los apuntes) sino del diastereómero y del medio. En estabilizados no se aísla el β-hidroxisilano.</li>
-   <li><b>Error típico:</b> eliminar en ácido como si fuese sin. En ácido sale H₂O y el Si en anti, tipo E2.</li>`,
+   <li><mark class="ojo">⚠️ <b>Trampas:</b> la geometría <b>no</b> depende del tamaño de los restos (como dicen los apuntes) sino del diastereómero y del medio. En estabilizados no se aísla el β-hidroxisilano.</mark></li>
+   <li><mark class="ojo">⚠️ <b>Error típico:</b> eliminar en ácido como si fuese sin. En ácido sale H₂O y el Si en anti, tipo E2.</mark></li>`,
   quiz:[
    mc('¿Qué intermedio se aísla en la olefinación de Peterson con sistemas no estabilizados?',['Un oxafosfetano estable','Un β-hidroxisilano','Un epóxido sililado','Un xantato'],1,'El α-sililcarbanión se adiciona al aldehído y, tras protonar, queda R₃Si–C–C–OH, que se puede aislar y separar en diastereómeros.'),
-   mc('En medio ácido, la eliminación de Peterson es…',['Sin','Anti','Por radicales','No ocurre'],1,'Se protona el OH y sale H₂O con el Si antiperiplanar, como en una E2.'),
+   mc('En medio ácido, la eliminación de Peterson es…',['Sin','Anti','Por radicales','Por carbocatión libre, sin estereoespecificidad'],1,'Se protona el OH y sale H₂O con el Si antiperiplanar, como en una E2.'),
    mc('En medio básico (KH), la eliminación de Peterson es…',['Sin, por un anillo de 4 con el Si','Anti, con salida de HO⁻ como en una E2','Por carbocatión β al silicio','Igual que en ácido, con el Si antiperiplanar'],0,'El alcóxido ataca al Si vecino (pentacoordinado) y el anillo de 4 se rompe por sin-eliminación.'),
    mc('Un mismo diastereómero del β-hidroxisilano da el (Z)-oct-4-eno en ácido. En base dará…',['También el (Z)-oct-4-eno','El (E)-oct-4-eno','Octano','Oct-3-eno, por migración'],1,'Ácido (anti) y base (sin) dan geometrías opuestas desde el mismo diastereómero.'),
-   mc('Según la corrección a los apuntes, ¿de qué depende que salga Z o E en la eliminación de Peterson?',['Del tamaño de los restos unidos al Si y al carbono del OH','Del diastereómero de partida y del medio (ácido o base)','Solo de la temperatura: en frío Z y en caliente E','Del disolvente: polar da E y apolar da Z'],1,'Configuración relativa del β-hidroxisilano + medio (ácido o base). Los apuntes dicen «del tamaño de los restos»: es un error.'),
+   mc('Según la corrección a los apuntes, ¿de qué depende que salga Z o E en la eliminación de Peterson?',['Del tamaño de los restos unidos al Si y al carbono del OH','Del diastereómero de partida y del medio (ácido o base)','Solo de la temperatura: en frío Z y en caliente E','Del disolvente: polar da E y apolar da Z'],1,'Configuración relativa del β-hidroxisilano + medio (ácido o base). <mark class="ojo">⚠️ Los apuntes dicen «del tamaño de los restos»: es un error.</mark>'),
    mc('¿Por qué el silicio permite la eliminación sin en medio básico?',['Porque es muy electronegativo y polariza el C–O','Por su gran afinidad por el O y porque admite un quinto ligando','Porque es un buen grupo saliente aniónico de por sí','Porque estabiliza carbocationes en α y el C–O se rompe solo'],1,'Gran afinidad del Si por el O (enlace Si–O fuerte) y Si hipercoordinado: el O⁻ intramolecular lo ataca con facilidad.'),
    mc('tBuO₂C–CH₂–SiMe₃ con LDA y luego RCHO da, según los apuntes…',['El β-hidroxisilano aislable','Directamente el (E)-RCH=CH–CO₂tBu','El (Z)-RCH=CH–CO₂tBu exclusivamente','Un β-cetoéster'],1,'Sistema estabilizado: enolato Z → aldol sin → el alcóxido elimina espontáneamente (sin) → alqueno E.'),
    mc('¿Qué subproducto acompaña al alqueno en Peterson?',['Ph₃P=O, como en la reacción de Wittig','Un silanol o un siloxano','EtBr, como en Arbuzov','CO₂ y CH₃SH'],1,'Silanol o siloxano (Me₃SiOH / (Me₃Si)₂O). Sale el grupo sililo unido al oxígeno: Me₃SiO⁻ (base) o Me₃SiOH (ácido), volátil y fácil de quitar.'),
@@ -894,7 +903,7 @@ function mkQ(c,onRes){
       if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
       tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
       if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
-      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa las unidades y vuelve a probar.');} };
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa el cálculo y vuelve a probar.');} };
     bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
     bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
     d.appendChild(row);
