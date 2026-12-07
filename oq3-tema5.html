@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Química Orgánica III · Tema 5 · Formación de enlaces C=C</title>
+<style>
+:root{
+  --bg:#eefaf8; --card:#ffffff; --ink:#14323a; --soft:#4e6b72; --line:#cdebe6;
+  --accent:#0f9488; --accent2:#0369a1; --ok:#15803d; --bad:#b91c1c; --hl:#e0f7f4;
+  --ideal:#64748b; --real:#0f9488; --third:#0369a1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#0b3f45 0%,#0f766e 55%,#0369a1 100%);color:#fff;padding:42px 20px 34px}
+header .wrap{max-width:980px;margin:0 auto}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.75}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.2}
+header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;z-index:5;background:rgba(238,250,248,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+section h2{margin:0 0 4px;font-size:25px}
+section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.lead{color:var(--soft);margin:2px 0 14px}
+.key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{background:#fdecec;border-left:4px solid var(--bad);padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:#f4fbfa;border-radius:12px;border:1px dashed var(--line)}
+.fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr} header h1{font-size:27px} section{padding:20px 16px}}
+.lab{background:#f2faf9;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.lab h3{margin:0 0 8px;font-size:16px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;display:block;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+.ctrl select,.ctrl button{font:inherit;font-size:15px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.out{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.read{font-size:15.5px;color:var(--soft);margin-top:8px;min-height:24px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;background:#f7fcfb}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.step{display:flex;gap:12px;margin:10px 0}
+.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.q button:hover{border-color:var(--accent2)}
+.q button.ok{background:#e9f7ee;border-color:var(--ok)}
+.q button.no{background:#fdecec;border-color:var(--bad)}
+.q .fb{font-size:15px;color:var(--soft);margin-top:6px;display:none}
+.score{font-weight:700;font-size:18px;margin-top:10px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent2);color:var(--accent2);background:#fff;cursor:pointer;white-space:nowrap}
+.pbtn:hover,.pbtn.on{background:var(--accent2);color:#fff}
+.prob{display:none;border:2px solid var(--accent2);border-radius:14px;padding:16px 18px;margin:14px 0;background:#eef7fb}
+.prob.open{display:block}
+.prob h4{margin:0 0 6px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.prob .enun{font-weight:600;margin:0 0 10px}
+.prob .pstep{display:none;gap:12px;margin:10px 0}
+.prob .pstep.show{display:flex}
+.prob .pstep b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.prob .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prob .pbar button,.check button.go{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check{border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:18px 0 4px;background:#f3fcfa}
+.check h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.check p.qq{margin:0 0 8px;font-weight:600}
+.check .opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check .opt.ok{background:#e9f7ee;border-color:var(--ok)} .check .opt.no{background:#fdecec;border-color:var(--bad)}
+.check .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check input.num{font:inherit;width:140px;padding:6px 10px;border-radius:8px;border:1px solid #b5dcd6;background:#fff;color:var(--ink)}
+.check .cfb{margin-top:8px;font-size:15px}
+.check .cfb.ok{color:var(--ok)} .check .cfb.no{color:var(--bad)}
+.check .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.check .qscore{font-size:14px;font-weight:700;color:var(--soft)}
+.check .dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.check .dot{font:inherit;font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.check .dot.cur{outline:2px solid var(--accent)} .check .dot.ok{background:#e9f7ee;border-color:var(--ok)} .check .dot.no{background:#fdecec;border-color:var(--bad)}
+.check .pbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.check .pbar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check button:disabled,.prob button:disabled{opacity:.45;cursor:default}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ptabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent2);background:#fff;color:var(--accent2);cursor:pointer}
+.ptabs button.on{background:var(--accent2);color:#fff}
+.exam{border-left:5px solid var(--accent2);background:#eef6fb;border-radius:10px;padding:12px 16px;margin:18px 0 4px}
+.exam h4{margin:0 0 6px;color:var(--accent2);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.exam ul{margin:0;padding-left:20px} .exam li{margin:5px 0;font-size:15.5px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.extime{font-weight:700;color:var(--accent2)}
+.exq{border-top:1px solid var(--line);padding:12px 0}
+.check .opt.sel{border-color:var(--accent2);background:#e3f2f8;font-weight:600}
+.exq.ok{background:#f3fbf6} .exq.no{background:#fef6f6}
+.nota{font-size:24px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.nota small{font-size:15px;font-weight:500}
+.check button.entregar{font-weight:700;border-color:var(--accent);color:var(--accent)}
+input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px solid #b5dcd6;border-radius:6px;background:#fff;color:var(--ink);margin-left:6px}
+.sv{stroke:var(--ink);stroke-width:2;fill:none}
+.sv.dash{stroke-dasharray:5 4;stroke:var(--accent)}
+.sva{fill:var(--accent2)}
+section h3{color:var(--accent2)}
+.lab h3{color:var(--accent2)}
+
+/* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.lab,.card,.box,.exam,.key,.tip,.warn,details{min-width:0;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+svg{height:auto}
+.ctrl label{flex-wrap:wrap;max-width:100%;min-width:0}
+.ctrl input[type=range]{flex:1 1 120px;min-width:100px;max-width:100%}
+.ctrl select{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f,.rx,.fi,code,pre{white-space:normal;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+canvas{touch-action:pan-y}
+@media (max-width:640px){
+  html{scroll-behavior:auto}
+  body{font-size:16px}
+  .lab{padding:10px}
+  .ctrl{gap:10px 14px}
+  input.exact{width:64px}
+}
+</style>
+<script>/*movil-resize*/(function(){var add=window.addEventListener.bind(window),w=innerWidth;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var g=f;f=function(e){if(innerWidth!==w)g(e);};}return add(t,f,o);};add('resize',function(){setTimeout(function(){w=innerWidth;},0);});})();</script>
+
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">Química Orgánica III · Tema 5 · Completo</div>
+  <h1>Química Orgánica III · Tema 5 · Formación de enlaces C=C</h1>
+  <p>Cómo se fabrica un doble enlace y, sobre todo, <b>con qué geometría</b>: eliminaciones clásicas, eliminaciones pirolíticas <i>sin</i>, Wittig, Horner–Wadsworth–Emmons y Peterson. Gira proyecciones de Newman, elige reactivos y mira qué alqueno sale.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#s1">1 · Introducción</a>
+  <a href="#s2">2 · Eliminaciones sin</a>
+  <a href="#s3">3 · Wittig</a>
+  <a href="#s4">4 · HWE</a>
+  <a href="#s5">5 · Peterson</a>
+  <a href="#ej">Ejemplo</a>
+  <a href="#s6">Simulacro</a>
+  <a href="#exam">🎓 Examen final</a>
+</div></nav>
+
+<main>
+
+<!-- 1 -->
+<section id="s1">
+  <h2><span class="num">1</span>Introducción: los métodos clásicos</h2>
+  <p class="lead">Antes de las reacciones «con nombre», repasa las tres formas de siempre de llegar a un alqueno.</p>
+  <div class="grid2">
+    <div class="step"><b class="n">a</b><div><b>Deshidratación ácida de alcoholes</b> (H⁺, calor). Se protona el OH, sale agua y queda un <b>carbocatión</b> (E1 en alcoholes secundarios y terciarios). Da el alqueno <b>más sustituido</b> (Zaitsev), pero el carbocatión puede <b>transponerse</b>.</div></div>
+    <div class="step"><b class="n">b</b><div><b>Eliminación con base</b> de R–X, con X = Cl, Br, I u OTs, OMs, OTf (sulfonatos, buenos grupos salientes hechos a partir del alcohol). Mecanismo E2: el H y el X tienen que estar <b>antiperiplanares</b>.</div></div>
+  </div>
+  <span class="f">R₂C(OH)–CHR₂ →(H⁺, Δ)→ R₂C=CR₂ + H₂O &nbsp;&nbsp;|&nbsp;&nbsp; R₂C(X)–CHR₂ →(base)→ R₂C=CR₂ + HX</span>
+  <div class="step"><b class="n">c</b><div><b>Reducción parcial de alquinos.</b> Aquí la geometría la decide el reactivo:</div></div>
+  <svg viewBox="0 0 640 170" style="width:100%;max-width:640px;display:block;margin:6px auto" font-family="Segoe UI,sans-serif" font-size="15">
+    <text x="10" y="92">R–C≡C–R′</text>
+    <line x1="95" y1="85" x2="250" y2="40" class="sv"/><line x1="95" y1="95" x2="250" y2="135" class="sv"/>
+    <text x="125" y="45" class="sva">H₂, Pd/CaCO₃/Pb (Lindlar)</text>
+    <text x="130" y="150" class="sva">Na, NH₃(l), −33 °C</text>
+    <!-- cis -->
+    <line x1="300" y1="40" x2="360" y2="40" class="sv"/><line x1="300" y1="46" x2="360" y2="46" class="sv"/>
+    <line x1="300" y1="43" x2="280" y2="18" class="sv"/><line x1="360" y1="43" x2="380" y2="18" class="sv"/>
+    <line x1="300" y1="43" x2="280" y2="70" class="sv"/><line x1="360" y1="43" x2="380" y2="70" class="sv"/>
+    <text x="265" y="16">R</text><text x="382" y="16">R′</text><text x="266" y="84">H</text><text x="382" y="84">H</text>
+    <text x="420" y="48" class="sva" font-weight="700">alqueno cis (Z): adición sin de H₂</text>
+    <!-- trans -->
+    <line x1="300" y1="128" x2="360" y2="128" class="sv"/><line x1="300" y1="134" x2="360" y2="134" class="sv"/>
+    <line x1="300" y1="131" x2="280" y2="106" class="sv"/><line x1="360" y1="131" x2="380" y2="158" class="sv"/>
+    <line x1="300" y1="131" x2="280" y2="158" class="sv"/><line x1="360" y1="131" x2="380" y2="106" class="sv"/>
+    <text x="265" y="104">R</text><text x="382" y="104">H</text><text x="266" y="170">H</text><text x="382" y="170">R′</text>
+    <text x="420" y="136" class="sva" font-weight="700">alqueno trans (E): vía radical anión</text>
+  </svg>
+  <p>El catalizador de Lindlar está «envenenado» (Pb, quinoleína): reduce el triple enlace pero <b>no</b> el alqueno, y los dos H entran por la misma cara de la superficie → <b>cis</b>. Con Na en amoniaco líquido el alquino acepta un electrón, se protona, acepta otro y se vuelve a protonar; el anión vinílico intermedio prefiere la geometría <b>trans</b>, con los grupos R alejados.</p>
+
+  <div class="lab">
+    <h3>Selector de reactivos · elige sustrato y reactivo</h3>
+    <div class="ctrl">
+      <label>Sustrato <select id="i1S"></select></label>
+      <label>Reactivo <select id="i1R"></select></label>
+    </div>
+    <div class="read" id="i1Read" style="font-size:16px;color:var(--ink)"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Los métodos clásicos controlan mal la posición y la geometría del doble enlace: la deshidratación ácida da el alqueno más estable (y puede transponer); la E2 depende de la base y de la conformación antiperiplanar. El resto del tema son métodos que <b>sí deciden dónde y cómo</b> se forma el C=C: eliminaciones sin, Wittig, HWE y Peterson.</div>
+
+  <details><summary>Completa la teoría: lo que también entra de la introducción</summary>
+    <ul>
+      <li><b>Zaitsev frente a Hofmann:</b> con bases pequeñas (EtO⁻, HO⁻) sale el alqueno más sustituido (más estable); con bases voluminosas (tBuO⁻) o grupos salientes grandes (–NMe₃⁺) sale el menos sustituido, porque se arranca el H más accesible.</li>
+      <li><b>Por qué se pasa por el sulfonato:</b> el OH es mal grupo saliente. Con MsCl o TsCl y Et₃N (o piridina) se forma R–OMs/R–OTs sin tocar el carbono (configuración retenida) y luego la base hace una E2 limpia, <b>sin carbocatión ni transposiciones</b>.</li>
+      <li><b>E2 en ciclohexanos:</b> el H y el grupo saliente deben estar <b>trans-diaxiales</b>. Si no hay un H así, la E2 no puede ir hacia ese lado.</li>
+      <li><b>Hidrogenación total:</b> con H₂ y Pd/C (sin envenenar) el alquino pasa hasta alcano (2 H₂ por triple enlace). Con Lindlar solo se consume 1 H₂.</li>
+      <li><b>Fuentes del relleno:</b> Clayden, <i>Organic Chemistry</i>, caps. de eliminación y de reducción de alquinos.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2><span class="num">2</span>Eliminaciones pirolíticas: eliminación sin</h2>
+  <p class="lead">Al calentar, el grupo saliente «se lleva» un H del carbono vecino <b>por el mismo lado</b>: el H y el grupo saliente salen juntos.</p>
+  <p>Son eliminaciones <b>intramoleculares</b> (mecanismo E<sub>i</sub>): no hace falta base externa. El propio grupo saliente tiene un átomo básico (O=C, S=C, O⁻ o Se–O⁻) que arranca el H β a través de un <b>estado de transición cíclico</b>. Como el ciclo es pequeño, el H y el grupo saliente tienen que estar <b>sinperiplanares</b> (eclipsados, diedro ≈ 0°). Es justo lo contrario de la E2 (antiperiplanar), y por eso cada diastereómero da un alqueno distinto: la reacción es <b>estereoespecífica</b>.</p>
+
+  <svg viewBox="0 0 640 150" style="width:100%;max-width:640px;display:block;margin:6px auto" font-family="Segoe UI,sans-serif" font-size="15">
+    <text x="6" y="16" class="sva" font-weight="700">ET de 6 eslabones (acetatos, xantatos, Burgess)</text>
+    <text x="40" y="60">Cα</text><text x="140" y="60">Cβ</text><text x="150" y="122">H</text><text x="30" y="122">O</text><text x="72" y="146">C</text><text x="118" y="146">O</text><text x="62" y="118" font-size="12">CH₃</text>
+    <line x1="62" y1="55" x2="136" y2="55" class="sv"/>
+    <line x1="146" y1="66" x2="154" y2="106" class="sv dash"/>
+    <line x1="48" y1="66" x2="40" y2="106" class="sv dash"/>
+    <line x1="42" y1="126" x2="70" y2="138" class="sv"/>
+    <line x1="85" y1="139" x2="114" y2="139" class="sv"/><line x1="85" y1="143" x2="114" y2="143" class="sv"/>
+    <line x1="130" y1="134" x2="150" y2="122" class="sv dash"/>
+    <text x="200" y="70" font-size="13">calor → C=C + CH₃CO₂H</text>
+    <text x="360" y="16" class="sva" font-weight="700">ET de 5 eslabones (Cope, selenóxidos)</text>
+    <text x="390" y="60">Cα</text><text x="490" y="60">Cβ</text><text x="380" y="122">N⁺</text><text x="500" y="122">H</text><text x="445" y="146">O⁻</text>
+    <line x1="412" y1="55" x2="486" y2="55" class="sv"/>
+    <line x1="398" y1="66" x2="392" y2="106" class="sv dash"/>
+    <line x1="496" y1="66" x2="502" y2="106" class="sv dash"/>
+    <line x1="396" y1="128" x2="440" y2="142" class="sv"/>
+    <line x1="462" y1="140" x2="498" y2="126" class="sv dash"/>
+    <text x="540" y="70" font-size="13">→ C=C + Me₂NOH</text>
+  </svg>
+  <p style="font-size:15px;color:var(--soft);text-align:center;margin-top:0">Trazos discontinuos = enlaces que se rompen o se forman a la vez. Todos los átomos del ciclo están en el mismo lado de la molécula: por eso la eliminación es <b>sin</b>.</p>
+
+  <table>
+    <tr><th>Método</th><th>Cómo se prepara el sustrato</th><th>Condiciones</th><th>Subproducto</th></tr>
+    <tr><td><b>A. Acetatos</b></td><td>R–OH + CH₃COCl, Et₃N → R–OAc</td><td>pirólisis muy fuerte (≈ 400–500 °C)</td><td>CH₃CO₂H</td></tr>
+    <tr><td><b>B. Chugaev (xantatos)</b></td><td>R–OH + KH o NaH (THF) → R–O⁻; + CS₂ → R–OC(S)S⁻; + CH₃I → R–OC(S)SCH₃</td><td>calor moderado (≈ 100–250 °C)</td><td>CH₃S–C(O)–SH → COS + CH₃SH</td></tr>
+    <tr><td><b>C. Burgess</b></td><td>R–OH + MeO₂C–N⁻–SO₂–N⁺Et₃ (THF): se forma el sulfamato</td><td>temperatura ambiente o calor suave</td><td>Et₃NH⁺ ⁻O₃S–NH–CO₂Me</td></tr>
+    <tr><td><b>D. Óxidos de amina (Cope)</b></td><td>R–NMe₂ + mCPBA → R–N⁺(O⁻)Me₂</td><td>calor (≈ 100–150 °C)</td><td>Me₂N–OH</td></tr>
+    <tr><td><b>F. Selenóxidos</b></td><td>R–SePh + mCPBA (o H₂O₂) → R–Se(O)Ph</td><td>muy suave (≤ temperatura ambiente)</td><td>PhSeOH</td></tr>
+  </table>
+  <p>En los apuntes aparece además la <b>E. eliminación de Hofmann</b>: la amina se metila con CH₃I (hasta la sal de <b>trimetil</b>amonio, R–N⁺Me₃ I⁻), se cambia el yoduro por hidróxido con Ag₂O/H₂O y se calienta. Sale Me₃N y el alqueno <b>menos sustituido</b> (regla de Hofmann).</p>
+  <div class="warn"><b>⚠️ Ojo, en los apuntes pone…</b> (1) La eliminación de Hofmann aparece dentro de las eliminaciones <i>sin</i> y con el H dibujado del mismo lado que el –NMe₃⁺. En realidad es una <b>E2 con el HO⁻ como base externa</b> y, en general, <b>anti</b> (antiperiplanar) (Clayden; March). La metemos aquí porque es pirolítica y está en los apuntes, pero su estereoquímica es la de la E2. (2) «Se forma el que provoca la amina menos sustituida»: lo que sale es el <b>alqueno menos sustituido</b>. (3) «Solo funciona en trimetilaminas» quiere decir que el grupo saliente es la sal de <b>trimetilamonio</b> (por eso se metila a fondo con CH₃I).</div>
+
+  <div class="lab">
+    <h3>Laboratorio de Newman · ¿sin o anti? Gira y elimina</h3>
+    <p style="font-size:15px;margin:0 0 6px">Sustrato: Ph–CH(X)–CH(CH₃)–Ph. Delante, C1 (lleva X); detrás, C2 (lleva H, CH₃ y Ph). Gira el carbono de detrás hasta la conformación reactiva del método elegido.</p>
+    <div id="nw1" style="text-align:center"></div>
+    <div class="ctrl">
+      <label>Diastereómero <select id="nw1D"><option value="A">Diastereómero 1</option><option value="B">Diastereómero 2</option></select></label>
+      <label>Método <select id="nw1M"></select></label>
+      <span><button id="nw1L">◀ Girar</button> <button id="nw1R">Girar ▶</button> <button id="nw1A">Ir a la conformación reactiva</button></span>
+    </div>
+    <div class="read" id="nw1Read"></div>
+  </div>
+
+  <div class="lab">
+    <h3>¿A qué temperatura funciona cada una? (intervalos típicos aproximados)</h3>
+    <canvas id="tc" height="300"></canvas>
+    <div class="ctrl"><label>Temperatura del baño (°C) <input id="tT" type="range" min="-40" max="550" step="1" value="25"> <span class="out" id="tTV"></span></label></div>
+    <div class="read" id="tRead"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> En las eliminaciones pirolíticas el grupo saliente y el H β salen <b>por el mismo lado</b> (sin, E<sub>i</sub>, estado de transición cíclico de 5 o 6 eslabones). Por eso son <b>estereoespecíficas</b>: los grupos que quedan eclipsados en la conformación reactiva acaban <b>cis</b> en el alqueno. Cuanto más blando el método, más útil: selenóxidos y Burgess (temperatura ambiente) &gt; Cope &gt; Chugaev &gt; acetatos (≈ 400–500 °C).</div>
+
+  <details><summary>Completa la teoría: mecanismos paso a paso de cada método</summary>
+    <ul>
+      <li><b>A. Acetatos.</b> El alcohol se acetila con cloruro de acetilo y Et₃N. Al calentar, el O del carbonilo arranca el H β sin (ET de 6). Hace falta tanta temperatura que solo sirve para moléculas robustas.</li>
+      <li><b>B. Chugaev.</b> 1) KH/NaH desprotona el alcohol; 2) el alcóxido ataca al carbono del CS₂ (flecha del O⁻ al C=S) → ditiocarbonato sódico; 3) CH₃I lo S-metila → <b>xantato</b> R–O–C(=S)–SCH₃; 4) calor: el S del C=S arranca el H β sin (ET de 6) y sale CH₃S–C(O)–SH, que se descompone en COS + CH₃SH. Funciona a menos temperatura que el acetato porque el C=S es mejor aceptor de H y el enlace C=O que se forma es muy estable.</li>
+      <li><b>C. Burgess.</b> El reactivo (carbamato de metilo N-sulfonil-trietilamonio) reacciona con el OH: el O del alcohol ataca al S, sale Et₃N y el N–H del aducto se desprotona (Et₃NH⁺); queda R–O–SO₂–N⁻–CO₂Me. El N⁻ arranca el H β sin (ET de 6) y sale ⁻O₃S–NH–CO₂Me (con Et₃NH⁺; los apuntes lo escriben sin contraión). Es una deshidratación <b>muy suave</b>, buena para alcoholes secundarios y terciarios sensibles.</li>
+      <li><b>D. Cope.</b> La amina terciaria se oxida con mCPBA a óxido de amina R–N⁺(O⁻)Me₂. Al calentar, el O⁻ arranca el H β sin (ET de 5) y salen el alqueno y N,N-dimetilhidroxilamina (Me₂N–OH).</li>
+      <li><b>E. Hofmann.</b> Metilación exhaustiva (R–NH₂ necesita 3 CH₃I; R–NMe₂ solo 1), Ag₂O/H₂O (cambia I⁻ por HO⁻ y precipita AgI) y calor. E2 anti; el grupo saliente es grande y está cargado, y la base arranca el H más accesible y más ácido → alqueno <b>menos sustituido</b>.</li>
+      <li><b>F. Selenóxidos.</b> R–SePh se oxida (mCPBA, H₂O₂) a R–Se(=O)Ph, que se elimina sin a temperatura ambiente o menos (ET de 5) dando el alqueno y PhSeOH. Uso típico: cetona → enolato (LDA) → α-fenilselenocetona (PhSeBr) → oxidación → <b>enona</b>.</li>
+      <li><b>Regioquímica:</b> si hay H β sin a los dos lados, salen mezclas; en las pirolíticas suele dominar el alqueno menos sustituido o una distribución casi estadística (March: mecanismo E<sub>i</sub>). En anillos solo puede salir el H que esté <b>cis</b> al grupo saliente.</li>
+      <li><b>Fuentes del relleno:</b> Clayden; Carey–Sundberg, parte B (eliminaciones térmicas sin); March (mecanismo E<sub>i</sub>). Las temperaturas de la gráfica son órdenes de magnitud típicos, no valores exactos.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2><span class="num">3</span>Reacción de Wittig</h2>
+  <p class="lead">Un iluro de fósforo y un aldehído o cetona dan un alqueno y óxido de trifenilfosfina. El C=C se forma <b>exactamente</b> donde estaba el C=O.</p>
+  <span class="f">Ph₃P⁺–CH₂R X⁻ →(base)→ Ph₃P⁺–C⁻HR ⇄ Ph₃P=CHR →(R¹COR²)→ RCH=CR¹R² + Ph₃P=O</span>
+  <div class="grid2">
+    <div class="step"><b class="n">1</b><div><b>Sal de fosfonio.</b> Ph₃P + X–CH₂R (benceno, Δ) → Ph₃P⁺–CH₂R X⁻ (S<sub>N</sub>2: mejor con haluros primarios).</div></div>
+    <div class="step"><b class="n">2</b><div><b>Iluro.</b> Una base arranca un H del carbono unido al P⁺: Ph₃P⁺–C⁻HR. Base según R: LDA, n-BuLi, PhLi, NaH, NaN(SiMe₃)₂… para iluros normales; basta K₂CO₃ si R estabiliza la carga.</div></div>
+  </div>
+  <div class="warn"><b>⚠️ Ojo, en los apuntes pone…</b> «Ph₃P=CH₂R» como forma de iluro. Al quitar un H, el carbono se queda con <b>uno</b>: el iluro es <b>Ph₃P⁺–C⁻HR ⇄ Ph₃P=CHR</b>. (También aparece «Witting»: el nombre es <b>Wittig</b>.)</div>
+  <p><b>Tipos de iluro:</b> si R puede <b>estabilizar la carga negativa</b> (CO₂Et, COR, CN) el iluro es <b>estabilizado</b>: menos reactivo, se forma con bases débiles y suele dar <b>E</b>. Si R es alquilo (o H) es <b>no estabilizado</b>: muy reactivo, necesita bases fuertes y con aldehídos da sobre todo <b>Z</b>.</p>
+
+  <svg viewBox="0 0 640 150" style="width:100%;max-width:640px;display:block;margin:6px auto" font-family="Segoe UI,sans-serif" font-size="15">
+    <text x="0" y="40">Ph₃P⁺–C⁻HR</text><text x="0" y="80">+ O=CR¹R²</text>
+    <line x1="110" y1="60" x2="170" y2="60" class="sv"/><path d="M162 54 L170 60 L162 66" class="sv" fill="none"/>
+    <text x="190" y="40">Ph₃P</text><line x1="230" y1="35" x2="265" y2="35" class="sv"/><text x="270" y="40">O</text>
+    <line x1="210" y1="46" x2="210" y2="86" class="sv"/><line x1="276" y1="46" x2="276" y2="86" class="sv"/>
+    <text x="196" y="104">CHR</text><line x1="232" y1="99" x2="258" y2="99" class="sv"/><text x="262" y="104">CR¹R²</text>
+    <text x="180" y="132" class="sva" font-size="13">oxafosfetano (anillo de 4)</text>
+    <line x1="330" y1="60" x2="390" y2="60" class="sv"/><path d="M382 54 L390 60 L382 66" class="sv" fill="none"/>
+    <text x="340" y="50" font-size="13">sin-elim.</text>
+    <text x="405" y="66">RCH=CR¹R² + Ph₃P=O</text>
+    <text x="405" y="96" class="sva" font-size="13">fuerza motriz: el enlace P=O (muy fuerte)</text>
+  </svg>
+
+  <div class="lab">
+    <h3>Mecanismo paso a paso</h3>
+    <div id="wMec" style="min-height:120px"></div>
+    <div class="ctrl"><span><button id="wMecP">◀ Anterior</button> <button id="wMecN">Siguiente ▶</button></span> <span class="out" id="wMecC"></span></div>
+  </div>
+
+  <h3 style="margin-bottom:4px">A. Iluros no estabilizados → alqueno Z</h3>
+  <p>Con aldehídos dan mayoritariamente el <b>isómero Z</b>: el oxafosfetano cis se forma más rápido (control cinético) y se descompone antes de poder equilibrarse. Funciona mejor sin sales de litio (bases sódicas o potásicas como NaN(SiMe₃)₂) y a baja temperatura. Ejemplo de los apuntes: una sal de alquiltrifenilfosfonio con NaN(SiMe₃)₂ y un aldehído-éster en THF a −78 °C da el alqueno Z con un 98 %.</p>
+  <span class="f">Ph₃P⁺–CH₂R →(NaN(SiMe₃)₂; R′CHO, THF, −78 °C)→ (Z)-RCH=CHR′</span>
+  <p>Con números: <span class="fi">Ph₃P⁺–CH₂CH₂CH₂CH₃ →(NaN(SiMe₃)₂; OHC–(CH₂)₃–CO₂Et, THF, −78 °C)→ (Z)-CH₃CH₂CH₂–CH=CH–(CH₂)₃–CO₂Et</span>, el <b>(Z)-non-5-enoato de etilo</b>. El iluro ataca al CHO; el éster no reacciona.</p>
+  <div class="warn"><b>⚠️ Ojo, en los apuntes pone…</b> en el producto de este ejemplo una cadena (CH₂)₆ entre el C=C y el éster, que no cuadra con el aldehído de partida, OHC–(CH₂)₃–CO₂Et: el C=C se forma en el antiguo CHO, así que entre el C=C y el CO₂Et quedan los mismos <b>tres</b> CH₂. Y el iluro tiene que llevar el resto de la cadena (Ph₃P=CHR): con Ph₃P=CH₂ saldría un alqueno terminal (R′CH=CH₂), no el disustituido.</div>
+  <h3 style="margin-bottom:4px">B. Modificación de Schlosser → alqueno E</h3>
+  <p>Para obtener el <b>E</b> con un iluro no estabilizado: 1) iluro (PhLi) + aldehído a −78 °C → betaína eritro litiada; 2) un <b>segundo equivalente de PhLi</b> arranca el H del carbono unido al P (β-oxido iluro, el carbanión se puede invertir); 3) se protona con tBuOH y se fija la relación <b>treo</b> (anti), la más estable; 4) tBuOK libera la eliminación → <b>E</b>.</p>
+  <div class="warn"><b>⚠️ Ojo, en los apuntes pone…</b> que el segundo PhLi arranca el H <b>del oxafosfetano</b>. En realidad desprotona la <b>betaína litiada</b> (el aducto con LiX, estable a −78 °C), que pasa a β-oxido iluro: la betaína <b>eritro</b> (la que daría el Z) se convierte en la <b>treo</b> y esta da luego el <b>E</b>. Además, en el esquema de Schlosser escriben «Ph₃P⁺–CH₂» sin el resto: la sal es <b>Ph₃P⁺–CH₂R</b>.</div>
+  <h3 style="margin-bottom:4px">C. Iluros estabilizados → alqueno E</h3>
+  <p>Ph₃P=CHCO₂Et (de Ph₃P + BrCH₂CO₂Et, y K₂CO₃) reacciona con aldehídos dando el <b>E</b>. El primer paso es <b>reversible</b>: el aducto que llevaría al Z (CO₂Et y R del mismo lado) vuelve atrás o se invierte, y el sistema se va al oxafosfetano trans, que se elimina rápido → <b>control termodinámico</b>. Con cetonas reaccionan mal (poco reactivos): ahí se usa HWE.</p>
+  <div class="warn"><b>⚠️ Ojo, en los apuntes pone…</b> «Ph₃P + CHCO₂Et» como reactivo. No es una mezcla de dos cosas: es el iluro estabilizado <b>Ph₃P=CHCO₂Et</b> (Ph₃P⁺–C⁻H–CO₂Et), que se prepara de Ph₃P + BrCH₂CO₂Et y una base débil.</div>
+
+  <div class="lab">
+    <h3>Selector de Wittig · iluro + carbonilo → producto</h3>
+    <div class="ctrl">
+      <label>Iluro <select id="wY"></select></label>
+      <label>Carbonilo <select id="wC"></select></label>
+      <label>Condiciones <select id="wK"><option value="std">Estándar (sin Li⁺)</option><option value="sch">Schlosser (2 PhLi, tBuOH, tBuOK)</option></select></label>
+    </div>
+    <div class="read" id="wRead" style="font-size:16px;color:var(--ink)"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Wittig coloca el doble enlace sin ambigüedad (donde estaba el C=O). La geometría la decide el iluro: <b>no estabilizado → Z</b> (cinético), <b>estabilizado → E</b> (termodinámico, primer paso reversible), <b>Schlosser → E</b> con iluros no estabilizados. La fuerza motriz es formar Ph₃P=O.</div>
+
+  <details><summary>Completa la teoría: detalles de Wittig que también entran</summary>
+    <ul>
+      <li><b>Mecanismo de los apuntes:</b> adición nucleófila rápida del carbanión al C=O (betaína, ⁻O y ⁺PPh₃), cierre rápido a oxafosfetano y descomposición <b>lenta</b> (sin-eliminación) a alqueno + Ph₃P=O.</li>
+      <li><b>Visión actual (para saber más):</b> sin sales de litio, el oxafosfetano se forma directamente por cicloadición [2+2] y la betaína no es un intermedio real (Vedejs; Clayden). La estereoquímica final se fija al formarse el oxafosfetano.</li>
+      <li><b>«Siempre Z»:</b> los apuntes lo dicen así, pero es «mayoritariamente Z» con aldehídos y en condiciones sin litio; con sales de Li baja la selectividad.</li>
+      <li><b>Iluros semiestabilizados</b> (R = Ph, alilo): suelen dar mezclas E/Z (Clayden).</li>
+      <li><b>Bases:</b> para el fosfonio de alquilo hacen falta bases fuertes (n-BuLi, PhLi, NaH, NaN(SiMe₃)₂, LDA); para Ph₃P⁺CH₂CO₂Et basta K₂CO₃ o NaOH porque el carbanión está deslocalizado en el C=O.</li>
+      <li><b>Schlosser, equivalentes:</b> 2 de PhLi (uno forma el iluro, otro desprotona la betaína eritro litiada), luego tBuOH (protona) y tBuOK (elimina).</li>
+      <li><b>Metilenación:</b> Ph₃P=CH₂ transforma C=O en C=CH₂ incluso en cetonas impedidas (p. ej. ciclohexanona → metilenciclohexano, el mecanismo de los apuntes).</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2><span class="num">4</span>Reacción de Horner–Wadsworth–Emmons (HWE)</h2>
+  <p class="lead">La alternativa a Wittig con <b>fosfonatos</b>: carbaniones más nucleófilos, alqueno <b>E</b> y un subproducto que se va con agua.</p>
+  <span class="f">(EtO)₂P(O)–CH₂–CO₂Et →(1. NaH, THF; 2. RCHO)→ (E)-RCH=CH–CO₂Et + (EtO)₂PO₂⁻ Na⁺</span>
+  <div class="warn"><b>⚠️ Ojo, en los apuntes pone…</b> «EtO–C(O)–CH₂–P(O)(OEt)₃» (con tres OEt en el fósforo). Así el P tendría un enlace de más. El reactivo es el <b>fosfonato</b> <b>(EtO)₂P(O)–CH₂–CO₂Et</b> (fosfonoacetato de trietilo), con dos OEt, un P=O y el CH₂. Más abajo los propios apuntes lo escriben bien.</div>
+
+  <h3 style="margin-bottom:4px">Reacción de Arbuzov: cómo se hace el fosfonato</h3>
+  <span class="f">P(OEt)₃ + Br–CH₂–CO₂Et → [(EtO)₃P⁺–CH₂CO₂Et Br⁻] → (EtO)₂P(O)–CH₂CO₂Et + EtBr</span>
+  <p>1) El P del fosfito (nucleófilo) desplaza al bromuro (S<sub>N</sub>2) → sal de fosfonio. 2) El Br⁻ ataca al CH₂ de un etilo (S<sub>N</sub>2), sale EtBr y se forma el P=O. El paso 2 es la fuerza motriz (P=O).</p>
+
+  <div class="lab">
+    <h3>Mecanismo de HWE paso a paso</h3>
+    <div id="hMec" style="min-height:120px"></div>
+    <div class="ctrl"><span><button id="hMecP">◀ Anterior</button> <button id="hMecN">Siguiente ▶</button></span> <span class="out" id="hMecC"></span></div>
+  </div>
+
+  <h3 style="margin-bottom:4px">Otros fosfonatos</h3>
+  <p><b>Bencilfosfonato:</b> PhCH₂X + P(OEt)₃ (Arbuzov) → PhCH₂P(O)(OEt)₂ →(n-BuLi, THF)→ carbanión →(RCHO)→ RCH=CHPh, <b>E mayoritario</b> (algo de Z).</p>
+  <p><b>β-Cetofosfonatos</b> (para enonas): RCO₂Et + LiCH₂P(O)(OEt)₂ (THF) → RCO–CH₂–P(O)(OEt)₂ →(NaH, THF)→ enolato →(R′CHO)→ <b>(E)-RCO–CH=CH–R′</b>, cetona α,β-insaturada. En la práctica se usan unos 2 equivalentes de LiCH₂P(O)(OEt)₂ porque el β-cetofosfonato formado es más ácido y gasta uno.</p>
+
+  <div class="lab">
+    <h3>¿Cuánta masa se tira? · economía atómica de Wittig, HWE y Peterson</h3>
+    <canvas id="ae" height="320"></canvas>
+    <div class="ctrl"><label>Masa molar del alqueno (g mol⁻¹) <input id="aeM" type="range" min="40" max="500" step="1" value="176"> <span class="out" id="aeMV"></span></label></div>
+    <div class="legend"><span><i style="background:#64748b"></i>Wittig (Ph₃P=O, 278,29; contando solo el iluro ya formado)</span><span><i style="background:var(--accent)"></i>HWE (NaO₂P(OEt)₂ 176,08 + H₂ 2,02)</span><span><i style="background:var(--accent2)"></i>Peterson (Me₃SiOH, 90,20)</span></div>
+    <div class="read" id="aeRead"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> HWE = Wittig con fosfonato. El carbanión del fosfonato es <b>más nucleófilo</b> (reacciona también con cetonas), da casi siempre el <b>E</b> (pasos iniciales reversibles: control termodinámico) y el subproducto, un fosfato dialquílico sódico, es <b>soluble en agua</b>: se elimina con un simple lavado, mientras que el Ph₃P=O de Wittig obliga a cromatografiar.</div>
+
+  <details><summary>Completa la teoría: el mecanismo y la selectividad E</summary>
+    <ul>
+      <li><b>Mecanismo de los apuntes:</b> NaH desprotona el CH₂ entre P=O y C=O → carbanión estabilizado; adición al aldehído → alcóxido (dos diastereómeros, y cada uno con su enantiómero); el O⁻ ataca al P → oxafosfetano; sin-eliminación → alqueno + (EtO)₂PO₂⁻.</li>
+      <li><b>Por qué E:</b> la adición es <b>reversible</b> y el aducto que lleva al Z puede volver atrás o epimerizarse (el C con CO₂Et es ácido: se desprotona y se invierte). El camino que lleva al oxafosfetano con R y CO₂Et en trans es más rápido en el paso de cierre/eliminación → E.</li>
+      <li><b>Ventajas frente a Wittig:</b> carbanión más reactivo (vale con cetonas), base barata (NaH), subproducto hidrosoluble, E muy selectivo con ésteres.</li>
+      <li><b>Requisito:</b> el carbono del fosfonato necesita un grupo que estabilice la carga (CO₂Et, COR, CN, Ph); si no, la eliminación final no funciona bien.</li>
+      <li><b>Fuentes del relleno:</b> Clayden; Carey–Sundberg, parte B (olefinación con fosfonatos). Masas molares calculadas con las masas atómicas IUPAC.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2><span class="num">5</span>Olefinación de Peterson</h2>
+  <p class="lead">El «Wittig del silicio»: un α-sililcarbanión + aldehído da un β-hidroxisilano, y según el medio se elimina <b>anti</b> (ácido) o <b>sin</b> (base).</p>
+  <span class="f">R¹R²C⁻(SiR₃) M⁺ + R³CHO → R¹R²C(SiR₃)–CH(OH)R³ →(H⁺ ó base)→ R¹R²C=CHR³ + R₃SiOH</span>
+  <h3 style="margin-bottom:4px">Sistemas no estabilizados</h3>
+  <p>El β-hidroxisilano <b>se puede aislar</b>. Desde el <b>mismo</b> diastereómero:</p>
+  <div class="grid2">
+    <div class="step"><b class="n">H⁺</b><div><b>Medio ácido → eliminación anti.</b> Se protona el OH (–OH₂⁺) y sale agua con el silicio en posición antiperiplanar (tipo E2).</div></div>
+    <div class="step"><b class="n">B⁻</b><div><b>Medio básico (KH, NaH) → eliminación sin.</b> El alcóxido ataca al Si vecino (que acepta un quinto ligando) y se forma un anillo de 4 eslabones Si–O; se rompe como el oxafosfetano: R₃Si–O⁻ y C=C.</div></div>
+  </div>
+  <p>Por eso un solo diastereómero da el alqueno <b>Z</b> en un medio y el <b>E</b> en el otro. Ejemplo de los apuntes: los dos diastereómeros de Pr–CH(SiMe₃)–CH(OH)–Pr dan oct-4-eno Z o E según el medio, y los resultados se cruzan.</p>
+  <div class="warn"><b>⚠️ Ojo, en los apuntes pone…</b> «Dependiendo del tamaño de los restos se obtendrá la olefina Z o E en cada medio». No depende del tamaño de los restos: depende de la <b>configuración relativa del β-hidroxisilano</b> (qué diastereómero tienes) y del <b>medio</b> (ácido = anti; base = sin). Es lo que muestra el propio esquema del octeno (Carey–Sundberg; Clayden).</div>
+
+  <div class="lab">
+    <h3>Laboratorio de Peterson · mismo diastereómero, dos medios</h3>
+    <p style="font-size:15px;margin:0 0 6px">β-Hidroxisilano Pr–CH(OH)–CH(SiMe₃)–Pr. Delante, el carbono con OH; detrás, el que lleva SiMe₃.</p>
+    <div id="nw2" style="text-align:center"></div>
+    <div class="ctrl">
+      <label>Diastereómero <select id="nw2D"><option value="A">Diastereómero 1</option><option value="B">Diastereómero 2</option></select></label>
+      <label>Medio <select id="nw2M"></select></label>
+      <span><button id="nw2L">◀ Girar</button> <button id="nw2R">Girar ▶</button> <button id="nw2A">Ir a la conformación reactiva</button></span>
+    </div>
+    <div class="read" id="nw2Read"></div>
+  </div>
+
+  <h3 style="margin-bottom:4px">Sistemas estabilizados</h3>
+  <p>Si el carbanión lleva un éster, el alcóxido intermedio se elimina <b>solo</b> (no se aísla el β-hidroxisilano): siempre <b>sin</b>. Según los apuntes: tBuO₂C–CH₂–SiMe₃ + LDA (THF) → <b>enolato Z</b> → aldólica con RCHO → aducto <b>sin</b> → el O⁻ ataca al Si (anillo de 4) → sin-eliminación → <b>(E)</b>-RCH=CH–CO₂tBu.</p>
+  <span class="f">tBuO₂C–CH₂–SiMe₃ →(LDA, THF)→ enolato Z →(RCHO)→ aldol sin → (E)-RCH=CH–CO₂tBu + Me₃SiO⁻</span>
+
+  <div class="key"><b>Idea clave.</b> Peterson es la única olefinación del tema en la que <b>tú eliges</b> la geometría desde el mismo intermedio: <b>ácido → anti</b>, <b>base → sin</b>. Con carbaniones estabilizados la eliminación es espontánea y sin. El subproducto (silanol/siloxano) es volátil y fácil de quitar.</div>
+
+  <details><summary>Completa la teoría: lo que también entra de Peterson</summary>
+    <ul>
+      <li><b>Cómo se hace el α-sililcarbanión:</b> desprotonando (si hay grupo estabilizante, con LDA) o a partir de un haluro: Me₃SiCH₂Cl + Mg → Me₃SiCH₂MgCl (o Me₃SiCH₂Li). Con el reactivo de Me₃SiCH₂ se hace la <b>metilenación de Peterson</b>: C=O → C=CH₂.</li>
+      <li><b>Contraión:</b> con Mg²⁺ (y con Li⁺ a baja temperatura) el β-hidroxisilano se aísla; con K⁺ (KH) el alcóxido es «desnudo» y elimina enseguida (sin).</li>
+      <li><b>Por qué el Si permite la vía sin:</b> el silicio tiene gran afinidad por el oxígeno (enlace Si–O fuerte) y puede hipercoordinarse (pentacoordinado), así que el O⁻ lo ataca intramolecularmente.</li>
+      <li><b>Lógica de la secuencia de los estabilizados</b> (apuntes): enolato Z → (Zimmerman–Traxler) aldol <b>sin</b> → eliminación <b>sin</b> → alqueno <b>E</b>. En la práctica, con ésteres la selectividad E/Z puede ser moderada (Carey–Sundberg).</li>
+      <li><b>Comparación:</b> Wittig (P, Ph₃P=O), HWE (P, fosfato soluble), Peterson (Si, silanol volátil). Los tres pasan por un anillo de 4 eslabones (oxafosfetano u oxasiletano) que se rompe por sin-eliminación.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- Ejemplo -->
+<section id="ej">
+  <h2><span class="num">✎</span>Ejemplo resuelto: síntesis de varios pasos</h2>
+  <p class="lead">A partir de 1-bromobutano y butanal, prepara por separado el (Z)-oct-4-eno y el (E)-oct-4-eno. Después, a partir de ciclohexanona, prepara la ciclohex-2-en-1-ona.</p>
+  <div class="step"><b class="n">1</b><div><b>Desconexión:</b> CH₃CH₂CH₂–CH=CH–CH₂CH₂CH₃ se corta por el C=C: un lado viene del butanal (C=O) y el otro de un iluro con cadena de propilo, Ph₃P=CH–CH₂CH₂CH₃, que sale de 1-bromobutano.</div></div>
+  <div class="step"><b class="n">2</b><div><b>Sal de fosfonio:</b> <span class="fi">Ph₃P + Br–CH₂CH₂CH₂CH₃ →(benceno, Δ)→ Ph₃P⁺–CH₂CH₂CH₂CH₃ Br⁻</span></div></div>
+  <div class="step"><b class="n">3</b><div><b>Isómero Z (Wittig normal):</b> <span class="fi">NaN(SiMe₃)₂, THF; luego CH₃CH₂CH₂CHO a −78 °C → (Z)-oct-4-eno + Ph₃P=O</span>. Iluro no estabilizado, sin litio, aldehído → Z.</div></div>
+  <div class="step"><b class="n">4</b><div><b>Isómero E (Schlosser):</b> <span class="fi">PhLi (THF); butanal a −78 °C; 2.º equiv. de PhLi; tBuOH; tBuOK → (E)-oct-4-eno</span>.</div></div>
+  <div class="step"><b class="n">5</b><div><b>Alternativa por Peterson</b> (necesita un reactivo extra, el α-sililcarbanión): <span class="fi">EtLi + CH₂=CH–SiMe₃ → EtCH₂–CH(Li)SiMe₃ = Pr–CH(Li)SiMe₃</span> (adición del organolítico al viniltrimetilsilano; también sale de Pr–CH(Cl)SiMe₃ con Li o Mg). Luego <span class="fi">Pr–CH(Li)SiMe₃ + butanal → Pr–CH(SiMe₃)–CH(OH)–Pr</span>, que sale como <b>mezcla de diastereómeros</b>: hay que separarlos <b>antes</b> de eliminar y elegir el medio (ácido = anti, KH = sin) para cada uno, como en el laboratorio del apartado 5.</div></div>
+  <div class="step"><b class="n">6</b><div><b>Enona por selenóxido:</b> <span class="fi">ciclohexanona →(LDA, −78 °C)→ enolato →(PhSeBr)→ 2-(fenilseleno)ciclohexanona →(mCPBA o H₂O₂)→ selenóxido →(t. a., sin)→ ciclohex-2-en-1-ona + PhSeOH</span>. El único H β que puede salir hacia el C=O es el del C3: el doble enlace queda conjugado.</div></div>
+  <div class="key"><b>Moraleja.</b> Para el examen, decide primero <b>dónde</b> va el C=C (desconexión por el doble enlace: carbonilo + iluro/fosfonato/silano) y luego <b>qué geometría</b> quieres: Z → Wittig no estabilizado; E → HWE, iluro estabilizado o Schlosser; las dos desde un mismo intermedio → Peterson.</div>
+</section>
+
+<!-- Test -->
+<section id="s6">
+  <h2><span class="num">?</span>Simulacro del tema</h2>
+  <p class="lead">Diez preguntas al azar de las 50 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
+  <div id="quiz"></div>
+</section>
+
+<!-- Examen final -->
+<section id="exam">
+  <h2><span class="num">🎓</span>Examen final del Tema 5</h2>
+  <p class="lead">Como el de verdad: 15 preguntas (3 de cada apartado), 45 minutos y ninguna pista hasta que entregues. Después te doy la nota sobre 10, la explicación de cada pregunta y qué apartados repasar.</p>
+  <p style="font-size:15px;color:var(--soft)">Masas molares (g mol⁻¹): C 12,011; H 1,008; O 15,999; N 14,007; P 30,974; I 126,904; Si 28,085. Ph₃P=O 278,29; CH₃I 141,94. R = 0,083145 L bar K⁻¹ mol⁻¹. En los resultados numéricos puedes usar coma decimal.</p>
+  <div class="check" id="examen"></div>
+</section>
+
+</main>
+<footer>Material de estudio · Química Orgánica III (UVa) · Tema 5 · 5 apartados, 50 preguntas, problemas resueltos y examen final · basado en los apuntes, con huecos completados con Clayden, Carey–Sundberg y March</footer>
+
+<script>
+"use strict";
+const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css = (()=>{ const m={}; return v => (v in m) ? m[v] : (m[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()); })(); /*movil-v2*/
+/* ---------- gráfica genérica ---------- */
+function setup(cv){ /*movil-v2*/ const r=window.devicePixelRatio||1, w=cv.clientWidth||cv._w||600, h=+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+  if(cv._w!==w||cv._h!==h||cv._r!==r){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); cv.style.height=h+'px'; cv._w=w; cv._h=h; cv._r=r; }
+  const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h); c.setLineDash([]); c.globalAlpha=1; return {c,w,h}; }
+function nice(span){ const p=Math.pow(10,Math.floor(Math.log10(span/5))); const m=span/5/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function plot(cv,o){
+  const {c,w,h}=setup(cv), L=62,Rt=18,T=16,B=46, W=w-L-Rt, H=h-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*W, Y=y=>T+(1-(y-o.ymin)/(o.ymax-o.ymin))*H;
+  c.font='13px Segoe UI, sans-serif'; c.fillStyle='#4e6b72'; c.strokeStyle='#dcefec'; c.lineWidth=1;
+  const sx=nice(o.xmax-o.xmin), sy=nice(o.ymax-o.ymin);
+  for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(fmt(x,sx<1?(sx<0.1?2:1):0),X(x),T+H+18);}
+  for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax+1e-9;y+=sy){c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+W,Y(y));c.stroke();c.textAlign='right';c.fillText(fmt(y,sy<1?(sy<0.1?2:1):0),L-8,Y(y)+4);}
+  c.strokeStyle='#8fb3b8'; c.strokeRect(L,T,W,H);
+  if(o.ymin<0&&o.ymax>0){c.strokeStyle='#8fb3b8';c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+W,Y(0));c.stroke();}
+  c.fillStyle='#14323a'; c.textAlign='center'; c.fillText(o.xlabel,L+W/2,h-8);
+  c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillText(o.ylabel,0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,W,H); c.clip();
+  for(const s of o.series){ c.strokeStyle=s.color; c.lineWidth=s.width||2.5; c.setLineDash(s.dash||[]); c.beginPath(); let first=true;
+    for(const [x,y] of s.pts){ if(!isFinite(y)){first=true;continue;} if(first){c.moveTo(X(x),Y(y));first=false;} else c.lineTo(X(x),Y(y)); } c.stroke(); }
+  c.setLineDash([]);
+  for(const m of (o.marks||[])){ c.fillStyle=m.color; c.beginPath(); c.arc(X(m.x),Y(m.y),m.r||6,0,7); c.fill(); if(m.label){c.fillStyle='#14323a';c.textAlign='left';c.fillText(m.label,X(m.x)+9,Y(m.y)-8);} }
+  for(const v of (o.vlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(X(v.x),T); c.lineTo(X(v.x),T+H); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,X(v.x)+6,T+16);} }
+  c.restore();
+}
+
+/* ---------- 1. selector de reactivos clásicos ---------- */
+(function(){
+  const SUS={
+   'hex-3-ino (Et–C≡C–Et)':{
+     'H₂, Lindlar':'<b>(Z)-hex-3-eno</b> (cis). Adición <b>sin</b> de 1 H₂ sobre la superficie del catalizador envenenado, que no reduce el alqueno formado.',
+     'Na, NH₃(l)':'<b>(E)-hex-3-eno</b> (trans). Reducción por transferencia de electrones: radical anión → radical vinílico → anión vinílico <b>trans</b> (los Et lejos) → protonación.',
+     'H₂ (exceso), Pd/C':'<b>Hexano</b>. ¡Trampa! Sin envenenar, el Pd reduce el alquino y luego el alqueno: se consumen <b>2 H₂</b> y no queda doble enlace.'},
+   '2-metilbutan-2-ol':{
+     'H₂SO₄, Δ':'<b>2-metilbut-2-eno</b> (mayoritario, trisustituido, Zaitsev) + 2-metilbut-1-eno (minoritario). E1 por el carbocatión terciario.',
+     'Burgess (t. a.)':'Con alcoholes terciarios el Burgess suele ir por <b>par iónico</b> (carácter E1) y da sobre todo el más sustituido, <b>2-metilbut-2-eno</b>; la eliminación sin limpia (ET cíclico) es típica de los alcoholes secundarios (apartado 2).'},
+   '2-bromo-2-metilbutano':{
+     'EtONa, EtOH':'<b>2-metilbut-2-eno</b> mayoritario (Zaitsev): base pequeña, E2 hacia el alqueno más sustituido.',
+     'tBuOK, tBuOH':'<b>2-metilbut-1-eno</b> mayoritario (Hofmann): la base voluminosa arranca el H del CH₃, el más accesible.'},
+   '3,3-dimetilbutan-2-ol':{
+     'H₂SO₄, Δ':'<b>2,3-dimetilbut-2-eno</b> mayoritario. ¡Trampa! El carbocatión secundario se <b>transpone</b> (migra un CH₃) al terciario, y luego se pierde el H. El esqueleto cambia.',
+     'MsCl, Et₃N; luego tBuOK':'<b>3,3-dimetilbut-1-eno</b>. El mesilato hace una E2 sin carbocatión: no hay transposición. El único carbono con H β es el CH₃ (el otro vecino es cuaternario).',
+     'Burgess (t. a.)':'<b>3,3-dimetilbut-1-eno</b>: eliminación sin, sin carbocatión ni transposición; el único H β está en el CH₃.'}
+  };
+  const R=['H₂, Lindlar','Na, NH₃(l)','H₂ (exceso), Pd/C','H₂SO₄, Δ','EtONa, EtOH','tBuOK, tBuOH','MsCl, Et₃N; luego tBuOK','Burgess (t. a.)'];
+  const s=document.getElementById('i1S'), r=document.getElementById('i1R'), out=document.getElementById('i1Read');
+  for(const k in SUS){const o=document.createElement('option');o.textContent=k;s.appendChild(o);}
+  R.forEach(k=>{const o=document.createElement('option');o.textContent=k;r.appendChild(o);});
+  function upd(){ const t=SUS[s.value][r.value];
+    out.innerHTML=t?'→ '+t:'<span style="color:var(--soft)">Con este sustrato este reactivo no forma un C=C útil (no hay el grupo que necesita: un triple enlace para reducir, un OH para deshidratar o un grupo saliente para la E2). Prueba otro.</span>'; }
+  s.onchange=upd; r.onchange=upd; upd();
+})();
+
+/* ---------- motor de proyecciones de Newman ---------- */
+function newmanSVG(front,back,hl){
+  const cx=150,cy=120,Rc=50,L=92, P=a=>[Math.sin(a*Math.PI/180),-Math.cos(a*Math.PI/180)];
+  let s='<svg viewBox="0 0 300 240" style="width:100%;max-width:330px" font-family="Segoe UI,sans-serif" font-size="16">';
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="'+Rc+'" fill="#fff" stroke="#4e6b72" stroke-width="2"/>';
+  const lab=(a,t,col)=>{const [x,y]=P(a);return '<text x="'+(cx+x*(L+18))+'" y="'+(cy+y*(L+18)+5)+'" text-anchor="middle" fill="'+col+'" font-weight="'+(col==='#14323a'?400:700)+'">'+t+'</text>';};
+  back.forEach(([a,t])=>{const [x,y]=P(a); const col=hl.includes(t)?css('--accent'):'#14323a';
+    s+='<line x1="'+(cx+x*Rc)+'" y1="'+(cy+y*Rc)+'" x2="'+(cx+x*L)+'" y2="'+(cy+y*L)+'" stroke="'+(col==='#14323a'?'#4e6b72':col)+'" stroke-width="3"/>'+lab(a,t,col);});
+  front.forEach(([a,t])=>{const [x,y]=P(a); const col=hl.includes(t)?css('--accent'):'#14323a';
+    s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+(cx+x*L)+'" y2="'+(cy+y*L)+'" stroke="'+(col==='#14323a'?'#14323a':col)+'" stroke-width="3"/>'+lab(a,t,col);});
+  s+='<circle cx="'+cx+'" cy="'+cy+'" r="4" fill="#14323a"/></svg>'; return s;
+}
+function mkNewman(cfg){
+  const box=document.getElementById(cfg.id), sd=document.getElementById(cfg.id+'D'), sm=document.getElementById(cfg.id+'M'), rd=document.getElementById(cfg.id+'Read');
+  cfg.methods.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m.n;sm.appendChild(o);});
+  let th=0; const off=[60,180,300], norm=a=>((a%360)+360)%360;
+  function state(){ const m=cfg.methods[sm.value]; const front=cfg.front(m), back=cfg.back[sd.value].map((t,i)=>[norm(off[i]+th),t]);
+    return {m,front,back}; }
+  function reactive(st){ const aL=st.back.find(b=>b[1]===cfg.backLeave)[0]; return st.m.mode==='sin'?aL===0:aL===180; }
+  function draw(){ const st=state(); const fl=st.front.find(f=>f[0]===0)[1];
+    box.innerHTML=newmanSVG(st.front,st.back,[fl,cfg.backLeave]);
+    const aL=st.back.find(b=>b[1]===cfg.backLeave)[0], d=aL>180?360-aL:aL;
+    let t='Diedro '+fl+'–'+cfg.backLeave+' = '+d+'° ('+(d===0?'sinperiplanar, eclipsada':d===180?'antiperiplanar':d===60?'gauche, alternada':'eclipsada')+'). Método: '+st.m.n+' → necesita '+(st.m.mode==='sin'?'<b>0° (sin)</b>':'<b>180° (anti)</b>')+'. ';
+    if(reactive(st)){ const fk=st.front.find(f=>f[1]===cfg.key)[0], side=a=>Math.sin(a*Math.PI/180)>0;
+      const bk=st.back.find(b=>b[1]===cfg.key)[0], cis=side(fk)===side(bk);
+      t+='<br>✔ <b>Conformación reactiva.</b> Salen '+fl+' y '+cfg.backLeave+'. Los dos '+cfg.key+' quedan '+(cis?'del <b>mismo</b> lado':'en lados <b>opuestos</b>')+' → <b>'+(cis?cfg.cisName:cfg.transName)+'</b>.';
+    } else t+='<br>Gira el carbono de detrás hasta esa conformación.';
+    rd.innerHTML=t; }
+  document.getElementById(cfg.id+'L').onclick=()=>{th-=60;draw();};
+  document.getElementById(cfg.id+'R').onclick=()=>{th+=60;draw();};
+  document.getElementById(cfg.id+'A').onclick=()=>{ for(let k=0;k<6;k++){ if(reactive(state()))break; th+=60; } draw(); };
+  sd.onchange=draw; sm.onchange=draw; draw();
+}
+mkNewman({id:'nw1', backLeave:'H', key:'Ph',
+  methods:[{n:'Acetato, Δ (sin)',x:'OAc',mode:'sin'},{n:'Xantato, Chugaev (sin)',x:'OC(S)SMe',mode:'sin'},{n:'Burgess (sin)',x:'OSO₂N⁻CO₂Me',mode:'sin'},
+           {n:'Óxido de amina, Cope (sin)',x:'N⁺(O⁻)Me₂',mode:'sin'},{n:'Selenóxido (sin)',x:'Se(O)Ph',mode:'sin'},{n:'Hofmann, HO⁻ (E2 anti)',x:'N⁺Me₃',mode:'anti'},{n:'Bromuro + EtO⁻ (E2 anti)',x:'Br',mode:'anti'}],
+  front:m=>[[0,m.x],[120,'Ph'],[240,'H ']],
+  back:{A:['H','CH₃','Ph'],B:['H','Ph','CH₃']},
+  cisName:'(Z)-1,2-difenilprop-1-eno', transName:'(E)-1,2-difenilprop-1-eno'});
+mkNewman({id:'nw2', backLeave:'SiMe₃', key:'Pr',
+  methods:[{n:'Ácido, H⁺ (anti)',x:'OH',mode:'anti'},{n:'Base, KH (sin)',x:'OH',mode:'sin'}],
+  front:m=>[[0,'OH'],[120,'Pr'],[240,'H ']],
+  back:{A:['SiMe₃','Pr','H'],B:['SiMe₃','H','Pr']},
+  cisName:'(Z)-oct-4-eno', transName:'(E)-oct-4-eno'});
+
+/* ---------- 2. temperaturas de las eliminaciones ---------- */
+(function(){
+  const M=[['Selenóxido',-30,25],['Burgess',20,60],['Cope (óxido de amina)',100,150],['Hofmann',100,200],['Chugaev (xantato)',100,250],['Acetato',400,500]];
+  const sT=document.getElementById('tT');
+  function draw(){ const T=+sT.value; document.getElementById('tTV').textContent=T+' °C';
+    const series=M.map((m,i)=>({pts:[[m[1],M.length-i],[m[2],M.length-i]],color:(T>=m[1]?css('--accent'):'#9fb7bc'),width:12}));
+    const marks=M.map((m,i)=>({x:m[2]+8,y:M.length-i,color:'rgba(0,0,0,0)',r:1,label:m[0]}));
+    plot(document.getElementById('tc'),{xmin:-50,xmax:600,ymin:0.3,ymax:M.length+0.7,xlabel:'Temperatura / °C',ylabel:'método',series,marks,vlines:[{x:T,color:css('--accent2'),label:T+' °C'}]});
+    const ok=M.filter(m=>T>=m[1]).map(m=>m[0]);
+    document.getElementById('tRead').innerHTML=ok.length?'A '+T+' °C ya pueden funcionar: <b>'+ok.join(', ')+'</b>.'+(T<400?' El acetato todavía no: necesita pirólisis a ≈ 400–500 °C.':''):'A '+T+' °C no funciona ninguna (los selenóxidos empiezan por debajo de 0 °C en muchos casos).'; }
+  sT.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ---------- mecanismos paso a paso ---------- */
+function mkSteps(id,steps){
+  const box=document.getElementById(id), c=document.getElementById(id+'C'); let i=0;
+  function go(){ box.innerHTML='<p><b>Paso '+(i+1)+'.</b> '+steps[i][0]+'</p><span class="f">'+steps[i][1]+'</span>'; c.textContent=(i+1)+' / '+steps.length;
+    document.getElementById(id+'P').disabled=i===0; document.getElementById(id+'N').disabled=i===steps.length-1; }
+  document.getElementById(id+'P').onclick=()=>{i=Math.max(0,i-1);go();}; document.getElementById(id+'N').onclick=()=>{i=Math.min(steps.length-1,i+1);go();}; go();
+}
+mkSteps('wMec',[
+ ['Sal de fosfonio: el P de la trifenilfosfina (nucleófilo) desplaza al haluro (S<sub>N</sub>2).','Ph₃P + X–CH₂R → Ph₃P⁺–CH₂R X⁻'],
+ ['Iluro: una base fuerte arranca un H del carbono unido al P⁺. Carga − en el C y + en el P, en átomos contiguos.','Ph₃P⁺–CH₂R + base → Ph₃P⁺–C⁻HR ⇄ Ph₃P=CHR'],
+ ['Ataque al carbonilo (rápido): el carbanión ataca al C del C=O. En los apuntes, intermedio dipolar (betaína).','Ph₃P⁺–C⁻HR + O=CR¹R² → Ph₃P⁺–CHR–CR¹R²–O⁻'],
+ ['Cierre (rápido): el O⁻ ataca al P⁺ y se forma el oxafosfetano, un anillo de 4 eslabones P–C–C–O.','Ph₃P⁺–CHR–CR¹R²–O⁻ → [Ph₃P–CHR–CR¹R²–O] (anillo)'],
+ ['Descomposición (lenta, sin-eliminación): se rompen C–P y C–O a la vez y se forman C=C y P=O. Los grupos del mismo lado en el anillo quedan cis en el alqueno.','oxafosfetano → RCH=CR¹R² + Ph₃P=O']]);
+mkSteps('hMec',[
+ ['Arbuzov: el fosfito ataca al C–Br (S<sub>N</sub>2) y luego el Br⁻ desalquila un OEt.','P(OEt)₃ + BrCH₂CO₂Et → (EtO)₂P(O)CH₂CO₂Et + EtBr'],
+ ['Desprotonación con NaH: el CH₂ entre P=O y C=O es ácido; se forma un carbanión (enolato) estabilizado. Se desprende H₂.','(EtO)₂P(O)CH₂CO₂Et + NaH → (EtO)₂P(O)C⁻HCO₂Et Na⁺ + H₂'],
+ ['Adición al aldehído (reversible): se forman los dos alcóxidos diastereoméricos (cada uno con su enantiómero).','(EtO)₂P(O)C⁻HCO₂Et + RCHO ⇄ (EtO)₂P(O)–CH(CO₂Et)–CH(R)–O⁻'],
+ ['Equilibrio: el aducto que llevaría al Z vuelve atrás o se epimeriza (el C con CO₂Et es ácido); domina el camino con R y CO₂Et en trans.','aducto «Z» ⇄ carbanión + RCHO ⇄ aducto «E»'],
+ ['Cierre y sin-eliminación: el O⁻ ataca al P → oxafosfetano → alqueno E + fosfato sódico soluble en agua.','→ (E)-RCH=CH–CO₂Et + (EtO)₂PO₂⁻ Na⁺']]);
+
+/* ---------- 3. selector de Wittig ---------- */
+(function(){
+  const Y={
+   'Ph₃P=CH₂ (no estabilizado)':{t:'ne',g:'CH₂',base:'n-BuLi o NaN(SiMe₃)₂ (sal: Ph₃P⁺CH₃ Br⁻)'},
+   'Ph₃P=CH–CH₂CH₂CH₃ (no estabilizado)':{t:'ne',g:'Pr',base:'n-BuLi, NaH o NaN(SiMe₃)₂ (sal: de 1-bromobutano)'},
+   'Ph₃P=CH–Ph (semiestabilizado)':{t:'se',g:'Ph',base:'n-BuLi, NaOEt o NaOH (sal: de bromuro de bencilo)'},
+   'Ph₃P=CH–CO₂Et (estabilizado)':{t:'es',g:'CO₂Et',base:'K₂CO₃ o NaOH (sal: de bromoacetato de etilo)'},
+   'Ph₃P=CH–COCH₃ (estabilizado)':{t:'es',g:'COCH₃',base:'K₂CO₃ o NaOH (sal: de cloroacetona)'}};
+  const C=['Benzaldehído (PhCHO)','Propanal (EtCHO)','Ciclohexanona'];
+  const P={ // producto [fórmula, nombre base]
+   'CH₂':['PhCH=CH₂ · estireno','CH₂=CH–CH₂CH₃ · but-1-eno','ciclohexano=CH₂ · metilenciclohexano'],
+   'Pr':['Ph–CH=CH–CH₂CH₂CH₃ · 1-fenilpent-1-eno','Et–CH=CH–CH₂CH₂CH₃ · hept-3-eno','ciclohexano=CH–CH₂CH₂CH₃ · butilidenciclohexano'],
+   'Ph':['Ph–CH=CH–Ph · estilbeno','Et–CH=CH–Ph · 1-fenilbut-1-eno','ciclohexano=CH–Ph · bencilidenciclohexano'],
+   'CO₂Et':['Ph–CH=CH–CO₂Et · 3-fenilprop-2-enoato de etilo (cinamato de etilo)','Et–CH=CH–CO₂Et · pent-2-enoato de etilo',null],
+   'COCH₃':['Ph–CH=CH–COCH₃ · 4-fenilbut-3-en-2-ona','Et–CH=CH–COCH₃ · hex-3-en-2-ona',null]};
+  const sy=document.getElementById('wY'), sc=document.getElementById('wC'), sk=document.getElementById('wK'), out=document.getElementById('wRead');
+  for(const k in Y){const o=document.createElement('option');o.textContent=k;sy.appendChild(o);}
+  C.forEach((k,i)=>{const o=document.createElement('option');o.value=i;o.textContent=k;sc.appendChild(o);});
+  function upd(){ const y=Y[sy.value], ci=+sc.value, sch=sk.value==='sch', p=P[y.g][ci];
+    let t='<b>Base para formar el iluro:</b> '+y.base+'.<br>';
+    if(!p){ out.innerHTML=t+'→ <b>Reacción muy lenta o nula.</b> Los iluros estabilizados son poco nucleófilos y apenas reaccionan con cetonas. Para olefinar una cetona con un grupo CO₂Et o COR usa <b>HWE</b> (apartado 4).'; return; }
+    const [f,n]=p.split(' · ');
+    if(y.g==='CH₂'||ci===2){ out.innerHTML=t+'→ <b>'+f+'</b> ('+n+'). Aquí no hay isomería E/Z: '+(y.g==='CH₂'?'un carbono del C=C lleva dos H':'un carbono del C=C lleva dos grupos iguales (el anillo)')+'.'+(sch?' La modificación de Schlosser no aporta nada.':''); return; }
+    let g,why;
+    if(y.t==='es'){ g='(E)'; why='Iluro estabilizado: el primer paso es reversible y se llega al oxafosfetano trans (control termodinámico).'+(sch?' Schlosser no hace falta: ya sale E.':''); }
+    else if(sch&&y.t==='ne'){ g='(E)'; why='Schlosser: el 2.º PhLi desprotona la betaína eritro litiada, se protona con tBuOH en la forma treo (más estable) y tBuOK lo elimina → E.'; }
+    else if(y.t==='ne'){ g='(Z)'; why='Iluro no estabilizado + aldehído, sin Li⁺: el oxafosfetano cis se forma más rápido y se elimina sin equilibrarse (control cinético).'; }
+    else { g='mezcla E/Z'; why='Iluro semiestabilizado (R = Ph): la selectividad es baja y salen mezclas (Clayden). Si quieres el E puro, usa el fosfonato bencílico (HWE) o Schlosser.'; }
+    out.innerHTML=t+'→ '+f+' → '+(g.startsWith('(')?'<b>'+g+'-'+n+'</b>':n+' (<b>'+g+'</b>)')+' + Ph₃P=O.<br>'+why; }
+  sy.onchange=upd; sc.onchange=upd; sk.onchange=upd; upd();
+})();
+
+/* ---------- 4. economía atómica ---------- */
+(function(){
+  const s=document.getElementById('aeM'), W=278.29, H=176.08+2.016, Pt=90.20;
+  function draw(){ const M=+s.value; document.getElementById('aeMV').textContent=M+' g mol⁻¹';
+    const f=b=>{const p=[];for(let m=40;m<=500;m+=4)p.push([m,100*m/(m+b)]);return p;};
+    plot(document.getElementById('ae'),{xmin:40,xmax:500,ymin:0,ymax:100,xlabel:'Masa molar del alqueno / g mol⁻¹',ylabel:'Economía atómica / %',
+      series:[{pts:f(W),color:'#64748b'},{pts:f(H),color:css('--accent')},{pts:f(Pt),color:css('--accent2')}],
+      marks:[{x:M,y:100*M/(M+W),color:'#64748b'},{x:M,y:100*M/(M+H),color:css('--accent')},{x:M,y:100*M/(M+Pt),color:css('--accent2')}],vlines:[{x:M,color:'#9aa0ab'}]});
+    document.getElementById('aeRead').innerHTML='Para un alqueno de '+M+' g mol⁻¹: Wittig <b>'+fmt(100*M/(M+W),1)+' %</b>, HWE <b>'+fmt(100*M/(M+H),1)+' %</b>, Peterson <b>'+fmt(100*M/(M+Pt),1)+' %</b> (masa del producto / masa de producto + subproductos). Con el cinamato de etilo (176 g mol⁻¹), Wittig genera '+fmt(W/176.21,2)+' g de Ph₃P=O por cada gramo de producto.'; }
+  s.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ---------- contenido por apartado: pistas de examen, 10 preguntas, problemas ---------- */
+const mc=(q,o,k,e)=>({type:'mc',q,o,k,e}), num=(q,v,tol,unit,e,hint,abs)=>({type:'num',q,v,tol,unit,e,hint,abs});
+const EXTRA = {
+ s1:{
+  tips:`<li><b>Reactivos que hay que saberse:</b> H⁺/Δ (deshidratación, E1); base + R–X o R–OTs/OMs/OTf (E2 anti); H₂/Lindlar (cis); Na/NH₃(l) (trans); MsCl o TsCl + Et₃N para activar el OH.</li>
+   <li><b>Preguntas típicas:</b> «¿Cómo obtienes el alqueno Z/E a partir de este alquino?», «¿Qué alqueno sale mayoritario?», «¿Por qué esta deshidratación da un esqueleto distinto?».</li>
+   <li><b>Trampas:</b> H₂/Pd-C sin envenenar lleva hasta alcano; la deshidratación ácida de alcoholes secundarios con C cuaternario vecino <b>transpone</b>; tBuOK da el alqueno menos sustituido.</li>
+   <li><b>Estereoquímica:</b> en ciclohexanos la E2 exige H y X <b>trans-diaxiales</b>.</li>`,
+  quiz:[
+   mc('¿Qué producto da el pent-2-ino con H₂ y catalizador de Lindlar?',['(E)-pent-2-eno','(Z)-pent-2-eno','Pentano','Mezcla 1:1 de E y Z'],1,'Lindlar adiciona un H₂ por la misma cara (sin) y no sigue reduciendo: alqueno cis (Z).'),
+   mc('¿Qué producto da el pent-2-ino con Na en NH₃ líquido?',['(E)-pent-2-eno','(Z)-pent-2-eno','Pent-1-eno','Pentano'],0,'Reducción por electrones: el anión vinílico intermedio adopta la geometría trans → (E).'),
+   mc('¿Por qué el catalizador de Lindlar no reduce el alqueno formado?',['Porque está envenenado (Pb, quinoleína) y es menos activo','Porque el alqueno no puede adsorberse en ningún metal de transición','Porque se trabaja sin H₂: el hidrógeno lo aporta la quinoleína','Porque el alqueno trans es inerte frente al Pd'],0,'El veneno baja la actividad del Pd: el alquino, que se adsorbe más fuerte, se reduce; el alqueno no.'),
+   mc('El 3,3-dimetilbutan-2-ol con H₂SO₄ caliente da mayoritariamente…',['3,3-dimetilbut-1-eno','2,3-dimetilbut-2-eno','2,3-dimetilbut-1-eno','3,3-dimetilbutan-2-ona'],1,'El carbocatión secundario se transpone (desplazamiento 1,2 de metilo) al terciario y luego se pierde un H → el tetrasustituido 2,3-dimetilbut-2-eno.'),
+   mc('¿Qué conseguimos al pasar un alcohol a mesilato antes de eliminar con base?',['Un grupo saliente peor, que frena la E1','Una E2 sin carbocatión ni transposiciones','Invertir el carbono del OH antes de eliminar','Una eliminación sin, como en la pirólisis de ésteres'],1,'El OMs es buen grupo saliente y la base hace una E2 concertada: no hay carbocatión que pueda transponerse. Al formar el mesilato el C del OH no se toca.'),
+   mc('El 2-bromo-2-metilbutano con tBuOK en tBuOH da como mayoritario…',['2-metilbut-2-eno','2-metilbut-1-eno','2-metilbutan-2-ol','3-metilbut-1-eno'],1,'Base voluminosa: arranca el H más accesible (del CH₃) y sale el alqueno menos sustituido (Hofmann).'),
+   mc('En una E2 sobre un ciclohexano, el H β y el grupo saliente deben estar…',['Cis, uno axial y otro ecuatorial','Trans-diecuatoriales','Trans-diaxiales','Da igual'],2,'La E2 es antiperiplanar: en la silla eso solo se cumple si ambos son axiales y trans.'),
+   mc('¿Cuál de estos NO es un grupo saliente típico para la E2 de los apuntes?',['OTs','OTf','OMs','OH'],3,'OH⁻ es mal grupo saliente; hay que protonarlo (medio ácido) o convertirlo en sulfonato (Ts, Ms, Tf).'),
+   num('¿Qué volumen de H₂ (L, a 298,15 K y 1 bar) consume la reducción con Lindlar de 4,11 g de hex-3-ino (C₆H₁₀) a (Z)-hex-3-eno?',1.24,0.02,'L','n = 4,11 / 82,15 = 0,0500 mol de alquino → 0,0500 mol de H₂ (un solo equivalente). V = nRT/p = 0,0500 · 0,083145 · 298,15 = 1,24 L.','M(C₆H₁₀) = 82,15 g mol⁻¹; Lindlar consume 1 H₂ por triple enlace.'),
+   num('Al deshidratar 8,81 g de 2-metilbutan-2-ol (88,15 g mol⁻¹) se aíslan 5,61 g de 2-metilbut-2-eno (70,13 g mol⁻¹). ¿Rendimiento en %?',80.0,0.01,'%','n(alcohol) = 0,09995 mol; n(alqueno) = 0,08000 mol → 80,0 %.','Pasa las dos masas a moles y divide.')
+  ],
+  probs:[
+   {t:'Alquino → alqueno Z o E (introducción de los apuntes)',
+    enun:'A partir del hex-3-ino, prepara a) (Z)-hex-3-eno y b) (E)-hex-3-eno. c) ¿Qué pasa si usas H₂ en exceso con Pd/C?',
+    steps:['a) <span class="fi">Et–C≡C–Et →(H₂, Pd/CaCO₃/Pb, quinoleína)→ (Z)-Et–CH=CH–Et</span>: adición sin de 1 H₂ en la superficie.',
+     'b) <span class="fi">Et–C≡C–Et →(Na, NH₃(l))→ (E)-Et–CH=CH–Et</span>: e⁻, H⁺, e⁻, H⁺; el anión vinílico se coloca trans.',
+     'c) Con Pd/C normal se reduce también el alqueno: <span class="fi">hexano</span>, 2 H₂ consumidos. Por eso se envenena el catalizador.']},
+   {t:'Deshidratación con transposición',
+    enun:'Indica el alqueno mayoritario al tratar 3,3-dimetilbutan-2-ol con a) H₂SO₄ y calor; b) MsCl/Et₃N y después tBuOK. Explica la diferencia.',
+    steps:['a) Protonación del OH y salida de H₂O → carbocatión <b>secundario</b> junto a un C cuaternario.',
+     'Desplazamiento 1,2 de un CH₃ → carbocatión <b>terciario</b>, más estable.',
+     'Pérdida del H → <span class="fi">(CH₃)₂C=C(CH₃)₂</span>, 2,3-dimetilbut-2-eno (tetrasustituido, Zaitsev).',
+     'b) El mesilato se elimina por E2 concertada: no hay carbocatión ni transposición. El único C vecino con H es el CH₃ → <span class="fi">CH₂=CH–C(CH₃)₃</span>, 3,3-dimetilbut-1-eno.',
+     '<b>Conclusión:</b> si no quieres transposiciones, evita el carbocatión (sulfonato + base, o una eliminación sin como Burgess).']},
+   {t:'Zaitsev frente a Hofmann con bases',
+    enun:'Predice el alqueno mayoritario de 2-bromo-2-metilbutano con a) EtONa/EtOH; b) tBuOK/tBuOH.',
+    steps:['El C–Br es terciario; hay H β en el CH₃ (C1) y en el CH₂ (C3).',
+     'a) Base pequeña: sale el alqueno más sustituido → <span class="fi">(CH₃)₂C=CH–CH₃</span>, 2-metilbut-2-eno (Zaitsev).',
+     'b) Base voluminosa: arranca el H del CH₃, más accesible → <span class="fi">CH₂=C(CH₃)–CH₂CH₃</span>, 2-metilbut-1-eno (Hofmann).']}
+  ]},
+ s2:{
+  tips:`<li><b>Lo que hay que saberse:</b> los seis métodos de los apuntes con su reactivo, sus condiciones y su subproducto: acetato (CH₃COCl/Et₃N; Δ fuerte), Chugaev (KH o NaH, CS₂, CH₃I; Δ), Burgess (t. a.), Cope (mCPBA; Δ), Hofmann (CH₃I exceso, Ag₂O/H₂O, Δ) y selenóxido (mCPBA o H₂O₂; t. a.).</li>
+   <li><b>Pregunta estrella:</b> «marca la estereoquímica del producto final». Dibuja Newman con el H β <b>eclipsado</b> con el grupo saliente: los grupos que quedan eclipsados entre sí acaban <b>cis</b>.</li>
+   <li><b>Trampa:</b> Hofmann es <b>E2 anti</b> (no sin) y da el alqueno <b>menos sustituido</b>. En anillos, la sin-eliminación solo puede usar un H <b>cis</b> al grupo saliente; la E2 solo uno trans-diaxial.</li>
+   <li><b>Errores típicos:</b> olvidar el CH₃I del xantato, decir que el acetato se elimina a temperatura ambiente o confundir el subproducto (COS + CH₃SH en Chugaev; Me₂NOH en Cope; PhSeOH en selenóxidos).</li>`,
+  quiz:[
+   mc('En las eliminaciones pirolíticas, el H β y el grupo saliente salen…',['Antiperiplanares, como en la E2 de los haluros de alquilo','Sinperiplanares, por un estado de transición cíclico','Por un carbocatión intermedio, como en la E1','En pasos separados: primero el H, luego el grupo saliente'],1,'Mecanismo E<sub>i</sub>: concertado, intramolecular y sin (ET de 5 o 6 eslabones).'),
+   mc('¿Qué reactivos transforman un alcohol en el xantato de la reacción de Chugaev?',['CH₃COCl, Et₃N','KH (o NaH); CS₂; CH₃I','COS y CH₃SH, con piridina','Me₂NH; H₂O₂; después Δ'],1,'Alcóxido + CS₂ → ditiocarbonato; S-metilación con CH₃I → R–O–C(=S)–SCH₃.'),
+   mc('¿Qué subproductos se forman en la reacción de Chugaev?',['CH₃CO₂H, como en la pirólisis de acetatos','COS y CH₃SH (vía CH₃S–C(O)–SH)','Me₂NOH (de un N-óxido)','CS₂ y CH₃OH'],1,'Sale CH₃S–C(O)–SH, que se descompone en sulfuro de carbonilo y metanotiol.'),
+   mc('Ordena de MENOR a MAYOR temperatura necesaria:',['Acetato < Chugaev < selenóxido','Selenóxido < Chugaev < acetato','Chugaev < acetato < selenóxido','Las tres a la misma temperatura'],1,'Selenóxidos a t. a. o menos; xantatos ≈ 100–250 °C; acetatos ≈ 400–500 °C.'),
+   mc('¿Qué tamaño tiene el estado de transición cíclico de la eliminación de Cope?',['4 eslabones','5 eslabones','6 eslabones','No es cíclico'],1,'Cα, Cβ, H, O⁻ y N⁺: cinco átomos. Los selenóxidos también; acetatos, xantatos y Burgess, seis.'),
+   mc('En la eliminación de Hofmann el alqueno mayoritario es…',['El más sustituido','El menos sustituido','Siempre el Z','El que tiene el C=C en el anillo'],1,'Grupo saliente –NMe₃⁺ grande y cargado + base que coge el H más accesible y ácido → regla de Hofmann.'),
+   mc('cis-2-Metilciclohexil xantato se calienta. ¿Qué alqueno sale?',['Solo 1-metilciclohexeno','Solo 3-metilciclohexeno','Metilenciclohexano','Mezcla 1:1 de 1- y 3-metilciclohexeno'],1,'En el isómero cis, el H del C2 está trans al grupo saliente: no puede salir sin. Solo puede salir un H del C6 (que tiene uno cis) → 3-metilciclohexeno.'),
+   mc('¿Qué afirmación sobre el reactivo de Burgess es correcta?',['Necesita 400 °C, como la pirólisis de acetatos','Deshidrata alcoholes en condiciones suaves, por eliminación sin','Es una base externa que hace E2 anti sobre el sulfamato','Oxida el alcohol a cetona, como el reactivo de Swern'],1,'Forma un sulfamato con el OH y el N⁻ arranca el H β sin (ET de 6) a t. a. o con calor suave.'),
+   num('¿Qué masa de CH₃I (141,94 g mol⁻¹) hace falta, como mínimo, para metilar exhaustivamente 7,31 g de butan-2-amina (C₄H₁₁N, 73,14 g mol⁻¹) hasta la sal de trimetilamonio? (en g)',42.56,0.01,'g','n(amina) = 7,31/73,14 = 0,0999 mol. Una amina primaria necesita 3 CH₃I → 0,300 mol · 141,94 = 42,6 g.','Cuenta cuántos H tiene el NH₂ y añade el metilo que forma la sal: 3 equivalentes.'),
+   num('En la eliminación de Cope, ¿cuánto cambia el estado de oxidación del nitrógeno al pasar de la amina terciaria R–NMe₂ al óxido de amina R–N⁺(O⁻)Me₂? (escribe el cambio con signo)',2,0,'unidades','En R₃N el N vale −3 (tres enlaces con C, menos electronegativo). En R₃N⁺–O⁻ el enlace N–O cuenta a favor del O: −3 + 1 (carga formal +) + 1 (enlace con O) = −1. Cambio: +2 (es una oxidación, hecha con mCPBA).','Cuenta los enlaces del N con átomos más y menos electronegativos y la carga formal.',0.01)
+  ],
+  probs:[
+   {t:'Marca la estereoquímica del producto (acetato de los apuntes)',
+    enun:'Un acetato R¹R²C(OAc)–CHR³R⁴ se piroliza. Explica cómo se deduce la estereoquímica del alqueno y aplícalo al laboratorio de Newman: diastereómero 1 con acetato.',
+    steps:['Dibuja la proyección de Newman a lo largo del enlace Cα–Cβ.',
+     'Gira el carbono de detrás hasta que el <b>H β quede eclipsado con el OAc</b> (diedro 0°): es la única conformación reactiva (ET cíclico sin).',
+     'Los otros dos pares de grupos también quedan eclipsados: <b>cada pareja eclipsada acaba cis</b> en el alqueno.',
+     'Diastereómero 1: al eclipsar el H de detrás con el OAc, el Ph de detrás queda eclipsado con el H de delante y el CH₃ con el Ph de delante → los dos Ph en lados opuestos → <b>(E)-1,2-difenilprop-1-eno</b>. (Compruébalo en el laboratorio.)',
+     'Con el diastereómero 2 sale el (Z); y si cambias a una E2 anti, los resultados se intercambian (diastereómero 1 → Z): por eso estas reacciones son <b>estereoespecíficas</b>.']},
+   {t:'Reacción de Chugaev completa',
+    enun:'Escribe la secuencia completa para transformar un alcohol secundario R¹R²CH–CH(OH)R³ en alqueno por el método de Chugaev, con todos los intermedios y subproductos.',
+    steps:['<span class="fi">R–OH + KH (o NaH), THF → R–O⁻ K⁺ + H₂</span>',
+     '<span class="fi">R–O⁻ + S=C=S → R–O–C(=S)–S⁻</span> (el alcóxido ataca al C del CS₂)',
+     '<span class="fi">R–O–C(=S)–S⁻ + CH₃I → R–O–C(=S)–SCH₃ + I⁻</span> (xantato de S-metilo)',
+     'Calor (≈ 100–250 °C): el S del C=S arranca el H β <b>sin</b> (ET de 6) → alqueno + <span class="fi">CH₃S–C(O)–SH → COS + CH₃SH</span>.',
+     'Estereoquímica igual que la del acetato (sin), pero a mucha menos temperatura.']},
+   {t:'Sin frente a anti en ciclohexanos',
+    enun:'Compara los productos de cis-2-metilciclohexanol transformado en a) su xantato y calentado; b) su tosilato y tratado con EtO⁻ (E2).',
+    steps:['En el isómero cis, el CH₃ y el grupo saliente están en la misma cara; por tanto el H del C2 está en la cara opuesta (trans al grupo saliente). El C6 tiene un H en cada cara.',
+     'a) Sin-eliminación: necesita un H <b>cis</b>. El del C2 no vale; solo el del C6 → <b>3-metilciclohexeno</b> (único).',
+     'b) E2 anti: necesita H y X <b>trans-diaxiales</b>. En la silla con el OTs axial (CH₃ ecuatorial), el H del C2 es axial y trans → puede salir → <b>1-metilciclohexeno</b> mayoritario (Zaitsev), con algo de 3-metilciclohexeno.',
+     '<b>Moraleja:</b> el mismo sustrato da regioquímicas distintas según el mecanismo sea sin o anti.']},
+   {t:'Hofmann: metilación exhaustiva',
+    enun:'Butan-2-amina se trata con CH₃I en exceso, después con Ag₂O/H₂O y se calienta. ¿Productos? ¿Cuántos equivalentes de CH₃I?',
+    steps:['<span class="fi">CH₃CH(NH₂)CH₂CH₃ + 3 CH₃I → CH₃CH(N⁺Me₃)CH₂CH₃ I⁻</span> (3 equivalentes; las bases que se forman se neutralizan en el medio).',
+     '<span class="fi">Ag₂O/H₂O</span>: precipita AgI y queda el hidróxido de trimetilamonio.',
+     'Calor: E2 (anti) con HO⁻ como base; sale <span class="fi">Me₃N</span>.',
+     'Producto mayoritario: <b>but-1-eno</b> (menos sustituido, regla de Hofmann), frente a but-2-eno minoritario. Con una E2 «normal» de 2-bromobutano y EtO⁻ sería al revés.']},
+   {t:'Selenóxido: de cetona a enona',
+    enun:'Propón cómo pasar de ciclohexanona a ciclohex-2-en-1-ona con una eliminación de selenóxido.',
+    steps:['<span class="fi">LDA, THF, −78 °C</span>: enolato de la ciclohexanona.',
+     '<span class="fi">PhSeBr</span>: 2-(fenilseleno)ciclohexanona.',
+     '<span class="fi">mCPBA (o H₂O₂)</span>: oxida el Se a selenóxido R–Se(=O)Ph.',
+     'A temperatura ambiente, eliminación <b>sin</b> (ET de 5) con el H del C3 → <b>ciclohex-2-en-1-ona</b> + PhSeOH.']},
+   {t:'Burgess y óxidos de amina: subproductos',
+    enun:'Escribe los subproductos de a) la deshidratación de Burgess y b) la eliminación de Cope de R–CH₂–CH₂–NMe₂ tras mCPBA.',
+    steps:['a) Burgess: MeO₂C–N⁻–SO₂–N⁺Et₃ + R–OH → sulfamato R–O–SO₂–N⁻–CO₂Me + Et₃NH⁺; sin-eliminación → alqueno + <span class="fi">⁻O₃S–NH–CO₂Me</span> (con Et₃NH⁺).',
+     'b) <span class="fi">R–CH₂–CH₂–NMe₂ + mCPBA → R–CH₂–CH₂–N⁺(O⁻)Me₂</span>',
+     'Calor → <span class="fi">R–CH=CH₂ + Me₂N–OH</span> (N,N-dimetilhidroxilamina). Eliminación sin, ET de 5.']}
+  ]},
+ s3:{
+  tips:`<li><b>Lo que hay que saberse:</b> formación de la sal (Ph₃P + RCH₂X) y del iluro (base adecuada), mecanismo hasta oxafosfetano y Ph₃P=O, y la regla: no estabilizado → Z, estabilizado → E, Schlosser → E.</li>
+   <li><b>Preguntas típicas:</b> «sintetiza este alqueno Z (o E)» (desconecta por el C=C), «¿qué base usarías?», «explica la selectividad E de los estabilizados» (reversibilidad), «pasos de Schlosser».</li>
+   <li><b>Trampas:</b> escribir el iluro como Ph₃P=CH₂R (es Ph₃P=CHR); iluros estabilizados con cetonas (casi no reaccionan: HWE); creer que Schlosser vale con 1 equiv. de PhLi (son 2).</li>
+   <li><b>Estereoquímica:</b> los grupos cis en el oxafosfetano acaban cis en el alqueno (la descomposición es una sin-eliminación).</li>`,
+  quiz:[
+   mc('¿Cuál es la fuerza motriz de la reacción de Wittig?',['La formación del enlace P=O, muy fuerte','La pérdida de N₂ gas, que desplaza el equilibrio','La formación de un carbocatión estable','La aromaticidad del anillo de oxafosfetano'],0,'El Ph₃P=O tiene un enlace P=O muy fuerte; su formación arrastra la descomposición del oxafosfetano.'),
+   mc('¿Cómo se escribe correctamente el iluro que se forma a partir de Ph₃P⁺–CH₂R?',['Ph₃P=CH₂R (sin cargas)','Ph₃P⁺–C⁻HR ⇄ Ph₃P=CHR','Ph₃P⁻–C⁺HR ⇄ Ph₃P=CHR','Ph₃P–CH₃ + R⁻'],1,'La base quita un H: el carbono pasa de CH₂ a CH. (Los apuntes escriben Ph₃P=CH₂R: es un error.)'),
+   mc('Un iluro no estabilizado y un aldehído, sin sales de litio, dan mayoritariamente…',['El alqueno E','El alqueno Z','Una mezcla 1:1','Un epóxido'],1,'Control cinético: el oxafosfetano cis se forma más rápido y se descompone sin equilibrarse → Z.'),
+   mc('¿Por qué los iluros estabilizados dan el alqueno E?',['Porque reaccionan por un carbocatión, que gira al rotámero trans','Porque el primer paso es reversible (control termodinámico)','Porque usan 2 equiv de base, como en la modificación de Schlosser','Porque el oxafosfetano cis precipita y se retira del medio'],1,'Control termodinámico: el primer paso es reversible; el aducto «Z» vuelve atrás o se invierte y el sistema se va al oxafosfetano trans, más estable.'),
+   mc('¿Qué base basta para generar Ph₃P=CHCO₂Et a partir de su sal de fosfonio?',['n-BuLi obligatoriamente','K₂CO₃','LDA a −78 °C obligatoriamente','Ninguna: la sal ya es el iluro'],1,'El carbanión se deslocaliza en el C=O del éster: el H es bastante ácido y basta una base débil (K₂CO₃, NaOH).'),
+   mc('En la modificación de Schlosser, ¿para qué sirve el segundo equivalente de PhLi?',['Para formar más iluro y completar la conversión del aldehído','Para desprotonar el aducto en α al P y poder llevarlo a treo','Para reducir el aldehído que sobra y que no epimerice','Para atrapar el Ph₃P=O y que no revierta el oxafosfetano'],1,'Desprotona el carbono unido al P del aducto: se forma el β-oxido iluro, que puede invertirse; tras protonar con tBuOH queda el diastereómero treo, que con tBuOK da el E.'),
+   mc('Ph₃P=CH₂ con ciclohexanona da…',['Ciclohexeno','Metilenciclohexano','1-Metilciclohexanol','No reacciona'],1,'Metilenación: el C=O pasa a C=CH₂. Es el ejemplo del mecanismo de los apuntes.'),
+   mc('¿Qué intermedio de 4 eslabones se descompone para dar el alqueno?',['Oxirano (epóxido)','Oxafosfetano','Ciclobutano','β-Lactona'],1,'Anillo P–C–C–O; se rompe por sin-eliminación (C=C + P=O).'),
+   num('¿Qué masa de Ph₃P=O (278,29 g mol⁻¹) se forma, como máximo, en una reacción de Wittig que parte de 0,0500 mol de aldehído con iluro en exceso? (en g)',13.91,0.01,'g','Estequiometría 1:1 aldehído : Ph₃P=O → 0,0500 · 278,29 = 13,9 g. ¡Más masa de subproducto que de muchos productos!','Un Ph₃P=O por cada C=C formado.'),
+   num('Quieres metilenar 5,0 mmol de ciclohexanona usando 1,2 equivalentes de bromuro de metiltrifenilfosfonio (Ph₃P⁺CH₃ Br⁻, 357,23 g mol⁻¹). ¿Qué masa de sal pesas? (en g)',2.143,0.01,'g','1,2 · 5,0 mmol = 6,0 mmol → 0,0060 · 357,23 = 2,14 g.','Multiplica los mmol de cetona por 1,2 y por la masa molar de la sal.')
+  ],
+  probs:[
+   {t:'Wittig Z del ejemplo de los apuntes',
+    enun:'El bromuro de butiltrifenilfosfonio, Ph₃P⁺–CH₂CH₂CH₂CH₃ Br⁻, se trata con NaN(SiMe₃)₂ y después, en THF a −78 °C, con OHC–(CH₂)₃–CO₂Et. ¿Qué se obtiene y con qué geometría? ¿Por qué esas condiciones?',
+    steps:['NaN(SiMe₃)₂ (base fuerte, sódica, no nucleófila) forma el iluro <b>no estabilizado</b> <span class="fi">Ph₃P=CH–CH₂CH₂CH₃</span>.',
+     'El iluro ataca al CHO (el éster es menos electrófilo y no reacciona) → oxafosfetano cis, formado más rápido a −78 °C.',
+     'Sin Li⁺ y a baja temperatura no hay equilibrio: la descomposición da el alqueno <b>Z</b> y Ph₃P=O.',
+     'Producto: <span class="fi">(Z)-CH₃CH₂CH₂–CH=CH–(CH₂)₃–CO₂Et</span>, el <b>(Z)-non-5-enoato de etilo</b> (98 % según los apuntes; ojo, allí la cadena del producto aparece como (CH₂)₆, que no cuadra con el aldehído). Es la forma clásica de construir dobles enlaces cis de feromonas y ácidos grasos.']},
+   {t:'Schlosser paso a paso',
+    enun:'Escribe la secuencia de Schlosser para transformar Ph₃P⁺–CH₂R y R′CHO en el alqueno E, con todos los reactivos.',
+    steps:['<span class="fi">Ph₃P⁺–CH₂R + PhLi (THF) → Ph₃P=CHR</span>',
+     '<span class="fi">+ R′CHO, −78 °C</span> → betaína eritro litiada (aducto con LiX), estable a −78 °C.',
+     '<span class="fi">+ PhLi (2.º equiv.)</span> → se arranca el H del C unido al P: β-oxido iluro (el carbanión es plano y se puede invertir).',
+     '<span class="fi">+ tBuOH</span> → protonación hacia el diastereómero treo, el más estable.',
+     '<span class="fi">+ tBuOK</span> → cierre y sin-eliminación → <b>(E)-RCH=CHR′</b> + Ph₃P=O.']},
+   {t:'Iluro estabilizado: cinamato de etilo',
+    enun:'Prepara el (E)-3-fenilprop-2-enoato de etilo con una reacción de Wittig a partir de bromoacetato de etilo. Justifica la geometría.',
+    steps:['<span class="fi">Ph₃P + BrCH₂CO₂Et → Ph₃P⁺–CH₂CO₂Et Br⁻</span>',
+     '<span class="fi">K₂CO₃ (THF)</span> → Ph₃P=CHCO₂Et, iluro estabilizado (carga deslocalizada en el C=O).',
+     '<span class="fi">+ PhCHO</span>: adición reversible; el aducto que daría Z vuelve atrás o se invierte y se llega al oxafosfetano trans.',
+     'Descomposición rápida → <b>(E)-PhCH=CH–CO₂Et</b> + Ph₃P=O.']},
+   {t:'Mecanismo con ciclohexanona (esquema de los apuntes)',
+    enun:'Escribe el mecanismo de Ph₃P=CHR con ciclohexanona e indica qué etapas son rápidas y cuál es lenta según los apuntes.',
+    steps:['Etapa rápida: el C⁻ del iluro ataca al C=O → intermedio con O⁻ y ⁺PPh₃ (betaína).',
+     'Etapa rápida: el O⁻ ataca al P⁺ → oxafosfetano (espiro con el anillo).',
+     'Etapa lenta: ruptura de C–P y C–O → <b>alquilidenciclohexano</b> (ciclohexano=CHR) + Ph₃P=O.',
+     'Como un carbono del C=C lleva el anillo (dos «brazos» iguales), aquí no hay isomería E/Z.']}
+  ]},
+ s4:{
+  tips:`<li><b>Lo que hay que saberse:</b> Arbuzov (P(OEt)₃ + R–X → fosfonato + EtX), HWE (NaH; aldehído → E), el mecanismo con su equilibrio, y las variantes con bencilfosfonato (E mayoritario) y β-cetofosfonatos (enonas E).</li>
+   <li><b>Preguntas típicas:</b> «compara Wittig y HWE», «¿por qué HWE da E?», «¿cómo preparas el fosfonato?», «sintetiza esta enona».</li>
+   <li><b>Trampas:</b> escribir P(OEt)₃ en el fosfonato (es P(O)(OEt)₂); olvidar el EtBr de Arbuzov; decir que el subproducto es Ph₃P=O (es un fosfato dialquílico soluble en agua).</li>
+   <li><b>Estereoquímica:</b> HWE con ésteres y aldehídos → <b>E</b>, por control termodinámico.</li>`,
+  quiz:[
+   mc('¿Qué se forma en la reacción de Arbuzov entre P(OEt)₃ y BrCH₂CO₂Et?',['Ph₃P=CHCO₂Et + EtBr','(EtO)₂P(O)CH₂CO₂Et + EtBr','Sal de fosfonio [P(OEt)₃CH₂CO₂Et]⁺Br⁻ estable','Un iluro de fósforo, (EtO)₃P=CHCO₂Et'],1,'S<sub>N</sub>2 del P sobre el C–Br → sal de fosfonio; el Br⁻ desalquila un OEt → fosfonato + EtBr.'),
+   mc('¿Cuál es la principal ventaja práctica de HWE frente a Wittig?',['No necesita base: el fosfonato ya es nucleófilo','Su subproducto, un fosfato sódico, se quita lavando con agua','Da siempre el Z, incluso con fosfonatos estabilizados','Funciona sin aldehído: basta un éster como electrófilo'],1,'El subproducto, (EtO)₂PO₂⁻ Na⁺, es soluble en agua y se va al lavar; el Ph₃P=O de Wittig cuesta separarlo (cromatografía).'),
+   mc('Con el fosfonoacetato de trietilo, NaH y un aldehído, el alqueno mayoritario es…',['Z','E','Una mezcla 1:1','No se forma alqueno'],1,'Adición reversible + equilibrio entre aductos → control termodinámico → E.'),
+   mc('¿Qué base se usa típicamente para desprotonar (EtO)₂P(O)CH₂CO₂Et?',['NaH','H₂SO₄','mCPBA','Ag₂O'],0,'El CH₂ entre P=O y C=O es ácido: NaH en THF basta (se desprende H₂).'),
+   mc('¿Qué fórmula es la correcta del fosfonato de HWE?',['EtO₂C–CH₂–P(O)(OEt)₃','EtO₂C–CH₂–P(O)(OEt)₂','EtO₂C–CH₂–PPh₃','EtO₂C–CH₂–P(OEt)₂'],1,'Fósforo(V) con P=O, dos OEt y el CH₂. Los apuntes ponen (OEt)₃ en un esquema: error.'),
+   mc('PhCH₂P(O)(OEt)₂ + n-BuLi y luego RCHO dan…',['RCH=CHPh, mayoritariamente E','RCH=CHPh, solo Z (control cinético)','PhCHO, por oxidación del bencilo','RCH₂OH (reducción)'],0,'Es el ejemplo de «otros fosfonatos»: el bencilfosfonato da el estilbeno sustituido E mayoritario (algo de Z).'),
+   mc('¿Cómo se prepara un β-cetofosfonato RCOCH₂P(O)(OEt)₂ según los apuntes?',['RCO₂Et + LiCH₂P(O)(OEt)₂','RCHO + P(OEt)₃, luego oxidación','RCOCl + Ph₃P y después EtOH','RCO₂Et + Ph₃P=CH₂'],0,'El carbanión del metilfosfonato ataca al éster (acilación). Después NaH + R′CHO → enona E.'),
+   mc('Frente al iluro de Wittig estabilizado, el carbanión del fosfonato es…',['Menos nucleófilo: solo reacciona con aldehídos','Más nucleófilo: reacciona incluso con cetonas','Igual de reactivo, porque el carbanión es el mismo','Más básico, pero menos nucleófilo'],1,'Está menos estabilizado que el iluro: no tiene el P⁺ con tres Ph que deslocaliza la carga; por eso es más nucleófilo y olefina también cetonas.'),
+   num('Economía atómica de la síntesis HWE del cinamato de etilo (176,21 g mol⁻¹) a partir de PhCHO (106,12), (EtO)₂P(O)CH₂CO₂Et (224,19) y NaH (24,00). (en %)',49.7,0.01,'%','EA = 176,21 / (106,12 + 224,19 + 24,00) = 176,21 / 354,31 = 49,7 %. Con Wittig (contando solo el iluro ya formado, Ph₃P=CHCO₂Et, 348,38) sería 176,21 / 454,50 = 38,8 %.','Masa molar del producto dividida por la suma de las masas molares de los reactivos.'),
+   num('¿Qué masa de EtBr (108,97 g mol⁻¹) se desprende al preparar 0,100 mol de fosfonoacetato de trietilo por Arbuzov? (en g)',10.90,0.01,'g','Arbuzov libera 1 EtBr por fosfonato: 0,100 · 108,97 = 10,9 g.','Estequiometría 1:1.')
+  ],
+  probs:[
+   {t:'De bromoacetato a éster α,β-insaturado E',
+    enun:'Partiendo de bromoacetato de etilo, P(OEt)₃ y propanal, prepara el (E)-pent-2-enoato de etilo. Escribe todos los pasos y subproductos.',
+    steps:['Arbuzov: <span class="fi">P(OEt)₃ + BrCH₂CO₂Et → [(EtO)₃P⁺CH₂CO₂Et Br⁻] → (EtO)₂P(O)CH₂CO₂Et + EtBr</span>',
+     'Desprotonación: <span class="fi">NaH, THF → (EtO)₂P(O)C⁻HCO₂Et Na⁺ + H₂</span>',
+     'Adición a <span class="fi">CH₃CH₂CHO</span> (reversible) → alcóxido; equilibrio hacia el aducto que lleva al E.',
+     'Cierre (oxafosfetano) y sin-eliminación → <b>(E)-CH₃CH₂CH=CH–CO₂Et</b> + <span class="fi">(EtO)₂PO₂⁻ Na⁺</span> (se elimina lavando con agua).']},
+   {t:'Otros fosfonatos: bencilfosfonato',
+    enun:'Prepara RCH=CHPh a partir de bromuro de bencilo. ¿Qué isómero será mayoritario?',
+    steps:['<span class="fi">PhCH₂Br + P(OEt)₃ →(Arbuzov)→ PhCH₂P(O)(OEt)₂ + EtBr</span>',
+     '<span class="fi">n-BuLi, THF → PhC⁻HP(O)(OEt)₂ Li⁺</span>',
+     '<span class="fi">+ RCHO</span> → alcóxido → oxafosfetano → sin-eliminación.',
+     'Se obtienen los dos isómeros, con el <b>E</b> mayoritario (R y Ph en trans), más (EtO)₂PO₂⁻.']},
+   {t:'Enona por β-cetofosfonato',
+    enun:'A partir de un éster RCO₂Et y un aldehído R′CHO, prepara la enona (E)-RCO–CH=CH–R′.',
+    steps:['<span class="fi">CH₃P(O)(OEt)₂ + n-BuLi → LiCH₂P(O)(OEt)₂</span>',
+     '<span class="fi">RCO₂Et + LiCH₂P(O)(OEt)₂ (THF) → RCO–CH₂–P(O)(OEt)₂</span> (acilación; en la práctica 2 equiv., porque el producto es más ácido y gasta uno)',
+     '<span class="fi">NaH, THF</span> → enolato del β-cetofosfonato.',
+     '<span class="fi">+ R′CHO</span> → <b>(E)-RCO–CH=CH–R′</b> (cetona α,β-insaturada) + (EtO)₂PO₂⁻ Na⁺.']},
+   {t:'¿Wittig o HWE?',
+    enun:'Quieres olefinar la ciclohexanona para obtener ciclohexilidenacetato de etilo (ciclohexano=CH–CO₂Et). ¿Usas Ph₃P=CHCO₂Et o el fosfonato? Razónalo.',
+    steps:['El iluro estabilizado Ph₃P=CHCO₂Et es poco nucleófilo y reacciona muy mal con cetonas.',
+     'El carbanión del fosfonato, (EtO)₂P(O)C⁻HCO₂Et, es más nucleófilo y sí ataca a la cetona.',
+     'Elección: <b>HWE</b>, con NaH en THF. Producto: ciclohexano=CH–CO₂Et (sin isomería E/Z) + fosfato sódico soluble.',
+     'Bonus: la purificación es mucho más fácil (no hay Ph₃P=O).']}
+  ]},
+ s5:{
+  tips:`<li><b>Lo que hay que saberse:</b> α-sililcarbanión + aldehído → β-hidroxisilano; <b>ácido → eliminación anti</b>, <b>base (KH) → eliminación sin</b>; un mismo diastereómero da Z en un medio y E en el otro. Estabilizados: eliminación espontánea sin; enolato Z → aldol sin → E.</li>
+   <li><b>Preguntas típicas:</b> «a partir de este β-hidroxisilano, ¿qué alqueno da en ácido y en base?» (dibuja Newman), «explica por qué en base es sin», «compara con Wittig».</li>
+   <li><b>Trampas:</b> la geometría <b>no</b> depende del tamaño de los restos (como dicen los apuntes) sino del diastereómero y del medio. En estabilizados no se aísla el β-hidroxisilano.</li>
+   <li><b>Error típico:</b> eliminar en ácido como si fuese sin. En ácido sale H₂O y el Si en anti, tipo E2.</li>`,
+  quiz:[
+   mc('¿Qué intermedio se aísla en la olefinación de Peterson con sistemas no estabilizados?',['Un oxafosfetano estable','Un β-hidroxisilano','Un epóxido sililado','Un xantato'],1,'El α-sililcarbanión se adiciona al aldehído y, tras protonar, queda R₃Si–C–C–OH, que se puede aislar y separar en diastereómeros.'),
+   mc('En medio ácido, la eliminación de Peterson es…',['Sin','Anti','Por radicales','No ocurre'],1,'Se protona el OH y sale H₂O con el Si antiperiplanar, como en una E2.'),
+   mc('En medio básico (KH), la eliminación de Peterson es…',['Sin, por un anillo de 4 con el Si','Anti, con salida de HO⁻ como en una E2','Por carbocatión β al silicio','Igual que en ácido, con el Si antiperiplanar'],0,'El alcóxido ataca al Si vecino (pentacoordinado) y el anillo de 4 se rompe por sin-eliminación.'),
+   mc('Un mismo diastereómero del β-hidroxisilano da el (Z)-oct-4-eno en ácido. En base dará…',['También el (Z)-oct-4-eno','El (E)-oct-4-eno','Octano','Oct-3-eno, por migración'],1,'Ácido (anti) y base (sin) dan geometrías opuestas desde el mismo diastereómero.'),
+   mc('Según la corrección a los apuntes, ¿de qué depende que salga Z o E en la eliminación de Peterson?',['Del tamaño de los restos unidos al Si y al carbono del OH','Del diastereómero de partida y del medio (ácido o base)','Solo de la temperatura: en frío Z y en caliente E','Del disolvente: polar da E y apolar da Z'],1,'Configuración relativa del β-hidroxisilano + medio (ácido o base). Los apuntes dicen «del tamaño de los restos»: es un error.'),
+   mc('¿Por qué el silicio permite la eliminación sin en medio básico?',['Porque es muy electronegativo y polariza el C–O','Por su gran afinidad por el O y porque admite un quinto ligando','Porque es un buen grupo saliente aniónico de por sí','Porque estabiliza carbocationes en α y el C–O se rompe solo'],1,'Gran afinidad del Si por el O (enlace Si–O fuerte) y Si hipercoordinado: el O⁻ intramolecular lo ataca con facilidad.'),
+   mc('tBuO₂C–CH₂–SiMe₃ con LDA y luego RCHO da, según los apuntes…',['El β-hidroxisilano aislable','Directamente el (E)-RCH=CH–CO₂tBu','El (Z)-RCH=CH–CO₂tBu exclusivamente','Un β-cetoéster'],1,'Sistema estabilizado: enolato Z → aldol sin → el alcóxido elimina espontáneamente (sin) → alqueno E.'),
+   mc('¿Qué subproducto acompaña al alqueno en Peterson?',['Ph₃P=O, como en la reacción de Wittig','Un silanol o un siloxano','EtBr, como en Arbuzov','CO₂ y CH₃SH'],1,'Silanol o siloxano (Me₃SiOH / (Me₃Si)₂O). Sale el grupo sililo unido al oxígeno: Me₃SiO⁻ (base) o Me₃SiOH (ácido), volátil y fácil de quitar.'),
+   num('Partiendo de 10,0 mmol de benzaldehído con el método de Peterson estabilizado, obtienes (E)-cinamato de terc-butilo (204,27 g mol⁻¹) con un 85 % de rendimiento. ¿Qué masa aíslas? (en g)',1.736,0.01,'g','10,0 mmol · 0,85 = 8,50 mmol → 0,00850 · 204,27 = 1,74 g.','Moles de aldehído × rendimiento × masa molar del producto.'),
+   num('Para generar 20,0 mmol del reactivo de Grignard de Peterson (Me₃SiCH₂MgCl), ¿cuántos gramos de Me₃SiCH₂Cl (122,67 g mol⁻¹) necesitas? (en g)',2.453,0.01,'g','0,0200 mol · 122,67 = 2,45 g.','Estequiometría 1:1 haluro : Grignard.')
+  ],
+  probs:[
+   {t:'El oct-4-eno de los apuntes',
+    enun:'Uno de los diastereómeros de Pr–CH(SiMe₃)–CH(OH)–Pr da (Z)-oct-4-eno en medio ácido. ¿Qué da en medio básico? ¿Y el otro diastereómero en cada medio?',
+    steps:['Ácido → anti; base → sin. Si en anti los dos Pr quedan cis (Z), al girar 180° el Si para ponerlo sin, el Pr de detrás cambia de lado.',
+     'Por tanto, el mismo diastereómero en base da <b>(E)-oct-4-eno</b>.',
+     'El otro diastereómero (configuración relativa opuesta) se comporta al revés: <b>ácido → E</b>, <b>base → Z</b>.',
+     'Compruébalo en el laboratorio de Peterson: elige diastereómero y medio y pulsa «Ir a la conformación reactiva».']},
+   {t:'Metilenación de Peterson',
+    enun:'Transforma la ciclohexanona en metilenciclohexano con química de silicio. Indica reactivos e intermedios.',
+    steps:['<span class="fi">Me₃SiCH₂Cl + Mg (éter) → Me₃SiCH₂MgCl</span>',
+     '<span class="fi">+ ciclohexanona → 1-(trimetilsililmetil)ciclohexan-1-ol</span> (β-hidroxisilano, tras hidrolizar)',
+     'Eliminación con ácido (o KH): sale Me₃SiOH (o Me₃SiO⁻) → <b>metilenciclohexano</b>.',
+     'Aquí da igual sin o anti: el CH₂ terminal no tiene isomería E/Z. Alternativa: Wittig con Ph₃P=CH₂.']},
+   {t:'Sistemas estabilizados (apuntes)',
+    enun:'Explica la secuencia tBuO₂C–CH₂–SiMe₃ → (E)-RCH=CH–CO₂tBu y por qué no se aísla el β-hidroxisilano.',
+    steps:['<span class="fi">LDA, THF</span> → enolato <b>Z</b> del éster (O⁻ y SiMe₃ según el esquema de los apuntes).',
+     'Reacción aldólica con <span class="fi">RCHO</span> → aducto <b>sin</b> (OH/O⁻ y SiMe₃ del mismo lado en zigzag).',
+     'El alcóxido está junto a un Si y el carbanión que quedaría está estabilizado por el éster: ataca al Si enseguida (anillo de 4) → no se aísla.',
+     'Sin-eliminación desde el aducto sin → <b>(E)-RCH=CH–CO₂tBu</b> + Me₃SiO⁻.']},
+   {t:'Wittig, HWE o Peterson',
+    enun:'Elige método para: a) (Z)-RCH=CHR′ con R y R′ alquilo; b) (E)-RCH=CH–CO₂Et; c) los dos isómeros de RCH=CHR′ desde un mismo intermedio.',
+    steps:['a) <b>Wittig</b> con iluro no estabilizado, sin Li⁺, a baja temperatura → Z.',
+     'b) <b>HWE</b> con (EtO)₂P(O)CH₂CO₂Et y NaH (o Wittig con iluro estabilizado) → E.',
+     'c) <b>Peterson</b>: β-hidroxisilano y elegir medio (ácido = anti, base = sin).']}
+  ]}
+};
+
+/* ---------- reparte la posición de la respuesta correcta (rotación fija, la k se recalcula) ---------- */
+(function(){ let i=0; for(const id in EXTRA) EXTRA[id].quiz.forEach(c=>{ if(c.type!=='mc') return; const n=c.o.length, s=(i++*3+1)%n, o=c.o;
+  c.o=o.map((_,j)=>o[(j+s)%n]); c.k=(c.k-s+n)%n; }); })();
+
+/* ---------- avisos «Completa la teoría» extra no necesarios: el resto lo pone el motor común ---------- */
+
+/* ---------- componentes ---------- */
+function mkQ(c,onRes){
+  const d=document.createElement('div'); d.className='qitem';
+  d.innerHTML='<p class="qq">'+c.q+'</p>'; const fb=document.createElement('div'); fb.className='cfb';
+  if(c.type==='mc'){
+    c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1; const ok=j===c.k;
+      if(ok){b.classList.add('ok');fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e;}
+      else{b.classList.add('no');d.querySelectorAll('.opt')[c.k].classList.add('ok');fb.className='cfb no';fb.innerHTML='✘ No es esa. '+c.e;}
+      onRes&&onRes(ok); };
+      d.appendChild(b); });
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+c.unit+'</span> <button class="go">Comprobar</button> <button class="go">Ver solución</button>';
+    const inp=row.children[0], bOk=row.children[2], bSol=row.children[3]; let tries=0;
+    const check=()=>{ const x=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
+      tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
+      if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa las unidades y vuelve a probar.');} };
+    bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
+    d.appendChild(row);
+  }
+  d.appendChild(fb); return d;
+}
+function mkQuiz(list,title){
+  const box=document.createElement('div'); box.className='check';
+  box.innerHTML='<div class="qhead"><h4>'+title+'</h4><span class="qscore"></span></div><div class="dots"></div><div class="qbody"></div><div class="pbar"><button>◂ Anterior</button><button>Siguiente ▸</button><button>Empezar de nuevo</button></div>';
+  const dots=box.querySelector('.dots'), body=box.querySelector('.qbody'), sc=box.querySelector('.qscore'), [bP,bN,bR]=box.querySelectorAll('.pbar button');
+  let items=[], res=[], cur=0;
+  function build(){ body.innerHTML=''; dots.innerHTML=''; res=list.map(()=>null);
+    items=list.map((c,i)=>{ const it=mkQ(c,ok=>{res[i]=ok;paint();}); body.appendChild(it);
+      const dt=document.createElement('button'); dt.className='dot'; dt.textContent=i+1; dt.onclick=()=>go(i); dots.appendChild(dt); return it; });
+    go(0); }
+  function paint(){ const a=res.filter(x=>x!==null).length, o=res.filter(x=>x===true).length;
+    sc.textContent='Aciertos: '+o+' / '+a+' respondidas de '+list.length;
+    [...dots.children].forEach((d,i)=>{d.className='dot'+(i===cur?' cur':'')+(res[i]===true?' ok':res[i]===false?' no':'');});
+    if(a===list.length) sc.textContent+=o===list.length?' · ¡Perfecto!':o>=list.length*0.7?' · ¡Bien!':' · Repasa este apartado'; }
+  function go(i){ cur=Math.max(0,Math.min(list.length-1,i)); items.forEach((it,j)=>it.style.display=j===cur?'block':'none'); bP.disabled=cur===0; bN.disabled=cur===list.length-1; paint(); }
+  bP.onclick=()=>go(cur-1); bN.onclick=()=>go(cur+1); bR.onclick=build; build(); return box;
+}
+function mkProbs(sec,probs){
+  const h2=sec.querySelector('h2'), head=document.createElement('div'); head.className='shead';
+  h2.parentNode.insertBefore(head,h2); head.appendChild(h2);
+  const btn=document.createElement('button'); btn.className='pbtn'; btn.textContent='📘 Problemas tipo examen ('+probs.length+')'; head.appendChild(btn);
+  const box=document.createElement('div'); box.className='prob'; head.after(box);
+  const tabs=document.createElement('div'); tabs.className='ptabs'; box.appendChild(tabs); const panes=[];
+  probs.forEach((p,k)=>{ const tb=document.createElement('button'); tb.textContent='Problema '+(k+1); tabs.appendChild(tb);
+    const pane=document.createElement('div'); pane.innerHTML='<h4>'+p.t+'</h4><p class="enun">'+p.enun+'</p><p style="font-size:15px;color:var(--soft);margin:0">Inténtalo primero en papel. Luego ve abriendo la solución paso a paso.</p>'+
+      p.steps.map((s,i)=>'<div class="pstep"><b class="n">'+(i+1)+'</b><div>'+s+'</div></div>').join('')+'<div class="pbar"><button>Siguiente paso ▸</button><button>Ver todo</button><button>Ocultar solución</button></div>';
+    box.appendChild(pane); panes.push([tb,pane]);
+    const st=[...pane.querySelectorAll('.pstep')], [bN,bA,bH]=pane.querySelectorAll('.pbar button'); let n=0;
+    const upd=()=>{st.forEach((x,i)=>x.classList.toggle('show',i<n)); bN.disabled=n>=st.length; bN.textContent=n>=st.length?'Solución completa ✓':'Siguiente paso ▸';};
+    bN.onclick=()=>{n=Math.min(n+1,st.length);upd();}; bA.onclick=()=>{n=st.length;upd();}; bH.onclick=()=>{n=0;upd();}; upd();
+    tb.onclick=()=>panes.forEach(([t,pn],j)=>{t.classList.toggle('on',j===k); pn.style.display=j===k?'block':'none';}); });
+  panes[0][0].onclick(); btn.onclick=()=>{box.classList.toggle('open'); btn.classList.toggle('on');};
+}
+for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
+  mkProbs(sec,e.probs);
+  const t=document.createElement('div'); t.className='exam'; t.innerHTML='<h4>🎯 Para el examen</h4><ul>'+e.tips+'</ul>'; sec.appendChild(t);
+  sec.appendChild(mkQuiz(e.quiz,'✓ Comprueba que lo has entendido · '+e.quiz.length+' preguntas')); }
+
+/* ---------- simulacro: 10 preguntas al azar de todo el tema ---------- */
+(function(){
+  const all=[].concat(...Object.values(EXTRA).map(e=>e.quiz)), host=document.getElementById('quiz');
+  function nuevo(){ const pick=all.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    host.innerHTML=''; host.appendChild(mkQuiz(pick,'Simulacro · 10 preguntas al azar')); }
+  document.getElementById('nuevoSim').onclick=nuevo; nuevo();
+})();
+
+/* ---------- examen final del tema ---------- */
+(function(){
+  const host=document.getElementById('examen'), MIN=45;
+  const NOMBRE={}; document.querySelectorAll('nav a').forEach(a=>NOMBRE[a.getAttribute('href').slice(1)]=a.textContent);
+  let timer=null;
+  function ok(c,a){ if(a==null||a==='') return false; if(c.type==='mc') return a===c.k;
+    const x=parseFloat(String(a).replace(/\s/g,'').replace(',','.')); return isFinite(x)&&Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol); }
+  function nuevo(){
+    clearInterval(timer);
+    let pick=[]; for(const id in EXTRA){ pick.push(...EXTRA[id].quiz.map(c=>[Math.random(),{id,c}]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])); }
+    pick=pick.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    host.innerHTML='<div class="exhead"><span class="extime" id="exTime"></span><button class="pbtn" id="exNew">🔀 Nuevo examen</button></div><div class="nota" id="exNota" style="display:none"></div>';
+    const items=pick.map((p,i)=>{
+      const d=document.createElement('div'); d.className='exq'; d.innerHTML='<p class="qq"><b>'+(i+1)+'.</b> '+p.c.q+'</p>'; let ans=null;
+      if(p.c.type==='mc') p.c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t;
+        b.onclick=()=>{ if(d.dataset.done)return; ans=j; d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; d.appendChild(b); });
+      else { const row=document.createElement('div'); row.className='numrow'; row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+p.c.unit+'</span>';
+        row.firstChild.oninput=e=>{ans=e.target.value;}; d.appendChild(row); }
+      host.appendChild(d); return {p,d,get:()=>ans};
+    });
+    const bar=document.createElement('div'); bar.className='pbar'; bar.innerHTML='<button class="go entregar">✅ Entregar examen</button>'; host.appendChild(bar);
+    let left=MIN*60; const tEl=document.getElementById('exTime');
+    const tick=()=>{ tEl.textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' · '+pick.length+' preguntas · sin pistas hasta entregar'; if(left--<=0) entregar(); };
+    tick(); timer=setInterval(tick,1000);
+    function entregar(){
+      clearInterval(timer); let n=0; const mal={};
+      items.forEach(({p,d,get})=>{ d.dataset.done=1; const a=get(), good=ok(p.c,a); if(good) n++; else mal[p.id]=(mal[p.id]||0)+1;
+        d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
+        if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
+        const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmt(p.c.v,p.c.v<1?4:p.c.v<100?2:0)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        d.appendChild(fb); });
+      const nota=n/items.length*10, nb=document.getElementById('exNota');
+      const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');
+      nb.innerHTML='Nota: '+fmt(nota,1)+' / 10 <small>('+n+' de '+items.length+' correctas)</small><br><small>'+(nota>=9?'¡Sobresaliente! ':nota>=7?'¡Notable! ':nota>=5?'Aprobado, pero hay que afinar. ':'Suspenso: repasa antes de volver a intentarlo. ')+(rep.length?'Repasa: '+rep.join(' · ')+'.':'Sin fallos.')+'</small>';
+      nb.style.display='block'; bar.innerHTML=''; tEl.textContent='Examen corregido · abajo tienes la explicación de cada pregunta'; nb.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    bar.querySelector('button').onclick=()=>{ const sin=items.filter(x=>x.get()==null||x.get()==='').length; if(!sin||confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?')) entregar(); };
+    document.getElementById('exNew').onclick=nuevo;
+  }
+  nuevo();
+})();
+
+/* ---------- casillas para escribir un valor exacto en cada deslizador ---------- */
+document.querySelectorAll('.ctrl input[type=range]').forEach(r=>{
+  const n=document.createElement('input'); n.className='exact'; n.inputMode='decimal'; n.value=r.value; n.title='Escribe un valor exacto y pulsa Intro';
+  r.after(n);
+  const aplica=()=>{ let v=parseFloat(n.value.replace(/\s/g,'').replace(',','.')); if(!isFinite(v)){n.value=r.value;return;}
+    v=Math.min(+r.max,Math.max(+r.min,v)); r.value=v; r.oninput&&r.oninput(); n.value=String(+r.value).replace('.',','); };
+  n.onchange=aplica; n.onkeydown=e=>{if(e.key==='Enter')aplica();};
+  r.addEventListener('input',()=>{n.value=String(+r.value).replace('.',',');});
+  const sel=r.closest('.ctrl').querySelector('select'); if(sel) sel.addEventListener('change',()=>{n.value=String(+r.value).replace('.',',');});
+});
+</script>
+</body>
+</html>

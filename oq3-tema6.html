@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Química Orgánica III · Tema 6 · Formación de ciclos</title>
+<style>
+:root{
+  --bg:#eefaf8; --card:#ffffff; --ink:#14323a; --soft:#4e6b72; --line:#cdebe6;
+  --accent:#0f9488; --accent2:#0369a1; --ok:#15803d; --bad:#b91c1c; --hl:#e0f7f4;
+  --ideal:#64748b; --real:#0f9488; --third:#0369a1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#0b3b42 0%,#0f766e 100%);color:#fff;padding:42px 20px 34px}
+header .wrap{max-width:980px;margin:0 auto}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.75}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.2}
+header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;z-index:5;background:rgba(238,250,248,.95);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+section h2{margin:0 0 4px;font-size:25px}
+section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.lead{color:var(--soft);margin:2px 0 14px}
+.key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{background:#fdecec;border-left:4px solid var(--bad);padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:#f5fcfb;border-radius:12px;border:1px dashed var(--line)}
+.fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr} header h1{font-size:27px} section{padding:20px 16px}}
+.lab{background:#f3fbfa;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.lab h3{margin:0 0 8px;font-size:16px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;display:block;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+.ctrl select,.ctrl button{font:inherit;font-size:15px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.out{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.read{font-size:15.5px;color:var(--soft);margin-top:8px;min-height:24px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;background:#f7fdfc}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.step{display:flex;gap:12px;margin:10px 0}
+.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.q button{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.q button:hover{border-color:var(--accent2)}
+.q button.ok{background:#e9f7ee;border-color:var(--ok)}
+.q button.no{background:#fdecec;border-color:var(--bad)}
+.q .fb{font-size:15px;color:var(--soft);margin-top:6px;display:none}
+.score{font-weight:700;font-size:18px;margin-top:10px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent2);color:var(--accent2);background:#fff;cursor:pointer;white-space:nowrap}
+.pbtn:hover,.pbtn.on{background:var(--accent2);color:#fff}
+.prob{display:none;border:2px solid var(--accent2);border-radius:14px;padding:16px 18px;margin:14px 0;background:#eef7fb}
+.prob.open{display:block}
+.prob h4{margin:0 0 6px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.prob .enun{font-weight:600;margin:0 0 10px}
+.prob .pstep{display:none;gap:12px;margin:10px 0}
+.prob .pstep.show{display:flex}
+.prob .pstep b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.prob .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prob .pbar button,.check button.go{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check{border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:18px 0 4px;background:#f2fbf9}
+.check h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.check p.qq{margin:0 0 8px;font-weight:600}
+.check .opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check .opt.ok{background:#e9f7ee;border-color:var(--ok)} .check .opt.no{background:#fdecec;border-color:var(--bad)}
+.check .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check input.num{font:inherit;width:140px;padding:6px 10px;border-radius:8px;border:1px solid #9fcfc8;background:#fff;color:var(--ink)}
+.check .cfb{margin-top:8px;font-size:15px}
+.check .cfb.ok{color:var(--ok)} .check .cfb.no{color:var(--bad)}
+.check .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.check .qscore{font-size:14px;font-weight:700;color:var(--soft)}
+.check .dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.check .dot{font:inherit;font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.check .dot.cur{outline:2px solid var(--accent)} .check .dot.ok{background:#e9f7ee;border-color:var(--ok)} .check .dot.no{background:#fdecec;border-color:var(--bad)}
+.check .pbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.check .pbar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check button:disabled,.prob button:disabled{opacity:.45;cursor:default}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ptabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent2);background:#fff;color:var(--accent2);cursor:pointer}
+.ptabs button.on{background:var(--accent2);color:#fff}
+.exam{border-left:5px solid var(--accent2);background:#eef6fb;border-radius:10px;padding:12px 16px;margin:18px 0 4px}
+.exam h4{margin:0 0 6px;color:var(--accent2);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.exam ul{margin:0;padding-left:20px} .exam li{margin:5px 0;font-size:15.5px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.extime{font-weight:700;color:var(--accent2)}
+.exq{border-top:1px solid var(--line);padding:12px 0}
+.check .opt.sel{border-color:var(--accent2);background:#eef7fa;font-weight:600}
+.exq.ok{background:#f3fbf6} .exq.no{background:#fef6f6}
+.nota{font-size:24px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.nota small{font-size:15px;font-weight:500}
+.check button.entregar{font-weight:700;border-color:var(--accent);color:var(--accent)}
+input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px solid #9fcfc8;border-radius:6px;background:#fff;color:var(--ink);margin-left:6px}
+svg.scheme{display:block;margin:14px auto;max-width:100%;height:auto}
+svg.scheme line,svg.scheme polyline,svg.scheme polygon,svg.scheme path{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg.scheme path.mk{fill:var(--accent);stroke:none}
+svg.scheme text{font:14px "Segoe UI",system-ui,sans-serif;fill:var(--ink)}
+svg.scheme text.lbl{font-size:13px;fill:var(--accent2)}
+svg.scheme .arr{stroke:var(--accent)}
+svg.scheme polygon.head{fill:var(--accent);stroke:var(--accent)}
+.res{background:#f5fcfb;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px;font-size:15.5px}
+.res b.p{color:var(--accent)}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:999px;margin-right:6px}
+.tag.si{background:#e9f7ee;color:var(--ok)} .tag.no{background:#fdecec;color:var(--bad)}
+.stepper .stxt{min-height:110px}
+.stepper .scount{font-size:14px;color:var(--soft);margin-left:6px}
+.orb{display:block;margin:8px auto;max-width:100%}
+
+/* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.lab,.card,.box,.exam,.key,.tip,.warn,details{min-width:0;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+svg{height:auto}
+.ctrl label{flex-wrap:wrap;max-width:100%;min-width:0}
+.ctrl input[type=range]{flex:1 1 120px;min-width:100px;max-width:100%}
+.ctrl select{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f,.rx,.fi,code,pre{white-space:normal;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+canvas{touch-action:pan-y}
+@media (max-width:640px){
+  html{scroll-behavior:auto}
+  body{font-size:16px}
+  .lab{padding:10px}
+  .ctrl{gap:10px 14px}
+  input.exact{width:64px}
+}
+</style>
+<script>/*movil-resize*/(function(){var add=window.addEventListener.bind(window),w=innerWidth;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var g=f;f=function(e){if(innerWidth!==w)g(e);};}return add(t,f,o);};add('resize',function(){setTimeout(function(){w=innerWidth;},0);});})();</script>
+
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">3.º de Química · Universidad de Valladolid · Material interactivo</div>
+  <h1>Química Orgánica III · Tema 6 · Formación de ciclos</h1>
+  <p>Cómo se cierran anillos de 3, 4, 5 y 6 miembros: sustituciones intramoleculares, iluros de azufre, carbenos, cicloadiciones [2+2], [3+2] y [4+2], reacciones electrocíclicas, Dieckmann, Nazarov y Robinson. Elige reactivos, mueve los orbitales y comprueba qué sale.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#s1">1 · Anillos de 3 por S<sub>N</sub></a>
+  <a href="#s2">2 · Iluros de azufre</a>
+  <a href="#s3">3 · Carbenos</a>
+  <a href="#s4">4 · [2+2]</a>
+  <a href="#s5">5 · Electrocíclicas</a>
+  <a href="#s6">6 · Dieckmann</a>
+  <a href="#s7">7 · Nazarov</a>
+  <a href="#s8">8 · 1,3-Dipolares</a>
+  <a href="#s9">9 · Robinson</a>
+  <a href="#s10">10 · Diels–Alder</a>
+  <a href="#ej">Ejemplo</a>
+  <a href="#simu">Simulacro</a>
+  <a href="#exam">🎓 Examen final</a>
+</div></nav>
+
+<main>
+<svg class="scheme" width="0" height="0" style="position:absolute;margin:0" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path class="mk" d="M0,0L10,5L0,10z"/></marker></defs></svg>
+
+<!-- 1 -->
+<section id="s1">
+  <h2><span class="num">1</span>Anillos de 3 miembros por sustitución nucleófila</h2>
+  <p class="lead">El caso más sencillo: un nucleófilo y un grupo saliente en la misma molécula, a tres átomos de distancia.</p>
+  <p><b>1.1 Reacciones intramoleculares.</b> Si en una cadena hay un buen <b>grupo saliente</b> X (I, Cl, Br, OMs, OTs) y, dos carbonos más allá, un hidrógeno ácido, una base genera un <b>carbanión</b> que ataca al carbono de X por S<sub>N</sub>2 <i>dentro de la misma molécula</i> y cierra el ciclopropano. El carbanión tiene que estar estabilizado (R = CO₂Et, CN, COR…):</p>
+  <span class="f">X–CH₂–CH₂–CH₂–R →(base)→ X–CH₂–CH₂–C̄H–R → ciclopropil–R + X⁻</span>
+  <p>Ejemplo clásico: <span class="fi">Cl–CH₂CH₂CH₂–CN + NaNH₂ → ciclopropanocarbonitrilo</span>. Con un <b>alcóxido</b> en lugar de un carbanión sale un <b>epóxido</b> (anillo de 3 con O): la halohidrina de los apuntes, <span class="fi">Br–CH₂–CH(OH)–CH₃ →(NaH, THF)→ 2-metiloxirano</span>. El O⁻ ataca por detrás al C–Br (S<sub>N</sub>2 intramolecular), así que necesita poder colocarse <b>anti</b> al grupo saliente.</p>
+  <p><b>¿Por qué se forma un anillo tan tenso?</b> Porque el cierre de 3 es <b>muy rápido</b>: los dos extremos están siempre cerca (factor entrópico favorable). La tensión de anillo frena algo, pero en la práctica los anillos de 3 y de 5 se cierran rápido y los de 4, más despacio.</p>
+  <p><b>1.2 Reacciones intermoleculares: síntesis malónica y acetilacética.</b> Se usa un compuesto 1,3-dicarbonílico (H α muy ácido, pKa ≈ 13 en el malonato y ≈ 11 en el acetoacetato) y un <b>dihaluro</b>. Hay <b>dos alquilaciones</b> seguidas: la primera es intermolecular y la segunda, intramolecular (cierra el anillo).</p>
+  <svg class="scheme" viewBox="0 0 640 120" width="640">
+    <text x="4" y="65">EtO₂C–CH₂–CO₂Et</text>
+    <line class="arr" x1="148" y1="60" x2="252" y2="60" marker-end="url(#ah)"/>
+    <text class="lbl" x="146" y="46">1) NaOEt (2 eq), EtOH</text>
+    <text class="lbl" x="146" y="82">2) Br–CH₂CH₂–Br</text>
+    <polygon points="300,48 284,78 316,78"/>
+    <line x1="300" y1="48" x2="282" y2="28"/><line x1="300" y1="48" x2="318" y2="28"/>
+    <text x="236" y="24">EtO₂C</text><text x="318" y="24">CO₂Et</text>
+    <line class="arr" x1="345" y1="60" x2="452" y2="60" marker-end="url(#ah)"/>
+    <text class="lbl" x="344" y="46">1) NaOH, H₂O</text>
+    <text class="lbl" x="344" y="82">2) H₃O⁺, Δ (−CO₂)</text>
+    <polygon points="490,45 490,75 516,60"/>
+    <line x1="516" y1="60" x2="540" y2="60"/><text x="543" y="65">CO₂H</text>
+    <text class="lbl" x="440" y="108">ácido ciclopropanocarboxílico</text>
+  </svg>
+  <p>Del <b>malonato de dietilo</b> sale un <b>ácido</b> cicloalcanocarboxílico (tras saponificar y descarboxilar uno de los dos CO₂H). Del <b>acetoacetato de etilo</b>, con el mismo procedimiento, sale una <b>metil cicloalquil cetona</b>: <span class="fi">CH₃COCH₂CO₂Et →(1) NaOEt, EtOH; 2) BrCH₂CH₂Br)→ 1-acetilciclopropanocarboxilato de etilo →(H₃O⁺, Δ)→ ciclopropil metil cetona</span>. Cambiando el dihaluro cambias el tamaño del anillo: <b>Br(CH₂)<sub>n</sub>Br da un anillo de n + 1 átomos</b>.</p>
+
+  <div class="lab">
+    <h3>Selector de reactivos · síntesis malónica y acetilacética</h3>
+    <div class="ctrl">
+      <label>Compuesto 1,3-dicarbonílico <select id="m1Sub"><option value="mal">Malonato de dietilo</option><option value="aca">Acetoacetato de etilo</option></select></label>
+      <label>Dihaluro <select id="m1Hal"><option value="2">Br–(CH₂)₂–Br</option><option value="3">Br–(CH₂)₃–Br</option><option value="4">Br–(CH₂)₄–Br</option><option value="5">Br–(CH₂)₅–Br</option></select></label>
+    </div>
+    <div class="res" id="m1Res"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Para cerrar un anillo pequeño por S<sub>N</sub>2 necesitas, en la misma molécula, un <b>nucleófilo estabilizado</b> y un <b>buen grupo saliente</b>. Con malonato o acetoacetato + Br(CH₂)<sub>n</sub>Br: 2 equivalentes de base, dos alquilaciones y anillo de <b>n + 1</b> átomos. Malonato → ácido; acetoacetato → metil cetona.</div>
+  <details><summary>Completa la teoría: lo que también entra de este apartado</summary>
+    <ul>
+      <li><b>Grupos salientes</b> (de mejor a peor, aproximadamente): OTs ≈ OMs ≈ I &gt; Br &gt; Cl. Los alcoholes no valen tal cual: se convierten antes en tosilato o mesilato.</li>
+      <li><b>Base:</b> la conjugada del éster (NaOEt en EtOH) para no transesterificar. Hacen falta <b>2 equivalentes</b>, uno por cada desprotonación.</li>
+      <li><b>Descarboxilación:</b> el ácido malónico sustituido (gem-dicarboxílico) pierde CO₂ al calentar a través de un estado de transición cíclico de 6 átomos; el β-cetoácido del acetoacetato, igual. Por eso al final solo queda un grupo.</li>
+      <li><b>Epóxidos desde halohidrinas:</b> es una síntesis de Williamson intramolecular. Con una trans-2-halociclohexanol funciona (OH y X pueden ponerse anti-diaxiales); con el isómero cis, no.</li>
+      <li><b>Competencia intermolecular:</b> el bromoalquilmalonato puede ser atacado por otro enolato de malonato en vez de cerrar el anillo (dímeros). Se evita con la proporción 1:1 de malonato y dihaluro, añadiendo la base poco a poco, para que el cierre intramolecular gane.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2><span class="num">2</span>Iluros de azufre (Corey–Chaykovsky)</h2>
+  <p class="lead">Un CH₂ con carga negativa al lado de un azufre positivo: transfiere un metileno a un carbonilo o a una enona.</p>
+  <p><b>Formación.</b> Un sulfuro (o un sulfóxido) se alquila con yoduro de metilo y la sal resultante se desprotona con una base fuerte (organolítico, NaH):</p>
+  <span class="f">(CH₃)₂S + CH₃I →(Δ)→ (CH₃)₃S⁺ I⁻ →(base, THF)→ (CH₃)₂S⁺–CH₂⁻ &nbsp;·&nbsp; <i>iluro de sulfonio</i></span>
+  <span class="f">(CH₃)₂S=O + CH₃I →(Δ)→ (CH₃)₃S⁺=O I⁻ →(base)→ (CH₃)₂S⁺(O)–CH₂⁻ &nbsp;·&nbsp; <i>iluro de sulfoxonio</i></span>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone «CH₂I»</b> como reactivo para formar la sal de sulfonio a partir del sulfuro. Es <b>CH₃I</b> (yoduro de metilo): es lo que pone en la línea del sulfóxido y lo que da (CH₃)₃S⁺ I⁻.</div>
+  <p><b>Mecanismo.</b> Siempre son dos pasos: <b>adición</b> del carbanión al electrófilo y <b>sustitución intramolecular</b> (el O⁻ o el enolato desplazan al grupo saliente neutro, Me₂S o DMSO). Con una cetona: <span class="fi">ciclohexanona + CH₂=SMe₂ → betaína (O⁻ / CH₂–S⁺Me₂) → epóxido espiránico + Me₂S</span> (adición 1,2).</p>
+  <svg class="scheme" viewBox="0 0 640 220" width="640">
+    <polygon points="80,90 106,105 106,135 80,150 54,135 54,105"/>
+    <line x1="77" y1="90" x2="77" y2="66"/><line x1="83" y1="90" x2="83" y2="66"/><text x="74" y="60">O</text>
+    <line x1="100" y1="109" x2="100" y2="131"/>
+    <text class="lbl" x="30" y="178">ciclohex-2-en-1-ona</text>
+    <line class="arr" x1="128" y1="100" x2="262" y2="62" marker-end="url(#ah)"/>
+    <text class="lbl" x="128" y="58">Me₂S⁺–CH₂⁻ (sulfonio): 1,2</text>
+    <line class="arr" x1="128" y1="140" x2="262" y2="172" marker-end="url(#ah)"/>
+    <text class="lbl" x="122" y="196">Me₂S⁺(O)–CH₂⁻ (sulfoxonio): 1,4</text>
+    <polygon points="320,30 346,45 346,75 320,90 294,75 294,45"/>
+    <line x1="340" y1="49" x2="340" y2="71"/>
+    <line x1="320" y1="30" x2="309" y2="12"/><line x1="320" y1="30" x2="336" y2="9"/><line x1="314" y1="8" x2="336" y2="9"/>
+    <text x="298" y="12">O</text>
+    <text x="372" y="64">epóxido (1-oxaspiro[2.5]oct-4-eno)</text>
+    <polygon points="320,140 346,155 346,185 320,200 294,185 294,155"/>
+    <line x1="317" y1="140" x2="317" y2="118"/><line x1="323" y1="140" x2="323" y2="118"/><text x="314" y="112">O</text>
+    <line x1="346" y1="155" x2="368" y2="170"/><line x1="346" y1="185" x2="368" y2="170"/>
+    <text x="380" y="174">ciclopropano (biciclo[4.1.0]heptan-2-ona)</text>
+  </svg>
+  <p><b>¿Epóxido o ciclopropano?</b> Con aldehídos y cetonas sencillos, los dos iluros dan <b>epóxidos</b>. Con una <b>enona</b> (α,β-insaturada) mandan las diferencias:</p>
+  <div class="grid2">
+    <div class="step"><b class="n">S</b><div><b>Iluro de sulfonio</b> (Me₂S⁺–CH₂⁻): poco estabilizado, muy reactivo. La adición 1,2 al C=O es rápida e <b>irreversible</b> → <b>epóxido</b> (control cinético).</div></div>
+    <div class="step"><b class="n">SO</b><div><b>Iluro de sulfoxonio</b> (Me₂S⁺(O)–CH₂⁻): más estabilizado por el S=O. La adición 1,2 es <b>reversible</b>; gana la adición conjugada 1,4 (Michael) → enolato que cierra el <b>ciclopropano</b>.</div></div>
+  </div>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone «con una cetona acíclica tiene preferencia Michael».</b> La adición de Michael no depende de que la cetona sea cíclica o acíclica (el ejemplo de los apuntes es la ciclohexenona, que es cíclica): ocurre con cetonas <b>α,β-insaturadas</b> y con el iluro de <b>sulfoxonio</b>. El ciclopropano sale con fusión cis (la trans, aunque existe, está demasiado tensionada para formarse aquí) y como <b>racémico</b> (mezcla de los dos enantiómeros), que es lo que quieren decir los apuntes.</div>
+  <p><b>«Solo funciona con metilos».</b> Con (CH₃)₃S⁺ la base solo puede quitar un H de un metilo, así que el iluro solo transfiere <b>CH₂</b>. Para transferir un grupo sustituido se usa un sulfuro cuyos otros grupos no tengan H α, como el <b>difenilsulfuro</b>: <span class="fi">Ph₂S + EtI → Ph₂S⁺–CH₂CH₃ →(n-BuLi, THF)→ Ph₂S⁺–C̄H–CH₃</span>. Ahora la desprotonación solo puede darse en el etilo y el iluro transfiere un <b>CH–CH₃</b>.</p>
+
+  <div class="lab">
+    <h3>Selector de reactivos · ¿qué iluro y qué sustrato?</h3>
+    <div class="ctrl">
+      <label>Sustrato <select id="m2Sub"><option value="ona">Ciclohexanona</option><option value="ald">Benzaldehído</option><option value="enona">Ciclohex-2-en-1-ona</option><option value="chal">Chalcona (PhCH=CH–CO–Ph, E)</option></select></label>
+      <label>Iluro <select id="m2Yl"><option value="s">Sulfonio · Me₂S⁺–CH₂⁻</option><option value="so">Sulfoxonio · Me₂S⁺(O)–CH₂⁻</option></select></label>
+    </div>
+    <div class="res" id="m2Res"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Iluro de azufre = adición + S<sub>N</sub> intramolecular con salida de Me₂S (o DMSO). <b>Sulfonio → 1,2 → epóxido. Sulfoxonio + enona → 1,4 → ciclopropano.</b> Con un carbonilo no conjugado, los dos dan epóxido.</div>
+  <details><summary>Completa la teoría: lo que también entra de este apartado</summary>
+    <ul>
+      <li><b>Iluro</b>: especie neutra con un carbanión unido directamente a un heteroátomo positivo (S⁺, P⁺, N⁺). El S⁺ estabiliza la carga del carbono vecino.</li>
+      <li><b>Diferencia con Wittig:</b> el iluro de fósforo da <b>alqueno</b> (el O se va con el P, enlace P=O muy fuerte); el de azufre da <b>epóxido</b>, porque el S no forma un enlace tan fuerte con el O y es mejor grupo saliente (sale Me₂S neutro).</li>
+      <li><b>Bases habituales:</b> n-BuLi en THF (como en los apuntes) o NaH en DMSO.</li>
+      <li><b>Estereoquímica de la ciclopropanación:</b> el enolato intermedio puede girar antes de cerrar, así que con enonas acíclicas sale preferentemente el ciclopropano <b>trans</b>, el más estable.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2><span class="num">3</span>Carbenos, carbenoides y Simmons–Smith</h2>
+  <p class="lead">Un carbono con solo seis electrones que se «come» un doble enlace y lo convierte en ciclopropano.</p>
+  <p>Un <b>carbeno</b> (R₂C:) es un carbono <b>neutro con dos sustituyentes y dos electrones no enlazantes</b>: solo tiene 6 electrones en la capa de valencia, así que es muy <b>electrófilo</b>. Hay dos tipos según cómo estén esos dos electrones:</p>
+  <div class="grid2">
+    <div class="step"><b class="n">S</b><div><b>Singlete.</b> Carbono sp², par de electrones apareados en un sp² y un orbital p <b>vacío</b>. Se adiciona al alqueno en <b>un solo paso</b> (concertado): es <b>estereoespecífico</b> (cis da cis, trans da trans). Los halocarbenos son singletes.</div></div>
+    <div class="step"><b class="n">T</b><div><b>Triplete.</b> Dos electrones desapareados en orbitales distintos (un dirradical). Se adiciona en <b>dos pasos</b> y el intermedio puede girar: <b>no es estereoespecífico</b>, da mezcla cis + trans.</div></div>
+  </div>
+  <p><b>Cómo se forman:</b></p>
+  <span class="f">H–CCl₃ + t-BuOK → ⁻CCl₃ → :CCl₂ + Cl⁻ &nbsp;·&nbsp; <i>α-eliminación (ácido–base)</i></span>
+  <span class="f">Br–CCl₃ + n-BuLi → Cl₃C–Li + n-BuBr → :CCl₂ + LiCl &nbsp;·&nbsp; <i>intercambio metal–halógeno</i></span>
+  <span class="f">R₂C=N₂ →(Rh₂(OAc)₄ o Cu)→ R₂C: (carbenoide metálico) + N₂↑ &nbsp;·&nbsp; <i>descomposición de diazoderivados</i></span>
+  <p><b>Reactividad:</b> <span class="fi">:CH₂ &gt; :CHCl &gt; :CBr₂ &gt; :CCl₂ &gt; :CF₂</span>. Los halógenos ceden densidad electrónica por resonancia al orbital p vacío y estabilizan el carbeno; el flúor es el que más (el :CF₂ es el menos reactivo). El :CH₂ libre es tan reactivo que también se inserta en enlaces C–H, y por eso es poco selectivo.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes el :CCl₂ va por delante del :CBr₂;</b> es al revés. El halógeno estabiliza el carbeno cediendo densidad al orbital p vacío, y el Cl lo hace mejor que el Br (solapamiento 3p–2p, mejor que 4p–2p): el :CCl₂ es más estable y, por tanto, algo <b>menos</b> reactivo que el :CBr₂. Orden correcto: :CH₂ &gt; :CHCl &gt; :CBr₂ &gt; :CCl₂ &gt; :CF₂.</div>
+  <p><b>A. Adición intermolecular.</b> <span class="fi">cis-but-2-eno + :CBr₂ (CHBr₃, t-BuOK) → cis-1,1-dibromo-2,3-dimetilciclopropano</span>; desde el <i>trans</i>-but-2-eno sale el <i>trans</i>. Si las dos caras del alqueno no son iguales, el carbeno entra por la <b>menos impedida</b>.</p>
+  <p><b>B. Adición intramolecular.</b> Una diazocetona con un doble enlace en la misma molécula forma el carbeno (con Cu o Rh) y este se adiciona al alqueno cercano, cerrando dos anillos a la vez. Desde el cloruro de 5-metilhex-4-enoilo:</p>
+  <span class="f">RCOCl + CH₂N₂ (Et₂O) → RCO–CHN₂ (diazocetona) →(Cu, Δ; −N₂)→ 6,6-dimetilbiciclo[3.1.0]hexan-2-ona</span>
+  <p>La reacción es estereoespecífica y el carbeno entra por la cara accesible del alqueno.</p>
+  <p><b>C. Reacción de Simmons–Smith.</b> El CH₂I₂ con par Zn(Cu) en éter forma un <b>carbenoide</b> (I–CH₂–Zn–I), no un carbeno libre, que transfiere el CH₂ al alqueno de forma <b>concertada y estereoespecífica</b>: <span class="fi">alqueno + CH₂I₂, Zn(Cu), Et₂O → ciclopropano + ZnI₂</span>. Con un sustituyente alquilo en el anillo entra por la cara <b>menos impedida</b> (anti). Pero si hay un <b>OH o un OR alílico</b>, el Zn se coordina al oxígeno y dirige el CH₂ <b>por su misma cara</b> (syn), aunque sea la más impedida: <span class="fi">ciclohex-2-en-1-ol → cis-biciclo[4.1.0]heptan-2-ol</span>.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone «grupo O–R en posición acíclica».</b> Debe decir posición <b>alílica</b>: el OH (u OMe) va en el carbono contiguo al doble enlace, como en el ciclohex-2-en-1-ol del ejemplo.</div>
+
+  <div class="lab">
+    <h3>Selector de reactivos · alqueno + fuente de carbeno</h3>
+    <div class="ctrl">
+      <label>Alqueno <select id="m3Alk"><option value="cis">cis-But-2-eno</option><option value="trans">trans-But-2-eno</option><option value="chx">Ciclohexeno</option><option value="ol">Ciclohex-2-en-1-ol</option></select></label>
+      <label>Reactivo <select id="m3Rea"><option value="br">CHBr₃ + t-BuOK (:CBr₂, singlete)</option><option value="cl">CHCl₃ + t-BuOK (:CCl₂, singlete)</option><option value="ss">CH₂I₂ + Zn(Cu) (Simmons–Smith)</option><option value="tr">:CH₂ triplete (fotólisis sensibilizada de CH₂N₂)</option></select></label>
+    </div>
+    <div class="res" id="m3Res"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Carbeno singlete y Simmons–Smith: adición <b>concertada y estereoespecífica</b> (se conserva la geometría del alqueno). Triplete: en dos pasos, mezcla. Cara de ataque: la menos impedida, <b>salvo</b> con OH/OR alílico en Simmons–Smith, que dirige por su propia cara.</div>
+  <details><summary>Completa la teoría: lo que también entra de este apartado</summary>
+    <ul>
+      <li><b>Geometría:</b> el carbeno singlete está doblado (≈ 102° en :CH₂); el triplete es más abierto (≈ 136°). El :CH₂ libre en estado fundamental es triplete; los dihalocarbenos son singletes por la donación π de los halógenos.</li>
+      <li><b>Condiciones de Makosza:</b> CHCl₃ + NaOH acuoso al 50 % con un catalizador de transferencia de fase (sal de amonio cuaternario) genera :CCl₂ sin disolventes anhidros.</li>
+      <li><b>Diazocetonas:</b> se preparan con un cloruro de ácido y diazometano. Se usan 2 equivalentes de CH₂N₂ (o Et₃N) porque el HCl que se libera destruiría la diazocetona; el segundo equivalente lo atrapa como CH₃Cl + N₂.</li>
+      <li><b>Carbenoides metálicos</b> (Rh₂(OAc)₄, Cu): más selectivos que el carbeno libre; dan ciclopropanaciones intra- e intermoleculares limpias.</li>
+      <li><b>Variante de Furukawa:</b> Et₂Zn + CH₂I₂, más reproducible que el par Zn(Cu). El OMe también dirige, pero menos que el OH.</li>
+      <li><b>Productos útiles:</b> los gem-dihalociclopropanos se reducen (Bu₃SnH, Na/NH₃) a ciclopropanos o se abren a alenos.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2><span class="num">4</span>Anillos de 4: cicloadición [2+2]</h2>
+  <p class="lead">Dos dobles enlaces que se juntan cara con cara y forman un ciclobutano.</p>
+  <svg class="scheme" viewBox="0 0 360 110" width="360">
+    <line x1="40" y1="28" x2="40" y2="78"/><line x1="48" y1="28" x2="48" y2="78"/>
+    <text x="66" y="58">+</text>
+    <line x1="96" y1="28" x2="96" y2="78"/><line x1="104" y1="28" x2="104" y2="78"/>
+    <line class="arr" x1="128" y1="53" x2="222" y2="53" marker-end="url(#ah)"/>
+    <text class="lbl" x="166" y="42">hν</text>
+    <polygon points="250,28 300,28 300,78 250,78"/>
+    <text class="lbl" x="238" y="100">ciclobutano</text>
+  </svg>
+  <p>Los dos alquenos se unen <b>por la misma cara</b> (suprafacial en los dos), de modo que la <b>estereoquímica de cada alqueno se conserva</b>: los sustituyentes que estaban del mismo lado en un doble enlace siguen del mismo lado en el ciclobutano.</p>
+  <p><b>Solo funciona por vía fotoquímica</b> (entre dos alquenos). Por reglas de Woodward–Hoffmann, la [π2s+π2s] con 4 electrones está <b>prohibida térmicamente</b> y <b>permitida con luz</b>: al excitar un electrón, el HOMO del alqueno excitado (π*) solapa en fase con el LUMO del otro.</p>
+  <p><b>Enona + alqueno (hν).</b> La enona absorbe luz y su estado excitado se adiciona al alqueno. Con un alqueno asimétrico salen <b>dos regioisómeros</b> (cabeza-cabeza y cabeza-cola), como en el ejemplo de los apuntes: <span class="fi">ciclopent-2-en-1-ona + cicloalqueno →(hν)→ dos triciclos con un ciclobutano central</span>, con los H de las fusiones en cis en cada anillo.</p>
+  <p><b>Cetenas (R₂C=C=O).</b> Son la gran excepción: hacen [2+2] <b>térmica</b>, porque pueden acercarse de forma antarafacial ([π2s+π2a]) gracias a su carbono sp poco impedido. Con un alqueno dan <b>ciclobutanonas</b> y con un aldehído o cetona dan <b>β-lactonas</b> (ésteres cíclicos de 4):</p>
+  <span class="f">Ph(CH₃)C=C=O + (Z)-EtO–CH=CH–OEt →(Δ)→ cis-3,4-dietoxi-2-metil-2-fenilciclobutan-1-ona</span>
+  <span class="f">Ph(CH₃)C=C=O + (CH₃)₂C=O →(Δ)→ 3,4,4-trimetil-3-feniloxetan-2-ona (β-lactona)</span>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes las dos reacciones de la cetena están dibujadas con «hν».</b> Las cicloadiciones [2+2] de cetenas son <b>térmicas</b> (la de carbonilos suele catalizarse con un ácido de Lewis). La frase «solo funciona por vía fotoquímica» vale para alqueno + alqueno, no para cetenas. Con luz, de hecho, las cetenas pierden CO y dan carbenos.</div>
+
+  <div class="lab">
+    <h3>Selector · ¿está permitida esta [2+2]?</h3>
+    <div class="ctrl">
+      <label>Pareja <select id="m4Par"><option value="aa">Alqueno + alqueno</option><option value="ea">Enona + alqueno</option><option value="ka">Cetena + alqueno</option><option value="kc">Cetena + aldehído/cetona</option><option value="ca">Aldehído/cetona + alqueno</option></select></label>
+      <span class="seg"><button id="m4Te" class="on">Δ (térmica)</button> <button id="m4Fo">hν (fotoquímica)</button></span>
+    </div>
+    <div class="res" id="m4Res"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> [2+2] de alquenos: <b>solo con luz</b>, suprafacial y con conservación de la estereoquímica. Cetenas: <b>térmica</b> → ciclobutanonas (con alquenos) y β-lactonas (con C=O).</div>
+  <details><summary>Completa la teoría: lo que también entra de este apartado</summary>
+    <ul>
+      <li><b>Notación [πm<sub>s/a</sub> + πn<sub>s/a</sub>]:</b> m y n son los electrones de cada componente; s = suprafacial (los dos enlaces nuevos por la misma cara), a = antarafacial (por caras opuestas).</li>
+      <li><b>Regla general (Woodward–Hoffmann) para cicloadiciones supra-supra:</b> con 4n + 2 electrones, térmica; con 4n electrones, fotoquímica. [2+2] = 4 electrones → hν. [4+2] = 6 → Δ.</li>
+      <li><b>Paternò–Büchi:</b> aldehído o cetona + alqueno con luz → <b>oxetano</b> (anillo de 4 con O). Es la versión fotoquímica con un C=O.</li>
+      <li><b>Staudinger:</b> cetena + imina → <b>β-lactama</b> (anillo de las penicilinas).</li>
+      <li><b>Generación de cetenas:</b> cloruro de ácido + Et₃N (eliminación de HCl), o diclorocetena a partir de Cl₃CCOCl + Zn.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2><span class="num">5</span>Reacciones electrocíclicas (4π y 6π)</h2>
+  <p class="lead">Un polieno conjugado cierra un enlace σ entre sus extremos. Junta el 2.2 (anillos de 4) y el 4.2 (anillos de 6) de los apuntes, porque se razonan igual.</p>
+  <p>En una <b>reacción electrocíclica</b> un polieno conjugado forma un enlace σ entre sus dos carbonos terminales (o lo rompe, en la apertura). Para que los extremos se unan, los orbitales p terminales tienen que <b>girar 90°</b> y solaparse con lóbulos del <b>mismo signo</b>. Hay dos maneras de girar:</p>
+  <div class="grid2">
+    <div class="step"><b class="n">C</b><div><b>Conrotatorio:</b> los dos extremos giran en el <b>mismo sentido</b> (los dos horario). Hace falta cuando los lóbulos terminales del HOMO tienen <b>signos opuestos</b> arriba.</div></div>
+    <div class="step"><b class="n">D</b><div><b>Disrotatorio:</b> giran en <b>sentidos contrarios</b>. Hace falta cuando los lóbulos terminales del HOMO tienen el <b>mismo signo</b> arriba.</div></div>
+  </div>
+  <p><b>Se mira el HOMO.</b> Por vía <b>térmica</b> es el HOMO del estado fundamental; por vía <b>fotoquímica</b> un electrón sube al orbital siguiente, que pasa a ser el HOMO (del estado excitado). Para el butadieno (4π): térmica → HOMO = π₂ → <b>conrotatorio</b>; fotoquímica → HOMO = π₃ → <b>disrotatorio</b>. Para el hexatrieno (6π): térmica → π₃ → <b>disrotatorio</b>; fotoquímica → π₄ → <b>conrotatorio</b>.</p>
+  <span class="f">4n electrones: Δ → con · hν → dis &nbsp;&nbsp;|&nbsp;&nbsp; 4n + 2 electrones: Δ → dis · hν → con</span>
+  <p><b>Ejemplos de los apuntes</b> (hexa-2,4-dienos y octa-2,4,6-trienos, con metilos en los extremos):</p>
+  <ul>
+    <li><span class="fi">(2E,4E)-hexa-2,4-dieno ⇌(Δ, con)⇌ trans-3,4-dimetilciclobuteno</span>; con hν (dis) → <i>cis</i>-3,4-dimetilciclobuteno.</li>
+    <li><span class="fi">(2E,4Z)-hexa-2,4-dieno →(hν, dis)→ trans-3,4-dimetilciclobuteno →(Δ, con)→ (2E,4E)-hexa-2,4-dieno</span>: se obtiene un dieno con <b>otra estereoquímica</b>.</li>
+    <li><span class="fi">(2E,4Z,6E)-octa-2,4,6-trieno →(Δ, dis)→ cis-5,6-dimetilciclohexa-1,3-dieno</span>; con hν (con) → <i>trans</i>.</li>
+    <li>El ciclohexadieno <i>trans</i> fotoquímico, al calentarlo (dis), se abre a <b>(2E,4Z,6Z)-octatrieno</b>: otra vez, distinta estereoquímica que el inicial.</li>
+  </ul>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone «reacción electrolítica» y, en el 4.2, «[4+2]».</b> Se llaman reacciones <b>electrocíclicas</b> (no tienen nada que ver con la electrólisis). Y el cierre del hexatrieno es una <b>electrociclación de 6π electrones</b> de una sola molécula, no una cicloadición [4+2] (eso es el Diels–Alder, entre dos moléculas). Las reglas que dan los apuntes (térmica dis, fotoquímica con) sí son correctas.</div>
+  <p><b>¿Hacia dónde va el equilibrio?</b> Ciclobuteno ⇌ butadieno: al calentar suele ganar el <b>dieno abierto</b> (el ciclobuteno está muy tenso), por eso el ciclobuteno se prepara con luz. Hexatrieno ⇌ ciclohexadieno: gana el <b>anillo</b> (se cambia un enlace π por uno σ, sin tensión).</p>
+
+  <div class="lab">
+    <h3>Laboratorio de Woodward–Hoffmann · elige polieno, condiciones y geometría</h3>
+    <div class="ctrl">
+      <label>Sistema <select id="m5N"><option value="4">4π · hexa-2,4-dieno</option><option value="6">6π · octa-2,4,6-trieno (C4=C5 Z)</option><option value="8">8π · deca-2,4,6,8-tetraeno (internos Z)</option></select></label>
+      <label>Extremos <select id="m5G"><option value="EE">E, E</option><option value="EZ">E, Z</option><option value="ZZ">Z, Z</option></select></label>
+      <span class="seg"><button id="m5Te" class="on">Δ</button> <button id="m5Fo">hν</button></span>
+    </div>
+    <svg id="m5Svg" class="orb" viewBox="0 0 520 150" width="520"></svg>
+    <div class="res" id="m5Res"></div>
+  </div>
+  <div class="lab">
+    <h3>Gráfica · coeficientes de los orbitales π (Hückel): c<sub>k</sub> ∝ sen(jkπ/(N+1))</h3>
+    <canvas id="m5c" height="300"></canvas>
+    <div class="ctrl">
+      <label>Átomos del polieno N <input id="m5Nat" type="range" min="2" max="8" step="1" value="4"> <span class="out" id="m5NatV"></span></label>
+      <label>Orbital ψ<sub>j</sub> <input id="m5j" type="range" min="1" max="4" step="1" value="2"> <span class="out" id="m5jV"></span></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>coeficiente c<sub>k</sub> (puntos = átomos)</span><span><i style="background:var(--ideal)"></i>envolvente sen(jπx/(N+1))</span></div>
+    <div class="read" id="m5Read"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Cuenta los electrones π y mira el HOMO: <b>4n → Δ con / hν dis; 4n + 2 → Δ dis / hν con</b>. Luego aplica el giro a los sustituyentes: con conrotatorio, extremos E,E (o Z,Z) → <b>trans</b>; con disrotatorio, E,E → <b>cis</b>. Si un extremo es E y el otro Z, todo al revés.</div>
+  <details><summary>Completa la teoría: lo que también entra de este apartado</summary>
+    <ul>
+      <li><b>Orbitales del butadieno:</b> π₁ (sin nodos, densidad repartida por los 4 C), π₂ (1 nodo: densidad entre C1–C2 y C3–C4; es el HOMO), π₃ (2 nodos; LUMO), π₄ (3 nodos). En general ψ<sub>j</sub> tiene j − 1 nodos.</li>
+      <li><b>Hexatrieno:</b> 6 orbitales, π₁–π₃ llenos; HOMO = π₃ (lóbulos terminales del mismo signo → dis). Excitado: HOMO = π₄ (signos opuestos → con).</li>
+      <li><b>Estereoespecificidad:</b> cada geometría de partida da un único estereoisómero del anillo (y al revés en la apertura). Los productos son racémicos o meso, según el caso.</li>
+      <li><b>Torquoselectividad:</b> en la apertura conrotatoria de ciclobutenos, los dadores tienden a girar hacia fuera. Es ampliación, no suele caer.</li>
+      <li><b>Regla de los estados de transición aromáticos</b> (Hückel/Möbius): equivale a Woodward–Hoffmann y da el mismo resultado.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 6 -->
+<section id="s6">
+  <h2><span class="num">6</span>Anillos de 5: reacción de Dieckmann (y Thorpe–Ziegler)</h2>
+  <p class="lead">Una condensación de Claisen dentro de la misma molécula: un diéster se cierra en una β-cetoéster cíclica.</p>
+  <p>Un <b>diéster</b> con la longitud adecuada, tratado con un alcóxido, forma un enolato en el carbono α de un éster, que ataca al carbonilo del <b>otro éster</b> de la misma molécula (adición–eliminación, sale EtO⁻). El producto es una <b>β-cetoéster cíclica</b>:</p>
+  <span class="f">EtO₂C–(CH₂)₄–CO₂Et (adipato de dietilo) →(1) NaOEt, EtOH; 2) H₃O⁺)→ 2-oxociclopentanocarboxilato de etilo + EtOH</span>
+  <p><b>Tamaño de anillo:</b> los <b>1,6-diésteres</b> (adipatos) dan anillos de <b>5</b> y los <b>1,7-diésteres</b> (pimelatos) de <b>6</b>. Son los que funcionan bien; anillos de 4 o de 7 en adelante, mal.</p>
+  <p><b>¿Por qué hace falta un equivalente completo de base?</b> Los equilibrios de la condensación son desfavorables; lo que tira de la reacción es que el producto, con un H entre dos C=O (pKa ≈ 11), se <b>desprotona</b> del todo por el EtO⁻. Al final se acidifica (H₃O⁺) para recuperar la β-cetoéster neutra.</p>
+  <p><b>Qué se hace luego con la β-cetoéster</b> (las dos ramas de los apuntes):</p>
+  <ul>
+    <li><b>Hidrólisis y descarboxilación</b> (H₃O⁺, Δ) → <b>cicloalcanona</b>: ciclopentanona desde el adipato.</li>
+    <li><b>Alquilación</b> antes de descarboxilar: <span class="fi">1) EtONa; 2) R–X; 3) H₃O⁺, Δ</span> → <b>2-alquilcicloalcanona</b>. El R entra en el carbono entre los dos carbonilos, el más ácido.</li>
+  </ul>
+  <p><b>También con derivados de nitrógeno: reacción de Thorpe–Ziegler.</b> Un <b>dinitrilo</b> con base forma un carbanión α al CN que ataca al otro C≡N; sale un anión de imina que se tautomeriza a enamina, y la hidrólisis ácida da una <b>β-cetonitrilo</b> cíclica:</p>
+  <span class="f">NC–(CH₂)₄–CN →(base)→ 2-aminociclopent-1-eno-1-carbonitrilo →(H₃O⁺)→ 2-oxociclopentano-1-carbonitrilo (β-cetonitrilo)</span>
+
+  <div class="lab">
+    <h3>Selector de reactivos · Dieckmann paso a paso</h3>
+    <div class="ctrl">
+      <label>Sustrato <select id="m6Sub"><option value="glu">Glutarato de dietilo (1,5)</option><option value="adi" selected>Adipato de dietilo (1,6)</option><option value="pim">Pimelato de dietilo (1,7)</option><option value="nit">Adiponitrilo (Thorpe–Ziegler)</option></select></label>
+      <label>Después <select id="m6Des"><option value="0">Solo ciclar (y H₃O⁺ frío)</option><option value="1">+ H₃O⁺, Δ (descarboxilar)</option><option value="2">+ 1) EtONa 2) CH₃I 3) H₃O⁺, Δ</option></select></label>
+    </div>
+    <div class="res" id="m6Res"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Dieckmann = Claisen intramolecular. <b>1,6-diéster → anillo de 5; 1,7-diéster → anillo de 6.</b> Producto: β-cetoéster cíclica, que se puede alquilar en α y descarboxilar → cicloalcanona (sustituida). Con dinitrilos (Thorpe–Ziegler) → β-cetonitrilo.</div>
+  <details><summary>Completa la teoría: lo que también entra de este apartado</summary>
+    <ul>
+      <li><b>Mecanismo en 4 pasos:</b> (1) EtO⁻ quita el H α → enolato; (2) el enolato ataca al C=O del otro éster → intermedio tetraédrico; (3) sale EtO⁻ → β-cetoéster; (4) EtO⁻ desprotona el CH entre los dos C=O (paso que desplaza el equilibrio). Workup ácido.</li>
+      <li><b>Diésteres asimétricos:</b> si los dos carbonos α son distintos, puede haber dos productos; se forma el que da la β-cetoéster que puede desprotonarse (con un H entre los dos C=O).</li>
+      <li><b>Base y disolvente:</b> el alcóxido del mismo alcohol que el éster (EtO⁻/EtOH con ésteres etílicos), para que la transesterificación no cambie nada. También NaH o t-BuOK en THF.</li>
+      <li><b>Thorpe–Ziegler para anillos grandes:</b> se trabaja a <b>alta dilución</b> para favorecer la reacción intramolecular frente a la polimerización.</li>
+      <li><b>Descarboxilación:</b> el β-cetoácido pierde CO₂ por un estado de transición cíclico de 6 átomos (enol) al calentar.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 7 -->
+<section id="s7">
+  <h2><span class="num">7</span>Anillos de 5: reacción de Nazarov</h2>
+  <p class="lead">Una divinil cetona, un ácido y una electrociclación 4π conrotatoria: sale una ciclopentenona.</p>
+  <p>Al protonar (o coordinar con un ácido de Lewis) el oxígeno de una <b>divinil cetona</b> se forma un <b>catión pentadienilo</b> (5 átomos, 4 electrones π). Ese catión sufre una <b>electrociclación térmica de 4π electrones</b>, que según Woodward–Hoffmann es <b>conrotatoria</b>, y da un <b>catión oxialilo</b> en un anillo de 5. Se pierde un H⁺ (eliminación), queda un enol y este tautomeriza a la <b>ciclopent-2-en-1-ona</b>:</p>
+  <span class="f">R¹–CH=CH–CO–CH=CH–R² →(H⁺)→ catión pentadienilo →(4π, con)→ oxialilo →(−H⁺; tautomería)→ ciclopentenona</span>
+  <p>La conrotación deja <b>trans</b> los dos H (o R) de la nueva unión en el catión oxialilo. En el caso general, tras la eliminación suele quedar solo uno de esos dos estereocentros. En el ejemplo de los apuntes con dos ciclohexenilos (<span class="fi">diciclohex-1-enil cetona + H₃PO₄</span>), el H⁺ sale del CH₂ del ciclohexano vecino: el C=C queda conjugado con el C=O, dentro del anillo de 6, y se conservan los dos H trans de la nueva unión. Resultado: una cetona <b>tricíclica 6-5-6</b>.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone «cicloadición conrotatoria».</b> No es una cicloadición (no se juntan dos moléculas): es una <b>electrociclación</b> 4π conrotatoria, la misma idea del apartado 5 aplicada al catión pentadienilo.</div>
+
+  <div class="lab stepper">
+    <h3>Mecanismo paso a paso · Nazarov</h3>
+    <div class="stxt res" id="m7Txt"></div>
+    <div class="ctrl"><button id="m7P">◀ Anterior</button> <button id="m7N">Siguiente ▶</button> <span class="scount" id="m7C"></span></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Nazarov: divinil cetona + ácido → catión pentadienilo (4π) → <b>electrociclación térmica conrotatoria</b> → oxialilo → ciclopentenona. El doble enlace final suele quedar en la posición <b>más sustituida</b>.</div>
+  <details><summary>Completa la teoría: lo que también entra de este apartado</summary>
+    <ul>
+      <li><b>Ácidos habituales:</b> H₃PO₄, H₂SO₄, ácido polifosfórico; o ácidos de Lewis (BF₃·OEt₂, SnCl₄, FeCl₃). A veces hace falta más de un equivalente.</li>
+      <li><b>Cuenta de electrones:</b> el catión pentadienilo tiene 5 orbitales p y 4 electrones π → sistema 4n → térmico conrotatorio (igual que butadieno → ciclobuteno).</li>
+      <li><b>Regioquímica de la eliminación:</b> se pierde el H que da el alqueno más estable (más sustituido). En el caso general suele quedar solo uno de los dos estereocentros de la conrotación; en el ejemplo de los apuntes el H⁺ sale del CH₂ del ciclohexano vecino, el C=C queda conjugado con el C=O dentro del anillo de 6 y se conservan los dos H trans.</li>
+      <li><b>Variantes:</b> Nazarov interrumpida (el oxialilo lo atrapa un nucleófilo) y Nazarov dirigida por silicio (el Si fija dónde queda el doble enlace).</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 8 -->
+<section id="s8">
+  <h2><span class="num">8</span>Anillos de 5: cicloadición 1,3-dipolar [3+2]</h2>
+  <p class="lead">Un dipolo de tres átomos y un doble (o triple) enlace: un heterociclo de cinco miembros en un solo paso.</p>
+  <p>Un <b>1,3-dipolo</b> (a–b–c) es una especie de tres átomos con <b>4 electrones π</b> que se representa con formas resonantes con cargas en los extremos: <span class="fi">a=b⁺–c⁻ ↔ a⁺–b–c⁻</span>. El <b>dipolarófilo</b> es un alqueno o alquino (2 electrones π). Juntos hacen una cicloadición <b>[π4s+π2s]</b> de 6 electrones: <b>permitida por vía térmica</b>, concertada y suprafacial.</p>
+  <span class="f">a=b⁺–c⁻ + R¹R²C=CR³R⁴ →(Δ)→ anillo de 5 (a–b–c–C–C) con R¹…R⁴ en la misma disposición</span>
+  <p><b>La disposición de los sustituyentes de la olefina se mantiene</b> (estereoespecífica, como Diels–Alder). Funciona también con <b>triples enlaces</b> (da heterociclos más insaturados, a menudo aromáticos). Solo por vía térmica.</p>
+  <p><b>Posibilidades (las de los apuntes):</b></p>
+  <ul>
+    <li><b>Iluros de azometina</b> (C=N⁺–C⁻): con maleato/fumarato de dietilo → <b>pirrolidinas</b>. El de los apuntes, R–CH⁻–N⁺(Ar)=CR¹₂ + EtO₂C–CH=CH–CO₂Et → pirrolidina con los dos CO₂Et.</li>
+    <li><b>Azidas</b> (R–N=N⁺=N⁻): <span class="fi">Ph–N₃ + CH₂=CH–CO₂Et →(Δ)→ 1-fenil-4,5-dihidro-1H-1,2,3-triazol con el CO₂Et en el anillo (triazolina)</span>. Con alquinos → 1,2,3-triazoles (la «química click», catalizada por Cu(I)).</li>
+    <li><b>Nitronas</b> (R–CH=N⁺(R¹)–O⁻): con alquenos → <b>isoxazolidinas</b> (anillo C–C–C–N–O). Se preparan oxidando una hidroxilamina N,N-disustituida.</li>
+    <li><b>Diazoalcanos</b> (R₂C=N⁺=N⁻): con acrilatos → <b>1-pirazolinas</b> (4,5-dihidro-3H-pirazoles), que al calentar o con luz pierden N₂ y dan ciclopropanos.</li>
+  </ul>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes la formación de la nitrona pone «H₂O, oxidación»</b> encima de la flecha. El agua no es el reactivo: la hidroxilamina R(R¹)N–OH se <b>oxida</b> (por ejemplo con HgO o MnO₂) y en el proceso se pierde formalmente H₂O. También se obtienen nitronas condensando una N-alquilhidroxilamina con un aldehído (−H₂O).</div>
+
+  <div class="lab">
+    <h3>Selector · dipolo + dipolarófilo</h3>
+    <div class="ctrl">
+      <label>1,3-Dipolo <select id="m8Dip"><option value="azo">Iluro de azometina</option><option value="azi">Azida orgánica</option><option value="nit">Nitrona</option><option value="dia">Diazoalcano</option><option value="oxn">Óxido de nitrilo</option><option value="o3">Ozono</option></select></label>
+      <label>Dipolarófilo <select id="m8Dpf"><option value="ene">Alqueno</option><option value="ino">Alquino</option></select></label>
+    </div>
+    <div class="res" id="m8Res"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> 1,3-Dipolo (4e⁻) + dipolarófilo (2e⁻) = <b>[π4s+π2s] térmica</b> → heterociclo de 5 con la estereoquímica del alqueno conservada. Iluro de azometina → pirrolidina; azida → triazolina/triazol; nitrona → isoxazolidina; diazoalcano → pirazolina.</div>
+  <details><summary>Completa la teoría: lo que también entra de este apartado</summary>
+    <ul>
+      <li><b>Dipolos de tipo propargilo-alenilo</b> (lineales, con triple enlace en una forma resonante): azidas, diazoalcanos, óxidos de nitrilo. <b>Tipo alilo</b> (doblados): nitronas, iluros de azometina, ozono.</li>
+      <li><b>Ozonólisis:</b> su primer paso es una 1,3-dipolar del O₃ con el alqueno (molozónido, 1,2,3-trioxolano).</li>
+      <li><b>Regioquímica:</b> la controlan los coeficientes de los orbitales frontera (HOMO del dipolo–LUMO del dipolarófilo o al revés); no hace falta memorizarla salvo los casos de clase.</li>
+      <li><b>Isoxazolidinas</b> → por ruptura del N–O (H₂, Pd o Zn/AcOH) dan <b>1,3-aminoalcoholes</b>; por eso la cicloadición de nitronas es tan útil en síntesis.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 9 -->
+<section id="s9">
+  <h2><span class="num">9</span>Anillos de 6: anelación de Robinson</h2>
+  <p class="lead">Michael + aldólica intramolecular: un anillo nuevo de ciclohexenona sobre una cetona.</p>
+  <p>La <b>anelación de Robinson</b> construye una <b>ciclohexenona</b> en dos etapas en el mismo matraz: una <b>adición conjugada 1,4 (Michael)</b> del enolato de una cetona a la metil vinil cetona (MVK), seguida de una <b>condensación aldólica intramolecular</b> con deshidratación.</p>
+  <span class="f">ciclohexanona + CH₂=CH–CO–CH₃ (MVK) →(base: EtONa, EtOH)→ 4,4a,5,6,7,8-hexahidronaftalen-2(3H)-ona (Δ¹⁽⁹⁾-octal-2-ona) + H₂O</span>
+  <svg class="scheme" viewBox="0 0 520 130" width="520">
+    <polygon points="50,40 76,55 76,85 50,100 24,85 24,55"/>
+    <line x1="47" y1="40" x2="47" y2="18"/><line x1="53" y1="40" x2="53" y2="18"/><text x="45" y="13">O</text>
+    <text x="96" y="74">+</text>
+    <polyline points="122,85 140,62 162,72 184,50"/>
+    <line x1="126" y1="80" x2="142" y2="60"/>
+    <line x1="162" y1="72" x2="162" y2="96"/><line x1="168" y1="72" x2="168" y2="96"/><text x="158" y="111">O</text>
+    <text class="lbl" x="130" y="40">MVK</text>
+    <line class="arr" x1="205" y1="70" x2="300" y2="70" marker-end="url(#ah)"/>
+    <text class="lbl" x="214" y="58">EtONa, EtOH</text>
+    <polygon points="360,40 386,55 386,85 360,100 334,85 334,55"/>
+    <polygon points="412,40 438,55 438,85 412,100 386,85 386,55"/>
+    <line x1="392" y1="58" x2="410" y2="47"/>
+    <line x1="438" y1="55" x2="458" y2="43"/><line x1="441" y1="60" x2="461" y2="48"/><text x="463" y="44">O</text>
+    <text class="lbl" x="330" y="124">octalona (enona bicíclica)</text>
+  </svg>
+  <p><b>Mecanismo:</b> (1) la base forma el enolato de la ciclohexanona; (2) Michael sobre el C β de la MVK → 1,5-dicetona; (3) se forma otro enolato (en el CH₃ de la cadena) que ataca al C=O del anillo → aldol intramolecular (cierra un anillo de 6); (4) deshidratación (E1cB) → enona conjugada.</p>
+  <p><b>La adición 1,4 funciona mejor cuanto más estable es el enolato</b> (más estabilizado, más «blando»): por eso los compuestos 1,3-dicarbonílicos (como la 2-metilciclohexano-1,3-diona) son excelentes donadores de Michael.</p>
+
+  <div class="lab stepper">
+    <h3>Mecanismo paso a paso · anelación de Robinson</h3>
+    <div class="stxt res" id="m9Txt"></div>
+    <div class="ctrl"><button id="m9P">◀ Anterior</button> <button id="m9N">Siguiente ▶</button> <span class="scount" id="m9C"></span></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Robinson = <b>Michael (1,4) + aldólica intramolecular + deshidratación</b>. Cetona + MVK → ciclohexenona nueva fusionada. Cuenta: se forman <b>2 enlaces C–C</b> y se pierde <b>1 H₂O</b>.</div>
+  <details><summary>Completa la teoría: lo que también entra de este apartado</summary>
+    <ul>
+      <li><b>¿Por qué cierra un anillo de 6?</b> El enolato del CH₃ terminal de la 1,5-dicetona ataca al C=O del anillo y forma un ciclo de 6, sin tensión; las otras opciones darían anillos de 4 u 8.</li>
+      <li><b>Problema de la MVK:</b> polimeriza con facilidad; se puede generar <i>in situ</i> a partir de una base de Mannich (sal de amonio que elimina) o usar una β-cloroetil cetona.</li>
+      <li><b>Cetona de Wieland–Miescher:</b> 2-metilciclohexano-1,3-diona + MVK; con L-prolina (Hajos–Parrish) sale enantioselectiva. Es un bloque clave en síntesis de esteroides.</li>
+      <li><b>Cetonas asimétricas:</b> el enolato termodinámico (el más sustituido) es el que suele hacer la Michael en condiciones próticas.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 10 -->
+<section id="s10">
+  <h2><span class="num">10</span>Anillos de 6: reacción de Diels–Alder</h2>
+  <p class="lead">Dieno + dienófilo → ciclohexeno, en un solo paso térmico. La reina de las cicloadiciones.</p>
+  <svg class="scheme" viewBox="0 0 380 140" width="380">
+    <polyline points="70,36 41,53 41,87 70,104"/>
+    <line x1="66" y1="44" x2="47" y2="55"/><line x1="47" y1="85" x2="66" y2="96"/>
+    <line x1="125" y1="53" x2="125" y2="87"/><line x1="131" y1="53" x2="131" y2="87"/>
+    <text x="94" y="75">+</text>
+    <line class="arr" x1="152" y1="70" x2="226" y2="70" marker-end="url(#ah)"/>
+    <text class="lbl" x="184" y="60">Δ</text>
+    <polygon points="290,36 319,53 319,87 290,104 261,87 261,53"/>
+    <line x1="267" y1="58" x2="267" y2="82"/>
+    <text class="lbl" x="18" y="130">dieno (s-cis)</text><text class="lbl" x="106" y="130">dienófilo</text><text class="lbl" x="250" y="130">aducto (ciclohexeno)</text>
+  </svg>
+  <p>Es una cicloadición <b>[π4s+π2s]</b> de 6 electrones: <b>térmica</b>, concertada y suprafacial en los dos componentes. Se forman <b>dos enlaces σ</b> nuevos y un π nuevo en la posición central del antiguo dieno. Es reversible a temperatura alta (retro-Diels–Alder).</p>
+  <p><b>Demanda electrónica.</b> Va mejor con un <b>dieno rico</b> (con dador, DON) y un <b>dienófilo pobre</b> (con atractor, EXT): el HOMO del dieno y el LUMO del dienófilo quedan más cerca (menor ΔE) → <b>reacción favorecida</b>. El caso contrario (dieno con EXT + dienófilo con DON) es la demanda inversa.</p>
+  <p><b>Conformación s-cis.</b> El dieno tiene que poder ponerse <b>s-cis</b> (los dos dobles enlaces del mismo lado del enlace sencillo central). El ciclopentadieno o el ciclohexa-1,3-dieno están bloqueados en s-cis y son muy reactivos; un dieno bloqueado en <b>s-trans</b> (como el de dos anillos fusionados de los apuntes) <b>no reacciona</b>.</p>
+  <p><b>Diastereoselectividad:</b></p>
+  <ul>
+    <li><b>Regla cis:</b> la disposición de los sustituyentes del dieno y del dienófilo se conserva. <span class="fi">butadieno + maleato de dietilo (cis) → diéster cis</span>; <span class="fi">+ fumarato (trans) → diéster trans</span>; <span class="fi">(2E,4E)-hexa-2,4-dieno + etileno → cis-3,6-dimetilciclohex-1-eno</span>.</li>
+    <li><b>Regla endo:</b> si pueden salir dos diastereoisómeros, el mayoritario cinético es el <b>endo</b> (el sustituyente del dienófilo queda hacia el puente insaturado, «debajo» del dieno). Se explica por las <b>interacciones orbitales secundarias</b> entre los C=O del dienófilo y el C2–C3 del dieno. <span class="fi">ciclopentadieno + maleato de dietilo → endo (mayoritario) + exo</span>. A <b>temperatura alta</b> se favorece el <b>exo</b>, que es el termodinámico.</li>
+  </ul>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone «se obtiene siempre el isómero endo».</b> No siempre: el endo es el producto <b>cinético</b> mayoritario. Como dicen los propios apuntes una línea después, a temperatura alta (o con tiempos largos, porque la Diels–Alder es reversible) se acumula el <b>exo</b>, más estable.</div>
+  <p><b>Regioselectividad («orto» y «para»):</b> un dieno sustituido en C1 da sobre todo el producto <b>1,2 («orto»)</b>; uno sustituido en C2 da el <b>1,4 («para»)</b>. Datos de los apuntes:</p>
+  <table>
+    <tr><th>Dieno</th><th>Dienófilo</th><th>Condiciones</th><th>Mayoritario</th><th>Minoritario</th></tr>
+    <tr><td>(E)-Penta-1,3-dieno (Me en C1)</td><td>CH₂=CH–CN</td><td>100 °C</td><td>1,2: 90 %</td><td>1,3: 10 %</td></tr>
+    <tr><td>(E)-Penta-1,3-dieno (Me en C1)</td><td>CH₂=CH–CO₂R</td><td>200 °C</td><td>1,2: 87 %</td><td>1,3: 13 %</td></tr>
+    <tr><td>Isopreno (Me en C2)</td><td>CH₂=CH–CO₂CH₃</td><td>—</td><td>1,4: 86 %</td><td>1,3: 14 %</td></tr>
+    <tr><td>2-Metoxibuta-1,3-dieno (OMe en C2)</td><td>CH₂=CH–CO₂CH₃</td><td>—</td><td>1,4: 91 %</td><td>1,3: 9 %</td></tr>
+  </table>
+  <p><b>Heteroátomos.</b> El dieno o el dienófilo pueden llevar heteroátomos: <span class="fi">isopreno + MeO₂C–N=N–CO₂Me →(Δ)→ tetrahidropiridazina</span>; con una <b>quinona</b> sustituida, el dieno reacciona con el C=C <b>más pobre en electrones</b>: en la 2-metoxi-1,4-benzoquinona, el que <b>no</b> lleva el OMe; y con <b>oxígeno singlete</b> un dieno da un <b>endoperóxido</b> (1,2-dioxeno).</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone que la quinona reacciona «sobre el doble enlace con mayor densidad electrónica (más alejado del grupo extractor)».</b> El dibujo es correcto, pero la explicación está al revés: el OMe es un grupo <b>dador</b>, que enriquece su C=C; el dieno (rico) ataca al C=C <b>más pobre</b>, el que está más lejos del OMe. Y en el último ejemplo, el O₂ que se adiciona es <b>oxígeno singlete</b> (¹O₂, generado con luz y un sensibilizador como el rosa de Bengala), no O₂ normal con calor.</div>
+
+  <div class="lab">
+    <h3>Selector de reactivos · dieno + dienófilo</h3>
+    <div class="ctrl">
+      <label>Dieno <select id="m10D"><option value="bd">Buta-1,3-dieno</option><option value="cp">Ciclopentadieno</option><option value="pip">(E)-Penta-1,3-dieno</option><option value="iso">Isopreno</option><option value="hex">(2E,4E)-Hexa-2,4-dieno</option></select></label>
+      <label>Dienófilo <select id="m10F"><option value="acr">Acrilato de metilo</option><option value="ma">Anhídrido maleico</option><option value="mal">Maleato de dietilo (cis)</option><option value="fum">Fumarato de dietilo (trans)</option></select></label>
+    </div>
+    <div class="res" id="m10Res"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Diels–Alder: <b>[4+2] térmica</b>, dieno <b>s-cis</b>, mejor con dieno rico + dienófilo pobre. Estereo: <b>regla cis</b> (se conserva todo) y <b>regla endo</b> (cinético). Regio: <b>«orto»</b> con dienos 1-sustituidos y <b>«para»</b> con 2-sustituidos.</div>
+  <details><summary>Completa la teoría: lo que también entra de este apartado</summary>
+    <ul>
+      <li><b>Sustituyentes «outside» e «inside» del dieno:</b> en un dieno (E,E) los dos grupos terminales son «outside» y acaban cis entre sí en el aducto; uno (Z) es «inside» y estorba la conformación s-cis (los (Z)-dienos reaccionan mucho peor).</li>
+      <li><b>Catálisis con ácidos de Lewis</b> (AlCl₃, BF₃): coordinan el C=O del dienófilo, bajan su LUMO, aceleran la reacción y aumentan la selectividad endo y la regioselectividad.</li>
+      <li><b>Retro-Diels–Alder:</b> el diciclopentadieno se «craquea» al destilar para obtener ciclopentadieno monómero, que vuelve a dimerizar a temperatura ambiente.</li>
+      <li><b>Dienófilos típicos:</b> anhídrido maleico, acrilatos, acroleína, MVK, quinonas, DMAD (acetilendicarboxilato de dimetilo), azodicarboxilatos.</li>
+      <li><b>Explicación de la regioquímica:</b> el átomo con mayor coeficiente en el HOMO del dieno se une al de mayor coeficiente en el LUMO del dienófilo. Truco: dibuja las formas resonantes con cargas y une «−» con «+».</li>
+    </ul>
+  </details>
+</section>
+
+<!-- Ejemplo -->
+<section id="ej">
+  <h2><span class="num">✎</span>Ejemplo resuelto: síntesis en varios pasos</h2>
+  <p class="lead">Prepara 4-metil-1-oxaspiro[2.4]heptano (el epóxido de la 2-metilciclopentanona) partiendo de 20,2 g de adipato de dietilo. Rendimientos: Dieckmann 80 %, alquilación + descarboxilación 75 %, epoxidación 80 %.</p>
+  <div class="step"><b class="n">1</b><div><b>Retrosíntesis.</b> Un epóxido espiránico sobre una cetona → <b>iluro de sulfonio</b> (Corey–Chaykovsky, adición 1,2). La 2-metilciclopentanona → β-cetoéster cíclica de 5 alquilada y descarboxilada → <b>Dieckmann</b> de un 1,6-diéster: el adipato de dietilo.</div></div>
+  <div class="step"><b class="n">2</b><div><b>Dieckmann:</b> <span class="fi">EtO₂C(CH₂)₄CO₂Et →(1) NaOEt (1 eq), EtOH; 2) H₃O⁺)→ 2-oxociclopentanocarboxilato de etilo</span>. Moles de partida: <span class="fi">20,2 g / 202,25 g mol⁻¹ = 0,0999 mol</span> → <span class="fi">0,0999 · 0,80 = 0,0799 mol</span>.</div></div>
+  <div class="step"><b class="n">3</b><div><b>Alquilación y descarboxilación:</b> <span class="fi">1) NaOEt; 2) CH₃I; 3) H₃O⁺, Δ (−CO₂, −EtOH) → 2-metilciclopentanona</span>. El metilo entra en el C entre los dos carbonilos. <span class="fi">0,0799 · 0,75 = 0,0599 mol</span>.</div></div>
+  <div class="step"><b class="n">4</b><div><b>Epoxidación:</b> <span class="fi">(CH₃)₃S⁺ I⁻ + n-BuLi (THF) → Me₂S⁺–CH₂⁻</span>; adición al C=O y S<sub>N</sub> intramolecular → epóxido + Me₂S. Se obtiene como mezcla de diastereoisómeros (el CH₂ entra preferentemente por la cara opuesta al Me). (Con una cetona saturada también valdría el iluro de sulfoxonio.) <span class="fi">0,0599 · 0,80 = 0,0479 mol</span>.</div></div>
+  <div class="step"><b class="n">5</b><div><b>Masa final:</b> C₇H₁₂O, M = 112,17 g mol⁻¹ → <span class="fi">0,0479 · 112,17 ≈ 5,38 g</span>. Rendimiento global: <span class="fi">0,80 · 0,75 · 0,80 = 0,48 → 48 %</span>.</div></div>
+  <div class="key"><b>Lo que hay que ver.</b> Cada anillo tiene su reacción: el de 5 con C=O, Dieckmann; el de 3 con O, iluro de sulfonio. Si en vez de una cetona saturada tuvieras una enona y quisieras el <i>ciclopropano</i>, cambiarías al iluro de <b>sulfoxonio</b>.</div>
+</section>
+
+<!-- Simulacro -->
+<section id="simu">
+  <h2><span class="num">?</span>Simulacro del tema</h2>
+  <p class="lead">Diez preguntas al azar de las 100 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
+  <div id="quiz"></div>
+</section>
+
+<!-- Examen final -->
+<section id="exam">
+  <h2><span class="num">🎓</span>Examen final del Tema 6</h2>
+  <p class="lead">Como el de verdad: 30 preguntas (3 de cada apartado), 45 minutos y ninguna pista hasta que entregues. Después te doy la nota sobre 10, la explicación de cada pregunta y qué apartados repasar.</p>
+  <p style="font-size:15px;color:var(--soft)">Ten a mano papel y calculadora. Masas atómicas: C 12,011 · H 1,008 · O 15,999 · N 14,007 · Br 79,904 · I 126,904 · S 32,06. En los resultados numéricos puedes usar coma decimal.</p>
+  <div class="check" id="examen"></div>
+</section>
+
+</main>
+<footer>Material de estudio · Química Orgánica III (UVa) · Tema 6: Formación de ciclos · 10 apartados, 100 preguntas, problemas resueltos con todos los ejemplos de los apuntes y examen final</footer>
+<script>
+"use strict";
+/* ---------- gráfica genérica ---------- */
+function setup(cv){ /*movil-v2*/ const r=window.devicePixelRatio||1, w=cv.clientWidth||cv._w||600, h=+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+  if(cv._w!==w||cv._h!==h||cv._r!==r){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); cv.style.height=h+'px'; cv._w=w; cv._h=h; cv._r=r; }
+  const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h); c.setLineDash([]); c.globalAlpha=1; return {c,w,h}; }
+function nice(span){ const p=Math.pow(10,Math.floor(Math.log10(span/5))); const m=span/5/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function plot(cv,o){
+  const {c,w,h}=setup(cv), L=62,Rt=18,T=16,B=46, W=w-L-Rt, H=h-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*W, Y=y=>T+(1-(y-o.ymin)/(o.ymax-o.ymin))*H;
+  c.font='13px Segoe UI, sans-serif'; c.fillStyle='#4e6b72'; c.strokeStyle='#dcefec'; c.lineWidth=1;
+  const sx=nice(o.xmax-o.xmin), sy=nice(o.ymax-o.ymin);
+  for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(fmt(x,sx<1?(sx<0.1?2:1):0),X(x),T+H+18);}
+  for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax+1e-9;y+=sy){c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+W,Y(y));c.stroke();c.textAlign='right';c.fillText(fmt(y,sy<1?(sy<0.1?2:1):0),L-8,Y(y)+4);}
+  c.strokeStyle='#9aa0ab'; c.strokeRect(L,T,W,H);
+  if(o.ymin<0&&o.ymax>0){c.strokeStyle='#9aa0ab';c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+W,Y(0));c.stroke();}
+  c.fillStyle='#14323a'; c.textAlign='center'; c.fillText(o.xlabel,L+W/2,h-8);
+  c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillText(o.ylabel,0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,W,H); c.clip();
+  for(const s of o.series){ c.strokeStyle=s.color; c.lineWidth=s.width||2.5; c.setLineDash(s.dash||[]); c.beginPath(); let first=true;
+    for(const [x,y] of s.pts){ if(!isFinite(y)){first=true;continue;} if(first){c.moveTo(X(x),Y(y));first=false;} else c.lineTo(X(x),Y(y)); } c.stroke(); }
+  c.setLineDash([]);
+  for(const m of (o.marks||[])){ c.fillStyle=m.color; c.beginPath(); c.arc(X(m.x),Y(m.y),m.r||6,0,7); c.fill(); if(m.label){c.fillStyle='#14323a';c.textAlign='left';c.fillText(m.label,X(m.x)+9,Y(m.y)-8);} }
+  for(const v of (o.vlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(X(v.x),T); c.lineTo(X(v.x),T+H); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,X(v.x)+6,T+16);} }
+  c.restore();
+}
+
+/* ---------- utilidades ---------- */
+const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css = (()=>{ const m={}; return v => (v in m) ? m[v] : (m[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()); })(); /*movil-v2*/
+const $ = id => document.getElementById(id);
+const AW={C:12.011,H:1.008,O:15.999,N:14.007,Br:79.904,I:126.904,S:32.06,Cl:35.45};
+function MM(f){ let s=0; f.replace(/([A-Z][a-z]?)(\d*)/g,(m,e,n)=>{ s+=AW[e]*(n?+n:1); return m; }); return s; }
+const subs = f => f.replace(/\d+/g,d=>[...d].map(c=>'₀₁₂₃₄₅₆₇₈₉'[+c]).join(''));
+const formula = f => subs(f)+' · M = '+fmt(MM(f),2)+' g mol⁻¹';
+function seg(a,b,cb){ let on=true; const A=$(a),B=$(b);
+  const set=v=>{on=v; A.classList.toggle('on',v); B.classList.toggle('on',!v); cb(on);};
+  A.onclick=()=>set(true); B.onclick=()=>set(false); return ()=>on; }
+function stepper(txt,prev,next,cnt,steps){ let i=0; const T=$(txt),P=$(prev),N=$(next),C=$(cnt);
+  const show=()=>{ T.innerHTML='<b>'+steps[i][0]+'</b><br>'+steps[i][1]; C.textContent='Paso '+(i+1)+' de '+steps.length; P.disabled=i===0; N.disabled=i===steps.length-1; };
+  P.onclick=()=>{i=Math.max(0,i-1);show();}; N.onclick=()=>{i=Math.min(steps.length-1,i+1);show();}; show(); }
+
+/* ---------- 1. síntesis malónica / acetilacética ---------- */
+(function(){
+  const S=$('m1Sub'), H=$('m1Hal'), out=$('m1Res');
+  const RING={3:'ciclopropano',4:'ciclobutano',5:'ciclopentano',6:'ciclohexano'}, ALQ={3:'ciclopropil',4:'ciclobutil',5:'ciclopentil',6:'ciclohexil'};
+  const COM={3:'El cierre de 3 es muy rápido (los extremos están siempre cerca), a pesar de la tensión de anillo.',
+    4:'Funciona (síntesis de Perkin), pero el cierre de 4 es el más lento: tensión y peor orientación. Conviene adición lenta del dihaluro.',
+    5:'Cierre rápido y sin apenas tensión: excelente.',
+    6:'Funciona bien, algo más despacio que el de 5 (más grados de libertad que congelar).'};
+  function draw(){ const n=+H.value, r=n+1, mal=S.value==='mal';
+    const inter=mal?RING[r]+'-1,1-dicarboxilato de dietilo':'1-acetil'+RING[r]+'-1-carboxilato de etilo';
+    const fin=mal?'ácido '+RING[r]+'carboxílico':'1-'+ALQ[r]+'etan-1-ona ('+ALQ[r]+' metil cetona)';
+    const f=mal?'C'+(n+2)+'H'+(2*n+2)+'O2':'C'+(n+3)+'H'+(2*n+4)+'O';
+    out.innerHTML='<span class="tag si">anillo de '+r+'</span> Br(CH₂)<sub>'+n+'</sub>Br aporta '+n+' carbonos y el C α del '+(mal?'malonato':'acetoacetato')+' cierra el anillo: <b>'+n+' + 1 = '+r+' átomos</b>.<br>'+
+      '<b>Paso 1</b> (1.ª alquilación, intermolecular): el enolato ataca a un C–Br → '+(mal?'2-(ω-bromoalquil)malonato':'2-(ω-bromoalquil)acetoacetato')+'.<br>'+
+      '<b>Paso 2</b> (2.º equivalente de NaOEt, alquilación intramolecular) → <b class="p">'+inter+'</b>.<br>'+
+      '<b>Paso 3</b> (hidrólisis y descarboxilación, H₃O⁺/Δ) → <b class="p">'+fin+'</b> · '+formula(f)+'.<br>'+
+      '<i>'+COM[r]+'</i>'; }
+  S.onchange=draw; H.onchange=draw; draw();
+})();
+
+/* ---------- 2. iluros de azufre ---------- */
+(function(){
+  const T={
+    ona:{s:['1-oxaspiro[2.5]octano (epóxido espiránico)','Adición 1,2 al C=O y cierre: el O⁻ desplaza al Me₂S.'],
+         so:['1-oxaspiro[2.5]octano (epóxido espiránico)','Con un carbonilo no conjugado no hay posición 1,4: también da epóxido (sale DMSO).']},
+    ald:{s:['2-feniloxirano (óxido de estireno)','Los aldehídos reaccionan aún más rápido que las cetonas. Adición 1,2 y S<sub>N</sub> intramolecular.'],
+         so:['2-feniloxirano (óxido de estireno)','Sin doble enlace conjugado, el sulfoxonio también hace 1,2 y da el epóxido.']},
+    enona:{s:['1-oxaspiro[2.5]oct-4-eno (epóxido vinílico)','El iluro de sulfonio, poco estabilizado, ataca rápido e <b>irreversiblemente</b> al C=O: control cinético, adición 1,2.'],
+         so:['biciclo[4.1.0]heptan-2-ona (ciclopropano, fusión cis, racémico)','La adición 1,2 del sulfoxonio es <b>reversible</b>; gana la Michael (1,4). El enolato cierra el anillo de 3 desplazando al DMSO.']},
+    chal:{s:['2-fenil-2-[(E)-2-feniletenil]oxirano (epóxido)','Sulfonio → adición 1,2 al C=O aunque la cetona esté conjugada.'],
+         so:['fenil(trans-2-fenilciclopropil)metanona (ciclopropano)','Sulfoxonio → 1,4. El enolato intermedio puede girar antes de cerrar y sale el ciclopropano <b>trans</b>, el más estable.']}};
+  const S=$('m2Sub'), Y=$('m2Yl'), out=$('m2Res');
+  function draw(){ const r=T[S.value][Y.value], ep=/oxa|oxi|epóxido/.test(r[0]);
+    out.innerHTML='<span class="tag si">'+(ep?'epóxido':'ciclopropano')+'</span> Producto: <b class="p">'+r[0]+'</b><br>'+r[1]+'<br><i>Subproducto: '+(Y.value==='s'?'Me₂S (sulfuro de dimetilo)':'Me₂S=O (DMSO)')+'.</i>'; }
+  S.onchange=draw; Y.onchange=draw; draw();
+})();
+
+/* ---------- 3. carbenos ---------- */
+(function(){
+  const T={
+    cis:{br:['cis-1,1-dibromo-2,3-dimetilciclopropano (meso)','Singlete: adición concertada, estereoespecífica. Los dos Me siguen del mismo lado.'],
+         cl:['cis-1,1-dicloro-2,3-dimetilciclopropano (meso)','Igual que con :CBr₂: el halocarbeno es singlete y conserva la geometría.'],
+         ss:['cis-1,2-dimetilciclopropano (meso)','Carbenoide ICH₂ZnI: transferencia concertada del CH₂, se conserva el cis.'],
+         tr:['mezcla de cis- y trans-1,2-dimetilciclopropano','Triplete: primero se forma un enlace (dirradical), el intermedio gira y luego cierra. No es estereoespecífico.']},
+    trans:{br:['trans-1,1-dibromo-2,3-dimetilciclopropano (racémico)','Singlete: el trans da trans.'],
+         cl:['trans-1,1-dicloro-2,3-dimetilciclopropano (racémico)','Singlete: el trans da trans.'],
+         ss:['trans-1,2-dimetilciclopropano (racémico)','Simmons–Smith es estereoespecífica: trans da trans.'],
+         tr:['mezcla de trans- y cis-1,2-dimetilciclopropano','Triplete: pérdida de la estereoquímica por giro del dirradical.']},
+    chx:{br:['7,7-dibromobiciclo[4.1.0]heptano','El anillo de 6 obliga a fusión cis. Ejemplo típico de :CBr₂ (CHBr₃ + t-BuOK).'],
+         cl:['7,7-diclorobiciclo[4.1.0]heptano','Con CHCl₃ y base (o NaOH al 50 % + catalizador de transferencia de fase).'],
+         ss:['biciclo[4.1.0]heptano (norcarano)','Ciclopropanación limpia; subproducto ZnI₂.'],
+         tr:['norcarano (y productos de inserción C–H)','Aquí no se nota la pérdida de estereoquímica (el anillo fija la fusión cis), pero el :CH₂ libre es poco selectivo.']},
+    ol:{br:['no recomendable','El OH libre interfiere (la base lo desprotona y el carbeno puede reaccionar con el O–H). Se protege el OH o se usa Simmons–Smith.'],
+         cl:['no recomendable','Igual que con :CBr₂: el OH compite. Protege el alcohol antes.'],
+         ss:['cis-biciclo[4.1.0]heptan-2-ol (CH₂ por la cara del OH)','El Zn se coordina al O del OH alílico y entrega el CH₂ por su misma cara (syn), aunque sea la más impedida.'],
+         tr:['mezcla de diastereoisómeros syn y anti','El carbeno libre no se coordina al OH: no hay efecto director.']}};
+  const A=$('m3Alk'), R=$('m3Rea'), out=$('m3Res');
+  function draw(){ const r=T[A.value][R.value], bad=r[0]==='no recomendable', mix=r[0].startsWith('mezcla');
+    out.innerHTML='<span class="tag '+(bad||mix?'no':'si')+'">'+(bad?'cuidado':mix?'no estereoespecífica':'estereoespecífica')+'</span> <b class="p">'+r[0]+'</b><br>'+r[1]; }
+  A.onchange=draw; R.onchange=draw; draw();
+})();
+
+/* ---------- 4. [2+2] ---------- */
+(function(){
+  const T={
+    aa:{t:[0,'Prohibida térmicamente: [π2s+π2s] con 4 electrones; el HOMO de un alqueno y el LUMO del otro no solapan en fase por los dos extremos.'],
+        f:[1,'Permitida: el electrón excitado ocupa π*, que solapa en fase con el π* del otro alqueno. Sale un <b>ciclobutano</b> con la estereoquímica de cada alqueno conservada.']},
+    ea:{t:[0,'No hay reacción térmica: es una [2+2] de alquenos.'],
+        f:[1,'Permitida: la enona excitada se adiciona al alqueno → biciclo con un <b>ciclobutano</b>. Con alquenos asimétricos, mezcla cabeza-cabeza y cabeza-cola.']},
+    ka:{t:[1,'Permitida: la cetena reacciona [π2s+π2a] (antarafacial en la cetena, su C sp está poco impedido). Sale una <b>ciclobutanona</b>.'],
+        f:[0,'No es la vía: con luz la cetena pierde CO y da un carbeno.']},
+    kc:{t:[1,'Permitida (a menudo con ácido de Lewis): cetena + C=O → <b>β-lactona</b> (oxetan-2-ona), el «éster cíclico» de los apuntes.'],
+        f:[0,'No: con luz la cetena se descompone (CO + carbeno).']},
+    ca:{t:[0,'No hay reacción térmica entre un C=O y un alqueno sencillo.'],
+        f:[1,'Permitida: <b>Paternò–Büchi</b>. El carbonilo excitado (n→π*) se adiciona al alqueno → <b>oxetano</b>.']}};
+  const P=$('m4Par'), out=$('m4Res'); let th=true;
+  function draw(){ const r=T[P.value][th?'t':'f'];
+    out.innerHTML='<span class="tag '+(r[0]?'si':'no')+'">'+(r[0]?'permitida':'no')+'</span> '+(th?'Δ':'hν')+' · '+r[1]; }
+  seg('m4Te','m4Fo',v=>{th=v;draw();}); P.onchange=draw; draw();
+})();
+
+/* ---------- 5. electrocíclicas: Woodward–Hoffmann ---------- */
+(function(){
+  const N=$('m5N'), G=$('m5G'), out=$('m5Res'), svg=$('m5Svg'); let th=true;
+  const PROD={4:'3,4-dimetilciclobut-1-eno',6:'5,6-dimetilciclohexa-1,3-dieno',8:'7,8-dimetilcicloocta-1,3,5-trieno'};
+  function start(e,g){ const a=g[0], b=g[1];
+    return e===4?'(2'+a+',4'+b+')-hexa-2,4-dieno':e===6?'(2'+a+',4Z,6'+b+')-octa-2,4,6-trieno':'(2'+a+',4Z,6Z,8'+b+')-deca-2,4,6,8-tetraeno'; }
+  function drawOrb(n,j,mode){ const W=520, x0=60, dx=(W-120)/(n-1), y=75; let s='';
+    s+='<line x1="'+x0+'" y1="'+y+'" x2="'+(x0+dx*(n-1))+'" y2="'+y+'" stroke="'+css('--soft')+'" stroke-width="2"/>';
+    for(let k=1;k<=n;k++){ const c=Math.sin(j*k*Math.PI/(n+1)), h=8+40*Math.abs(c), x=x0+dx*(k-1), up=c>=0;
+      const fUp=up?css('--accent'):'#ffffff', fDn=up?'#ffffff':css('--accent');
+      s+='<ellipse cx="'+x+'" cy="'+(y-h/2)+'" rx="9" ry="'+(h/2)+'" fill="'+fUp+'" stroke="'+css('--ink')+'" stroke-width="1.5"/>';
+      s+='<ellipse cx="'+x+'" cy="'+(y+h/2)+'" rx="9" ry="'+(h/2)+'" fill="'+fDn+'" stroke="'+css('--ink')+'" stroke-width="1.5"/>';
+      s+='<circle cx="'+x+'" cy="'+y+'" r="3" fill="'+css('--ink')+'"/>'; s+='<text x="'+(x-4)+'" y="'+(y+70)+'" font-size="12" fill="'+css('--soft')+'">C'+k+'</text>'; }
+    const L=mode==='con'?'↻':'↻', R=mode==='con'?'↻':'↺';
+    s+='<text x="'+(x0-48)+'" y="'+(y+8)+'" font-size="28" fill="'+css('--accent2')+'">'+L+'</text>';
+    s+='<text x="'+(x0+dx*(n-1)+20)+'" y="'+(y+8)+'" font-size="28" fill="'+css('--accent2')+'">'+R+'</text>';
+    s+='<text x="10" y="16" font-size="13" fill="'+css('--accent2')+'">HOMO = ψ'+j+' · lóbulo relleno = signo +</text>';
+    svg.innerHTML=s; }
+  function draw(){ const e=+N.value, g=G.value, j=th?e/2:e/2+1;
+    const mode=(e%4===0)?(th?'con':'dis'):(th?'dis':'con');
+    const same=(g==='EE'||g==='ZZ'), cis=mode==='dis'?same:!same;
+    drawOrb(e,j,mode);
+    const c1=Math.sin(j*Math.PI/(e+1)), cN=Math.sin(j*e*Math.PI/(e+1));
+    out.innerHTML='<span class="tag si">'+(mode==='con'?'conrotatorio':'disrotatorio')+'</span> '+e+' electrones π ('+(e%4===0?'4n':'4n + 2')+'), '+(th?'térmica: HOMO del estado fundamental':'fotoquímica: un electrón sube, HOMO del estado excitado')+' = ψ<sub>'+j+'</sub>. '+
+      'Lóbulos superiores de C1 y C'+e+': '+(c1*cN>0?'<b>mismo signo</b> → giro <b>disrotatorio</b>':'<b>signos opuestos</b> → giro <b>conrotatorio</b>')+'.<br>'+
+      start(e,g)+' →('+(th?'Δ':'hν')+')→ <b class="p">'+(cis?'cis':'trans')+'-'+PROD[e]+'</b>'+(cis?' (meso)':' (racémico)')+'.<br><i>Regla rápida: '+(same?'extremos iguales (E,E o Z,Z)':'extremos distintos (E,Z)')+' + '+mode+' → '+(cis?'cis':'trans')+'.</i>'; }
+  seg('m5Te','m5Fo',v=>{th=v;draw();}); N.onchange=draw; G.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+(function(){
+  const cv=$('m5c'), sN=$('m5Nat'), sj=$('m5j');
+  function draw(){ const n=+sN.value; sj.max=n; if(+sj.value>n) sj.value=n; const ex=sj.nextElementSibling; if(ex&&ex.classList.contains('exact')) ex.value=sj.value;
+    const j=+sj.value, A=Math.sqrt(2/(n+1));
+    $('m5NatV').textContent=n+' C'; $('m5jV').textContent='ψ'+j;
+    const env=[]; for(let i=0;i<=400;i++){ const x=(n+1)*i/400; env.push([x,A*Math.sin(j*Math.PI*x/(n+1))]); }
+    const pts=[], marks=[]; for(let k=1;k<=n;k++){ const c=A*Math.sin(j*k*Math.PI/(n+1)); pts.push([k,c]); marks.push({x:k,y:c,color:css('--real'),r:6}); }
+    plot(cv,{xmin:0,xmax:n+1,ymin:-0.8,ymax:0.8,xlabel:'posición del átomo k',ylabel:'coeficiente c_k',
+      series:[{pts:env,color:css('--ideal'),dash:[6,4],width:1.8},{pts,color:css('--real'),width:2}],marks});
+    const x=2*Math.cos(j*Math.PI/(n+1)), homo=n%2===0?n/2:null;
+    const c1=pts[0][1], cN=pts[n-1][1];
+    $('m5Read').innerHTML='ψ<sub>'+j+'</sub> de un polieno de '+n+' carbonos: <b>'+(j-1)+' nodo'+(j-1===1?'':'s')+'</b>, energía α '+(x>=0?'+ ':'− ')+fmt(Math.abs(x),3)+'β ('+(Math.abs(x)<1e-9?'no enlazante':x>0?'enlazante':'antienlazante')+'). '+
+      (n>1?'Extremos: '+(c1*cN>0?'mismo signo → si fuera el HOMO, cierre <b>disrotatorio</b>.':'signos opuestos → si fuera el HOMO, cierre <b>conrotatorio</b>.'):'')+
+      (homo?' Con '+n+' electrones, el HOMO térmico es ψ<sub>'+homo+'</sub> y el fotoquímico ψ<sub>'+(homo+1)+'</sub>.':'');
+  }
+  sN.oninput=draw; sj.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ---------- 6. Dieckmann ---------- */
+(function(){
+  const T={
+    glu:null,
+    adi:[['2-oxociclopentano-1-carboxilato de etilo (β-cetoéster)','C8H12O3'],['ciclopentanona','C5H8O'],['2-metilciclopentanona','C6H10O']],
+    pim:[['2-oxociclohexano-1-carboxilato de etilo (β-cetoéster)','C9H14O3'],['ciclohexanona','C6H10O'],['2-metilciclohexanona','C7H12O']],
+    nit:[['2-oxociclopentano-1-carbonitrilo (β-cetonitrilo; antes del H₃O⁺, 2-aminociclopent-1-eno-1-carbonitrilo)','C6H7NO'],['ciclopentanona (hidrólisis del CN a CO₂H y descarboxilación)','C5H8O'],['2-metilciclopentanona','C6H10O']]};
+  const S=$('m6Sub'), D=$('m6Des'), out=$('m6Res');
+  function draw(){ const t=T[S.value];
+    if(!t){ out.innerHTML='<span class="tag no">no útil</span> Un 1,5-diéster tendría que cerrar un anillo de <b>4</b> (2-oxociclobutanocarboxilato): tenso y lento. En la práctica predomina la condensación intermolecular. Dieckmann se usa para anillos de 5 y 6.'; return; }
+    const r=t[+D.value];
+    out.innerHTML='<span class="tag si">anillo de '+(S.value==='pim'?6:5)+'</span> Producto: <b class="p">'+r[0]+'</b> · '+formula(r[1])+'<br>'+
+      (D.value==='0'?(S.value==='nit'?'Thorpe–Ziegler: el carbanión α al CN ataca al otro nitrilo; la imina pasa a enamina y el H₃O⁺ la hidroliza a cetona.':'Claisen intramolecular. Hace falta 1 equivalente de base: el producto se desprotona (pKa ≈ 11) y eso desplaza el equilibrio. Se acidifica al final.')
+       :D.value==='1'?'Hidrólisis a β-cetoácido y descarboxilación por un estado de transición cíclico (−CO₂).'
+       :'El CH entre los dos grupos atractores es el más ácido: se alquila ahí con CH₃I y luego se descarboxila. El Me queda en α al C=O.'); }
+  S.onchange=draw; D.onchange=draw; draw();
+})();
+
+/* ---------- 7. Nazarov (paso a paso) ---------- */
+stepper('m7Txt','m7P','m7N','m7C',[
+  ['Sustrato: divinil cetona','R¹–CH=CH–C(=O)–CH=CH–R². Dos dobles enlaces conjugados con el carbonilo central; tiene que poder colocarse en conformación s-trans/s-trans («en U»).'],
+  ['1 · Activación con ácido','El H⁺ (o un ácido de Lewis) se une al oxígeno: <span class="fi">C=O⁺–H</span>. La carga positiva se deslocaliza sobre los cinco carbonos: <b>catión pentadienilo</b> (5 orbitales p, 4 electrones π).'],
+  ['2 · Electrociclación 4π conrotatoria','Sistema 4n por vía térmica → <b>conrotatorio</b>. Los C1 y C5 giran en el mismo sentido y forman el enlace σ C–C del anillo de 5. Los dos H/R de la nueva unión quedan <b>trans</b> en el catión oxialilo.'],
+  ['3 · Catión oxialilo','Queda un catión alílico en el anillo con un OH en el carbono central (catión 2-hidroxialilo, «oxialilo»), estabilizado por el oxígeno.'],
+  ['4 · Eliminación de H⁺','Se pierde un protón vecino al catión. Normalmente sale el que da el <b>alqueno más sustituido</b>; en el caso general suele quedar solo uno de los dos estereocentros. En el ejemplo de los apuntes el H⁺ sale del CH₂ del ciclohexano vecino, así que se conservan los dos H trans. Queda un <b>enol</b> (un dienol cíclico).'],
+  ['5 · Tautomería','El enol pasa a la forma ceto: <b>ciclopent-2-en-1-ona</b>. Ejemplo de los apuntes: diciclohex-1-enil cetona + H₃PO₄ → cetona tricíclica 6-5-6, con el C=C conjugado con el C=O dentro del anillo de 6 y los dos H trans de la nueva unión.']]);
+
+/* ---------- 8. 1,3-dipolares ---------- */
+(function(){
+  const D={azo:['C=N⁺–C⁻','pirrolidina (anillo de 5 con N)','2,5-dihidropirrol (3-pirrolina), que se puede oxidar a pirrol'],
+    azi:['R–N=N⁺=N⁻','1,2,3-triazolina (4,5-dihidro-1H-1,2,3-triazol); al calentar puede perder N₂ (→ aziridina)','1,2,3-triazol aromático (con Cu(I), solo el 1,4-disustituido: química «click»)'],
+    nit:['R–CH=N⁺(R¹)–O⁻','isoxazolidina (anillo C–C–C–N–O)','4-isoxazolina (2,3-dihidroisoxazol)'],
+    dia:['R₂C=N⁺=N⁻','1-pirazolina (4,5-dihidro-3H-pirazol); con Δ o hν pierde N₂ → ciclopropano','3H-pirazol que tautomeriza a 1H-pirazol aromático'],
+    oxn:['R–C≡N⁺–O⁻','2-isoxazolina (4,5-dihidroisoxazol)','isoxazol aromático'],
+    o3:['O=O⁺–O⁻','molozónido (1,2,3-trioxolano), que se reordena a ozónido: es el primer paso de la ozonólisis','reacciona (ozonólisis de alquinos) y acaba rompiendo el enlace: da dicetonas o ácidos, no un anillo estable']};
+  const A=$('m8Dip'), B=$('m8Dpf'), out=$('m8Res');
+  function draw(){ const d=D[A.value], ene=B.value==='ene';
+    out.innerHTML='<span class="tag si">[π4s+π2s] térmica</span> Dipolo <span class="fi">'+d[0]+'</span> (4 e⁻ π) + '+(ene?'alqueno':'alquino')+' (2 e⁻ π) → <b class="p">'+(ene?d[1]:d[2])+'</b>.<br>'+
+      (ene?'La geometría del alqueno se conserva: un alqueno cis da los sustituyentes cis en el anillo.':'Con alquinos el anillo queda con un doble enlace más; si puede, se aromatiza.'); }
+  A.onchange=draw; B.onchange=draw; draw();
+})();
+
+/* ---------- 9. Robinson (paso a paso) ---------- */
+stepper('m9Txt','m9P','m9N','m9C',[
+  ['Reactivos','Ciclohexanona + metil vinil cetona (MVK, CH₂=CH–CO–CH₃) con base (EtONa en EtOH, o KOH).'],
+  ['1 · Enolato','La base quita un H α de la ciclohexanona → <b>enolato</b> (nucleófilo por el carbono).'],
+  ['2 · Adición de Michael (1,4)','El enolato ataca al <b>C β</b> de la MVK (el CH₂ terminal). Se forma un nuevo enlace C–C y un enolato de la MVK, que se protona.'],
+  ['3 · 1,5-Dicetona','Producto de Michael: <b>2-(3-oxobutil)ciclohexan-1-ona</b>. Dos C=O separados por tres carbonos.'],
+  ['4 · Nuevo enolato','La base forma el enolato del <b>CH₃</b> de la cadena (el que permite cerrar un anillo de 6).'],
+  ['5 · Aldólica intramolecular','Ese enolato ataca al C=O del anillo → <b>β-hidroxicetona bicíclica</b> (alcóxido que se protona): ya hay dos anillos de 6 fusionados.'],
+  ['6 · Deshidratación (E1cB)','Se pierde H₂O y queda la enona conjugada: <b>4,4a,5,6,7,8-hexahidronaftalen-2(3H)-ona</b> (octalona). Balance: C₆H₁₀O + C₄H₆O − H₂O = C₁₀H₁₄O.']]);
+
+/* ---------- 10. Diels–Alder ---------- */
+(function(){
+  const P={
+    bd:{acr:'ciclohex-3-eno-1-carboxilato de metilo',ma:'anhídrido cis-ciclohex-4-eno-1,2-dicarboxílico (tetrahidroftálico)',mal:'cis-ciclohex-4-eno-1,2-dicarboxilato de dietilo',fum:'trans-ciclohex-4-eno-1,2-dicarboxilato de dietilo (racémico)'},
+    cp:{acr:'biciclo[2.2.1]hept-5-eno-2-carboxilato de metilo (endo mayoritario)',ma:'anhídrido endo-biciclo[2.2.1]hept-5-eno-2,3-dicarboxílico',mal:'endo,endo-biciclo[2.2.1]hept-5-eno-2,3-dicarboxilato de dietilo (cis)',fum:'trans-biciclo[2.2.1]hept-5-eno-2,3-dicarboxilato de dietilo (un éster endo y otro exo)'},
+    pip:{acr:'2-metilciclohex-3-eno-1-carboxilato de metilo («orto», 1,2; Me y CO₂Me cis por endo)',ma:'anhídrido 3-metilciclohex-4-eno-1,2-dicarboxílico (todo cis, endo)',mal:'3-metilciclohex-4-eno-1,2-dicarboxilato de dietilo (todo cis, endo)',fum:'3-metilciclohex-4-eno-1,2-dicarboxilato de dietilo (ésteres trans)'},
+    iso:{acr:'4-metilciclohex-3-eno-1-carboxilato de metilo («para», 1,4)',ma:'anhídrido 4-metilciclohex-4-eno-1,2-dicarboxílico (cis)',mal:'cis-4-metilciclohex-4-eno-1,2-dicarboxilato de dietilo',fum:'trans-4-metilciclohex-4-eno-1,2-dicarboxilato de dietilo'},
+    hex:{acr:'2,5-dimetilciclohex-3-eno-1-carboxilato de metilo (los dos Me cis; todo cis por endo)',ma:'anhídrido 3,6-dimetilciclohex-4-eno-1,2-dicarboxílico (todo cis, endo)',mal:'3,6-dimetilciclohex-4-eno-1,2-dicarboxilato de dietilo (Me cis entre sí, ésteres cis)',fum:'3,6-dimetilciclohex-4-eno-1,2-dicarboxilato de dietilo (Me cis entre sí, ésteres trans)'}};
+  const ND={bd:'Butadieno: tiene que girar a s-cis (a temperatura ambiente está sobre todo en s-trans), por eso es bastante lento.',
+    cp:'Ciclopentadieno: bloqueado en s-cis, muy reactivo. Da biciclos puenteados, donde se ve bien la regla endo.',
+    pip:'Dieno 1-sustituido: regioquímica <b>«orto»</b> (1,2) con dienófilos asimétricos.',
+    iso:'Dieno 2-sustituido: regioquímica <b>«para»</b> (1,4) con dienófilos asimétricos.',
+    hex:'(E,E)-dieno: los dos Me son «outside» y acaban <b>cis</b> entre sí en el aducto (regla cis aplicada al dieno).'};
+  const NF={acr:'Dienófilo monosustituido y pobre en electrones (CO₂Me atractor).',
+    ma:'Anhídrido maleico: muy reactivo (dos C=O atractores) y cis; los dos C=O quedan cis y, en biciclos, endo.',
+    mal:'Maleato (cis): los dos ésteres quedan <b>cis</b> en el aducto.',
+    fum:'Fumarato (trans): los dos ésteres quedan <b>trans</b>; aquí no hay opción endo/exo para el conjunto (uno endo y otro exo).'};
+  const D=$('m10D'), F=$('m10F'), out=$('m10Res');
+  function draw(){ out.innerHTML='<span class="tag si">[4+2] térmica</span> <b class="p">'+P[D.value][F.value]+'</b><br>'+ND[D.value]+'<br>'+NF[F.value]; }
+  D.onchange=draw; F.onchange=draw; draw();
+})();
+
+/* ---------- contenido por apartado: pistas de examen, 10 preguntas, problemas ---------- */
+/* opciones en orden fijo: la correcta está repartida 2/2/2/2 entre A-D en cada apartado (igual en carrusel, simulacro y examen) */
+const mc=(q,o,k,e)=>({type:'mc',q,o,k,e}), num=(q,v,tol,unit,e,hint,abs)=>({type:'num',q,v,tol,unit,e,hint,abs});
+const EXTRA = {
+ s1:{
+  tips:`<li><b>Reactivos que hay que saberse:</b> NaOEt/EtOH (2 eq), Br(CH₂)<sub>n</sub>Br, NaH (para alcóxidos), H₃O⁺/Δ para descarboxilar.</li>
+   <li><b>Pregunta típica:</b> «sintetiza el ácido ciclobutanocarboxílico / la ciclopropil metil cetona» → elige malonato o acetoacetato y el dihaluro de n = tamaño − 1.</li>
+   <li><b>Error típico:</b> poner 1 equivalente de base (hacen falta 2) o elegir mal el dihaluro (Br(CH₂)₃Br da un anillo de 4, no de 3).</li>
+   <li><b>Trampa:</b> malonato → <b>ácido</b>; acetoacetato → <b>metil cetona</b>. Y para el epóxido desde halohidrina, el O⁻ y el X tienen que poder ponerse <b>anti</b>.</li>`,
+  quiz:[
+   mc('Para cerrar un ciclopropano por S<sub>N</sub>2 intramolecular a partir de X–CH₂CH₂CH₂–R, ¿qué condición es imprescindible?',['Que R sea un alquilo sencillo, sin activar, y X un buen grupo saliente','Que R estabilice el carbanión (CN, CO₂Et, COR) y X sea buen saliente','Que la reacción se haga con luz y en un disolvente apolar','Que X sea un OH libre y R un grupo dador de electrones'],1,'La base tiene que formar un carbanión estabilizado al lado de R, y ese carbanión desplaza a X (I, Br, Cl, OTs, OMs). El OH no es buen grupo saliente.'),
+   mc('El 1-bromopropan-2-ol con NaH en THF da…',['2-Metiloxirano (óxido de propileno)','Propanal (por migración de hidruro)','Propeno (eliminación E2 del HBr)','Oxetano (anillo de 4 con oxígeno)'],0,'El NaH forma el alcóxido, que desplaza al bromuro del carbono vecino por S<sub>N</sub>2 intramolecular: epóxido (anillo de 3 con O).'),
+   mc('Malonato de dietilo + 2 NaOEt + Br–CH₂CH₂–Br y después H₃O⁺/Δ dan…',['Ácido ciclobutanocarboxílico','Ciclopropil metil cetona','Ácido ciclopropano-1,1-dicarboxílico','Ácido ciclopropanocarboxílico'],3,'Br(CH₂)₂Br aporta 2 C y el C α del malonato el tercero: anillo de 3. Tras hidrólisis y descarboxilación queda un solo CO₂H.'),
+   mc('¿Qué dihaluro necesitas para preparar el ácido ciclopentanocarboxílico por síntesis malónica?',['Br–(CH₂)₂–Br','Br–(CH₂)₃–Br','Br–(CH₂)₄–Br','Br–(CH₂)₅–Br'],2,'Anillo de n + 1: para 5 átomos hace falta n = 4, es decir, 1,4-dibromobutano.'),
+   mc('Con acetoacetato de etilo y 1,2-dibromoetano (y luego H₃O⁺/Δ) se obtiene…',['Ácido ciclopropanocarboxílico','Ciclopropil metil cetona','Ciclopropanona','Ciclobutanona'],1,'El acetoacetato lleva un acetilo: tras la descarboxilación del éster queda la metil cetona unida al ciclopropano.'),
+   mc('¿Por qué hacen falta 2 equivalentes de NaOEt en la síntesis malónica de cicloalcanos?',['Uno se gasta en saponificar el éster','El segundo equivalente cataliza la descarboxilación','Para neutralizar el HBr que se forma en la descarboxilación','Hay dos desprotonaciones: una para cada alquilación'],3,'Primera alquilación (intermolecular) y segunda (intramolecular, cierra el anillo): cada una necesita formar un enolato.'),
+   mc('¿Por qué se usa NaOEt en EtOH y no NaOMe en MeOH con ésteres etílicos?',['Para evitar la transesterificación del éster etílico','Porque el NaOMe no es lo bastante básico para el malonato','Porque el EtOH disuelve mejor el dihaluro','Porque el NaOEt es nucleófilo y el NaOMe no'],0,'Con el alcóxido del mismo alcohol, cualquier ataque al C=O del éster regenera el mismo éster.'),
+   mc('¿Qué afirmación sobre la velocidad de cierre de anillos por S<sub>N</sub>2 intramolecular es correcta?',['Los anillos de 3 no se forman nunca por culpa de la tensión','Cuanto mayor es el anillo, más rápido se cierra siempre','Los de 3 y 5 se cierran rápido; los de 4, más despacio','Todos los tamaños de anillo se cierran igual de rápido'],2,'En el de 3 los extremos están siempre cerca (efecto entrópico); el de 5 casi no tiene tensión; el de 4 combina tensión y mala orientación.'),
+   num('¿Cuántos gramos de 1,2-dibromoetano (187,86 g mol⁻¹) necesitas para 10,0 g de malonato de dietilo (160,17 g mol⁻¹) en proporción 1:1?',11.73,0.02,'g','n = 10,0 / 160,17 = 0,0624 mol → m = 0,0624 · 187,86 = 11,73 g.','Calcula primero los moles de malonato y multiplica por la masa molar del dibromoetano.'),
+   num('Partes de 0,100 mol de malonato de dietilo y obtienes 5,00 g de ácido ciclopropanocarboxílico (86,09 g mol⁻¹). ¿Rendimiento global en %?',58.1,0.02,'%','Teórico: 0,100 mol · 86,09 = 8,609 g. Rendimiento = 5,00 / 8,609 · 100 = 58,1 %.','La estequiometría es 1:1 entre el malonato y el ácido final.')
+  ],
+  probs:[
+   {t:'Ciclación intramolecular general (apuntes 1.1)',
+    enun:'Explica qué ocurre cuando X–CH₂–CH₂–CH₂–R (X = I, Cl, Br, OMs u OTs) se trata con una base. ¿Qué requisitos deben cumplir X y R?',
+    steps:['La base quita el H del carbono unido a R (el más ácido si R es atractor: CN, CO₂Et, COR) → carbanión estabilizado.',
+      'El carbanión, a tres átomos de X, ataca por detrás al C–X: S<sub>N</sub>2 intramolecular.',
+      'Sale X⁻ y se cierra el anillo de 3: <span class="fi">ciclopropil–R</span>.',
+      '<b>Requisitos:</b> X buen grupo saliente (I, Br, Cl, OTs, OMs) y R capaz de estabilizar la carga negativa. Ejemplo real: Cl(CH₂)₃CN + NaNH₂ → ciclopropanocarbonitrilo.']},
+   {t:'Epóxido desde una halohidrina (ejemplo de los apuntes)',
+    enun:'Predice el producto de Br–CH₂–CH(OH)–CH₃ con NaH en THF y escribe el mecanismo.',
+    steps:['NaH (base, no nucleófila) desprotona el OH: <span class="fi">Br–CH₂–CH(O⁻)–CH₃ + H₂↑</span>.',
+      'El alcóxido ataca al CH₂–Br vecino por la cara opuesta al Br (S<sub>N</sub>2 intramolecular, disposición anti).',
+      'Sale Br⁻ y se forma el anillo de 3 con O: <b>2-metiloxirano</b> (óxido de propileno).',
+      'Es una síntesis de Williamson intramolecular. Si el C del OH es estereocentro, su configuración se mantiene (no se toca ese carbono).']},
+   {t:'Síntesis malónica de un ácido con anillo de 3 (apuntes 1.2.1)',
+    enun:'A partir de malonato de dietilo y 1,2-dibromoetano, prepara el ácido ciclopropanocarboxílico. Indica reactivos y estructuras intermedias.',
+    steps:['1.ª desprotonación: <span class="fi">CH₂(CO₂Et)₂ + EtO⁻ → ⁻CH(CO₂Et)₂</span>; alquilación con BrCH₂CH₂Br → <span class="fi">BrCH₂CH₂–CH(CO₂Et)₂</span>.',
+      '2.ª desprotonación (otro equivalente de EtO⁻) en el mismo C α → el carbanión desplaza al Br de su propia cadena.',
+      'Resultado: <b>ciclopropano-1,1-dicarboxilato de dietilo</b>.',
+      'Saponificación (NaOH, H₂O) y acidificación → ácido ciclopropano-1,1-dicarboxílico; al calentar pierde CO₂.',
+      'Producto: <b>ácido ciclopropanocarboxílico</b> (C₄H₆O₂, 86,09 g mol⁻¹).']},
+   {t:'Síntesis acetilacética de una cetona (apuntes 1.2.2)',
+    enun:'Prepara la ciclopropil metil cetona a partir de acetoacetato de etilo. ¿Qué cambiarías para obtener la ciclopentil metil cetona?',
+    steps:['<span class="fi">CH₃COCH₂CO₂Et + EtO⁻ / EtOH</span> → enolato; + BrCH₂CH₂Br → monoalquilado.',
+      'Segundo equivalente de EtO⁻ → cierre intramolecular: <b>1-acetilciclopropano-1-carboxilato de etilo</b>.',
+      'H₃O⁺, Δ: hidrólisis del éster y descarboxilación del β-cetoácido → <b>ciclopropil metil cetona</b> (1-ciclopropiletan-1-ona, C₅H₈O).',
+      'Para la <b>ciclopentil</b> metil cetona se usa <b>Br(CH₂)₄Br</b> (anillo de n + 1 = 5).']}
+  ]},
+ s2:{
+  tips:`<li><b>Reactivos:</b> (CH₃)₂S + CH₃I → (CH₃)₃S⁺I⁻; (CH₃)₂SO + CH₃I → (CH₃)₃S⁺(O) I⁻; base: n-BuLi (THF) o NaH (DMSO).</li>
+   <li><b>Pregunta típica:</b> ciclohexenona con los dos iluros → epóxido (sulfonio, 1,2) frente a ciclopropano (sulfoxonio, 1,4).</li>
+   <li><b>Mecanismo:</b> adición + S<sub>N</sub> intramolecular; el grupo saliente es Me₂S (o DMSO). Dibuja la betaína.</li>
+   <li><b>Trampas:</b> con cetonas no conjugadas los dos iluros dan epóxido; Wittig da alqueno, no epóxido; para transferir CH–CH₃ se usa Ph₂S⁺–Et (no Me₂S⁺–Et).</li>`,
+  quiz:[
+   mc('¿Qué es un iluro de sulfonio?',['Un catión carbonio unido directamente a un S neutro','Un sulfuro con un doble enlace C=C conjugado','Un radical libre centrado en el átomo de azufre','Una especie neutra con un carbanión unido a un S⁺'],3,'Iluro: carga negativa en el C y positiva en el heteroátomo vecino, en la misma molécula neutra: (CH₃)₂S⁺–CH₂⁻.'),
+   mc('La sal de trimetilsulfonio se prepara con…',['(CH₃)₂S + CH₃I','(CH₃)₂S + CH₂I₂','(CH₃)₂SO + HI','CH₃SH + CH₃OH'],0,'Alquilación del sulfuro con yoduro de metilo (S<sub>N</sub>2). Los apuntes ponen «CH₂I», que es una errata.'),
+   mc('Ciclohexanona + (CH₃)₂S⁺–CH₂⁻ da…',['Metilenciclohexano (como en la Wittig)','Cicloheptanona (expansión de anillo)','1-Oxaspiro[2.5]octano (epóxido)','Biciclo[4.1.0]heptan-2-ona'],2,'Adición 1,2 al C=O → betaína → el O⁻ desplaza al Me₂S y cierra el epóxido espiránico.'),
+   mc('Ciclohex-2-en-1-ona + iluro de sulfoxonio (CH₃)₂S⁺(O)–CH₂⁻ da mayoritariamente…',['El epóxido 1-oxaspiro[2.5]oct-4-eno','Biciclo[4.1.0]heptan-2-ona','Ciclohexanol','Metilenciclohexeno'],1,'El sulfoxonio es más estable: su adición 1,2 es reversible y gana la Michael (1,4); el enolato cierra el ciclopropano.'),
+   mc('¿Por qué el iluro de sulfonio da epóxido con una enona?',['Porque su adición 1,2 al C=O es rápida e irreversible','Porque es más estable que el de sulfoxonio y reacciona más lento','Porque no puede hacer la adición 1,2 al carbonilo','Porque el Me₂S es un grupo saliente muy malo'],0,'Al ser poco estabilizado, ataca el C=O (posición más electrófila) y la betaína cierra antes de poder revertir.'),
+   mc('¿Cuál es el grupo saliente en el paso de cierre con un iluro de sulfoxonio?',['I⁻ (el yoduro)','Me₂S (dimetilsulfuro)','CH₃⁻ (metiluro)','DMSO (Me₂S=O)'],3,'El S sale con su oxígeno: dimetilsulfóxido, neutro y buen grupo saliente.'),
+   mc('¿Para qué se usa el difenilsulfuro en lugar del dimetilsulfuro?',['Para que el iluro sea más reactivo y dé ciclopropanos en vez de epóxidos','Porque los fenilos son mejores grupos salientes que los metilos','Para que la base solo pueda desprotonar el etilo y se transfiera CH–CH₃','Para obtener alquenos en vez de epóxidos, como en la Wittig'],2,'Los fenilos no tienen H α: la base solo puede quitar el H del CH₂ del etilo → Ph₂S⁺–C̄H–CH₃.'),
+   mc('¿En qué se diferencia el resultado de un iluro de azufre del de un iluro de fósforo (Wittig) sobre una cetona?',['No hay diferencia, ambos dan epóxidos','El de azufre da epóxido; el de fósforo, alqueno','El de azufre da alqueno; el de fósforo, epóxido','Ambos dan ciclopropanos'],1,'El P forma un P=O muy fuerte y se lleva el oxígeno (alqueno). El S sale como Me₂S y el O se queda en el anillo de 3.'),
+   num('¿Cuántos gramos de yoduro de trimetilsulfoxonio (C₃H₉IOS, 220,07 g mol⁻¹) necesitas para 0,0500 mol de enona usando 1,20 equivalentes?',13.20,0.02,'g','0,0500 · 1,20 = 0,0600 mol → 0,0600 · 220,07 = 13,20 g.','Multiplica los moles de enona por 1,20 y luego por la masa molar de la sal.'),
+   num('5,00 g de ciclohexanona (98,15 g mol⁻¹) con iluro de sulfonio en exceso dan el epóxido C₇H₁₂O (112,17 g mol⁻¹) con un 80 % de rendimiento. ¿Cuántos gramos se obtienen?',4.57,0.02,'g','n = 5,00/98,15 = 0,0509 mol → teórico 0,0509 · 112,17 = 5,71 g → 0,80 · 5,71 = 4,57 g.','Estequiometría 1:1; aplica el 80 % al final.')
+  ],
+  probs:[
+   {t:'Preparación de los dos iluros (apuntes 1.3)',
+    enun:'Escribe cómo se preparan el iluro de sulfonio y el de sulfoxonio a partir de dimetilsulfuro y dimetilsulfóxido.',
+    steps:['Sulfuro: <span class="fi">(CH₃)₂S + CH₃I →(Δ)→ (CH₃)₃S⁺ I⁻</span> (yoduro de trimetilsulfonio). Ojo: CH₃I, no «CH₂I».',
+      'Desprotonación con un organolítico (n-BuLi) en THF: <span class="fi">(CH₃)₃S⁺ → (CH₃)₂S⁺–CH₂⁻</span> + butano + LiI.',
+      'Sulfóxido: <span class="fi">(CH₃)₂S=O + CH₃I →(Δ)→ (CH₃)₃S⁺=O I⁻</span> (yoduro de trimetilsulfoxonio).',
+      'Base → <span class="fi">(CH₃)₂S⁺(O)–CH₂⁻ + LiI</span>, iluro de sulfoxonio, más estable por el S=O.']},
+   {t:'Ciclohexanona → epóxido (mecanismo de los apuntes)',
+    enun:'Escribe el mecanismo de la reacción de la ciclohexanona con (CH₃)₂S⁺–CH₂⁻.',
+    steps:['El CH₂⁻ ataca al C del C=O (adición nucleófila 1,2) → betaína: O⁻ en el C del anillo y CH₂–S⁺(CH₃)₂ en el mismo carbono.',
+      'El O⁻ ataca al CH₂ unido al S⁺ (S<sub>N</sub>2 intramolecular, cierre de 3).',
+      'Sale (CH₃)₂S neutro.',
+      'Producto: <b>1-oxaspiro[2.5]octano</b>, un epóxido espiránico.']},
+   {t:'Ciclohexenona: 1,2 frente a 1,4 (apuntes)',
+    enun:'La ciclohex-2-en-1-ona da productos distintos con CH₂=S(CH₃)₂ y con CH₂=S(O)(CH₃)₂. Dibuja los dos y justifica.',
+    steps:['Sulfonio (poco estabilizado): adición 1,2 rápida e irreversible al C=O → <b>1-oxaspiro[2.5]oct-4-eno</b> (epóxido; el C=C se conserva).',
+      'Sulfoxonio (estabilizado por el S=O): la adición 1,2 es reversible; con el tiempo gana la adición conjugada al C β (Michael, 1,4).',
+      'El enolato formado ataca al CH₂–S⁺ y expulsa DMSO → <b>biciclo[4.1.0]heptan-2-ona</b>.',
+      'La fusión del ciclopropano con el anillo de 6 es cis (la trans, aunque existe, está demasiado tensionada para formarse aquí) y se obtiene el <b>racémico</b> (los dos enantiómeros a partes iguales), como indican los apuntes.']},
+   {t:'Transferir un grupo distinto del CH₂ (apuntes)',
+    enun:'¿Por qué el método solo transfiere metilenos con (CH₃)₃S⁺? ¿Cómo se prepara un iluro que transfiera un grupo CH–CH₃?',
+    steps:['En (CH₃)₃S⁺ todos los H α son de metilos: cualquier desprotonación da S⁺–CH₂⁻ y solo se transfiere CH₂.',
+      'Si alquilas Me₂S con EtI, la base podría quitar H de los metilos o del etilo: mezcla.',
+      'Solución: <span class="fi">Ph–S–Ph + EtI →(Δ)→ Ph₂S⁺–CH₂CH₃ I⁻</span>. Los fenilos no tienen H α.',
+      '<span class="fi">n-BuLi, THF → Ph₂S⁺–C̄H–CH₃</span>: iluro que transfiere el grupo etilideno (CH–CH₃).']}
+  ]},
+ s3:{
+  tips:`<li><b>Reactivos:</b> CHCl₃ o CHBr₃ + t-BuOK (α-eliminación); BrCCl₃ + n-BuLi; R₂C=N₂ + Rh₂(OAc)₄ o Cu; CH₂I₂ + Zn(Cu) en Et₂O (Simmons–Smith).</li>
+   <li><b>Preguntas típicas:</b> singlete frente a triplete (estructura y estereoespecificidad); predecir el ciclopropano de un alqueno cis o trans; cara de ataque.</li>
+   <li><b>Trampa de estereoquímica:</b> Simmons–Smith con OH alílico entra <b>syn al OH</b> (cara más impedida); sin OH, por la cara menos impedida.</li>
+   <li><b>Errores típicos:</b> decir que el carbeno es nucleófilo (es electrófilo, 6 e⁻); olvidar que Simmons–Smith no forma un carbeno libre sino un carbenoide de Zn.</li>`,
+  quiz:[
+   mc('¿Cuántos electrones tiene un carbeno en la capa de valencia del carbono?',['4','5','6','8'],2,'Dos enlaces (4 e⁻) + dos electrones no enlazantes = 6. Por eso es electrófilo.'),
+   mc('¿Qué caracteriza a un carbeno singlete?',['Dos electrones desapareados en orbitales distintos','Par electrónico en un sp² y un orbital p vacío','Carga negativa en el carbono','Tres enlaces y un electrón'],1,'Singlete: electrones apareados en un orbital sp², con el p vacío. Se adiciona de forma concertada.'),
+   mc('El cis-but-2-eno con :CBr₂ (CHBr₃, t-BuOK) da…',['trans-1,1-Dibromo-2,3-dimetilciclopropano','Mezcla 1:1 cis/trans','1,1-Dibromo-2-metilbutano','cis-1,1-Dibromo-2,3-dimetilciclopropano'],3,'El dibromocarbeno es singlete: adición concertada y estereoespecífica; el cis da cis.'),
+   mc('Un carbeno triplete se adiciona a un alqueno cis y da mezcla de ciclopropanos cis y trans porque…',['Pasa por un dirradical que gira antes de cerrar','Porque es concertado, como el singlete','El alqueno cis isomeriza a trans antes de reaccionar','El triplete es nucleófilo y ataca por las dos caras'],0,'Primero se forma un enlace; el intermedio 1,3-dirradical gira alrededor del enlace C–C antes de cerrar.'),
+   mc('¿Cómo se forma el :CCl₂ a partir de BrCCl₃ y n-BuLi?',['α-Eliminación ácido–base: el BuLi arranca un H','Descomposición de un diazocompuesto (pierde N₂)','Fotólisis homolítica del enlace C–Br','Intercambio Br–Li: Cl₃C–Li, que pierde LiCl'],3,'n-BuLi + BrCCl₃ → Cl₃CLi + n-BuBr; el Cl₃CLi elimina LiCl y da :CCl₂.'),
+   mc('Según los apuntes, ¿cuál de estos carbenos es el menos reactivo?',[':CF₂',':CCl₂',':CHCl',':CH₂'],0,'El flúor cede densidad electrónica por resonancia al orbital p vacío y estabiliza mucho el carbeno.'),
+   mc('Ciclohex-2-en-1-ol + CH₂I₂/Zn(Cu) da mayoritariamente…',['El ciclopropano anti (trans) al OH','El ciclopropano syn (cis) al OH','Ciclohexanona (oxidación del OH)','No reacciona (el OH destruye el Zn)'],1,'El Zn del carbenoide se coordina al O del OH alílico y entrega el CH₂ por su misma cara.'),
+   mc('Una diazocetona RCOCHN₂ con un doble enlace en la cadena, con Cu y calor, da…',['Un alqueno por una reacción de tipo Wittig','Un ácido carboxílico (transposición de Wolff)','Un ciclopropano bicíclico (adición intramolecular)','Un epóxido por ataque del O del carbonilo al alqueno'],2,'El Cu descompone la diazocetona (−N₂) en un carbenoide que se adiciona al C=C de la misma molécula: se cierran dos anillos a la vez.'),
+   num('8,21 g de ciclohexeno (82,15 g mol⁻¹) con Simmons–Smith dan 7,21 g de norcarano (C₇H₁₂, 96,17 g mol⁻¹). ¿Rendimiento en %?',75.0,0.02,'%','n = 8,21/82,15 = 0,0999 mol → teórico 0,0999 · 96,17 = 9,61 g → 7,21/9,61 = 75,0 %.','Estequiometría 1:1. Calcula la masa teórica de norcarano.'),
+   num('¿Qué masa de CH₂I₂ (267,83 g mol⁻¹) hace falta para 0,0500 mol de alqueno si se usan 2,00 equivalentes?',26.78,0.02,'g','0,0500 · 2,00 = 0,100 mol → 0,100 · 267,83 = 26,78 g.','Moles de alqueno × equivalentes × masa molar.')
+  ],
+  probs:[
+   {t:'Tres formas de generar carbenos (apuntes)',
+    enun:'Escribe cómo se forma un carbeno: (a) de CHCl₃ con t-BuOK; (b) de BrCCl₃ con n-BuLi; (c) de un diazoalcano R₂C=N₂.',
+    steps:['(a) Ácido–base y α-eliminación: <span class="fi">H–CCl₃ + t-BuO⁻K⁺ → K⁺ ⁻CCl₃ + t-BuOH → :CCl₂ + KCl</span>.',
+      '(b) Intercambio metal–halógeno: <span class="fi">BrCCl₃ + n-BuLi → Cl₃C–Li + n-BuBr → :CCl₂ + LiCl</span>.',
+      '(c) Descomposición de azoderivados: <span class="fi">R₂C=N₂ →(Rh₂(OAc)₄ o Cu)→ R₂C: (carbenoide) + N₂↑</span>; también con calor o luz.',
+      'En los tres casos el carbono final tiene 6 electrones: especie electrófila que ataca al C=C.']},
+   {t:'Estereoespecificidad con :CBr₂ (apuntes, alquenos cis y trans)',
+    enun:'Predice el producto de :CBr₂ con cis-but-2-eno y con trans-but-2-eno. ¿Qué cambiaría con un carbeno triplete?',
+    steps:[':CBr₂ es singlete → adición concertada, los dos enlaces C–C se forman a la vez por la misma cara.',
+      'cis-But-2-eno → <b>cis-1,1-dibromo-2,3-dimetilciclopropano</b> (meso: los dos Me del mismo lado).',
+      'trans-But-2-eno → <b>trans-1,1-dibromo-2,3-dimetilciclopropano</b> (racémico).',
+      'Triplete: adición en dos pasos vía dirradical que gira → <b>mezcla cis + trans</b> desde cualquiera de los dos alquenos.']},
+   {t:'Ciclopropanación intramolecular de una diazocetona (apuntes B)',
+    enun:'A partir del cloruro de 5-metilhex-4-enoilo, (CH₃)₂C=CH–CH₂CH₂–COCl, obtén la 6,6-dimetilbiciclo[3.1.0]hexan-2-ona.',
+    steps:['Cloruro de ácido + CH₂N₂ (Et₂O): el C del diazometano ataca al C=O, sale Cl⁻ y este (o un 2.º equivalente de CH₂N₂) quita el H → <b>diazocetona</b> (CH₃)₂C=CH–CH₂CH₂–CO–CHN₂.',
+      'Cu, Δ: se pierde N₂ y se forma el carbenoide en el C α al C=O.',
+      'El carbeno se adiciona al C=C de la misma cadena por la cara accesible (reacción estereoespecífica).',
+      'Se cierran a la vez el anillo de 5 (C=O, 2 CH₂, CH) y el de 3 con el C(CH₃)₂: <b>6,6-dimetilbiciclo[3.1.0]hexan-2-ona</b> (fusión cis; se obtiene el racémico, «+ en.» en los apuntes).']},
+   {t:'Simmons–Smith y cara de ataque (apuntes C)',
+    enun:'Predice la estereoquímica del ciclopropano formado con CH₂I₂/Zn(Cu) en: (a) un ciclohexeno con un sustituyente alquilo en el anillo; (b) ciclohex-2-en-1-ol; (c) 3-metoxiciclohexeno.',
+    steps:['El reactivo es el carbenoide I–CH₂–Zn–I; transfiere el CH₂ de forma concertada y estereoespecífica (+ ZnI₂).',
+      '(a) Sin grupos coordinantes, el CH₂ entra por la cara <b>menos impedida</b>: ciclopropano <b>anti</b> al sustituyente (mayoritario) y syn como minoritario.',
+      '(b) El Zn se coordina al O del OH alílico y entrega el CH₂ por <b>su misma cara</b>: cis-biciclo[4.1.0]heptan-2-ol (syn), aunque sea la cara más impedida.',
+      '(c) El OMe también coordina el Zn (algo menos que el OH): ciclopropano <b>syn</b> al OMe, como dibujan los apuntes.']}
+  ]},
+ s4:{
+  tips:`<li><b>Regla de oro:</b> [2+2] alqueno + alqueno → <b>hν</b>; cetena + alqueno o C=O → <b>Δ</b>.</li>
+   <li><b>Pregunta típica:</b> justificar con los orbitales frontera por qué la [2+2] térmica está prohibida y la fotoquímica permitida.</li>
+   <li><b>Estereoquímica:</b> suprafacial en los dos alquenos → se conserva la relación cis/trans de cada uno.</li>
+   <li><b>Trampas:</b> la enona + alqueno da regioisómeros (cabeza-cabeza / cabeza-cola); cetena + cetona da <b>β-lactona</b>, no ciclobutanona.</li>`,
+  quiz:[
+   mc('¿Por qué la cicloadición [2+2] entre dos alquenos no ocurre por vía térmica?',['Porque el ciclobutano que se forma es demasiado tenso e inestable','Porque siempre hace falta un catalizador metálico para activar los alquenos','Porque los alquenos aislados no tienen orbitales π vacíos','Porque el solapamiento HOMO–LUMO supra-supra es antienlazante en un extremo'],3,'HOMO (π) de uno y LUMO (π*) del otro: por un extremo solapan en fase y por el otro no. Con luz, el π* ocupado del alqueno excitado sí solapa en fase.'),
+   mc('En una [2+2] fotoquímica de alquenos, la estereoquímica de cada alqueno…',['Se conserva (adición suprafacial)','Se invierte siempre (antarafacial)','Se pierde siempre','Depende del disolvente y de la temperatura'],0,'Los dos nuevos enlaces se forman por la misma cara de cada alqueno; los sustituyentes que estaban del mismo lado siguen del mismo lado.'),
+   mc('¿Qué tipo de compuesto se forma en la [2+2] de una cetena con una cetona?',['Ciclobutano-1,3-diona','Oxetano (sin C=O)','β-Lactona (oxetan-2-ona)','β-Lactama (azetidin-2-ona)'],2,'El C=C de la cetena y el C=O de la cetona forman un anillo de 4 con un O y un C=O: éster cíclico de 4.'),
+   mc('Las cetenas hacen cicloadiciones [2+2] térmicas porque…',['Absorben luz visible y se excitan sin lámpara','Pueden reaccionar como [π2s+π2a] (antarafacial)','Son dirradicales estables a temperatura ambiente','Tienen 6 electrones π, como un dieno'],1,'El LUMO de la cetena (en el plano del C=O) permite una aproximación ortogonal: la combinación supra-antara está permitida térmicamente.'),
+   mc('Ciclopent-2-en-1-ona + un alqueno asimétrico con hν da…',['Mezcla de regioisómeros cabeza-cabeza y cabeza-cola','Un solo regioisómero, el cabeza-cola, sin mezcla posible','Un aducto Diels–Alder (ciclohexeno fusionado)','Un epóxido por transferencia del O del C=O'],0,'La enona excitada se adiciona en pasos y puede orientarse de dos maneras: los apuntes dibujan los dos productos.'),
+   mc('¿Qué reacción de [2+2] fotoquímica da oxetanos?',['Staudinger (cetena + imina, térmica)','Simmons–Smith (CH₂I₂, Zn(Cu))','Paternò–Büchi (C=O + alqueno, hν)','Nazarov (divinil cetona, ácido)'],2,'El carbonilo excitado se adiciona al alqueno y forma un anillo de 4 con O.'),
+   mc('Cetena + imina, térmicamente, da…',['β-Lactona (oxetan-2-ona)','Ciclobutanona','Azetidina sin C=O','β-Lactama (Staudinger)'],3,'La reacción de Staudinger forma el anillo de 4 con N y C=O de las penicilinas.'),
+   mc('Según Woodward–Hoffmann, una cicloadición supra-supra de 4 electrones es…',['Térmica','Fotoquímica','Imposible siempre','Indiferente'],1,'4n electrones (supra-supra) → permitida por vía fotoquímica; 4n + 2 (como Diels–Alder) → térmica.'),
+   num('2,10 g de cetena (CH₂=C=O, 42,04 g mol⁻¹) con acetona en exceso dan la β-lactona C₅H₈O₂ (100,12 g mol⁻¹). ¿Masa teórica en g?',5.00,0.02,'g','n = 2,10/42,04 = 0,0500 mol → 0,0500 · 100,12 = 5,00 g.','Estequiometría 1:1 entre la cetena y la β-lactona.'),
+   num('¿Cuántos electrones π participan en una cicloadición [2+2] entre dos alquenos?',4,0,'electrones','Cada alqueno aporta 2 electrones π: 2 + 2 = 4 (sistema 4n → fotoquímica).','Cuenta los electrones de cada doble enlace.',0)
+  ],
+  probs:[
+   {t:'[2+2] general de dos alquenos (apuntes 2.1)',
+    enun:'Dos alquenos R¹R²C=C y R³R⁴C=C reaccionan para dar un ciclobutano. ¿Qué condiciones hacen falta y qué estereoquímica tiene el producto?',
+    steps:['Es una [π2s+π2s] de 4 electrones: por Woodward–Hoffmann solo está <b>permitida fotoquímicamente</b>.',
+      'Con hν un electrón pasa a π*: el HOMO del alqueno excitado solapa en fase con el LUMO del otro por los dos extremos.',
+      'Los dos enlaces σ nuevos se forman por la misma cara de cada alqueno (suprafacial).',
+      'Por eso <b>se conserva la estereoquímica</b>: si R¹ y R² estaban cis, siguen cis en el ciclobutano; igual R³ y R⁴.']},
+   {t:'Fotocicloadición de una enona (ejemplo de los apuntes)',
+    enun:'La ciclopent-2-en-1-ona y un cicloalqueno sustituido reaccionan con luz. Explica por qué salen dos productos y cómo quedan los H de las fusiones.',
+    steps:['La enona absorbe luz (n→π* y cruce a triplete) y su C=C excitado se adiciona al alqueno.',
+      'Como el alqueno es asimétrico, puede orientarse de dos maneras: producto <b>cabeza-cabeza</b> y <b>cabeza-cola</b> (regioisómeros).',
+      'Cada producto es un triciclo con un ciclobutano central fusionado a dos anillos de 5.',
+      'Los H de cada fusión anillo de 5/ciclobutano quedan <b>cis</b> (un anillo de 5 no puede fusionarse en trans con uno de 4 sin una tensión enorme): los sustituyentes de cada doble enlace quedan del mismo lado, como dicen los apuntes.']},
+   {t:'Cetena + alqueno rico: ciclobutanona (apuntes)',
+    enun:'Predice el producto de la metilfenilcetena, Ph(CH₃)C=C=O, con (Z)-1,2-dietoxieteno. ¿Hace falta luz?',
+    steps:['Las cetenas hacen [2+2] <b>térmica</b> ([π2s+π2a]): no hace falta luz (⚠️ los apuntes dibujan hν).',
+      'El C carbonílico (sp) de la cetena es electrófilo y se une a un C del alqueno rico en electrones; el C(Ph)(CH₃) se une al otro.',
+      'Producto: anillo de 4 con C1=O, C2(Ph)(CH₃), C3 y C4 con un OEt cada uno.',
+      'Nombre: <b>cis-3,4-dietoxi-2-metil-2-fenilciclobutan-1-ona</b>: el (Z)-dietoxieteno reacciona de forma suprafacial y sus dos OEt quedan cis en el anillo.']},
+   {t:'Cetena + cetona: β-lactona (apuntes)',
+    enun:'¿Qué se forma al hacer reaccionar Ph(CH₃)C=C=O con acetona? Nómbralo.',
+    steps:['[2+2] térmica entre el C=C de la cetena y el C=O de la acetona (a menudo con un ácido de Lewis).',
+      'El O de la acetona se une al C carbonílico de la cetena; el C de la acetona, al C(Ph)(CH₃).',
+      'Anillo: O1–C2(=O)–C3(Ph)(CH₃)–C4(CH₃)₂: es un <b>éster cíclico de 4</b> (β-lactona).',
+      'Nombre: <b>3,4,4-trimetil-3-feniloxetan-2-ona</b>.']}
+  ]},
+ s5:{
+  tips:`<li><b>Tabla imprescindible:</b> 4n e⁻ → Δ con, hν dis; 4n + 2 e⁻ → Δ dis, hν con.</li>
+   <li><b>Pregunta típica:</b> dibuja los orbitales π del butadieno o del hexatrieno, señala HOMO y LUMO y deduce el modo de giro.</li>
+   <li><b>Estereoquímica:</b> E,E + con → trans; E,E + dis → cis; E,Z al revés. Practícalo con el laboratorio de arriba.</li>
+   <li><b>Trampas:</b> «electrocíclica», no «electrolítica»; el hexatrieno no es una [4+2]; en la vía fotoquímica el HOMO es el orbital que estaba vacío (LUMO del fundamental).</li>`,
+  quiz:[
+   mc('En la electrociclación térmica del buta-1,3-dieno a ciclobuteno, el HOMO es ψ₂ y el giro es…',['Conrotatorio','Disrotatorio','Indiferente','No hay giro'],0,'ψ₂ tiene los lóbulos terminales con signos opuestos arriba: para que solapen en fase deben girar en el mismo sentido (conrotatorio).'),
+   mc('En la electrociclación fotoquímica de un hexatrieno, ¿qué orbital es el HOMO y qué giro se produce?',['ψ₃, disrotatorio','ψ₃, conrotatorio','ψ₄, disrotatorio','ψ₄, conrotatorio'],3,'Con luz un electrón pasa de ψ₃ a ψ₄, que tiene los extremos de signo opuesto → conrotatorio.'),
+   mc('El (2E,4E)-hexa-2,4-dieno se cierra térmicamente a…',['cis-3,4-Dimetilciclobuteno','Ciclohexeno','trans-3,4-Dimetilciclobuteno','Mezcla 1:1 de ciclobutenos cis y trans'],2,'4π térmica → conrotatorio; con extremos E,E el giro en el mismo sentido deja los Me en caras opuestas: trans.'),
+   mc('El (2E,4Z,6E)-octa-2,4,6-trieno por vía térmica da…',['trans-5,6-Dimetilciclohexa-1,3-dieno','cis-5,6-Dimetilciclohexa-1,3-dieno','cis-3,4-Dimetilciclobuteno','Octatetraeno'],1,'6π térmica → disrotatorio; con extremos E,E los dos Me giran hacia el mismo lado: cis.'),
+   mc('¿Cuántos nodos tiene el orbital ψ₃ del butadieno?',['0','1','2','3'],2,'ψ<sub>j</sub> tiene j − 1 nodos: ψ₃ tiene 2. Es el LUMO del estado fundamental y el HOMO del excitado.'),
+   mc('¿Por qué los ciclobutenos se preparan desde dienos por vía fotoquímica y no térmica?',['Porque la vía térmica está prohibida por la simetría orbital','Porque la luz rompe los C–H y genera radicales','Porque así sale siempre el isómero cis del ciclobuteno','Porque térmicamente el equilibrio favorece al dieno abierto'],3,'La conrotación térmica está permitida, pero el equilibrio favorece el butadieno abierto; con luz se obtiene el ciclobuteno.'),
+   mc('Una reacción electrocíclica…',['Forma o rompe un enlace σ entre los extremos de un polieno','Une dos moléculas distintas formando dos enlaces σ nuevos','Es una reacción redox que cambia el estado de oxidación','Requiere siempre un catalizador metálico o un ácido'],0,'Es intramolecular: un enlace π se convierte en un σ entre los carbonos terminales (o al revés).'),
+   mc('Un octatetraeno (8π) por vía térmica se cierra de forma…',['Disrotatoria','Conrotatoria','Térmicamente prohibida','No puede cerrarse'],1,'8 = 4n → térmica conrotatoria (igual que el butadieno).'),
+   num('¿Cuántos nodos tiene el HOMO del hexa-1,3,5-trieno en su estado fundamental?',2,0,'nodos','6 electrones llenan ψ₁, ψ₂ y ψ₃; HOMO = ψ₃, con j − 1 = 2 nodos.','ψ<sub>j</sub> tiene j − 1 nodos. ¿Cuántos orbitales llenan 6 electrones?',0),
+   num('En el octatetraeno (8 electrones π), ¿qué índice j tiene el HOMO del estado excitado (vía fotoquímica)?',5,0,'(j de ψ<sub>j</sub>)','En el fundamental se llenan ψ₁–ψ₄ (HOMO ψ₄); con luz un electrón pasa a ψ₅, que es el nuevo HOMO.','El HOMO fotoquímico es el LUMO del estado fundamental.',0)
+  ],
+  probs:[
+   {t:'Orbitales del butadieno y modo de giro (apuntes 2.2)',
+    enun:'Dibuja los orbitales π del buta-1,3-dieno, coloca los electrones en el estado fundamental y en el excitado y deduce si el cierre es con- o disrotatorio en cada caso.',
+    steps:['Cuatro orbitales p → ψ₁ (0 nodos), ψ₂ (1), ψ₃ (2), ψ₄ (3). En ψ₁ la densidad está repartida por los 4 C; en ψ₂ se localiza entre C1–C2 y C3–C4.',
+      'Fundamental: 4 e⁻ en ψ₁ y ψ₂. HOMO = ψ₂, LUMO = ψ₃.',
+      'ψ₂: lóbulos superiores de C1 y C4 con <b>signo opuesto</b> → para solapar en fase giran en el mismo sentido: <b>conrotatorio (Δ)</b>.',
+      'Excitado: un electrón pasa a ψ₃ (nuevo HOMO). ψ₃: extremos del <b>mismo signo</b> → giran en sentidos contrarios: <b>disrotatorio (hν)</b>.']},
+   {t:'Hexadienos: cambiar la estereoquímica con luz y calor (apuntes)',
+    enun:'Predice: (a) (2E,4E)-hexa-2,4-dieno con Δ y con hν; (b) (2E,4Z)-hexa-2,4-dieno con hν y, después, calentando el ciclobuteno.',
+    steps:['(a) Δ, conrotatorio: E,E → <b>trans</b>-3,4-dimetilciclobuteno. hν, disrotatorio: E,E → <b>cis</b>-3,4-dimetilciclobuteno.',
+      '(b) hν, disrotatorio sobre E,Z: un Me «fuera» y otro «dentro» → <b>trans</b>-3,4-dimetilciclobuteno.',
+      'Al calentar, el ciclobuteno se abre por el modo térmico, conrotatorio: trans + con → <b>(2E,4E)</b>-hexa-2,4-dieno.',
+      'Resultado global: hemos convertido el dieno E,Z en el E,E. Es el ejemplo de los apuntes «dieno con diferente estereoquímica».']},
+   {t:'Orbitales del hexatrieno (apuntes 4.2)',
+    enun:'Para el hexa-1,3,5-trieno, indica HOMO y LUMO en el estado fundamental y en el excitado, y el modo de cierre en cada caso.',
+    steps:['Seis orbitales p → ψ₁…ψ₆ (0 a 5 nodos). 6 electrones π.',
+      'Fundamental: ψ₁, ψ₂, ψ₃ llenos; HOMO = ψ₃, LUMO = ψ₄. ψ₃ tiene los extremos del <b>mismo signo</b> → <b>disrotatorio</b> (Δ).',
+      'Excitado: un electrón de ψ₃ a ψ₄; HOMO = ψ₄, LUMO = ψ₅. ψ₄ tiene los extremos de <b>signo opuesto</b> → <b>conrotatorio</b> (hν).',
+      'Es una electrociclación de 6π (⚠️ no una «[4+2]»).']},
+   {t:'Octatrienos: ida fotoquímica y vuelta térmica (apuntes 4.2)',
+    enun:'El (2E,4Z,6E)-octa-2,4,6-trieno se irradia y el producto se calienta. ¿Qué se obtiene en cada paso?',
+    steps:['hν, 6π → <b>conrotatorio</b>. Extremos E,E + con → <b>trans</b>-5,6-dimetilciclohexa-1,3-dieno.',
+      '(Por comparación, por vía térmica: disrotatorio → cis-5,6-dimetilciclohexa-1,3-dieno.)',
+      'Al calentar el trans, la apertura térmica es <b>disrotatoria</b>: trans + dis → extremos distintos.',
+      'Se obtiene el <b>(2E,4Z,6Z)-octa-2,4,6-trieno</b>: distinta estereoquímica que el inicial, como señalan los apuntes.']}
+  ]}
+};
+
+Object.assign(EXTRA,{
+ s6:{
+  tips:`<li><b>Reactivos:</b> NaOEt/EtOH (1 eq como mínimo), H₃O⁺; para alquilar: EtONa y R–X; para descarboxilar: H₃O⁺, Δ.</li>
+   <li><b>Pregunta típica:</b> «prepara la 2-alquilciclopentanona/ciclohexanona» → Dieckmann del adipato o pimelato, alquilación en el C entre los C=O y descarboxilación.</li>
+   <li><b>Cuenta de átomos:</b> 1,6-diéster → anillo de 5; 1,7-diéster → anillo de 6 (el C=O del éster atacado queda dentro del anillo y será la cetona; el éster que pone el C α queda fuera como CO₂Et; sale EtO⁻).</li>
+   <li><b>Trampas:</b> el paso que desplaza el equilibrio es la desprotonación de la β-cetoéster; con dinitrilos (Thorpe–Ziegler) el producto tras H₃O⁺ es una β-cetonitrilo.</li>`,
+  quiz:[
+   mc('La reacción de Dieckmann es…',['Una aldólica intermolecular entre dos cetonas','Una cicloadición [3+2] de un diéster','Una reducción de ésteres a alcoholes','Una Claisen intramolecular de un diéster'],3,'Un enolato de un éster ataca al otro éster de la misma molécula: Claisen intramolecular.'),
+   mc('El adipato de dietilo, EtO₂C(CH₂)₄CO₂Et, con NaOEt y luego H₃O⁺ da…',['2-Oxociclopentanocarboxilato de etilo','2-Oxociclohexanocarboxilato de etilo','Ciclopentanona (ya descarboxilada)','3-Oxociclopentanocarboxilato de etilo'],0,'1,6-diéster → anillo de 5: el C α (C2) ataca al C6 y el anillo queda formado por C2–C6.'),
+   mc('¿Qué diéster usarías para obtener una ciclohexanona por Dieckmann y descarboxilación?',['Succinato de dietilo','Glutarato de dietilo','Adipato de dietilo','Pimelato de dietilo'],3,'Pimelato = 1,7-diéster (C7) → anillo de 6.'),
+   mc('¿Por qué la Dieckmann necesita un equivalente completo de base y no cantidades catalíticas?',['Porque una parte de la base se consume en saponificar los dos ésteres','Porque el β-cetoéster producto se desprotona y desplaza el equilibrio','Porque se forma HBr que hay que neutralizar','Porque la base es el nucleófilo que cierra el anillo'],1,'Los pasos de adición y eliminación son reversibles y poco favorables; la desprotonación final del β-cetoéster es la que tira de la reacción.'),
+   mc('2-Oxociclopentanocarboxilato de etilo + 1) EtONa 2) CH₃I 3) H₃O⁺, Δ da…',['3-Metilciclopentanona','Ciclohexanona','2-Metilciclopentanona','Metil ciclopentanocarboxilato'],2,'Se alquila el C entre los dos carbonilos (el más ácido) y después se descarboxila: el Me queda en α a la cetona.'),
+   mc('¿Qué producto da el adiponitrilo, NC(CH₂)₄CN, con base y luego H₃O⁺ (Thorpe–Ziegler)?',['2-Oxociclopentano-1-carbonitrilo','Ciclopentanona','Hexanodiamida (hidrólisis parcial)','2-Aminociclohexanona'],0,'El carbanión α a un CN ataca al otro nitrilo; la imina/enamina se hidroliza a cetona y queda un CN en α: β-cetonitrilo.'),
+   mc('¿Qué ocurre al calentar un β-cetoácido?',['Se reduce y da el β-hidroxiácido correspondiente','Se deshidrata y se convierte en un anhídrido','Se descarboxila (ET cíclico de 6) y da la cetona','Polimeriza por condensación aldólica'],2,'El C=O cetónico acepta el H del COOH en un ET cíclico; sale CO₂ y queda un enol que tautomeriza.'),
+   mc('¿Por qué se usa NaOEt y no NaOMe con un diéster etílico?',['Porque el NaOMe no es base suficiente para el diéster','Para que la transesterificación no cambie el éster','Porque el EtOH es aprótico','Porque el NaOMe descarboxila'],1,'Con el alcóxido del mismo alcohol, si ataca al éster regenera el mismo éster etílico.'),
+   num('¿Qué masa teórica de 2-oxociclopentanocarboxilato de etilo (156,18 g mol⁻¹) se obtiene de 20,2 g de adipato de dietilo (202,25 g mol⁻¹)?',15.60,0.02,'g','n = 20,2/202,25 = 0,0999 mol → 0,0999 · 156,18 = 15,60 g (se pierde EtOH).','Estequiometría 1:1; el producto pesa menos porque sale EtOH.'),
+   num('0,100 mol de 2-oxociclopentanocarboxilato de etilo se hidrolizan y descarboxilan con un 70 % de rendimiento. ¿Cuántos gramos de ciclopentanona (84,12 g mol⁻¹) se obtienen?',5.89,0.02,'g','0,100 · 0,70 = 0,0700 mol → 0,0700 · 84,12 = 5,89 g.','Moles × rendimiento × masa molar.')
+  ],
+  probs:[
+   {t:'Dieckmann general (apuntes 3.1)',
+    enun:'Escribe el mecanismo de la Dieckmann de EtO₂C–CH₂–(CH₂)<sub>n</sub>–CO₂Et con EtONa/EtOH y el workup ácido. ¿Qué tamaño tiene el anillo?',
+    steps:['EtO⁻ quita un H α de un éster → enolato.',
+      'El enolato ataca al C=O del otro éster (adición nucleófila) → intermedio tetraédrico cíclico.',
+      'Sale EtO⁻ (eliminación) → β-cetoéster cíclica (2-oxocicloalcanocarboxilato de etilo).',
+      'EtO⁻ desprotona el CH entre los dos C=O (pKa ≈ 11): este paso desplaza el equilibrio. H₃O⁺ al final da la β-cetoéster neutra.',
+      'Tamaño: el anillo contiene el C α, los (CH₂)<sub>n</sub> intermedios y el C del éster atacado. Con adipato (1,6) → 5; con pimelato (1,7) → 6.']},
+   {t:'Las dos rutas desde la β-cetoéster (apuntes)',
+    enun:'Desde 2-oxociclopentanocarboxilato de etilo, prepara (a) ciclopentanona y (b) una 2-alquilciclopentanona.',
+    steps:['(a) <span class="fi">H₃O⁺, Δ</span>: hidrólisis del éster a β-cetoácido y descarboxilación → <b>ciclopentanona</b>.',
+      '(b) 1) EtONa → enolato estabilizado (C entre los dos C=O).',
+      '2) R–X (S<sub>N</sub>2) → 1-alquil-2-oxociclopentanocarboxilato de etilo (R y CO₂Et en el mismo C).',
+      '3) H₃O⁺, Δ → hidrólisis y descarboxilación → <b>2-alquilciclopentanona</b>.']},
+   {t:'Dinitrilos: Thorpe–Ziegler (apuntes)',
+    enun:'¿Qué se obtiene del hexanodinitrilo NC–(CH₂)₄–CN con EtONa/EtOH y después H₃O⁺?',
+    steps:['La base forma un carbanión α a un CN.',
+      'El carbanión ataca al C del otro C≡N de la misma molécula → anión de imina (N⁻) en un anillo de 5.',
+      'La imina tautomeriza a la enamina conjugada: 2-aminociclopent-1-eno-1-carbonitrilo.',
+      'H₃O⁺ hidroliza la enamina/imina a C=O: <b>2-oxociclopentano-1-carbonitrilo</b>, una <b>β-cetonitrilo</b> (C₆H₇NO).']},
+   {t:'Síntesis de 2-metilciclohexanona',
+    enun:'Diseña una síntesis de 2-metilciclohexanona usando Dieckmann. Si partes de 21,6 g de pimelato de dietilo (216,28 g mol⁻¹) y el rendimiento global es del 60 %, ¿cuántos gramos obtienes (C₇H₁₂O, 112,17 g mol⁻¹)?',
+    steps:['Anillo de 6 → 1,7-diéster: <b>pimelato de dietilo</b>. Dieckmann (NaOEt, EtOH; H₃O⁺) → 2-oxociclohexanocarboxilato de etilo.',
+      'Alquilación: EtONa y CH₃I → 1-metil-2-oxociclohexanocarboxilato de etilo.',
+      'H₃O⁺, Δ → hidrólisis y descarboxilación → <b>2-metilciclohexanona</b>.',
+      'n = 21,6/216,28 = 0,0999 mol; 0,0999 · 0,60 = 0,0599 mol; m = 0,0599 · 112,17 = <b>6,72 g</b>.']}
+  ]},
+ s7:{
+  tips:`<li><b>Reactivo:</b> ácido de Brønsted (H₃PO₄, H₂SO₄) o de Lewis (BF₃·OEt₂, SnCl₄) sobre una <b>divinil cetona</b>.</li>
+   <li><b>Pregunta típica:</b> mecanismo completo (catión pentadienilo → electrociclación 4π conrotatoria → oxialilo → eliminación → tautomería).</li>
+   <li><b>Estereoquímica:</b> la conrotación deja trans los dos H/R de la nueva unión en el catión oxialilo; tras la eliminación suele quedar solo uno de esos estereocentros (en el ejemplo de los apuntes se conservan los dos).</li>
+   <li><b>Trampa:</b> no es una cicloadición sino una <b>electrociclación</b>; cuenta 4 electrones π en 5 átomos.</li>`,
+  quiz:[
+   mc('¿Qué sustrato es típico de la reacción de Nazarov?',['Una divinil cetona','Una 1,5-dicetona','Una 1,3-dicetona cíclica','Un 1,3-dipolo'],0,'Divinil cetona (o aril vinil cetona): dos C=C conjugados a cada lado del C=O.'),
+   mc('¿Qué intermedio se forma al protonar la divinil cetona?',['Un carbanión alílico (enolato)','Un radical pentadienilo (5 e⁻ π)','Un catión pentadienilo (4 e⁻ π)','Un carbeno con el O'],2,'La carga positiva del C=O⁺H se deslocaliza sobre los 5 carbonos del sistema conjugado.'),
+   mc('La etapa clave de la Nazarov es…',['Una cicloadición [4+2]','Una adición de Michael','Una transposición sigmatrópica [3,3]','Una electrociclación 4π conrotatoria'],3,'El catión pentadienilo (4n electrones) se cierra térmicamente de forma conrotatoria.'),
+   mc('¿Por qué el cierre de la Nazarov es conrotatorio?',['Porque se hace con luz, que impone ese giro','Porque son 4 electrones π y la vía es térmica','Porque el catión tiene 6 electrones π (4n + 2)','Porque el ácido coordina el O y fija el giro'],1,'4n electrones + Δ → conrotatorio (como butadieno → ciclobuteno).'),
+   mc('¿Qué producto final da la Nazarov?',['Una ciclohex-2-en-1-ona','Un ciclopropano','Una ciclopent-2-en-1-ona','Una γ-lactona insaturada'],2,'Se forma un anillo de 5 y, tras eliminación y tautomería, una ciclopentenona.'),
+   mc('Tras la electrociclación, ¿qué especie se forma?',['Un enolato','Un epóxido protonado (oxiranio)','Un carbanión alílico cíclico','Un catión oxialilo cíclico'],3,'Queda un catión alílico en el anillo con el OH en el carbono central.'),
+   mc('En la eliminación de H⁺ del oxialilo, ¿qué doble enlace se forma preferentemente?',['El más sustituido (más estable)','El menos sustituido (Hofmann)','Siempre uno exocíclico al anillo','Ninguno'],0,'Se pierde el protón que da el alqueno más estable; en el ejemplo tricíclico de los apuntes sale del CH₂ del ciclohexano vecino y el C=C queda conjugado con el C=O, dentro del anillo de 6.'),
+   mc('Según los apuntes, ¿qué ácido se usa con la diciclohex-1-enil cetona?',['NaOEt','H₃PO₄','Zn(Cu)','Rh₂(OAc)₄'],1,'Ácido fosfórico: activa el carbonilo y genera el catión pentadienilo.'),
+   num('4,10 g de penta-1,4-dien-3-ona (82,10 g mol⁻¹) dan 3,28 g de ciclopent-2-en-1-ona (82,10 g mol⁻¹). ¿Rendimiento en %?',80.0,0.02,'%','Son isómeros (misma masa molar): rendimiento = 3,28/4,10 · 100 = 80,0 %.','El producto es un isómero del sustrato.'),
+   num('¿Cuántos electrones π intervienen en la electrociclación del catión pentadienilo?',4,0,'electrones','Cinco orbitales p y una carga positiva: 4 electrones π (dos C=C). 4n → conrotatorio.','Cuenta los electrones de los dos dobles enlaces C=C.',0)
+  ],
+  probs:[
+   {t:'Mecanismo general de Nazarov (apuntes 3.2)',
+    enun:'Escribe el mecanismo de la reacción de R¹–CH=CH–CO–CH=CH–R² con H⁺ e indica la estereoquímica de R¹ y R².',
+    steps:['Protonación del O: <span class="fi">C=O⁺–H</span> ↔ catión pentadienilo (carga deslocalizada en 5 C).',
+      'Electrociclación 4π térmica, <b>conrotatoria</b>: C1 y C5 se unen; en el catión oxialilo R¹ y R² quedan en caras opuestas (<b>trans</b>). Tras la eliminación suele quedar solo uno de esos dos estereocentros.',
+      'Se forma el catión oxialilo (OH en el C central, carga en el alilo del anillo).',
+      'El agua (u otra base) quita un H⁺ → enol cíclico; la tautomería da la <b>ciclopent-2-en-1-ona</b>.']},
+   {t:'Diciclohexenil cetona con H₃PO₄ (apuntes)',
+    enun:'Predice el producto de la diciclohex-1-enil cetona con H₃PO₄ y explica la estereoquímica de la nueva fusión.',
+    steps:['El H⁺ activa el C=O: catión pentadienilo que se extiende por los dos anillos de 6.',
+      'Conrotación 4π: se forma el enlace C–C entre los dos C β de los ciclohexenilos → nuevo anillo de 5 entre los dos de 6.',
+      'Los dos H de la nueva unión quedan <b>trans</b> (consecuencia del giro conrotatorio), como dibujan los apuntes.',
+      'El H⁺ sale del CH₂ del ciclohexano vecino al catión: el C=C queda conjugado con el C=O, dentro del anillo de 6, y se conservan los dos H trans. La tautomería del enol da la cetona <b>tricíclica 6-5-6</b>.']},
+   {t:'Rendimiento de una Nazarov',
+    enun:'Con 4,10 g de penta-1,4-dien-3-ona se obtienen 3,28 g de ciclopent-2-en-1-ona. Calcula el rendimiento e indica qué relación hay entre sustrato y producto.',
+    steps:['Sustrato y producto son C₅H₆O: <b>isómeros</b> (82,10 g mol⁻¹). La Nazarov es una isomerización.',
+      'n(sustrato) = 4,10/82,10 = 0,0499 mol = n teórico de producto.',
+      'm teórica = 4,10 g.',
+      'Rendimiento = 3,28/4,10 = <b>80,0 %</b>.']}
+  ]},
+ s8:{
+  tips:`<li><b>Saber dibujar los dipolos:</b> nitrona, azida, diazoalcano, iluro de azometina (y óxido de nitrilo, ozono) con sus formas resonantes.</li>
+   <li><b>Pregunta típica:</b> producto de una 1,3-dipolar indicando el heterociclo y la estereoquímica (se conserva la del alqueno).</li>
+   <li><b>Cuenta:</b> 4 e⁻ del dipolo + 2 del dipolarófilo = 6 → [π4s+π2s] térmica.</li>
+   <li><b>Trampas:</b> solo térmica; con alquinos salen heterociclos más insaturados (a menudo aromáticos); la nitrona se forma por <b>oxidación</b> de una hidroxilamina.</li>`,
+  quiz:[
+   mc('¿Cuántos electrones π aporta un 1,3-dipolo a la cicloadición?',['2','3','4','6'],2,'Tres átomos con 4 electrones π (como un anión alilo). Con los 2 del dipolarófilo suman 6.'),
+   mc('La cicloadición 1,3-dipolar se clasifica como…',['[π4s+π2s] térmica','[π2s+π2s] fotoquímica','[π4s+π4s]','Electrociclación'],0,'6 electrones supra-supra: permitida por vía térmica, como Diels–Alder.'),
+   mc('Una nitrona más un alqueno da…',['Pirrolidina','Isoxazolidina','Isoxazol (aromático)','Pirazolidina'],1,'C=N⁺–O⁻ + C=C → anillo de 5 C–C–C–N–O: isoxazolidina.'),
+   mc('Una azida orgánica más un alquino da…',['Isoxazol','1,2,3-Triazol','Pirrol','Tetrazol (con 4 N)'],1,'R–N₃ + alquino → 1,2,3-triazol aromático (con Cu(I), la química «click»).'),
+   mc('Un iluro de azometina con maleato de dietilo da…',['Una piridina','Una pirrolidina con los ésteres trans','Una pirrolidina con los dos CO₂Et cis','Una aziridina'],2,'C=N⁺–C⁻ + C=C → pirrolidina; como la reacción es estereoespecífica, el maleato (cis) da los ésteres cis.'),
+   mc('¿Qué ocurre con la geometría del alqueno en una 1,3-dipolar?',['Se conserva (estereoespecífica)','Se pierde (mecanismo por etapas)','Se invierte siempre','Depende de la luz'],0,'Es concertada y suprafacial: un cis-alqueno da los sustituyentes cis en el anillo.'),
+   mc('¿Cómo se prepara una nitrona a partir de una hidroxilamina N,N-disustituida?',['Por deshidratación con H₂SO₄ y calor','Por reducción con LiAlH₄ o NaBH₄','Por fotólisis','Por oxidación (p. ej., HgO o MnO₂)'],3,'Se oxida R₂N–OH a la nitrona (se pierde formalmente H₂O). Los apuntes ponen «H₂O, oxidación», que puede confundir.'),
+   mc('Un diazoalcano más un acrilato da una 1-pirazolina que, al calentar o irradiar, puede…',['Oxidarse a pirrol aromático','Dar una lactona por ataque del éster','Polimerizar por vía radicalaria','Perder N₂ y dar un ciclopropano'],3,'La pirazolina expulsa N₂ y los dos C radicales se unen: otra forma de hacer ciclopropanos.'),
+   num('5,96 g de fenil azida (119,13 g mol⁻¹) con acrilato de etilo en exceso dan la triazolina C₁₁H₁₃N₃O₂ (219,24 g mol⁻¹). ¿Masa teórica en g?',10.97,0.02,'g','n = 5,96/119,13 = 0,0500 mol → 0,0500 · 219,24 = 10,97 g.','Estequiometría 1:1 (es una adición: el producto pesa la suma).'),
+   num('¿Cuántos átomos forman el anillo producido en una cicloadición 1,3-dipolar con un alqueno?',5,0,'átomos','3 del dipolo + 2 del dipolarófilo = anillo de 5.','Suma los átomos de cada componente que entran en el anillo.',0)
+  ],
+  probs:[
+   {t:'Iluro de azometina + maleato (apuntes)',
+    enun:'El iluro de azometina R–CH⁻–N⁺(Ar)=CR¹₂ reacciona con EtO₂C–CH=CH–CO₂Et (cis). Predice el producto.',
+    steps:['Dipolo C–N–C (4 e⁻) + C=C (2 e⁻) → [π4s+π2s] térmica.',
+      'Los dos C terminales del dipolo se unen a los dos C del alqueno: anillo de 5 con un N → <b>pirrolidina</b>.',
+      'Sustituyentes: N–Ar; un C con R; el otro C con R¹, R¹; los dos C del maleato con CO₂Et.',
+      'Al ser estereoespecífica, los dos CO₂Et quedan <b>cis</b> (como en el maleato).']},
+   {t:'Fenil azida + acrilato de etilo (apuntes)',
+    enun:'Escribe el producto de Ph–N₃ con CH₂=CH–CO₂Et al calentar. ¿Qué daría con un alquino?',
+    steps:['La azida Ph–N=N⁺=N⁻ ↔ Ph–N⁻–N⁺≡N es el dipolo (N–N–N, 4 e⁻).',
+      'Con el acrilato (dipolarófilo pobre en electrones), Δ → <b>triazolina</b>: 1-fenil-4,5-dihidro-1H-1,2,3-triazol con el CO₂Et en un C del anillo.',
+      'La triazolina puede perder N₂ al calentar mucho (→ aziridina).',
+      'Con un alquino el anillo queda aromático: <b>1,2,3-triazol</b> (con Cu(I) se obtiene solo el regioisómero 1,4).']},
+   {t:'Nitrona: formación y cicloadición (apuntes)',
+    enun:'A partir de la hidroxilamina R–CH₂–N(R¹)–OH, prepara la nitrona y hazla reaccionar con cis-but-2-eno.',
+    steps:['Oxidación (HgO, MnO₂…; ⚠️ no «H₂O»): <span class="fi">R–CH₂–N(R¹)–OH → R–CH=N⁺(R¹)–O⁻</span> (− 2H formalmente, se forma H₂O).',
+      'Formas resonantes: R–CH=N⁺(R¹)–O⁻ ↔ R–C⁺H–N(R¹)–O⁻: dipolo C–N–O.',
+      'Con cis-but-2-eno, Δ → [π4s+π2s]: el C del dipolo y el O se unen a los dos C del alqueno.',
+      'Producto: <b>isoxazolidina</b> N-R¹ con R en C3 y los dos metilos en C4 y C5, <b>cis</b> entre sí (se conserva el cis del alqueno).']},
+   {t:'Diazoalcano + acrilato (apuntes)',
+    enun:'Escribe el producto de R(R¹)C=N₂ con CH₂=CH–CO₂Et y qué puede pasar después.',
+    steps:['Dipolo: R₂C⁻–N⁺≡N ↔ R₂C=N⁺=N⁻ (C–N–N, 4 e⁻).',
+      'Δ con el acrilato → [3+2]: el C del diazo se une a un C del alqueno y el N terminal al otro.',
+      'Producto: <b>1-pirazolina</b> (4,5-dihidro-3H-pirazol) con R, R¹ y el CO₂Et en el anillo.',
+      'Con calor o luz la pirazolina pierde N₂ y se forma un <b>ciclopropano</b>; si el H en α al éster migra, tautomeriza a 2-pirazolina.']}
+  ]},
+ s9:{
+  tips:`<li><b>Reactivos:</b> cetona + MVK con base (EtONa/EtOH, KOH, NaOH); a veces la MVK se genera <i>in situ</i>.</li>
+   <li><b>Pregunta típica:</b> mecanismo completo y estructura de la 1,5-dicetona intermedia; producto de una cetona dada.</li>
+   <li><b>Cuenta:</b> dos enlaces C–C nuevos, un anillo de 6 nuevo, se pierde una molécula de H₂O.</li>
+   <li><b>Trampas:</b> el enolato que cierra es el del CH₃ de la cadena (da anillo de 6); la Michael va mejor con enolatos estabilizados (1,3-dicarbonílicos).</li>`,
+  quiz:[
+   mc('La anelación de Robinson combina…',['Una Diels–Alder y una retro-Diels–Alder','Una Dieckmann y una descarboxilación','Una Claisen y una aldólica intermolecular','Una Michael y una aldólica intramolecular'],3,'Michael (1,4) a la MVK → 1,5-dicetona → aldólica intramolecular → enona cíclica.'),
+   mc('¿Cuál es el aceptor de Michael clásico en la anelación de Robinson?',['Metil vinil cetona (but-3-en-2-ona)','Acetona (propan-2-ona)','Acrilato de metilo (prop-2-enoato de metilo)','Benzaldehído'],0,'La MVK aporta los cuatro carbonos del nuevo anillo.'),
+   mc('¿Qué intermedio se forma tras la adición de Michael de la ciclohexanona a la MVK?',['2-Acetilciclohexan-1-ona (1,3-dicetona)','2-(2-Oxopropil)ciclohexan-1-ona (1,4-dicetona)','2-(3-Oxobutil)ciclohexan-1-ona (1,5-dicetona)','Un epóxido espiránico'],2,'El C α de la ciclohexanona se une al C β de la MVK: dos C=O separados por tres carbonos.'),
+   mc('¿Por qué la aldólica intramolecular forma un anillo de 6?',['Porque es el único enolato que puede formarse en la 1,5-dicetona','Porque el enolato del CH₃ ataca al C=O del anillo (ciclo de 6)','Porque la MVK ya es cíclica y aporta el anillo','Porque se usa luz'],1,'Otras combinaciones darían anillos de 4 u 8; el de 6 es el más favorable.'),
+   mc('El producto de la anelación de Robinson de la ciclohexanona con MVK es…',['Decahidronaftalen-2-ona (saturada, sin C=C)','Ciclohexenona','Biciclo[2.2.2]octan-2-ona (con puente)','4,4a,5,6,7,8-Hexahidronaftalen-2(3H)-ona'],3,'Enona bicíclica con el C=C en la fusión de los anillos (Δ¹⁽⁹⁾-octal-2-ona).'),
+   mc('La última etapa (pérdida de H₂O) transcurre por un mecanismo…',['E1cB (vía enolato)','S<sub>N</sub>2 (ataque por detrás)','Radicalario','Pericíclico (retro-ene)'],0,'La β-hidroxicetona forma el enolato y expulsa el OH⁻: eliminación E1cB que da la enona conjugada.'),
+   mc('Según los apuntes, la adición 1,4 funciona mejor cuanto…',['Más inestable es el enolato','Más polar es el disolvente','Más estable es el enolato','Más alta es la temperatura'],2,'Los enolatos estabilizados (blandos, como los de 1,3-dicetonas) prefieren la adición conjugada.'),
+   mc('¿Cuántos enlaces C–C nuevos se forman en una anelación de Robinson?',['1','2','3','4'],1,'Uno en la Michael y otro en la aldólica intramolecular (la deshidratación convierte en C=C el enlace C–C de la aldólica al perder H y OH).'),
+   num('9,81 g de ciclohexanona (98,15 g mol⁻¹) con MVK en exceso dan la octalona C₁₀H₁₄O (150,22 g mol⁻¹). ¿Masa teórica en g?',15.02,0.02,'g','n = 9,81/98,15 = 0,0999 mol → 0,0999 · 150,22 = 15,02 g.','Estequiometría 1:1 entre la ciclohexanona y la octalona.'),
+   num('Una anelación de Robinson de 9,81 g de ciclohexanona (98,15 g mol⁻¹) con MVK en exceso, con conversión completa, ¿cuántos gramos de agua (18,02 g mol⁻¹) elimina?',1.80,0.02,'g','Se pierde 1 mol de H₂O por mol: 0,0999 · 18,02 = 1,80 g.','Una molécula de agua por cada anillo formado.')
+  ],
+  probs:[
+   {t:'Ciclohexanona + MVK (apuntes 4.1)',
+    enun:'Escribe el mecanismo completo de la anelación de Robinson entre ciclohexanona y metil vinil cetona con EtONa en EtOH.',
+    steps:['EtO⁻ forma el enolato de la ciclohexanona.',
+      'Michael: el enolato ataca al C β (CH₂ terminal) de la MVK → enolato de la cadena, que se protona → <b>2-(3-oxobutil)ciclohexan-1-ona</b>.',
+      'Nuevo enolato en el CH₃ de la cadena; ataca al C=O del anillo (aldólica intramolecular) → alcóxido → β-hidroxicetona bicíclica.',
+      'Deshidratación E1cB (−H₂O) → <b>4,4a,5,6,7,8-hexahidronaftalen-2(3H)-ona</b> (enona conjugada).']},
+   {t:'Balance de masas de la anelación',
+    enun:'Con 9,81 g de ciclohexanona y MVK en exceso obtienes 11,3 g de octalona. Calcula el rendimiento y comprueba el balance de fórmulas.',
+    steps:['C₆H₁₀O (98,15) + C₄H₆O (70,09) − H₂O (18,02) = C₁₀H₁₄O (150,22). ✓',
+      'n = 9,81/98,15 = 0,0999 mol → teórico 0,0999 · 150,22 = 15,02 g.',
+      'Rendimiento = 11,3/15,014 = <b>75,3 %</b> (con el teórico sin redondear).',
+      'El agua formada: 0,0999 · 18,02 = 1,80 g (teórica).']},
+   {t:'Estabilidad del enolato (apuntes)',
+    enun:'¿Por qué la 2-metilciclohexano-1,3-diona es mejor donador para una Robinson que la ciclohexanona? ¿Qué se obtiene con MVK?',
+    steps:['El H entre los dos C=O es mucho más ácido (una 1,3-dicetona tiene pKa ≈ 5–9, frente a ≈ 19–20 de una cetona sencilla) y su enolato está muy estabilizado por resonancia.',
+      'Un enolato estable y blando prefiere la adición <b>1,4</b> (Michael) y no la 1,2, y no se polialquila: «la adición 1,4 funciona mejor cuanto más estable sea el enolato».',
+      'Michael sobre la MVK en el C entre los dos C=O → tricetona; la aldólica intramolecular y la deshidratación cierran el nuevo anillo de 6.',
+      'Producto: <b>cetona de Wieland–Miescher</b> (biciclo con una enona y una cetona, y un metilo angular), clave en la síntesis de esteroides.']}
+  ]},
+ s10:{
+  tips:`<li><b>Reglas que hay que saberse:</b> dieno s-cis; dieno rico + dienófilo pobre; regla cis; regla endo (cinético); «orto» y «para».</li>
+   <li><b>Pregunta típica:</b> predecir el aducto de ciclopentadieno + dienófilo (endo/exo) o de un dieno sustituido + acrilato (regio).</li>
+   <li><b>Errores típicos:</b> poner el C=C del aducto en mal sitio (va entre los antiguos C2 y C3 del dieno); olvidar que el fumarato da trans.</li>
+   <li><b>Trampas:</b> un dieno bloqueado en s-trans no reacciona; a temperatura alta gana el exo; el O₂ de la Diels–Alder es oxígeno singlete; la quinona reacciona por su C=C más pobre.</li>`,
+  quiz:[
+   mc('¿Qué conformación tiene que adoptar el dieno en una Diels–Alder?',['s-cis','s-trans','Cualquiera','Anti-periplanar'],0,'Los extremos C1 y C4 tienen que estar cerca para unirse a los dos C del dienófilo.'),
+   mc('¿Qué combinación reacciona más rápido en una Diels–Alder normal?',['Dieno pobre (con atractor) + dienófilo pobre (con atractor)','Dieno rico (con dador) + dienófilo rico (con dador)','Dieno rico (con dador) + dienófilo pobre (con atractor)','Da igual: la velocidad no depende de los sustituyentes'],2,'Menor diferencia de energía entre el HOMO del dieno y el LUMO del dienófilo.'),
+   mc('Butadieno + fumarato de dietilo da…',['cis-Ciclohex-4-eno-1,2-dicarboxilato de dietilo','trans-Ciclohex-4-eno-1,2-dicarboxilato de dietilo','Mezcla 1:1 de los ciclohexenodicarboxilatos cis y trans','Benceno'],1,'Regla cis: la relación trans del fumarato se conserva en el aducto.'),
+   mc('Ciclopentadieno + maleato de dietilo a baja temperatura da mayoritariamente…',['El aducto exo','Un ciclobutano','No reaccionan','El aducto endo'],3,'Regla endo: interacciones orbitales secundarias estabilizan el estado de transición endo (producto cinético).'),
+   mc('Un dieno sustituido en C1 (penta-1,3-dieno) con acrilonitrilo da principalmente…',['El isómero 1,2 («orto»)','El isómero 1,3 («meta»)','El isómero 1,4 («para»)','Mezcla 1:1'],0,'Datos de los apuntes: 90 % 1,2 frente a 10 % 1,3 a 100 °C.'),
+   mc('El isopreno (Me en C2) con acrilato de metilo da sobre todo…',['El isómero 1,2 («orto»)','El isómero 1,3 («meta»)','El isómero 1,4 («para»)','Un ciclobutano'],2,'Dienos 2-sustituidos → producto «para»: 86 % según los apuntes.'),
+   mc('¿Qué afirmación sobre la regla endo es correcta?',['El endo se forma siempre, sea cual sea la temperatura de reacción','El exo es el producto cinético','Solo vale para reacciones fotoquímicas','El endo es el cinético; a temperatura alta puede dominar el exo'],3,'La Diels–Alder es reversible a T alta: el sistema evoluciona hacia el exo, más estable.'),
+   mc('En la 2-metoxi-1,4-benzoquinona, un dieno rico reacciona con…',['El C=C que lleva el OMe, el más rico en electrones','El C=C sin OMe, el más pobre en electrones','Los dos C=O','Ninguno'],1,'El OMe es dador y enriquece su C=C; el dieno ataca al C=C más electrófilo (más lejos del OMe).'),
+   num('6,61 g de ciclopentadieno (66,10 g mol⁻¹) con anhídrido maleico en exceso dan el aducto C₉H₈O₃ (164,16 g mol⁻¹). ¿Masa teórica en g?',16.42,0.02,'g','n = 6,61/66,10 = 0,100 mol → 0,100 · 164,16 = 16,42 g.','Es una adición 1:1: el aducto tiene la suma de los átomos.'),
+   num('El 2-metoxibuta-1,3-dieno con acrilato de metilo da un 91 % del isómero 1,4 («para») y un 9 % del 1,3 («meta»). ¿Cuál es la relación 1,4 : 1,3? (escribe el cociente)',10.1,0.02,'(1,4/1,3)','91 % / 9 % = 10,1: unas diez veces más producto «para».','Divide los dos porcentajes del enunciado.')
+  ],
+  probs:[
+   {t:'Reglas cis (apuntes, tres ejemplos)',
+    enun:'Predice los aductos de: (a) butadieno + maleato de dietilo; (b) butadieno + fumarato de dietilo; (c) (2E,4E)-hexa-2,4-dieno + etileno.',
+    steps:['La Diels–Alder es suprafacial en ambos componentes: se conserva la disposición de los sustituyentes de partida.',
+      '(a) Maleato (cis) → <b>cis</b>-ciclohex-4-eno-1,2-dicarboxilato de dietilo.',
+      '(b) Fumarato (trans) → <b>trans</b>-ciclohex-4-eno-1,2-dicarboxilato de dietilo (racémico).',
+      '(c) Los dos Me «outside» del dieno E,E giran hacia el mismo lado → <b>cis</b>-3,6-dimetilciclohex-1-eno.']},
+   {t:'Endo y exo con ciclopentadieno (apuntes)',
+    enun:'Ciclopentadieno + maleato de dietilo. Dibuja los aductos endo y exo, di cuál es mayoritario y por qué. ¿Y con ciclohexa-1,3-dieno?',
+    steps:['El ciclopentadieno está bloqueado en s-cis; el aducto es un <b>biciclo[2.2.1]hept-5-eno-2,3-dicarboxilato</b> con los dos ésteres cis entre sí (regla cis).',
+      '<b>Endo</b>: los CO₂Et apuntan hacia el puente con el C=C (debajo del antiguo dieno). <b>Exo</b>: hacia el puente CH₂.',
+      'Mayoritario: <b>endo</b>. En el estado de transición, los orbitales p de los C=O solapan con los de C2–C3 del dieno (interacciones secundarias) y lo estabilizan: control cinético.',
+      'A temperatura alta, como la reacción es reversible, se favorece el <b>exo</b> (termodinámico).',
+      'Con ciclohexa-1,3-dieno pasa lo mismo y sale el biciclo[2.2.2]oct-5-eno-2,3-dicarboxilato endo (ejemplo de los apuntes).']},
+   {t:'Regioselectividad: «orto» y «para» (tablas de los apuntes)',
+    enun:'Predice el producto mayoritario de (a) (E)-penta-1,3-dieno + acrilonitrilo (100 °C) y (b) isopreno + acrilato de metilo. Justifica con las formas resonantes.',
+    steps:['(a) Dieno con Me en C1: el C4 es el más nucleófilo (forma resonante con carga − en C4); el C β del acrilonitrilo es el más electrófilo.',
+      'Se unen C4 y C β → el CN queda junto al C que lleva el Me: <b>isómero 1,2 («orto»)</b>, 2-metilciclohex-3-eno-1-carbonitrilo: 90 % frente a 10 %.',
+      '(b) Isopreno (Me en C2): el dador en C2 pone el mayor coeficiente del HOMO en C1 (el CH₂ unido al C con Me). C1 se une al C β del acrilato y el C α (con el éster) se une a C4, así que el éster acaba en relación 1,4 con el Me.',
+      'Producto: <b>4-metilciclohex-3-eno-1-carboxilato de metilo</b> («para», 86 % frente a 14 %). Con OMe en C2 el efecto es mayor (91:9).']},
+   {t:'Diels–Alder con heteroátomos (apuntes)',
+    enun:'Predice los productos de: (a) isopreno + azodicarboxilato de dimetilo; (b) isopreno + 2-metoxi-1,4-benzoquinona; (c) 1,1′-bi(ciclohex-1-enilo) + oxígeno singlete.',
+    steps:['(a) El N=N es el dienófilo: <span class="fi">isopreno + MeO₂C–N=N–CO₂Me →(Δ)→ 1,2,3,6-tetrahidropiridazina-1,2-dicarboxilato de dimetilo</span> con el Me en el C=C del anillo.',
+      '(b) La quinona tiene dos C=C; el OMe (dador) enriquece el suyo. El dieno reacciona con el <b>C=C sin OMe</b>, el más pobre → biciclo con la ciclohexenodiona fusionada, H de la fusión cis.',
+      '⚠️ Los apuntes justifican (b) con «mayor densidad electrónica»: es al revés, reacciona el C=C más pobre en electrones.',
+      '(c) Con ¹O₂ (hν + sensibilizador; ⚠️ no O₂ con calor), el dieno s-cis da un <b>endoperóxido</b> (anillo de 6 con O–O) fusionado a los dos ciclohexanos.']},
+   {t:'Demanda inversa: dieno con EXT + dienófilo con DON (apuntes)',
+    enun:'Los apuntes dibujan un dieno con un atractor (EXT) en C2 frente a un dienófilo con un dador (DON). Con un caso concreto, buta-1,3-dieno-2-carboxilato de metilo + etoxieteno (etil vinil éter), di qué orbitales mandan y predice la regioquímica.',
+    steps:['Es una Diels–Alder de <b>demanda inversa</b>: el dieno es pobre (CO₂Me) y el dienófilo rico (OEt). La interacción principal es <b>LUMO del dieno – HOMO del dienófilo</b>. Sigue siendo una [π4s+π2s] térmica y suprafacial.',
+      'HOMO del enol éter: mayor coeficiente en el CH₂ terminal (forma resonante <span class="fi">⁻CH₂–CH=O⁺Et</span>). LUMO del dieno: mayor coeficiente en C1, el CH₂ unido al C que lleva el éster (forma resonante con carga + en C1).',
+      'Se unen C1 del dieno y el CH₂ del dienófilo; el C con el OEt se une a C4. El OEt queda en relación <b>1,4</b> con el CO₂Me, que se queda en el C=C del anillo.',
+      'Producto: <b>4-etoxiciclohex-1-eno-1-carboxilato de metilo</b> (isómero «para», racémico). Regla práctica: dieno sustituido en C2 → «para»; en C1 → «orto», tanto si el sustituyente es dador como atractor.',
+      '⚠️ En el dibujo de los apuntes el DON parece quedar en 1,3 respecto al EXT; lo que predicen los coeficientes es la relación 1,4 («para»).']}
+  ]}
+});
+/* ---------- componentes ---------- */
+function mkQ(c,onRes){
+  const d=document.createElement('div'); d.className='qitem';
+  d.innerHTML='<p class="qq">'+c.q+'</p>'; const fb=document.createElement('div'); fb.className='cfb';
+  if(c.type==='mc'){
+    c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1; const ok=j===c.k;
+      if(ok){b.classList.add('ok');fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e;}
+      else{b.classList.add('no');d.querySelectorAll('.opt')[c.k].classList.add('ok');fb.className='cfb no';fb.innerHTML='✘ No es esa. '+c.e;}
+      onRes&&onRes(ok); };
+      d.appendChild(b); });
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+c.unit+'</span> <button class="go">Comprobar</button> <button class="go">Ver solución</button>';
+    const inp=row.children[0], bOk=row.children[2], bSol=row.children[3]; let tries=0;
+    const check=()=>{ const x=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
+      tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
+      if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa las unidades y vuelve a probar.');} };
+    bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
+    d.appendChild(row);
+  }
+  d.appendChild(fb); return d;
+}
+function mkQuiz(list,title){
+  const box=document.createElement('div'); box.className='check';
+  box.innerHTML='<div class="qhead"><h4>'+title+'</h4><span class="qscore"></span></div><div class="dots"></div><div class="qbody"></div><div class="pbar"><button>◂ Anterior</button><button>Siguiente ▸</button><button>Empezar de nuevo</button></div>';
+  const dots=box.querySelector('.dots'), body=box.querySelector('.qbody'), sc=box.querySelector('.qscore'), [bP,bN,bR]=box.querySelectorAll('.pbar button');
+  let items=[], res=[], cur=0;
+  function build(){ body.innerHTML=''; dots.innerHTML=''; res=list.map(()=>null);
+    items=list.map((c,i)=>{ const it=mkQ(c,ok=>{res[i]=ok;paint();}); body.appendChild(it);
+      const dt=document.createElement('button'); dt.className='dot'; dt.textContent=i+1; dt.onclick=()=>go(i); dots.appendChild(dt); return it; });
+    go(0); }
+  function paint(){ const a=res.filter(x=>x!==null).length, o=res.filter(x=>x===true).length;
+    sc.textContent='Aciertos: '+o+' / '+a+' respondidas de '+list.length;
+    [...dots.children].forEach((d,i)=>{d.className='dot'+(i===cur?' cur':'')+(res[i]===true?' ok':res[i]===false?' no':'');});
+    if(a===list.length) sc.textContent+=o===list.length?' · ¡Perfecto!':o>=list.length*0.7?' · ¡Bien!':' · Repasa este apartado'; }
+  function go(i){ cur=Math.max(0,Math.min(list.length-1,i)); items.forEach((it,j)=>it.style.display=j===cur?'block':'none'); bP.disabled=cur===0; bN.disabled=cur===list.length-1; paint(); }
+  bP.onclick=()=>go(cur-1); bN.onclick=()=>go(cur+1); bR.onclick=build; build(); return box;
+}
+function mkProbs(sec,probs){
+  const h2=sec.querySelector('h2'), head=document.createElement('div'); head.className='shead';
+  h2.parentNode.insertBefore(head,h2); head.appendChild(h2);
+  const btn=document.createElement('button'); btn.className='pbtn'; btn.textContent='📘 Problemas tipo examen ('+probs.length+')'; head.appendChild(btn);
+  const box=document.createElement('div'); box.className='prob'; head.after(box);
+  const tabs=document.createElement('div'); tabs.className='ptabs'; box.appendChild(tabs); const panes=[];
+  probs.forEach((p,k)=>{ const tb=document.createElement('button'); tb.textContent='Problema '+(k+1); tabs.appendChild(tb);
+    const pane=document.createElement('div'); pane.innerHTML='<h4>'+p.t+'</h4><p class="enun">'+p.enun+'</p><p style="font-size:15px;color:var(--soft);margin:0">Inténtalo primero en papel. Luego ve abriendo la solución paso a paso.</p>'+
+      p.steps.map((s,i)=>'<div class="pstep"><b class="n">'+(i+1)+'</b><div>'+s+'</div></div>').join('')+'<div class="pbar"><button>Siguiente paso ▸</button><button>Ver todo</button><button>Ocultar solución</button></div>';
+    box.appendChild(pane); panes.push([tb,pane]);
+    const st=[...pane.querySelectorAll('.pstep')], [bN,bA,bH]=pane.querySelectorAll('.pbar button'); let n=0;
+    const upd=()=>{st.forEach((x,i)=>x.classList.toggle('show',i<n)); bN.disabled=n>=st.length; bN.textContent=n>=st.length?'Solución completa ✓':'Siguiente paso ▸';};
+    bN.onclick=()=>{n=Math.min(n+1,st.length);upd();}; bA.onclick=()=>{n=st.length;upd();}; bH.onclick=()=>{n=0;upd();}; upd();
+    tb.onclick=()=>panes.forEach(([t,pn],j)=>{t.classList.toggle('on',j===k); pn.style.display=j===k?'block':'none';}); });
+  panes[0][0].onclick(); btn.onclick=()=>{box.classList.toggle('open'); btn.classList.toggle('on');};
+}
+for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
+  mkProbs(sec,e.probs);
+  const t=document.createElement('div'); t.className='exam'; t.innerHTML='<h4>🎯 Para el examen</h4><ul>'+e.tips+'</ul>'; sec.appendChild(t);
+  sec.appendChild(mkQuiz(e.quiz,'✓ Comprueba que lo has entendido · '+e.quiz.length+' preguntas')); }
+
+/* ---------- simulacro: 10 preguntas al azar de todo el tema ---------- */
+(function(){
+  const all=[].concat(...Object.values(EXTRA).map(e=>e.quiz)), host=document.getElementById('quiz');
+  function nuevo(){ const pick=all.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    host.innerHTML=''; host.appendChild(mkQuiz(pick,'Simulacro · 10 preguntas al azar')); }
+  document.getElementById('nuevoSim').onclick=nuevo; nuevo();
+})();
+
+/* ---------- examen final del tema ---------- */
+(function(){
+  const host=document.getElementById('examen'), MIN=45;
+  const NOMBRE={}; document.querySelectorAll('nav a').forEach(a=>NOMBRE[a.getAttribute('href').slice(1)]=a.textContent);
+  let timer=null;
+  function ok(c,a){ if(a==null||a==='') return false; if(c.type==='mc') return a===c.k;
+    const x=parseFloat(String(a).replace(/\s/g,'').replace(',','.')); return isFinite(x)&&Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol); }
+  function nuevo(){
+    clearInterval(timer);
+    let pick=[]; for(const id in EXTRA){ pick.push(...EXTRA[id].quiz.map(c=>[Math.random(),{id,c}]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])); }
+    pick=pick.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    host.innerHTML='<div class="exhead"><span class="extime" id="exTime"></span><button class="pbtn" id="exNew">🔀 Nuevo examen</button></div><div class="nota" id="exNota" style="display:none"></div>';
+    const items=pick.map((p,i)=>{
+      const d=document.createElement('div'); d.className='exq'; d.innerHTML='<p class="qq"><b>'+(i+1)+'.</b> '+p.c.q+'</p>'; let ans=null;
+      if(p.c.type==='mc') p.c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t;
+        b.onclick=()=>{ if(d.dataset.done)return; ans=j; d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; d.appendChild(b); });
+      else { const row=document.createElement('div'); row.className='numrow'; row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+p.c.unit+'</span>';
+        row.firstChild.oninput=e=>{ans=e.target.value;}; d.appendChild(row); }
+      host.appendChild(d); return {p,d,get:()=>ans};
+    });
+    const bar=document.createElement('div'); bar.className='pbar'; bar.innerHTML='<button class="go entregar">✅ Entregar examen</button>'; host.appendChild(bar);
+    let left=MIN*60; const tEl=document.getElementById('exTime');
+    const tick=()=>{ tEl.textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' · '+pick.length+' preguntas · sin pistas hasta entregar'; if(left--<=0) entregar(); };
+    tick(); timer=setInterval(tick,1000);
+    function entregar(){
+      clearInterval(timer); let n=0; const mal={};
+      items.forEach(({p,d,get})=>{ d.dataset.done=1; const a=get(), good=ok(p.c,a); if(good) n++; else mal[p.id]=(mal[p.id]||0)+1;
+        d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
+        if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
+        const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmt(p.c.v,Number.isInteger(p.c.v)?0:p.c.v<1?4:p.c.v<100?2:0)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        d.appendChild(fb); });
+      const nota=n/items.length*10, nb=document.getElementById('exNota');
+      const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');
+      nb.innerHTML='Nota: '+fmt(nota,1)+' / 10 <small>('+n+' de '+items.length+' correctas)</small><br><small>'+(nota>=9?'¡Sobresaliente! ':nota>=7?'¡Notable! ':nota>=5?'Aprobado, pero hay que afinar. ':'Suspenso: repasa antes de volver a intentarlo. ')+(rep.length?'Repasa: '+rep.join(' · ')+'.':'Sin fallos.')+'</small>';
+      nb.style.display='block'; bar.innerHTML=''; tEl.textContent='Examen corregido · abajo tienes la explicación de cada pregunta'; nb.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    bar.querySelector('button').onclick=()=>{ const sin=items.filter(x=>x.get()==null||x.get()==='').length; if(!sin||confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?')) entregar(); };
+    document.getElementById('exNew').onclick=nuevo;
+  }
+  nuevo();
+})();
+
+/* ---------- casillas para escribir un valor exacto en cada deslizador ---------- */
+document.querySelectorAll('.ctrl input[type=range]').forEach(r=>{
+  const n=document.createElement('input'); n.className='exact'; n.inputMode='decimal'; n.value=r.value; n.title='Escribe un valor exacto y pulsa Intro';
+  r.after(n);
+  const aplica=()=>{ let v=parseFloat(n.value.replace(/\s/g,'').replace(',','.')); if(!isFinite(v)){n.value=r.value;return;}
+    v=Math.min(+r.max,Math.max(+r.min,v)); r.value=v; r.oninput&&r.oninput(); n.value=String(+r.value).replace('.',','); };
+  n.onchange=aplica; n.onkeydown=e=>{if(e.key==='Enter')aplica();};
+  r.addEventListener('input',()=>{n.value=String(+r.value).replace('.',',');});
+  const sel=r.closest('.ctrl').querySelector('select'); if(sel) sel.addEventListener('change',()=>{n.value=String(+r.value).replace('.',',');});
+});
+</script>
+</body>
+</html>

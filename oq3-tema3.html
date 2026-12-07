@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Química Orgánica III · Tema 3 · Grupos protectores</title>
+<style>
+:root{
+  --bg:#eefaf8; --card:#ffffff; --ink:#14323a; --soft:#4e6b72; --line:#cdebe6;
+  --accent:#0f9488; --accent2:#0369a1; --ok:#15803d; --bad:#b91c1c; --hl:#e0f7f4;
+  --ideal:#64748b; --real:#0f9488; --third:#0369a1;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#0b3b40 0%,#0f766e 100%);color:#fff;padding:42px 20px 34px}
+header .wrap{max-width:980px;margin:0 auto}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.8}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.2}
+header p{margin:0;opacity:.9;max-width:720px}
+nav{position:sticky;top:0;z-index:5;background:rgba(238,250,248,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+section h2{margin:0 0 4px;font-size:25px}
+section h3.sub{font-size:19px;margin:22px 0 6px;color:var(--accent2)}
+section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.lead{color:var(--soft);margin:2px 0 14px}
+.key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{background:#fdecec;border-left:4px solid var(--bad);padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:20px;margin:14px 0;padding:12px;background:#f6fcfb;border-radius:12px;border:1px dashed var(--line)}
+.fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr} header h1{font-size:27px} section{padding:20px 16px}}
+.lab{background:#f4fbfa;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.lab h3{margin:0 0 8px;font-size:16px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;display:block;background:#fff;border-radius:10px;border:1px solid var(--line)}
+svg.mol{display:block;max-width:100%;height:auto;margin:10px auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+svg.mol line,svg.mol polyline,svg.mol polygon{stroke:var(--ink);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg.mol text{font:15px "Segoe UI",sans-serif;fill:var(--ink)}
+svg.mol text.at{font-weight:700;fill:var(--bad)} svg.mol text.rg{font-size:13px;fill:var(--accent2)}
+svg.mol circle.bg{fill:#fff;stroke:none}
+svg.mol line.arr{stroke:var(--accent)} svg.mol polygon.head{fill:var(--accent);stroke:var(--accent)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+.ctrl select,.ctrl button{font:inherit;font-size:15px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.out{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.read{font-size:15.5px;color:var(--soft);margin-top:8px;min-height:24px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;background:#f9fdfc}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.step{display:flex;gap:12px;margin:10px 0}
+.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.score{font-weight:700;font-size:18px;margin-top:10px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent2);color:var(--accent2);background:#fff;cursor:pointer;white-space:nowrap}
+.pbtn:hover,.pbtn.on{background:var(--accent2);color:#fff}
+.prob{display:none;border:2px solid var(--accent2);border-radius:14px;padding:16px 18px;margin:14px 0;background:#f0f7fc}
+.prob.open{display:block}
+.prob h4{margin:0 0 6px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.prob .enun{font-weight:600;margin:0 0 10px}
+.prob .pstep{display:none;gap:12px;margin:10px 0}
+.prob .pstep.show{display:flex}
+.prob .pstep b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.prob .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prob .pbar button,.check button.go{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check{border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:18px 0 4px;background:#f3fcfa}
+.check h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.check p.qq{margin:0 0 8px;font-weight:600}
+.check .opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.check .opt.ok{background:#e9f7ee;border-color:var(--ok)} .check .opt.no{background:#fdecec;border-color:var(--bad)}
+.check .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check input.num{font:inherit;width:140px;padding:6px 10px;border-radius:8px;border:1px solid #a9d6cf;background:#fff;color:var(--ink)}
+.check .cfb{margin-top:8px;font-size:15px}
+.check .cfb.ok{color:var(--ok)} .check .cfb.no{color:var(--bad)}
+.check .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.check .qscore{font-size:14px;font-weight:700;color:var(--soft)}
+.check .dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.check .dot{font:inherit;font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0;color:var(--ink)}
+.check .dot.cur{outline:2px solid var(--accent)} .check .dot.ok{background:#e9f7ee;border-color:var(--ok)} .check .dot.no{background:#fdecec;border-color:var(--bad)}
+.check .pbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.check .pbar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;color:var(--ink)}
+.check button:disabled,.prob button:disabled,.mech button:disabled{opacity:.45;cursor:default}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ptabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent2);background:#fff;color:var(--accent2);cursor:pointer}
+.ptabs button.on{background:var(--accent2);color:#fff}
+.exam{border-left:5px solid var(--accent2);background:#eef6fc;border-radius:10px;padding:12px 16px;margin:18px 0 4px}
+.exam h4{margin:0 0 6px;color:var(--accent2);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.exam ul{margin:0;padding-left:20px} .exam li{margin:5px 0;font-size:15.5px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.extime{font-weight:700;color:var(--accent2)}
+.exq{border-top:1px solid var(--line);padding:12px 0}
+.check .opt.sel{border-color:var(--accent2);background:#eef6fc;font-weight:600}
+.exq.ok{background:#f3fbf6} .exq.no{background:#fef6f6}
+.nota{font-size:24px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.nota small{font-size:15px;font-weight:500}
+.check button.entregar{font-weight:700;border-color:var(--accent);color:var(--accent)}
+input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px solid #a9d6cf;border-radius:6px;background:#fff;color:var(--ink);margin-left:6px}
+/* componentes de orgánica */
+.mech{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+.mech .mt{font-weight:700;color:var(--accent2);margin-bottom:4px}
+.mech .mf{font-family:"Cambria Math","Times New Roman",serif;font-size:19px;text-align:center;background:#f6fcfb;border:1px dashed var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.mech .mx{font-size:15.5px;color:var(--soft)}
+.mech .mbar{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.mech .mbar button{font:inherit;font-size:15px;padding:5px 14px;border-radius:8px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+.mech .mbar span{font-size:14px;color:var(--soft)}
+.tq{overflow-x:auto}
+.tq table td.c{text-align:center;font-weight:600;font-size:14px;transition:background .2s}
+.tq td.s0{background:#e9f7ee;color:var(--ok)} .tq td.s1{background:#fdecec;color:var(--bad)} .tq td.s2{background:#e0f2fe;color:var(--accent2)}
+.tq .conds{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tq .conds button{font:inherit;font-size:14px;padding:5px 12px;border-radius:999px;border:1px solid var(--accent);background:#fff;color:var(--accent);cursor:pointer}
+.tq .conds button.on{background:var(--accent);color:#fff}
+.res{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-top:10px}
+.res .rp{font-family:"Cambria Math","Times New Roman",serif;font-size:18px;color:var(--accent2);margin-bottom:6px}
+
+/* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.lab,.card,.box,.exam,.key,.tip,.warn,details{min-width:0;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+svg{height:auto}
+.ctrl label{flex-wrap:wrap;max-width:100%;min-width:0}
+.ctrl input[type=range]{flex:1 1 120px;min-width:100px;max-width:100%}
+.ctrl select{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f,.rx,.fi,code,pre{white-space:normal;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+canvas{touch-action:pan-y}
+@media (max-width:640px){
+  html{scroll-behavior:auto}
+  body{font-size:16px}
+  .lab{padding:10px}
+  .ctrl{gap:10px 14px}
+  input.exact{width:64px}
+}
+</style>
+<script>/*movil-resize*/(function(){var add=window.addEventListener.bind(window),w=innerWidth;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var g=f;f=function(e){if(innerWidth!==w)g(e);};}return add(t,f,o);};add('resize',function(){setTimeout(function(){w=innerWidth;},0);});})();</script>
+
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">Química Orgánica III · Tema 3 · Completo</div>
+  <h1>Química Orgánica III · Tema 3 · Grupos protectores</h1>
+  <p>Cómo «apagar» un grupo funcional para que otro reaccione solo, y cómo volver a encenderlo después. Carbonilos, ácidos carboxílicos, alcoholes y aminas: qué reactivo pone cada protector, qué lo aguanta y qué lo quita.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#s1">1 · Introducción</a>
+  <a href="#s2">2 · Carbonilo</a>
+  <a href="#s3">3 · Carboxilo</a>
+  <a href="#s4">4 · Alcohol</a>
+  <a href="#s5">5 · Amino</a>
+  <a href="#ej">Síntesis resuelta</a>
+  <a href="#sim">Simulacro</a>
+  <a href="#exam">🎓 Examen final</a>
+</div></nav>
+
+<main>
+
+<!-- 1 -->
+<section id="s1">
+  <h2><span class="num">1</span>Introducción: proteger, reaccionar, desproteger</h2>
+  <p class="lead">Cuando una molécula tiene dos grupos que reaccionarían con el mismo reactivo, uno se «tapa» un rato.</p>
+  <p>Muchos reactivos no distinguen bien entre grupos funcionales parecidos. Si queremos que reaccione solo uno, el otro (normalmente el <b>más reactivo</b>) se transforma temporalmente en un derivado inerte: el <b>grupo protector</b>. Toda estrategia de protección tiene <b>tres etapas</b>:</p>
+  <div class="grid2">
+    <div>
+      <div class="step"><b class="n">1</b><div><b>Protección</b> del grupo más reactivo (el que estorba).</div></div>
+      <div class="step"><b class="n">2</b><div><b>Reacción</b> sobre el grupo funcional que nos interesa.</div></div>
+      <div class="step"><b class="n">3</b><div><b>Desprotección</b>: se recupera el grupo original.</div></div>
+    </div>
+    <div>
+      <p style="margin-top:0"><b>Condiciones que debe cumplir un buen grupo protector:</b></p>
+      <ul style="margin:0;padding-left:20px">
+        <li>Se introduce de forma <b>quimioselectiva</b> (solo en el grupo que queremos) y con buen rendimiento.</li>
+        <li>Es <b>estable</b> en las condiciones de la etapa 2.</li>
+        <li>Se puede <b>quitar</b> sin dañar el resto de la molécula, volviendo al punto de partida.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lab">
+    <h3>Estrategia paso a paso · reducir un éster sin tocar una cetona</h3>
+    <div id="mechS1"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Proteger cuesta <b>dos etapas extra</b> y baja el rendimiento global (se multiplican los rendimientos de cada paso). Solo se protege cuando no hay un reactivo quimioselectivo que haga el trabajo directamente.</div>
+
+  <details><summary>Completa la teoría: vocabulario y criterios que se preguntan</summary>
+    <ul>
+      <li><b>Quimioselectividad:</b> reacción preferente de un grupo funcional frente a otros presentes en la misma molécula. El grupo protector es la herramienta para conseguirla cuando el reactivo no la tiene.</li>
+      <li><b>Ortogonalidad</b> (Clayden, cap. de quimioselectividad; Carey–Sundberg B): dos protectores son ortogonales si cada uno se puede quitar en condiciones que no afectan al otro (por ejemplo, Boc se quita con ácido y Cbz con H₂/Pd; un éter de sililo con F⁻ y un éter bencílico con H₂/Pd). Permite desproteger por turnos.</li>
+      <li><b>Rendimiento global</b> = producto de los rendimientos de cada etapa: 90 % × 80 % × 95 % = 68,4 %.</li>
+      <li><b>Qué se protege:</b> los grupos con H ácido (OH, NH, COOH), que destruyen organometálicos y bases fuertes, y los electrófilos (C=O) que atacarían nucleófilos o hidruros.</li>
+      <li><b>Cómo elegir:</b> mira las condiciones de la etapa 2 (ácido, base, nucleófilo, hidruro, oxidante, H₂/Pd…) y escoge el protector que las aguante y que se quite en condiciones que el resto de la molécula también aguante.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 2 -->
+<section id="s2">
+  <h2><span class="num">2</span>Protección del grupo carbonilo</h2>
+  <p class="lead">Aldehídos y cetonas se protegen como acetales (O,O) o tioacetales (S,S).</p>
+
+  <h3 class="sub">A · Acetales</h3>
+  <p>Con un alcohol (o un diol) y catálisis ácida, el carbonilo se convierte en <b>acetal</b>. Es un <b>equilibrio</b>: para desplazarlo hay que <b>eliminar el agua</b> (Dean–Stark con tolueno, tamices moleculares u ortoformiato de trimetilo). La desprotección es la reacción inversa: <b>ácido acuoso</b> (exceso de agua).</p>
+  <span class="f">R–CO–R′ + 2 R″OH ⇄(H⁺)⇄ R–C(OR″)₂–R′ + H₂O &nbsp;&nbsp;·&nbsp;&nbsp; desprotección: H₃O⁺</span>
+  <svg class="mol" viewBox="0 0 470 135" width="470" aria-label="Ciclohexanona con etilenglicol da el etilenacetal">
+    <polygon points="70,57 94,71 94,99 70,113 46,99 46,71"/>
+    <line x1="66.5" y1="57" x2="66.5" y2="35"/><line x1="73.5" y1="57" x2="73.5" y2="35"/>
+    <text x="64" y="30" class="at">O</text>
+    <text x="40" y="132" class="rg">ciclohexanona</text>
+    <line class="arr" x1="135" y1="80" x2="290" y2="80"/><polygon class="head" points="290,75 300,80 290,85"/>
+    <text x="140" y="70" class="rg">HOCH₂CH₂OH, TsOH (cat.)</text>
+    <text x="140" y="100" class="rg">tolueno, Dean–Stark (−H₂O)</text>
+    <polygon points="370,72 394,86 394,114 370,128 346,114 346,86" />
+    <polyline points="370,72 348,58 356,34 384,34 392,58 370,72"/>
+    <circle class="bg" cx="348" cy="58" r="8"/><circle class="bg" cx="392" cy="58" r="8"/>
+    <text x="342" y="63" class="at">O</text><text x="386" y="63" class="at">O</text>
+    <text x="405" y="105" class="rg">1,3-dioxolano</text>
+  </svg>
+
+  <div class="lab">
+    <h3>Mecanismo paso a paso · formación del acetal (léelo al revés y tienes la desprotección)</h3>
+    <div id="mechS2"></div>
+  </div>
+
+  <p><b>¿Qué carbonilo se protege antes?</b> La quimioselectividad la marcan dos factores:</p>
+  <div class="grid2">
+    <div class="step"><b class="n">1</b><div><b>Reactividad</b> (electrofilia): <span class="fi">aldehído &gt; cetona acíclica ≳ ciclohexanona &gt; ciclopentanona &gt; cetona α,β-insaturada</span>. La conjugación con el C=C quita electrofilia al carbonilo.</div></div>
+    <div class="step"><b class="n">2</b><div><b>Impedimento estérico</b>: se puede proteger un carbonilo en presencia de otro si el primero está menos impedido. En la cetoisoforona (<b>2,6,6-trimetilciclohex-2-eno-1,4-diona</b>) los dos C=O están conjugados con el C=C, así que decide el impedimento: el C1 queda entre el gem-dimetilo (C6) y el C2 con metilo, mientras que el C4 solo tiene al lado un CH₂ y un CH=. MeOH/H⁺ ataca el C4 → <span class="fi">4,4-dimetoxi-2,6,6-trimetilciclohex-2-en-1-ona</span>.</div></div>
+  </div>
+  <div class="warn"><b>⚠️ Ojo, en los apuntes pone</b> que en la dicetona bicíclica (cetona de Wieland–Miescher) el etilenglicol protege la cetona saturada «por estar menos impedida». El motivo principal es otro: la otra cetona es una <b>enona conjugada</b>, mucho menos electrófila (es el último puesto de la escala de reactividad). En la molécula real la cetona saturada está junto al carbono cuaternario con el metilo angular, así que no es la menos impedida. Resultado igual; razón: <b>conjugación</b>. También, los apuntes ponen la cetona acíclica por delante de la ciclohexanona; en la bibliografía (Greene/Wuts) aparecen como de reactividad parecida.</div>
+  <p>También con alcoholes simples: <span class="fi">ciclohexanona + EtOH, HCl anhidro → 1,1-dietoxiciclohexano</span>. El HCl debe ser <b>anhidro</b>: el agua desplazaría el equilibrio hacia la cetona. Los acetales <b>cíclicos</b> (con etilenglicol) se forman mejor que los acíclicos: la segunda adición es intramolecular (factor entrópico).</p>
+
+  <h3 class="sub">B · Tioacetales: ditiolanos y ditianos</h3>
+  <span class="f">R–CO–R′ + HS–CH₂CH₂–SH → 1,3-ditiolano &nbsp;·&nbsp; + HS–(CH₂)₃–SH → 1,3-ditiano &nbsp;&nbsp;(HCl o BF₃·OEt₂, CHCl₃)</span>
+  <p>El etano-1,2-ditiol da un anillo de 5 (<b>1,3-ditiolano</b>); el propano-1,3-ditiol, uno de 6 (<b>1,3-ditiano</b>). Catalizador: un ácido prótico (HCl) o de Lewis (BF₃·OEt₂), en cloroformo. Los tioacetales son <b>mucho más estables al ácido acuoso</b> que los acetales: el azufre es una base blanda y débil y se protona mal. Por eso para quitarlos se usa <b>Hg²⁺</b> (ácido blando con gran afinidad por el S):</p>
+  <span class="f">ditiolano/ditiano →(HgCl₂, H₂O, CaCO₃, acetona)→ R–CO–R′</span>
+  <p>El CaCO₃ neutraliza el ácido que se libera y protege así otros grupos sensibles al ácido.</p>
+
+  <div class="lab">
+    <h3>Selector de reactivos · elige sustrato y reactivo</h3>
+    <div class="ctrl">
+      <label>Sustrato <select id="selSub"></select></label>
+      <label>Reactivo <select id="selRe"></select></label>
+    </div>
+    <div class="res" id="selRes"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> El acetal aguanta <b>bases, nucleófilos, hidruros, organometálicos y oxidantes</b>, pero cae con <b>ácido acuoso</b>. El tioacetal aguanta además el ácido y se quita con <b>Hg²⁺</b>.</div>
+
+  <details><summary>Completa la teoría: detalles de acetales y tioacetales</summary>
+    <ul>
+      <li><b>Hemiacetal:</b> intermedio con un OH y un OR en el mismo carbono; suele ser inestable y vuelve al carbonilo. El acetal (dos OR) es estable en medio neutro y básico.</li>
+      <li><b>Paso clave del mecanismo:</b> la pérdida de agua del hemiacetal protonado da un <b>ion oxocarbenio</b> (R₂C=O⁺R), estabilizado por el par libre del oxígeno. En la hidrólisis, el mismo ion se forma al revés.</li>
+      <li><b>Por qué solo en ácido:</b> las bases no pueden convertir el OR en un buen grupo saliente; el ácido sí (lo protona). Por eso el acetal es inerte en medio básico.</li>
+      <li><b>Cómo quitar el agua:</b> destilación azeotrópica con tolueno o benceno en un Dean–Stark, tamices moleculares, o un ortoéster (HC(OMe)₃) que reacciona con el agua.</li>
+      <li><b>Catalizadores habituales:</b> TsOH (ácido p-toluenosulfónico), PPTS (más suave), HCl anhidro.</li>
+      <li><b>Tioacetales:</b> el 1,3-ditiano, además de protector, permite la <b>inversión de polaridad</b> (umpolung, Corey–Seebach): el C2 se desprotona con BuLi y actúa como nucleófilo (equivalente de un anión acilo). Se usa en temas de síntesis posteriores.</li>
+      <li><b>Otras desprotecciones de tioacetales</b> (Carey–Sundberg B): sales de Hg(II) con CaCO₃ o HgO/BF₃; también agentes oxidantes o alquilantes. La de los apuntes es la de Hg²⁺.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 3 -->
+<section id="s3">
+  <h2><span class="num">3</span>Protección del grupo carboxilo</h2>
+  <p class="lead">El COOH da problemas ácido–base: su H ácido destruye organometálicos e hidruros y el COOH consume la base (se forma el carboxilato), que ya no hace la reacción buscada.</p>
+
+  <h3 class="sub">A · Ésteres de metilo o etilo</h3>
+  <span class="f">R–COOH →(Na₂CO₃, CH₃I, acetona)→ R–COOCH₃ &nbsp;&nbsp;·&nbsp;&nbsp; R–COOH →(CH₃OH, H⁺)→ R–COOCH₃ + H₂O</span>
+  <p>Dos vías: <b>alquilación del carboxilato</b> (SN2 del RCOO⁻ sobre el CH₃I, en condiciones suaves) o <b>esterificación de Fischer</b> (equilibrio catalizado por ácido; se usa exceso de alcohol). Inconveniente: el éster <b>sigue siendo electrófilo</b> y puede ser atacado por nucleófilos fuertes (RMgX, RLi, LiAlH₄).</p>
+  <div class="warn"><b>⚠️ Ojo, en los apuntes pone</b> «desprotección: con ácido». Se puede (hidrólisis ácida, lenta y en equilibrio), pero lo habitual para un éster metílico o etílico es la <b>saponificación</b>: LiOH o NaOH en H₂O/THF o MeOH y luego acidular con H₃O⁺. Es irreversible porque se forma el carboxilato.</div>
+
+  <h3 class="sub">B · Éster de terc-butilo</h3>
+  <span class="f">R–COOH + CH₂=C(CH₃)₂ →(H₂SO₄ cat.)→ R–COO<i>t</i>Bu &nbsp;&nbsp;·&nbsp;&nbsp; desprotección: ácido (TFA, CH₂Cl₂)</span>
+  <p>El isobuteno protonado da el catión terc-butilo, que captura el ácido. El tBu, muy voluminoso, hace que el C=O <b>difícilmente reaccione con nucleófilos</b> (y resiste la saponificación). Se quita en <b>medio ácido</b> por el camino inverso: sale el catión terc-butilo estable, que pierde H⁺ y da isobuteno (gas).</p>
+
+  <h3 class="sub">C · Éster bencílico</h3>
+  <span class="f">R–COOH + PhCH₂OH →(H⁺)→ R–COOBn &nbsp;&nbsp;·&nbsp;&nbsp; R–COOH + PhCH₂Br →(K₂CO₃ o NaOH, DMSO o DMF)→ R–COOBn</span>
+  <p>Desprotección de tres formas: hidrólisis ácida (H⁺, H₂O), básica (OH⁻, H₂O) o, la más característica, <b>hidrogenólisis</b> con <span class="fi">H₂, Pd/C 10 %</span>, en condiciones neutras: se rompe el enlace O–CH₂Ph y se obtienen <span class="fi">R–COOH + tolueno</span>.</p>
+  <div class="warn"><b>⚠️ Ojo, en los apuntes pone</b> que las tres desprotecciones dan R–COOH + tolueno. Solo la <b>hidrogenólisis</b> (H₂, Pd/C) da tolueno. La hidrólisis ácida o básica rompe el enlace acilo–O y libera <b>alcohol bencílico</b> (PhCH₂OH).</div>
+
+  <h3 class="sub">D · Ortoéster «OBO»</h3>
+  <span class="f">R–C(OCH₂)₃C–CH₃ &nbsp;(4-metil-2,6,7-trioxabiciclo[2.2.2]octano)</span>
+  <p>El carbono del carboxilo queda unido a <b>tres oxígenos</b> y ya no tiene C=O: no hay electrófilo. Es <b>estable a todo menos al medio ácido</b> (bases, nucleófilos, RMgX, RLi, LiAlH₄). Se desprotege en <b>medio ácido</b>. Es el único de los cuatro que aguanta un organometálico.</p>
+
+  <div class="lab">
+    <h3>Tabla de quimioselectividad · pulsa una condición y mira qué protector sobrevive</h3>
+    <div id="tabS3" class="tq"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Elige el éster por cómo se quita: <b>metilo</b> → base; <b>terc-butilo</b> → ácido; <b>bencilo</b> → H₂/Pd (neutro); <b>OBO</b> → ácido, y es el único sin C=O, el que aguanta organometálicos e hidruros.</div>
+
+  <details><summary>Completa la teoría: lo que falta en los apuntes</summary>
+    <ul>
+      <li><b>Mecanismo de la alquilación con CH₃I:</b> el carbonato desprotona el ácido; el carboxilato (nucleófilo débil pero suficiente) hace SN2 sobre el metilo. No toca el C=O: ideal para ácidos sensibles a ácido.</li>
+      <li><b>Saponificación:</b> adición–eliminación del OH⁻ sobre el C=O → ácido + alcóxido → carboxilato + alcohol (paso irreversible). Al final, H₃O⁺ para obtener el ácido.</li>
+      <li><b>Por qué el tBu se rompe en ácido y no en base:</b> en ácido se rompe el enlace O–C(alquilo) vía SN1/E1 (catión 3.º estable); en base el OH⁻ tendría que atacar un C=O muy impedido.</li>
+      <li><b>Formación del OBO</b> (Corey; Carey–Sundberg B): el ácido se esterifica con 3-metil-3-(hidroximetil)oxetano y el éster se reordena con BF₃·OEt₂ al ortoéster bicíclico. La hidrólisis ácida suave da primero el éster del triol, que después se hidroliza en base al ácido.</li>
+      <li><b>Hidrogenólisis bencílica:</b> el Pd rompe enlaces C–O en posición bencílica (éteres, ésteres y carbamatos de bencilo). No afecta a ésteres de metilo ni de tBu.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 4 -->
+<section id="s4">
+  <h2><span class="num">4</span>Protección del grupo alcohol</h2>
+  <p class="lead">Acetales (THP), éteres (bencilo, tritilo, metilo, sililo) y ésteres (acetato, pivaloato).</p>
+  <p>Hay que tener en cuenta la <b>reactividad</b>, que depende del impedimento: <span class="fi">R–CH₂OH (1.º) &gt; R₂CHOH (2.º) &gt; R₃COH (3.º)</span>. Los protectores voluminosos (tritilo, TBDPS, pivaloílo) aprovechan esta diferencia para proteger <b>solo el alcohol primario</b>.</p>
+
+  <h3 class="sub">4.1 · Formación de acetal: éter de tetrahidropiranilo (THP)</h3>
+  <span class="f">R–CH₂–OH + DHP →(H⁺, CH₂Cl₂)→ R–CH₂–O–THP</span>
+  <svg class="mol" viewBox="0 0 470 130" width="470" aria-label="Dihidropirano y alcohol dan el éter de THP">
+    <polygon points="70,40 94,54 94,82 70,96 46,82 46,54"/>
+    <line x1="67" y1="47" x2="51" y2="57"/>
+    <circle class="bg" cx="94" cy="54" r="8"/><text x="88" y="59" class="at">O</text>
+    <text x="40" y="122" class="rg">DHP</text>
+    <text x="115" y="72">+ R–OH</text>
+    <line class="arr" x1="180" y1="68" x2="300" y2="68"/><polygon class="head" points="300,63 310,68 300,73"/>
+    <text x="190" y="58" class="rg">H⁺ (PPTS o TsOH)</text>
+    <text x="205" y="88" class="rg">CH₂Cl₂</text>
+    <polygon points="360,40 384,54 384,82 360,96 336,82 336,54"/>
+    <circle class="bg" cx="384" cy="54" r="8"/><text x="378" y="59" class="at">O</text>
+    <line x1="384" y1="82" x2="408" y2="96"/>
+    <text x="410" y="102">O–R</text>
+    <text x="388" y="80" class="rg">*</text>
+    <text x="330" y="122" class="rg">R–O–THP (acetal)</text>
+  </svg>
+  <p>El alcohol se adiciona al enol éter del <b>3,4-dihidro-2H-pirano (DHP)</b> con catálisis ácida: se forma un <b>acetal</b>. Por tanto se comporta como cualquier acetal: estable a bases, nucleófilos, hidruros y organometálicos; se <b>elimina en medio ácido</b> (AcOH/H₂O, TsOH/MeOH). En el ejemplo de los apuntes (decalina con un acetato, un epóxido y un OH), <span class="fi">DHP, PPTS, CH₂Cl₂</span> protege el OH y <span class="fi">AcOH, H₂O</span> lo libera sin tocar el acetato ni el epóxido: el ácido es tan suave que solo afecta al acetal.</p>
+
+  <h3 class="sub">4.2 · Formación de éteres</h3>
+  <div class="grid2">
+    <div class="step"><b class="n">A</b><div><b>Éter bencílico (OBn).</b> Síntesis de Williamson: <span class="fi">R–CH₂OH →(1. base; 2. PhCH₂X)→ R–CH₂–OBn</span> (X = Cl, Br, I; base: carbonatos, NaH, NaOH). Se quita por <b>hidrogenólisis</b> (desbencilación): <span class="fi">H₂, Pd/C 10 %, EtOH → R–CH₂OH + tolueno</span>.</div></div>
+    <div class="step"><b class="n">B</b><div><b>Éter tritílico (OTr, –CPh₃).</b> <span class="fi">R–CH₂OH →(1. base; 2. Ph₃C–X)→ R–CH₂–OTr</span>. Tan voluminoso que en la práctica <b>solo protege alcoholes 1.º</b>. Se quita con <span class="fi">H₃O⁺/CH₃OH</span> (sale el catión tritilo, muy estable) o con <span class="fi">H₂, Pd/C, EtOH, 1 atm</span>.</div></div>
+    <div class="step"><b class="n">C</b><div><b>Éter metílico.</b> Estable en <b>prácticamente cualquier condición</b>; típico de fenoles: <span class="fi">ArOH →(1. base; 2. CH₃I, DMF)→ ArOCH₃</span> (disolvente DMF, DMSO o CH₃CN; base NaOH, aminas o K₂CO₃). Se quita con <span class="fi">1. BBr₃, CH₂Cl₂; 2. H₃O⁺</span>.</div></div>
+    <div class="step"><b class="n">D</b><div><b>Éter de sililo (OSiR₃).</b> <span class="fi">R–CH₂OH + ClSiR₃ (base)</span> o <span class="fi">+ TfOSiR₃ (base, CH₂Cl₂)</span> (Tf = triflilo, CF₃SO₂–; R₃Si–OTf es un triflato de sililo, mucho más reactivo que el cloruro); bases: aminas, piridina, Et₃N, imidazol. Se quita con <b>ácido</b> o con <b>fluoruro</b>: <span class="fi">TBAF, HF o CsF</span> (el enlace Si–F es muy fuerte).</div></div>
+  </div>
+  <div class="warn"><b>⚠️ Ojo, en los apuntes pone</b> «K₂CrO₃» como base para el éter metílico. Es <b>K₂CO₃</b> (carbonato potásico), igual que en las demás alquilaciones del tema; el «K₂CrO₃» no es un reactivo habitual (y un cromato sería un oxidante).</div>
+  <p><b>Selectividad por el alcohol 1.º:</b> en el butano-1,3-diol, <span class="fi">TBDPSOTf, Et₃N, CH₂Cl₂</span> da el éter de sililo en el OH primario y deja libre el secundario (TBDPS = terc-butildifenilsililo). Con el cloruro (TBDPSCl, imidazol, DMF) la selectividad por el 1.º es todavía mayor, porque el triflato es mucho más reactivo.</p>
+
+  <div class="lab">
+    <h3>Gráfica · estabilidad relativa de los éteres de sililo (escala logarítmica)</h3>
+    <canvas id="silc" height="300"></canvas>
+    <div class="ctrl"><span class="seg"><button id="silA" class="on">Frente a ácido</button> <button id="silB">Frente a base</button></span></div>
+    <div class="read" id="silRead"></div>
+  </div>
+
+  <h3 class="sub">4.3 · Formación de ésteres</h3>
+  <div class="grid2">
+    <div class="step"><b class="n">A</b><div><b>Acetato (OAc).</b> <span class="fi">R–CH₂OH + Ac₂O o AcCl →(Et₃N, CH₂Cl₂, 0 °C)→ R–CH₂–OAc</span>. Se quita con <b>H⁺ u OH⁻</b> (hidrólisis; lo más cómodo, K₂CO₃/MeOH).</div></div>
+    <div class="step"><b class="n">B</b><div><b>Pivaloato (OPiv, –COtBu).</b> <span class="fi">PivCl, piridina, CH₂Cl₂</span>. Muy impedido: <b>protección selectiva del alcohol 1.º</b> y permite reacciones con <b>organometálicos</b>. Se quita en medio <b>ácido, básico o con LiAlH₄</b>.</div></div>
+  </div>
+
+  <div class="lab">
+    <h3>Tabla de quimioselectividad · ¿qué protector de alcohol cae en cada condición?</h3>
+    <div id="tabS4" class="tq"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Cada protector de alcohol tiene su «llave»: THP y tritilo → <b>ácido suave</b>; bencilo → <b>H₂/Pd</b>; sililo → <b>F⁻</b>; metilo → <b>BBr₃</b>; ésteres → <b>base</b> (o LiAlH₄). Combinándolos se desprotegen OH distintos por turnos.</div>
+
+  <details><summary>Completa la teoría: detalles de examen sobre alcoholes</summary>
+    <ul>
+      <li><b>Nuevo estereocentro del THP:</b> el C2 del anillo (el que lleva O–R) es estereogénico. Si el alcohol ya es quiral se obtiene una <b>mezcla de diastereómeros</b> (espectros de RMN más complicados). Es su principal inconveniente.</li>
+      <li><b>PPTS</b> (p-toluenosulfonato de piridinio): ácido muy suave, ideal para poner y quitar THP en moléculas sensibles.</li>
+      <li><b>Tritilación:</b> transcurre vía catión tritilo (SN1), por eso el reactivo voluminoso discrimina tanto entre alcoholes 1.º y 2.º. Suele hacerse con TrCl en piridina.</li>
+      <li><b>Familia de sililos</b> (de menos a más voluminoso y estable): TMS (trimetil), TES (trietil), TBS o TBDMS (terc-butildimetil), TIPS (triisopropil), TBDPS (terc-butildifenil). Frente a ácido: TMS &lt; TES &lt; TBS &lt; TIPS &lt; TBDPS. Frente a base: TMS &lt; TES &lt; TBS ≈ TBDPS &lt; TIPS (valores de Greene/Wuts en la gráfica).</li>
+      <li><b>Imidazol</b> (con TBSCl en DMF, método de Corey): actúa como base y como catalizador nucleófilo (forma un sililimidazolio más reactivo).</li>
+      <li><b>BBr₃</b> rompe casi todos los éteres (es un ácido de Lewis fuerte); por eso el metilo se reserva para fenoles que deben aguantar condiciones muy duras.</li>
+      <li><b>Pivaloato frente a acetato:</b> el tBu impide el ataque al C=O; por eso aguanta organometálicos y se hidroliza con más dificultad que el acetato.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- 5 -->
+<section id="s5">
+  <h2><span class="num">5</span>Protección del grupo amino</h2>
+  <p class="lead">Solo se protegen las aminas primarias y secundarias: las que tienen N–H.</p>
+  <p>Frente a reactivos voluminosos (Boc₂O, cloruros de acilo impedidos) reaccionan antes las aminas 1.ª, <b>menos impedidas</b>; las 2.ª son algo <b>más básicas</b> (y, con electrófilos pequeños, a menudo más nucleófilas). Proteger una amina consiste en quitarle los <b>N–H</b> y, si se puede, su <b>nucleofilia</b>: o bien se sustituyen los H por bencilos (sigue siendo básica), o bien se convierte en <b>amida o carbamato</b>, donde el par se deslocaliza sobre el C=O.</p>
+
+  <h3 class="sub">5.1 · Grupo bencilo (N,N-dibencilamina)</h3>
+  <span class="f">R–NH₂ + 2 PhCH₂Br →(Et₃N, CH₂Cl₂, Δ)→ R–NBn₂ &nbsp;&nbsp;·&nbsp;&nbsp; desprotección: H₂, Pd/C 10 %, EtOH, 1 atm &nbsp;o&nbsp; Na, NH₃(l)</span>
+  <p>Limitaciones (apuntes): <b>no</b> sirve en procesos de <b>oxidación</b> (la amina bencílica se oxida) y su uso <b>depende del reductor</b>: no puede emplearse con H₂/Pd ni con metales disueltos (Na/NH₃), que son justo los que lo quitan.</p>
+  <div class="warn"><b>⚠️ Ojo, en los apuntes pone</b> «no metales · no hidruros metálicos» sin más contexto. Lo de los metales es correcto (Na/NH₃ lo elimina). Pero las bencilaminas <b>sí aguantan los hidruros</b> como LiAlH₄ o NaBH₄ (Carey–Sundberg B; Greene/Wuts): no hay nada que reducir. Interprétalo como «elige un reductor que no sea H₂/Pd ni un metal disuelto».</div>
+
+  <h3 class="sub">5.2 · Grupo amida (acetamida)</h3>
+  <span class="f">R–NH₂ o R₂NH + Ac₂O o AcCl →(Et₃N, CH₂Cl₂)→ R–NH–COCH₃ / R₂N–COCH₃ &nbsp;&nbsp;·&nbsp;&nbsp; o AcOH + DCC</span>
+  <p>La DCC (diciclohexilcarbodiimida) activa el ácido acético para que la amina lo ataque.</p>
+  <div class="warn"><b>⚠️ Ojo, en los apuntes pone</b> que la amida no sirve en oxidación; en realidad las acetamidas son estables a la mayoría de oxidantes (Clayden). Por eso se acetila la anilina antes de oxidar o nitrar.</div>
+  <div class="warn"><b>⚠️ Ojo, en los apuntes pone</b> «desprotección con DIBAL». La forma estándar de quitar una acetamida es la <b>hidrólisis ácida o básica en caliente</b> (HCl 6 M o KOH, reflujo), que es dura: por eso la amida es un protector poco práctico (Clayden; Carey–Sundberg B). Un hidruro como LiAlH₄ no devuelve la amina de partida, sino que reduce el C=O y da la <b>N-etilamina</b>. Con amidas de aminas secundarias, una reducción parcial con DIBAL a baja T puede liberar la amina (sale acetaldehído); la desprotección general, válida también para R–NHAc, es la hidrólisis en caliente. Para el examen, apréndelo como hidrólisis; si tu profesor insiste en DIBAL, pregúntale.</div>
+
+  <h3 class="sub">5.3 · Carbamatos (uretanos)</h3>
+  <div class="grid2">
+    <div><b>Muy estables frente a:</b> nucleófilos, oxidantes, organometálicos y bases fuertes.</div>
+    <div><b>Inestables frente a:</b> ciertos reductores (el Cbz con H₂/Pd) y el medio ácido (Boc, Cbz con HBr).</div>
+  </div>
+  <span class="f">R–CH₂–NH₂ + Cl–CO–OR′ →(Et₃N, CH₂Cl₂)→ R–CH₂–NH–CO–OR′ &nbsp;(R′ = Me, Et, Bn) &nbsp;·&nbsp; desprotección: H⁺, OH⁻ o Me₃SiI (CH₂Cl₂)</span>
+  <div class="grid2">
+    <div class="step"><b class="n">A</b><div><b>Benciloxicarbonilo (Cbz o Z: –CO–O–CH₂Ph).</b> <span class="fi">Cl–CO–OCH₂Ph, piridina, CH₂Cl₂</span>. Se quita con <b>ácido</b> (HBr) o por <b>hidrogenólisis</b> (<span class="fi">H₂, Pd/C 10 %</span>) o con Na/NH₃. Al hidrogenar: tolueno + CO₂ + amina. Estable frente a oxidantes, organometálicos y bases fuertes.</div></div>
+    <div class="step"><b class="n">B</b><div><b>terc-Butoxicarbonilo (Boc: –CO–O<i>t</i>Bu).</b> <span class="fi">(Boc)₂O, CH₂Cl₂, t.a.</span> Se quita con <b>ácidos fuertes</b>: <span class="fi">CF₃COOH (TFA), CH₂Cl₂</span> → amina + CO₂ + isobuteno. Estable frente a oxidantes, organometálicos, bases fuertes, <b>metales en disolución</b> e hidrogenólisis.</div></div>
+  </div>
+
+  <div class="lab">
+    <h3>Tabla de quimioselectividad · ¿qué protector de amina cae?</h3>
+    <div id="tabS5" class="tq"></div>
+  </div>
+
+  <div class="lab">
+    <h3>Gráfica · ¿por qué la amida ya no es básica? Fracción de N libre (sin protonar) frente al pH</h3>
+    <canvas id="phc" height="300"></canvas>
+    <div class="ctrl"><label>pH <input id="phS" type="range" min="0" max="14" step="0.1" value="7"> <span class="out" id="phV"></span></label></div>
+    <div class="legend"><span><i style="background:#0f9488"></i>EtNH₂ (pK<sub>aH</sub> 10,7)</span><span><i style="background:#0369a1"></i>Et₂NH (11,0)</span><span><i style="background:#7c3aed"></i>PhNH₂ (4,6)</span><span><i style="background:#64748b"></i>Amida R–NHAc (≈ −0,5)</span></div>
+    <div class="read" id="phRead"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> <b>Boc</b> se va con <b>ácido</b> (TFA) y aguanta H₂/Pd; <b>Cbz</b> se va con <b>H₂/Pd</b> y aguanta TFA: son <b>ortogonales</b>. Convertir la amina en amida o carbamato apaga su basicidad y su nucleofilia porque el par del N se deslocaliza sobre el C=O.</div>
+
+  <details><summary>Completa la teoría: mecanismos y detalles que caen</summary>
+    <ul>
+      <li><b>Mecanismo de la desprotección del Boc:</b> el TFA protona el C=O del carbamato; sale el catión terc-butilo (que pierde H⁺ → isobuteno) y queda un ácido carbámico, R–NH–COOH, que se descarboxila espontáneamente: R–NH₂ + CO₂. La amina sale como sal (trifluoroacetato de amonio).</li>
+      <li><b>Por qué el Cbz cae con H₂/Pd:</b> es un éster bencílico del ácido carbámico; la hidrogenólisis del enlace O–CH₂Ph da tolueno y el ácido carbámico, que pierde CO₂.</li>
+      <li><b>Me₃SiI (TMSI):</b> rompe carbamatos de metilo, etilo, Boc y Cbz en condiciones neutras: el yoduro ataca al grupo alquilo del O (SN2 o vía catión) y el sililcarbamato se hidroliza después.</li>
+      <li><b>Basicidad:</b> pK<sub>aH</sub> de las alquilaminas ≈ 10–11; de una amida ≈ −0,5 (se protona en el O). La amida no es nucleófila ni básica en condiciones normales.</li>
+      <li><b>Fmoc</b> (9-fluorenilmetoxicarbonilo; no está en los apuntes, se cita por completar la ortogonalidad, Clayden y Carey–Sundberg B): se quita con base suave (piperidina). Boc (ácido), Cbz (H₂/Pd) y Fmoc (base) son el trío clásico de la síntesis de péptidos.</li>
+      <li><b>Selectividad 1.ª frente a 2.ª:</b> con un equivalente de reactivo voluminoso (Boc₂O, por ejemplo) reacciona antes la amina primaria, menos impedida.</li>
+    </ul>
+  </details>
+</section>
+
+<!-- Ejemplo -->
+<section id="ej">
+  <h2><span class="num">✎</span>Síntesis resuelta en varios pasos</h2>
+  <p class="lead">Preparar 4-(1-hidroxietil)fenol a partir de 4-hidroxibenzaldehído (5,00 g) con MeMgBr.</p>
+  <p><b>El problema:</b> el fenol (pK<sub>a</sub> ≈ 10) tiene un H ácido que destruye un equivalente de Grignard y deja un fenóxido poco soluble. Se protege como éter de sililo, que aguanta el organometálico y se quita con F⁻ sin tocar el alcohol bencílico nuevo.</p>
+  <div class="step"><b class="n">1</b><div><b>Protección:</b> <span class="fi">ArOH + TBSCl (1,1 equiv), imidazol (2,2 equiv), DMF → 4-(TBSO)C₆H₄CHO</span>. Moles de partida: <span class="fi">5,00 / 122,12 = 0,0409 mol</span> → TBSCl: <span class="fi">0,0409 · 1,1 · 150,72 = 6,79 g</span>; imidazol: <span class="fi">0,0409 · 2,2 · 68,08 = 6,13 g</span>. Rendimiento supuesto 95 % → <span class="fi">9,19 g</span> de aldehído sililado (M = 236,39).</div></div>
+  <div class="step"><b class="n">2</b><div><b>Reacción:</b> <span class="fi">MeMgBr (3,0 M en Et₂O, 1,2 equiv), THF, 0 °C; después NH₄Cl(aq)</span> → 4-(TBSO)C₆H₄CH(OH)CH₃. Volumen: <span class="fi">0,0389 mol · 1,2 / 3,0 M = 15,6 mL</span>. El NH₄Cl es un ácido muy débil: no arranca el TBS. Rendimiento supuesto 88 %.</div></div>
+  <div class="step"><b class="n">3</b><div><b>Desprotección:</b> <span class="fi">TBAF, THF, t.a.</span> → 4-(1-hidroxietil)fenol (M = 138,17). Rendimiento supuesto 92 %.</div></div>
+  <div class="step"><b class="n">4</b><div><b>Balance:</b> rendimiento global <span class="fi">0,95 · 0,88 · 0,92 = 0,769 → 76,9 %</span>; masa final <span class="fi">0,0409 · 0,769 · 138,17 ≈ 4,35 g</span>.</div></div>
+  <div class="key"><b>¿Por qué no bencilo?</b> Un éter bencílico aguantaría el Grignard, pero se quita con H₂/Pd, y el producto tiene un <b>alcohol bencílico</b> secundario que también se hidrogenolizaría (daría 4-etilfenol). El sililo con F⁻ evita esa trampa. Alternativa válida sin proteger: gastar un equivalente extra de MeMgBr para desprotonar el fenol, a costa de reactivo y de solubilidad.</div>
+</section>
+
+<!-- Simulacro -->
+<section id="sim">
+  <h2><span class="num">?</span>Simulacro del tema</h2>
+  <p class="lead">Diez preguntas al azar de las 50 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
+  <div id="quiz"></div>
+</section>
+
+<!-- Examen final -->
+<section id="exam">
+  <h2><span class="num">🎓</span>Examen final del Tema 3</h2>
+  <p class="lead">Como el de verdad: 15 preguntas (3 de cada apartado), 45 minutos y ninguna pista hasta que entregues. Después te doy la nota sobre 10, la explicación de cada pregunta y qué apartados repasar.</p>
+  <p style="font-size:15px;color:var(--soft)">Masas atómicas: C 12,011 · H 1,008 · O 15,999 · N 14,007 · Si 28,085 · Cl 35,45 · Br 79,904. En los resultados numéricos puedes usar coma decimal.</p>
+  <div class="check" id="examen"></div>
+</section>
+
+</main>
+<footer>Material de estudio · Química Orgánica III (UVa) · Tema 3 · Grupos protectores · 5 apartados, 50 preguntas, 21 problemas resueltos y examen final</footer>
+
+<script>
+"use strict";
+const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css = (()=>{ const m={}; return v => (v in m) ? m[v] : (m[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()); })(); /*movil-v2*/
+
+/* ---------- gráfica genérica ---------- */
+function setup(cv){ /*movil-v2*/ const r=window.devicePixelRatio||1, w=cv.clientWidth||cv._w||600, h=+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+  if(cv._w!==w||cv._h!==h||cv._r!==r){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); cv.style.height=h+'px'; cv._w=w; cv._h=h; cv._r=r; }
+  const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h); c.setLineDash([]); c.globalAlpha=1; return {c,w,h}; }
+function nice(span){ const p=Math.pow(10,Math.floor(Math.log10(span/5))); const m=span/5/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function plot(cv,o){
+  const {c,w,h}=setup(cv), L=62,Rt=18,T=16,B=46, W=w-L-Rt, H=h-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*W, Y=y=>T+(1-(y-o.ymin)/(o.ymax-o.ymin))*H;
+  c.font='13px Segoe UI, sans-serif'; c.fillStyle='#4e6b72'; c.strokeStyle='#dcefeb'; c.lineWidth=1;
+  const sx=nice(o.xmax-o.xmin), sy=nice(o.ymax-o.ymin);
+  for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';if(!o.noxt)c.fillText(fmt(x,sx<1?(sx<0.1?2:1):0),X(x),T+H+18);}
+  for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax+1e-9;y+=sy){c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+W,Y(y));c.stroke();c.textAlign='right';c.fillText(fmt(y,sy<1?(sy<0.1?2:1):0),L-8,Y(y)+4);}
+  c.strokeStyle='#9aa0ab'; c.strokeRect(L,T,W,H);
+  if(o.ymin<0&&o.ymax>0){c.strokeStyle='#9aa0ab';c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+W,Y(0));c.stroke();}
+  c.fillStyle='#14323a'; c.textAlign='center'; c.fillText(o.xlabel,L+W/2,h-8);
+  c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillText(o.ylabel,0,0); c.restore();
+  for(const t of (o.xticks||[])){ c.fillStyle='#14323a'; c.textAlign='center'; c.fillText(t.label,X(t.x),T+H+18); }
+  c.save(); c.beginPath(); c.rect(L,T,W,H); c.clip();
+  for(const s of o.series){ c.strokeStyle=s.color; c.lineWidth=s.width||2.5; c.lineCap=s.cap||'round'; c.setLineDash(s.dash||[]); c.beginPath(); let first=true;
+    for(const [x,y] of s.pts){ if(!isFinite(y)){first=true;continue;} if(first){c.moveTo(X(x),Y(y));first=false;} else c.lineTo(X(x),Y(y)); } c.stroke(); }
+  c.setLineDash([]); c.lineCap='butt';
+  for(const m of (o.marks||[])){ c.fillStyle=m.color; c.beginPath(); c.arc(X(m.x),Y(m.y),m.r||6,0,7); c.fill(); if(m.label){c.fillStyle='#14323a';c.textAlign=m.align||'left';c.fillText(m.label,X(m.x)+(m.align==='center'?0:9),Y(m.y)-10);} }
+  for(const v of (o.vlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(X(v.x),T); c.lineTo(X(v.x),T+H); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,X(v.x)+6,T+16);} }
+  c.restore();
+}
+
+/* ---------- mecanismo / estrategia paso a paso (◀ ▶) ---------- */
+function mkSteps(host,steps){
+  const box=document.getElementById(host); box.className='mech';
+  box.innerHTML='<div class="mt"></div><div class="mf"></div><div class="mx"></div><div class="mbar"><button>◀ Anterior</button><button>Siguiente ▶</button><span></span></div>';
+  const [t,f,x]=[box.querySelector('.mt'),box.querySelector('.mf'),box.querySelector('.mx')], [bP,bN]=box.querySelectorAll('.mbar button'), sp=box.querySelector('.mbar span'); let i=0;
+  const go=k=>{ i=Math.max(0,Math.min(steps.length-1,k)); const s=steps[i]; t.innerHTML=s.t; f.innerHTML=s.f; x.innerHTML=s.x; bP.disabled=i===0; bN.disabled=i===steps.length-1; sp.textContent='Paso '+(i+1)+' de '+steps.length; };
+  bP.onclick=()=>go(i-1); bN.onclick=()=>go(i+1); go(0);
+}
+mkSteps('mechS1',[
+ {t:'El problema',f:'CH₃–CO–CH₂CH₂–COOEt &nbsp;→ ? →&nbsp; CH₃–CO–CH₂CH₂–CH₂OH',x:'Queremos reducir el éster del 4-oxopentanoato de etilo (levulinato de etilo) a alcohol primario sin tocar la cetona. Pero el LiAlH₄ reduce las cetonas <b>antes</b> que los ésteres: la cetona es el grupo más reactivo y hay que taparla.'},
+ {t:'Etapa 1 · Protección del grupo más reactivo',f:'CH₃–CO–CH₂CH₂–COOEt →(HOCH₂CH₂OH, TsOH, tolueno, Dean–Stark)→ CH₃–C(OCH₂CH₂O)–CH₂CH₂–COOEt',x:'La cetona pasa a 1,3-dioxolano (acetal cíclico). El éster no reacciona con el diol en estas condiciones. Se retira el agua para desplazar el equilibrio.'},
+ {t:'Etapa 2 · Reacción sobre el grupo de interés',f:'…–COOEt →(1. LiAlH₄, Et₂O; 2. H₂O, frío)→ …–CH₂OH',x:'El acetal es inerte frente a hidruros (no tiene C=O). El LiAlH₄ reduce el éster a alcohol primario (consume 2 H⁻ por éster, es decir, al menos 0,5 equiv de LiAlH₄). El tratamiento acuoso debe ser suave para no hidrolizar el acetal antes de tiempo.'},
+ {t:'Etapa 3 · Desprotección',f:'CH₃–C(OCH₂CH₂O)–CH₂CH₂CH₂OH →(H₃O⁺, acetona/H₂O)→ CH₃–CO–CH₂CH₂CH₂OH',x:'El ácido acuoso hidroliza el acetal y devuelve la cetona: 5-hidroxipentan-2-ona. Se libera etilenglicol.'},
+ {t:'Balance',f:'1 transformación → 3 etapas · rendimiento global = r₁ · r₂ · r₃',x:'Con 90 %, 85 % y 90 % el global es 68,9 %. Se cumplen las tres condiciones: protección quimioselectiva (solo la cetona), protector estable al LiAlH₄ y desprotección que no daña el alcohol nuevo.'}
+]);
+mkSteps('mechS2',[
+ {t:'1 · Activación del carbonilo',f:'R₂C=O + H⁺ ⇄ R₂C=O⁺–H',x:'El ácido protona el oxígeno: el carbono se vuelve mucho más electrófilo. Un alcohol (nucleófilo débil) ya puede atacarlo.'},
+ {t:'2 · Ataque del primer alcohol',f:'R₂C=O⁺H + R′OH ⇄ R₂C(OH)–O⁺(H)R′',x:'Adición nucleófila del alcohol al C=O protonado.'},
+ {t:'3 · Desprotonación: hemiacetal',f:'R₂C(OH)–O⁺(H)R′ ⇄ R₂C(OH)(OR′) + H⁺',x:'Se forma el <b>hemiacetal</b> (un OH y un OR en el mismo C). Hasta aquí ha ocurrido lo mismo que en una hidratación.'},
+ {t:'4 · Protonación del OH',f:'R₂C(OH)(OR′) + H⁺ ⇄ R₂C(O⁺H₂)(OR′)',x:'El OH se convierte en un buen grupo saliente (agua). Esto solo es posible en medio ácido: por eso en medio básico el acetal ni se forma ni se rompe.'},
+ {t:'5 · Pérdida de agua: ion oxocarbenio',f:'R₂C(O⁺H₂)(OR′) ⇄ [R₂C=O⁺R′ ↔ R₂C⁺–OR′] + H₂O',x:'Paso clave: sale agua ayudada por el par libre del OR′. Por eso hay que <b>retirar el agua</b> (Dean–Stark): si no, el equilibrio vuelve atrás.'},
+ {t:'6 · Ataque del segundo alcohol',f:'R₂C=O⁺R′ + R′OH ⇄ R₂C(OR′)–O⁺(H)R′',x:'Con un diol (etilenglicol) este ataque es <b>intramolecular</b> y está favorecido entrópicamente: los acetales cíclicos se forman mejor.'},
+ {t:'7 · Desprotonación: acetal',f:'R₂C(OR′)–O⁺(H)R′ ⇄ R₂C(OR′)₂ + H⁺',x:'Se regenera el H⁺ (catálisis). <b>Desprotección:</b> recorre los pasos 7 → 1 con mucha agua y ácido (H₃O⁺).'}
+]);
+
+/* ---------- selector de reactivos (carbonilo) ---------- */
+(function(){
+  const RE=['Etilenglicol (1 equiv), TsOH, Dean–Stark','HSCH₂CH₂SH (1 equiv), BF₃·OEt₂','H₃O⁺ (ácido acuoso)','HgCl₂, CaCO₃, H₂O/acetona'];
+  const S={
+   '5-Oxohexanal (CH₃CO(CH₂)₃CHO)':[
+    {p:'CH₃CO(CH₂)₃–CH(OCH₂CH₂O) · se protege el aldehído',w:'El aldehído es el carbonilo más reactivo (menos impedido y más electrófilo). Con un solo equivalente de diol queda protegido y la cetona sigue libre: ya podrías, por ejemplo, añadir un Grignard a la cetona.'},
+    {p:'CH₃CO(CH₂)₃–CH(SCH₂CH₂S) · 1,3-ditiolano del aldehído',w:'Misma lógica de reactividad: el aldehído reacciona primero. El ditiolano resistirá después incluso el ácido acuoso.'},
+    {p:'Sin cambio',w:'No hay nada que desproteger: H₃O⁺ solo hidroliza acetales.'},
+    {p:'Sin cambio',w:'El Hg²⁺ sirve para quitar tioacetales; aquí no hay ninguno.'}],
+   'Cetoisoforona (2,6,6-trimetilciclohex-2-eno-1,4-diona)':[
+    {p:'Acetal en C4; el C1=O queda libre',w:'Impedimento estérico: los dos C=O están conjugados con el C=C, así que la electrónica no decide. El C1 está entre el gem-dimetilo (C6) y el C2 con metilo; el C4 solo tiene al lado un CH₂ y un CH=, y es accesible. Es el ejemplo de los apuntes (allí con MeOH/H⁺ da el dimetilacetal en C4: 4,4-dimetoxi-2,6,6-trimetilciclohex-2-en-1-ona).'},
+    {p:'Ditiolano en C4',w:'Mismo criterio estérico: el reactivo entra por el carbonilo menos impedido.'},
+    {p:'Sin cambio',w:'No hay acetal que hidrolizar.'},
+    {p:'Sin cambio',w:'No hay tioacetal.'}],
+   'Cetona de Wieland–Miescher (enona + cetona saturada)':[
+    {p:'Acetal en la cetona saturada; la enona queda libre',w:'La enona está conjugada con el C=C y es menos electrófila: es la última en la escala de reactividad. Es el ejemplo de los apuntes (allí se explica por impedimento; ver el aviso ⚠️).'},
+    {p:'No es la opción de los apuntes',w:'No es la opción de los apuntes; para proteger solo la cetona saturada se usa el acetal O,O. Con ditioles la selectividad no está garantizada: el azufre, nucleófilo blando, también puede atacar la enona.'},
+    {p:'Sin cambio',w:'No hay acetal.'},
+    {p:'Sin cambio',w:'No hay tioacetal.'}],
+   'Etilenacetal de la ciclohexanona (ya protegida)':[
+    {p:'Sin cambio',w:'Ya está protegida: el acetal no reacciona con más diol.'},
+    {p:'Transacetalización → ditiolano de la ciclohexanona',w:'Con un ácido de Lewis y un ditiol, el acetal O,O puede intercambiarse por el S,S, más estable. No es lo que se busca si querías mantener el acetal.'},
+    {p:'Ciclohexanona + etilenglicol (desprotección)',w:'Hidrólisis ácida: el mecanismo de formación recorrido al revés, con exceso de agua.'},
+    {p:'No es el reactivo adecuado',w:'Los acetales O,O se quitan con ácido acuoso; el Hg²⁺ con CaCO₃ (medio tamponado) se reserva para los tioacetales.'}],
+   '2-Metil-2-fenil-1,3-ditiolano (acetofenona protegida)':[
+    {p:'Sin cambio',w:'El carbonilo ya está protegido como tioacetal.'},
+    {p:'Sin cambio',w:'Ya es un ditiolano.'},
+    {p:'Sin cambio (resiste)',w:'Los tioacetales son mucho más estables al ácido acuoso que los acetales: el S se protona mal. Esto los hace útiles cuando la etapa 2 necesita ácido.'},
+    {p:'Acetofenona (desprotección)',w:'El Hg²⁺, ácido blando, se une fuerte a los S blandos y fuerza la hidrólisis. El CaCO₃ neutraliza el ácido formado.'}]
+  };
+  const sS=document.getElementById('selSub'), sR=document.getElementById('selRe'), out=document.getElementById('selRes');
+  for(const k in S){const o=document.createElement('option');o.textContent=k;sS.appendChild(o);}
+  RE.forEach((r,i)=>{const o=document.createElement('option');o.textContent=r;o.value=i;sR.appendChild(o);});
+  const draw=()=>{ const r=S[sS.value][+sR.value]; out.innerHTML='<div class="rp">'+r.p+'</div><div>'+r.w+'</div>'; };
+  sS.onchange=draw; sR.onchange=draw; draw();
+})();
+
+/* ---------- tablas de quimioselectividad ---------- */
+function mkTabla(host,groups,conds){
+  const box=document.getElementById(host), TX=['estable','se rompe','parcial / lento'];
+  box.innerHTML='<div class="conds"></div><table><tr><th>Protector</th><th>¿Qué le pasa?</th></tr>'+groups.map(g=>'<tr><td>'+g+'</td><td class="c"></td></tr>').join('')+'</table><div class="read"></div>';
+  const cb=box.querySelector('.conds'), cells=[...box.querySelectorAll('td.c')], rd=box.querySelector('.read');
+  conds.forEach((c,k)=>{ const b=document.createElement('button'); b.innerHTML=c.n; cb.appendChild(b);
+    b.onclick=()=>{ [...cb.children].forEach((x,j)=>x.classList.toggle('on',j===k));
+      cells.forEach((td,i)=>{ td.className='c s'+c.m[i]; td.textContent=(c.m[i]===1?'✘ ':c.m[i]===0?'✔ ':'≈ ')+TX[c.m[i]]; }); rd.innerHTML=c.e; }; });
+  cb.children[0].onclick();
+}
+mkTabla('tabS3',['Éster de metilo / etilo','Éster de terc-butilo','Éster bencílico','Ortoéster OBO'],[
+ {n:'NaOH o LiOH, H₂O',m:[1,0,1,0],e:'Saponificación: el OH⁻ ataca el C=O. El tBu está demasiado impedido y el OBO no tiene C=O.'},
+ {n:'H₃O⁺ (ácido acuoso)',m:[2,1,2,1],e:'El tBu sale como catión terc-butilo (rápido); el OBO es muy sensible al ácido. Metilo y bencilo se hidrolizan en ácido, pero lento y en equilibrio (los apuntes lo dan como desprotección posible).'},
+ {n:'H₂, Pd/C 10 %',m:[0,0,1,0],e:'Hidrogenólisis bencílica: solo el éster de bencilo (da R–COOH + tolueno), en condiciones neutras.'},
+ {n:'RMgX o RLi',m:[1,2,1,0],e:'Los ésteres siguen teniendo C=O y los organometálicos los atacan (dan alcoholes terciarios). El tBu resiste bastante por impedimento («difícilmente reacciona con nucleófilos»), pero no es una garantía. Solo el OBO es inerte.'},
+ {n:'LiAlH₄',m:[1,1,1,0],e:'El LiAlH₄ reduce cualquier éster a alcohol primario, también el de tBu. El ortoéster no tiene C=O: lo aguanta.'}
+]);
+mkTabla('tabS4',['THP (acetal)','Bencilo (OBn)','Tritilo (OTr)','Metilo (ArOMe)','Sililo (TBS, TBDPS)','Acetato (OAc)','Pivaloato (OPiv)'],[
+ {n:'Ácido suave (AcOH/H₂O, PPTS)',m:[1,0,1,0,2,0,0],e:'THP y tritilo caen con ácido suave (acetal y catión tritilo estable). Los sililos caen con ácido (el TMS enseguida; TBS y TBDPS piden ácido más fuerte). Los ésteres aguantan el ácido suave.'},
+ {n:'TBAF (F⁻)',m:[0,0,0,0,1,0,0],e:'El fluoruro solo ataca al silicio (enlace Si–F muy fuerte). Es la desprotección más selectiva que hay.'},
+ {n:'H₂, Pd/C',m:[0,1,1,0,0,0,0],e:'Hidrogenólisis de enlaces C–O bencílicos: bencilo (da tolueno) y tritilo (los apuntes la dan como desprotección del tritilo).'},
+ {n:'K₂CO₃/MeOH o NaOH',m:[0,0,0,0,2,1,2],e:'La base hidroliza los ésteres (el acetato con facilidad; el pivaloato cuesta más por el tBu). El TMS también cae en K₂CO₃/MeOH; TBS y TBDPS aguantan.'},
+ {n:'LiAlH₄',m:[0,0,0,0,0,1,1],e:'El hidruro corta los ésteres (acetato y pivaloato) por el acilo y libera el alcohol. Los éteres y acetales no tienen nada que reducir.'},
+ {n:'RMgX o RLi',m:[0,0,0,0,0,2,0],e:'Éteres y acetales son inertes. El acetato puede ser atacado; el pivaloato, muy impedido, «permite reacciones con organometálicos» (apuntes).'},
+ {n:'Oxidantes (PCC, Swern)',m:[0,0,0,0,0,0,0],e:'Ningún protector de alcohol se oxida: precisamente por eso se protege un OH mientras se oxida otro.'}
+]);
+mkTabla('tabS5',['N,N-Dibencilo (NBn₂)','Acetamida (NHAc)','Carbamato de Me/Et','Cbz','Boc'],[
+ {n:'TFA, CH₂Cl₂',m:[0,0,0,0,1],e:'Solo el Boc: sale el catión terc-butilo y el ácido carbámico pierde CO₂. El Cbz aguanta el TFA (necesita HBr o H₂/Pd).'},
+ {n:'H₂, Pd/C 10 %',m:[1,0,0,1,0],e:'Hidrogenólisis bencílica: caen el bencilo y el Cbz. El Boc aguanta → Boc y Cbz son ortogonales.'},
+ {n:'Na, NH₃(l)',m:[1,0,0,1,0],e:'Los metales disueltos también rompen los enlaces N–CH₂Ph y O–CH₂Ph. El Boc es estable a «metales en disolución» (apuntes).'},
+ {n:'Ácido o base fuerte, calor',m:[0,1,1,1,1],e:'Hidrólisis dura: cae la amida (su desprotección estándar) y los carbamatos (los de Me/Et se quitan así, en medio ácido o básico). El Boc y el Cbz caen ya con ácido. La dibencilamina no se hidroliza.'},
+ {n:'Me₃SiI, CH₂Cl₂',m:[0,0,1,1,1],e:'El TMSI rompe los carbamatos (Me, Et, Bn, tBu) en condiciones neutras. No afecta a amidas ni a bencilaminas.'},
+ {n:'Oxidantes',m:[2,0,0,0,0],e:'Los carbamatos son muy estables a oxidantes. Solo el bencilo: la posición bencílica junto al N se oxida. La amida aguanta los oxidantes (por eso se acetila la anilina antes de oxidar o nitrar).'},
+ {n:'Organometálicos / bases fuertes',m:[0,2,2,2,2],e:'Amidas y carbamatos aguantan RMgX/RLi; si vienen de amina 1.ª conservan un N–H que gasta 1 equiv de organometálico. La dibencilamina no tiene N–H y aguanta sin más.'}
+]);
+
+/* ---------- 4. gráfica de sililos ---------- */
+(function(){
+  const cv=document.getElementById('silc'), bA=document.getElementById('silA'), bB=document.getElementById('silB'); let acid=true;
+  const D={acid:[['TMS',1],['TES',64],['TBS',20000],['TIPS',700000],['TBDPS',5000000]], base:[['TMS',1],['TES',30],['TBS',20000],['TIPS',100000],['TBDPS',20000]]};
+  function draw(){
+    const d=acid?D.acid:D.base, series=[], marks=[], xt=[];
+    d.forEach(([n,v],i)=>{ const x=i+1, y=Math.log10(v); series.push({pts:[[x,0],[x,y]],color:i%2?css('--accent2'):css('--accent'),width:34,cap:'butt'});
+      marks.push({x,y,color:'rgba(0,0,0,0)',r:1,label:(acid||n!=='TES')?v.toLocaleString('es-ES'):'10–100',align:'center'}); xt.push({x,label:n}); });
+    plot(cv,{xmin:0.3,xmax:5.7,ymin:0,ymax:7.5,xlabel:'éter de sililo (de menos a más voluminoso)',ylabel:'log₁₀ (estabilidad relativa, TMS = 1)',series,marks,xticks:xt,noxt:true});
+    document.getElementById('silRead').innerHTML=acid?'<b>Frente a ácido</b> manda el volumen alrededor del Si: el TBDPS es unos 5 millones de veces más estable que el TMS. Por eso se puede quitar un TMS con ácido muy suave dejando intacto un TBS.'
+      :'<b>Frente a base</b> el TIPS es el más resistente y TBS ≈ TBDPS (los fenilos atraen electrones y ayudan al ataque del nucleófilo). El TES aparece como 10–100 en la bibliografía (barra a 10<sup>1,5</sup>). Valores relativos de Greene/Wuts, <i>Protective Groups in Organic Synthesis</i>.';
+  }
+  bA.onclick=()=>{acid=true;bA.classList.add('on');bB.classList.remove('on');draw();};
+  bB.onclick=()=>{acid=false;bB.classList.add('on');bA.classList.remove('on');draw();};
+  addEventListener('resize',draw); draw();
+})();
+
+/* ---------- 5. fracción de N libre frente al pH ---------- */
+(function(){
+  const cv=document.getElementById('phc'), s=document.getElementById('phS');
+  const A=[['EtNH₂',10.7,'#0f9488'],['Et₂NH',11.0,'#0369a1'],['PhNH₂',4.6,'#7c3aed'],['R–NHAc',-0.5,'#64748b']];
+  const fr=(pka,ph)=>100/(1+Math.pow(10,pka-ph));
+  function draw(){
+    const ph=+s.value; document.getElementById('phV').textContent=fmt(ph,1);
+    const series=A.map(([n,p,c])=>{const pts=[]; for(let x=0;x<=14.001;x+=0.05) pts.push([x,fr(p,x)]); return {pts,color:c};});
+    plot(cv,{xmin:0,xmax:14,ymin:0,ymax:100,xlabel:'pH',ylabel:'% de N sin protonar',series,vlines:[{x:ph,color:'#14323a'}]});
+    const f=x=>x>99.95?'≈ 100':x<0.05?'≈ 0':fmt(x,x<1||x>99?2:1);
+    document.getElementById('phRead').innerHTML='A pH '+fmt(ph,1)+': EtNH₂ libre <b>'+f(fr(10.7,ph))+' %</b> · Et₂NH <b>'+f(fr(11,ph))+' %</b> · PhNH₂ <b>'+f(fr(4.6,ph))+' %</b> · amida <b>'+f(fr(-0.5,ph))+' %</b>. '+
+      'La amida está «libre» a cualquier pH razonable, pero eso no la hace reactiva: su par está deslocalizado sobre el C=O y casi no es básica ni nucleófila. La amina 2.ª es un poco más básica que la 1.ª (pK<sub>aH</sub> 11,0 frente a 10,7; valores de Clayden).';
+  }
+  s.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ---------- contenido por apartado: pistas de examen, 10 preguntas, problemas ---------- */
+const mc=(q,o,k,e)=>({type:'mc',q,o,k,e}), num=(q,v,tol,unit,e,hint,abs)=>({type:'num',q,v,tol,unit,e,hint,abs});
+const EXTRA = {
+ s1:{
+  tips:`<li><b>Te pueden pedir:</b> las tres etapas (proteger, reaccionar, desproteger) y las tres condiciones de un buen protector (introducción quimioselectiva, estabilidad en la etapa 2, desprotección limpia).</li>
+   <li><b>Pregunta típica:</b> «propón una síntesis de X a partir de Y»: identifica qué grupo reaccionaría con el reactivo y no debe, protégelo y elige un protector que aguante ese reactivo.</li>
+   <li><b>Trampa de quimioselectividad:</b> el LiAlH₄ y los organometálicos atacan cetonas antes que ésteres; los H ácidos (OH, NH, COOH) destruyen Grignard y RLi.</li>
+   <li><b>Error típico:</b> desproteger sin querer en la etapa 2 o en su tratamiento (por ejemplo, un acetal en un tratamiento con ácido acuoso fuerte).</li>
+   <li><b>Cálculo frecuente:</b> rendimiento global = producto de rendimientos.</li>`,
+  quiz:[
+   mc('¿Cuál es el orden correcto de las etapas de una protección?',['Reacción → protección → desprotección','Protección → reacción → desprotección','Desprotección → protección → reacción','Protección → desprotección → reacción'],1,'Primero se tapa el grupo que estorba, después se hace la reacción deseada y al final se recupera el grupo original.'),
+   mc('¿Cuál de estas NO es una condición de un buen grupo protector?',['Introducirse de forma quimioselectiva sobre el grupo que se quiere tapar','Ser estable en todas las condiciones de la etapa 2, tratamientos incluidos','Poder quitarse al final sin dañar el resto de la molécula','Ser estable frente a cualquier reactivo, incluido el de desprotección'],3,'Si fuera estable a todo, no se podría quitar. Debe aguantar la etapa 2 y caer en unas condiciones concretas.'),
+   mc('Para reducir con LiAlH₄ el éster del 4-oxopentanoato de etilo sin tocar la cetona, ¿qué haces?',['Proteger el éster como amida, que el LiAlH₄ no reduce','Proteger la cetona como acetal cíclico','Nada: el LiAlH₄ reduce el éster antes que la cetona','Proteger la cetona como enolato, tratándola antes con NaOH acuoso'],1,'La cetona es más reactiva frente al hidruro. Como acetal ya no tiene C=O y el LiAlH₄ no la toca.'),
+   mc('¿Por qué no se puede preparar directamente el Grignard del 4-bromobutan-1-ol?',['Porque los bromuros primarios no reaccionan con Mg en THF','Porque el OH protona y destruye el organomagnesiano','Porque el Mg metálico oxida el alcohol primario a aldehído','Porque el THF abre su anillo y reacciona con el bromuro'],1,'Los organometálicos son bases muy fuertes: el H del OH los destruye (R–MgBr + R′OH → R–H). Hay que proteger el OH (THP, sililo…).'),
+   mc('Dos grupos protectores son ortogonales cuando…',['Se introducen con el mismo reactivo y en las mismas condiciones','Cada uno se quita en condiciones que no tocan al otro','Protegen el mismo grupo funcional y se quitan a la vez','Tienen la misma estabilidad frente a ácidos y bases'],1,'Ejemplo: Boc (se quita con TFA) y Cbz (se quita con H₂/Pd).'),
+   mc('¿Qué precio tiene usar un grupo protector?',['Añade al menos dos etapas y baja el rendimiento global','Alarga la síntesis, pero el rendimiento no cambia','Siempre sube el rendimiento global, porque evita productos secundarios','Evita purificar, pero obliga a trabajar en atmósfera inerte'],0,'Dos etapas extra (proteger y desproteger), cada una con su rendimiento menor que el 100 %.'),
+   mc('La quimioselectividad es…',['La preferencia de un reactivo por una de las dos caras de un doble enlace','La reacción preferente de un grupo funcional frente a los demás','La preferencia por formar uno de los dos enantiómeros de un producto','La preferencia por una orientación concreta en una adición a un alqueno'],1,'Las otras son diastereo-/enantioselectividad y regioselectividad.'),
+   mc('Tienes una cetona protegida como acetal y, en la etapa 2, tratas con HCl acuoso concentrado. ¿Qué pasa?',['Nada: el acetal es estable a ácido mientras no haya agua de más','El acetal se hidroliza y se pierde la protección antes de tiempo','El acetal se transacetaliza con el agua y da un hemiacetal estable','El acetal se reduce a éter y la cetona ya no se recupera'],1,'El acetal solo cae en ácido acuoso: justo esas condiciones. El protector debe ser estable en la etapa 2.'),
+   num('Una síntesis tiene tres etapas (protección 90 %, reacción 80 %, desprotección 95 %). ¿Cuál es el rendimiento global (en %)?',68.4,0.01,'%','0,90 · 0,80 · 0,95 = 0,684 → 68,4 %.','Multiplica los tres rendimientos en tanto por uno y pasa a %.'),
+   num('Vas a proteger 5,00 g de 4-oxopentanoato de etilo (C₇H₁₂O₃) con 1,2 equiv de etilenglicol (C₂H₆O₂). ¿Cuántos gramos de etilenglicol pesas?',2.58,0.02,'g','n = 5,00 / 144,17 = 0,03468 mol; 0,03468 · 1,2 · 62,07 = 2,58 g.','Calcula las masas molares: 144,17 g/mol (éster) y 62,07 g/mol (etilenglicol).')
+  ],
+  probs:[
+   {t:'Reducir un éster en presencia de una cetona',
+    enun:'Propón una síntesis de 5-hidroxipentan-2-ona a partir de 10,0 g de 4-oxopentanoato de etilo. Indica reactivos y, si los rendimientos son 90 %, 85 % y 90 %, la masa que obtendrás. ¿Cuánto LiAlH₄ hace falta como mínimo?',
+    steps:['El LiAlH₄ reduciría antes la cetona: hay que protegerla. Etapa 1: <span class="fi">HOCH₂CH₂OH, TsOH, tolueno, Dean–Stark</span> → etilenacetal (C₉H₁₆O₄, 188,22 g/mol).',
+     'Etapa 2: <span class="fi">LiAlH₄, Et₂O; después H₂O en frío</span> → el éster pasa a CH₂OH. Cada éster consume 2 H⁻ y cada LiAlH₄ aporta 4 → <b>0,5 equiv</b> como mínimo.',
+     'Etapa 3: <span class="fi">H₃O⁺, acetona/H₂O</span> → 5-hidroxipentan-2-ona (C₅H₁₀O₂, 102,13 g/mol).',
+     'Moles de partida: <span class="fi">10,0 / 144,17 = 0,0694 mol</span>. Rendimiento global: <span class="fi">0,90 · 0,85 · 0,90 = 0,689</span> → <span class="fi">0,0694 · 0,689 · 102,13 ≈ 4,88 g</span>.',
+     'LiAlH₄ (37,95 g/mol): el acetal que llega a la etapa 2 es <span class="fi">0,0694 · 0,90 = 0,0624 mol</span>; con 0,5 equiv, <span class="fi">0,0694 · 0,90 · 0,5 · 37,95 ≈ 1,18 g</span> como mínimo. En la práctica se usa exceso.']},
+   {t:'Grignard de un bromoalcohol',
+    enun:'Propón una síntesis de 5-metilhexano-1,5-diol a partir de 4-bromobutan-1-ol y acetona.',
+    steps:['Producto: (CH₃)₂C(OH)–CH₂CH₂CH₂CH₂–OH. El enlace nuevo es C4–C(acetona): un Grignard de la cadena de 4 C sobre la acetona.',
+     'El OH destruiría el Grignard: protégelo. Etapa 1: <span class="fi">DHP, PPTS, CH₂Cl₂</span> → Br–(CH₂)₄–OTHP (estable a bases y organometálicos).',
+     'Etapa 2: <span class="fi">Mg, THF</span> → BrMg–(CH₂)₄–OTHP; luego <span class="fi">acetona</span> y tratamiento con <span class="fi">NH₄Cl(aq)</span> → (CH₃)₂C(OH)–(CH₂)₄–OTHP.',
+     'Etapa 3: <span class="fi">TsOH, MeOH</span> (o AcOH/H₂O) → quita el THP: 5-metilhexano-1,5-diol.',
+     '<b>Alternativa:</b> un éter de sililo (TBSCl, imidazol) también aguanta el Grignard y se quita con TBAF.']},
+   {t:'¿Por qué ha fallado esta síntesis?',
+    enun:'Un alumno protege la cetona del 4-oxociclohexanocarboxilato de etilo como etilenacetal, añade MeMgBr (2 equiv) al éster y trata la mezcla con HCl 6 M caliente para «romper el alcóxido». Obtiene la cetona libre y además productos de eliminación. Explica qué pasó y corrige el procedimiento.',
+    steps:['El acetal se puso bien: aguanta el Grignard, que ataca el éster dos veces y da un alcohol terciario (–C(OH)(CH₃)₂).',
+     'El fallo está en el tratamiento: HCl concentrado y caliente <b>hidroliza el acetal</b> (desprotección no deseada en ese momento) y además deshidrata el alcohol terciario (E1, vía carbocatión 3.º) → alquenos.',
+     'Corrección: tratamiento con <span class="fi">NH₄Cl(aq)</span> en frío para protonar el alcóxido sin tocar el acetal.',
+     'Si al final se quiere la cetona, se desprotege aparte con ácido acuoso <b>suave</b> (PPTS en acetona/H₂O), que no deshidrata el alcohol terciario.',
+     '<b>Moraleja:</b> el protector debe ser estable en <i>todas</i> las operaciones de la etapa 2, tratamientos incluidos.']}
+  ]},
+ s2:{
+  tips:`<li><b>Reactivos que hay que saber:</b> R″OH/H⁺ (MeOH, EtOH con HCl anhidro), etilenglicol/TsOH (Dean–Stark), HS(CH₂)₂SH o HS(CH₂)₃SH con HCl o BF₃·OEt₂; desprotección H₃O⁺ (acetales) y HgCl₂/CaCO₃/H₂O-acetona (tioacetales).</li>
+   <li><b>Escala de reactividad:</b> aldehído &gt; cetona acíclica ≳ ciclohexanona &gt; ciclopentanona &gt; enona. Con dos carbonilos, se protege el más reactivo o el menos impedido.</li>
+   <li><b>Mecanismo del acetal</b> (pregunta típica): 7 pasos, todos reversibles, paso clave el ion oxocarbenio; hay que quitar agua.</li>
+   <li><b>Trampas:</b> el acetal no aguanta ácido acuoso; el tioacetal sí (se quita con Hg²⁺). Ditiolano = anillo de 5 (etanoditiol); ditiano = anillo de 6 (propanoditiol). El HCl debe ser anhidro.</li>
+   <li><b>Ejemplos de los apuntes:</b> cetoisoforona, 2,6,6-trimetilciclohex-2-eno-1,4-diona (estérico) y cetona de Wieland–Miescher (conjugación).</li>`,
+  quiz:[
+   mc('¿Qué carbonilo forma acetal con más facilidad?',['Un aldehído','La ciclohexanona','La ciclopentanona','Una cetona α,β-insaturada'],0,'El aldehído encabeza la escala de reactividad: menos impedido y más electrófilo.'),
+   mc('¿Frente a qué es estable un acetal?',['Ácido acuoso diluido y bases fuertes en caliente','Bases, nucleófilos, hidruros y organometálicos','Solo frente a oxidantes; los hidruros lo reducen a éter','Ácidos de Lewis y ácido acuoso, pero no bases'],1,'En medio neutro o básico el OR no puede salir. Solo cae con ácido acuoso.'),
+   mc('¿Por qué se usa un Dean–Stark al formar un acetal?',['Para calentar a más temperatura que el reflujo del tolueno','Para quitar el agua que se forma y desplazar el equilibrio','Para retirar el ácido catalizador cuando ya no hace falta','Para evitar la oxidación del aldehído por el aire caliente'],1,'La formación del acetal es un equilibrio que libera agua; retirándola se desplaza hacia el acetal (Le Châtelier).'),
+   mc('Cetoisoforona (2,6,6-trimetilciclohex-2-eno-1,4-diona) + MeOH/H⁺: ¿qué carbonilo se protege?',['El C1, entre el gem-dimetilo y el C2 con metilo','El C4, menos impedido','Los dos por igual','Ninguno'],1,'Los dos C=O están conjugados con el C=C, así que decide el impedimento: el C1 está entre el C6 (gem-dimetilo) y el C2 (con metilo); el C4 solo tiene al lado un CH₂ y un CH=. El reactivo entra en el C4.'),
+   mc('En la cetona de Wieland–Miescher, ¿qué carbonilo protege el etilenglicol (1 equiv)?',['La enona conjugada','La cetona saturada','Los dos','Ninguno: no forma acetales'],1,'La enona está conjugada con el C=C y es menos electrófila: se protege la cetona saturada.'),
+   mc('¿Cómo se quita un 1,3-ditiano?',['H₃O⁺ diluido a t.a., como un acetal','HgCl₂, CaCO₃, H₂O/acetona','TBAF en THF, por afinidad del F⁻ por el S','H₂, Pd/C en EtOH (hidrogenólisis)'],1,'El Hg²⁺ (ácido blando) se une al S (base blanda) y fuerza la hidrólisis.'),
+   mc('¿Qué reactivo da un 1,3-ditiano (anillo de 6)?',['Etano-1,2-ditiol con HCl','Propano-1,3-ditiol con BF₃·OEt₂','Etilenglicol con TsOH (Dean–Stark)','Metanotiol (2 equiv) con HCl'],1,'Propano-1,3-ditiol: 3 C + 2 S + el C del carbonilo = anillo de 6. El etanoditiol da el ditiolano (anillo de 5).'),
+   mc('¿Por qué los tioacetales resisten el ácido acuoso mucho mejor que los acetales?',['Porque el anillo de ditiano es aromático y no se protona','Porque el S, base blanda, se protona mal; el Hg²⁺, ácido blando, sí se une a él','Porque el S es más electronegativo que el O y retiene el par','Porque el S no tiene pares libres que se puedan protonar'],1,'La hidrólisis empieza protonando el heteroátomo; con S eso apenas ocurre. Hace falta un ácido blando (Hg²⁺).'),
+   num('Proteges 2,00 g de ciclohexanona (C₆H₁₀O) como etilenacetal (C₈H₁₄O₂) con un 85 % de rendimiento. ¿Qué masa de acetal obtienes (g)?',2.46,0.02,'g','n = 2,00 / 98,14 = 0,02038 mol; 0,02038 · 0,85 · 142,20 = 2,46 g.','Masas molares: 98,14 (cetona) y 142,20 g/mol (acetal).'),
+   num('¿Cuántos gramos de agua deberían recogerse en el Dean–Stark al convertir por completo 10,0 g de ciclohexanona en su etilenacetal?',1.84,0.02,'g','Se libera 1 H₂O por acetal: 10,0 / 98,14 = 0,1019 mol · 18,02 = 1,84 g (≈ 1,84 mL).','Un mol de agua por mol de cetona; M(H₂O) = 18,02 g/mol.')
+  ],
+  probs:[
+   {t:'Protección por impedimento estérico (ejemplo de los apuntes)',
+    enun:'La cetoisoforona (2,6,6-trimetilciclohex-2-eno-1,4-diona) se trata con CH₃OH y H⁺. Escribe el producto y justifica la selectividad. ¿Qué reactivo usarías para devolver la dicetona?',
+    steps:['Los dos carbonilos son cetonas cíclicas, <b>ambas conjugadas con el C=C</b> (C2=C3), de reactividad electrónica parecida: decide el <b>impedimento</b>.',
+     'El C1 está entre el C6 (gem-dimetilo, cuaternario) y el C2 (que lleva un metilo): el metanol no puede acercarse bien. El C4 solo tiene al lado un CH₂ (C5) y un CH= (C3): está libre.',
+     'Producto: <span class="fi">4,4-dimetoxi-2,6,6-trimetilciclohex-2-en-1-ona</span> (dimetilacetal en C4, C1=O intacto).',
+     'Desprotección: <span class="fi">H₃O⁺</span> (ácido acuoso), que regenera la dicetona y libera 2 CH₃OH.']},
+   {t:'Protección por conjugación (cetona de Wieland–Miescher)',
+    enun:'La dicetona bicíclica de los apuntes (una enona y una cetona saturada) se trata con etilenglicol (1 equiv) y H⁺. ¿Qué se protege y por qué? ¿Para qué sirve?',
+    steps:['Se forma el 1,3-dioxolano en la <b>cetona saturada</b>; la enona queda libre.',
+     'Motivo principal: la enona está conjugada con el C=C, que cede densidad electrónica al carbonilo y lo hace menos electrófilo (último puesto de la escala). En los apuntes se atribuye a impedimento; ver el aviso ⚠️.',
+     'Utilidad: ahora se puede trabajar sobre la enona (reducción, adición conjugada…) sin tocar la otra cetona; al final H₃O⁺ la devuelve.',
+     '<b>Detalle de examen:</b> el acetal se forma en catálisis ácida con eliminación de agua; con exceso de diol y tiempos largos podría protegerse también la enona.']},
+   {t:'Acetal acíclico con HCl anhidro (ejemplo de los apuntes)',
+    enun:'La ciclohexanona se trata con EtOH y HCl anhidro. a) Escribe el producto. b) ¿Por qué anhidro? c) ¿Cómo se desprotege? d) ¿Sería mejor el etilenglicol?',
+    steps:['a) 1,1-Dietoxiciclohexano: <span class="fi">C₆H₁₀(OEt)₂</span> + H₂O.',
+     'b) Es un equilibrio que libera agua; si el ácido trae agua, el equilibrio se desplaza hacia la cetona.',
+     'c) Medio ácido acuoso (H₃O⁺): la reacción inversa.',
+     'd) Sí: el acetal cíclico se forma más fácilmente (segunda adición intramolecular, favorecida entrópicamente) y es más estable.']},
+   {t:'Tioacetal: formación y desprotección',
+    enun:'Quieres proteger la cetona de la acetofenona y después hacer una reacción que necesita HCl acuoso. a) ¿Acetal o tioacetal? b) Escribe la formación y la desprotección.',
+    steps:['a) <b>Tioacetal</b>: el acetal O,O se hidrolizaría con el HCl acuoso; el S,S no.',
+     'b) Formación: <span class="fi">PhCOCH₃ + HSCH₂CH₂SH →(BF₃·OEt₂, CHCl₃)→ 2-metil-2-fenil-1,3-ditiolano</span> (con propano-1,3-ditiol se obtendría el ditiano).',
+     'Desprotección: <span class="fi">HgCl₂, CaCO₃, H₂O/acetona → PhCOCH₃</span>.',
+     'Papel de cada reactivo: el Hg²⁺ coordina los S y los convierte en buenos grupos salientes; el CaCO₃ neutraliza el HCl formado.']}
+  ]},
+ s3:{
+  tips:`<li><b>Reactivos que hay que saber:</b> Na₂CO₃/CH₃I (acetona) o CH₃OH/H⁺ (Fischer); isobuteno/H₂SO₄ (tBu); BnOH/H⁺ o BnBr/K₂CO₃ (DMSO o DMF); OBO.</li>
+   <li><b>Desprotecciones:</b> metilo → saponificación (o ácido); tBu → ácido (TFA); bencilo → H₂/Pd (y también ácido o base); OBO → ácido.</li>
+   <li><b>Pregunta típica:</b> «¿qué éster elegirías si después vas a usar…?» Base → tBu u OBO; H₂/Pd → no bencilo; RMgX/LiAlH₄ → OBO.</li>
+   <li><b>Trampa:</b> el éster de metilo sigue siendo electrófilo (lo atacan RMgX y LiAlH₄). Solo la hidrogenólisis da tolueno; la hidrólisis del éster bencílico da alcohol bencílico.</li>`,
+  quiz:[
+   mc('¿Por qué hay que proteger un ácido carboxílico antes de usar un Grignard?',['Porque el COOH oxida el organometálico a alcohol','Porque su H ácido destruye el organometálico','Porque el Grignard reduce el COOH a aldehído','Porque el Grignard precipita con el ácido y no reacciona'],1,'Problema ácido–base: R–MgX + R′COOH → R–H + R′COO⁻MgX⁺.'),
+   mc('Na₂CO₃ + CH₃I en acetona convierte RCOOH en RCOOCH₃. ¿Por qué mecanismo?',['SN2 del carboxilato sobre el CH₃I','Adición–eliminación del metóxido sobre el C=O','Radicalario, iniciado por el yoduro','SN1 vía catión metilo, favorecido por la acetona'],0,'El carbonato forma el carboxilato, que desplaza al yoduro (SN2). El C=O no participa.'),
+   mc('La esterificación de Fischer…',['Es irreversible porque se forma agua, que es muy estable','Es un equilibrio catalizado por ácido, que se desplaza con exceso de alcohol','Necesita una base fuerte que desprotone el ácido','Funciona mejor con fenoles que con alcoholes'],1,'RCOOH + R′OH ⇄ RCOOR′ + H₂O en catálisis ácida; se desplaza con exceso de alcohol o quitando agua.'),
+   mc('¿Por qué el éster de terc-butilo apenas reacciona con nucleófilos?',['Porque el tBu es muy voluminoso e impide el ataque al C=O','Porque el tBu dona tanta densidad que el éster no tiene C=O','Porque el C=O está conjugado con el tBu como en una enona','Porque en disolución está protonado y repele al nucleófilo'],0,'Impedimento estérico: el tBu es muy voluminoso. Además resiste la saponificación.'),
+   mc('Al tratar un éster de terc-butilo con TFA se obtiene…',['RCOOH + metano y propeno','RCOOH + isobuteno','RCH₂OH + tBuOH (reducción)','RCOO⁻ + tBuO⁻ (ruptura heterolítica)'],1,'Se rompe el enlace O–C(CH₃)₃: sale el catión terc-butilo, que pierde H⁺ y da isobuteno.'),
+   mc('El éster bencílico tratado con H₂, Pd/C da…',['R–COOH + tolueno','R–COOH + alcohol bencílico','R–CHO + tolueno','R–CH₂OH + ácido benzoico'],0,'Hidrogenólisis del enlace O–CH₂Ph. La hidrólisis, en cambio, daría alcohol bencílico.'),
+   mc('¿Qué aguanta el ortoéster OBO?',['El ácido acuoso diluido, pero no las bases','RMgX, RLi, bases y LiAlH₄','Solo el H₂/Pd y los oxidantes suaves','Solo las bases débiles: los RLi lo abren'],1,'No tiene C=O: no hay electrófilo. Solo cae en medio ácido.'),
+   mc('¿Qué éster se puede quitar en condiciones neutras?',['Metilo (LiOH, THF/H₂O)','terc-Butilo (TBAF, THF)','Bencilo','OBO (K₂CO₃, MeOH)'],2,'El bencilo se quita con H₂, Pd/C: la hidrogenólisis no necesita ni ácido ni base.'),
+   num('Esterificas 5,00 g de ácido benzoico (C₇H₆O₂) con CH₃I/Na₂CO₃ con un 92 % de rendimiento. ¿Qué masa de benzoato de metilo (C₈H₈O₂) obtienes (g)?',5.13,0.02,'g','n = 5,00 / 122,12 = 0,04094 mol; 0,04094 · 0,92 · 136,15 = 5,13 g.','Masas molares: 122,12 y 136,15 g/mol.'),
+   num('Desproteges con TFA 2,00 g de benzoato de terc-butilo (C₁₁H₁₄O₂) con un 95 % de rendimiento. ¿Cuántos gramos de ácido benzoico recuperas?',1.30,0.02,'g','n = 2,00 / 178,23 = 0,01122 mol; 0,01122 · 0,95 · 122,12 = 1,30 g.','Masas molares: 178,23 (éster) y 122,12 g/mol (ácido).')
+  ],
+  probs:[
+   {t:'Dos formas de hacer un éster metílico (apuntes)',
+    enun:'Compara la preparación del éster metílico de un ácido con a) Na₂CO₃/CH₃I en acetona y b) CH₃OH/H⁺. ¿Cuál elegirías si la molécula tiene un acetal? ¿Cómo lo desprotegerías?',
+    steps:['a) Alquilación: <span class="fi">RCOOH + CO₃²⁻ → RCOO⁻</span>; <span class="fi">RCOO⁻ + CH₃–I → RCOOCH₃ + I⁻</span> (SN2). Condiciones básicas suaves.',
+     'b) Fischer: equilibrio catalizado por ácido; exceso de metanol para desplazarlo. Mecanismo de adición–eliminación sobre el C=O protonado.',
+     'Con un acetal en la molécula: la opción <b>a</b>, porque el medio ácido de Fischer podría hidrolizarlo (y libera agua).',
+     'Desprotección: <span class="fi">LiOH, THF/H₂O; después H₃O⁺</span> (saponificación). Los apuntes también dan el medio ácido (más lento y reversible).']},
+   {t:'Éster de terc-butilo: formación y ruptura',
+    enun:'Escribe la formación del éster de terc-butilo con isobuteno/H₂SO₄ y su desprotección con TFA, indicando el intermedio común. ¿Por qué aguanta la saponificación?',
+    steps:['Formación: <span class="fi">CH₂=C(CH₃)₂ + H⁺ → (CH₃)₃C⁺</span>; el ácido carboxílico (su O del C=O) atrapa el catión → <span class="fi">RCOO–C(CH₃)₃</span> + H⁺.',
+     'Desprotección: el TFA protona el C=O; se rompe el enlace O–C(CH₃)₃ y sale <span class="fi">(CH₃)₃C⁺</span>, que pierde H⁺ → isobuteno (gas). Queda RCOOH.',
+     'Intermedio común: el <b>catión terc-butilo</b>, estable por ser terciario.',
+     'Saponificación: el OH⁻ debe atacar el C=O, muy impedido por el tBu. Por eso el tBu aguanta bases y es el protector de elección si la etapa 2 es básica.']},
+   {t:'Éster bencílico: tres desprotecciones',
+    enun:'Un éster bencílico R–COOCH₂Ph se trata a) con H⁺/H₂O, b) con OH⁻/H₂O y c) con H₂, Pd/C 10 %. Da los productos de cada caso y di cuál usarías si R contiene un éster metílico que quieres conservar.',
+    steps:['a) Hidrólisis ácida: <span class="fi">RCOOH + PhCH₂OH</span>.',
+     'b) Hidrólisis básica: <span class="fi">RCOO⁻ + PhCH₂OH</span> (luego H₃O⁺ → RCOOH).',
+     'c) Hidrogenólisis: <span class="fi">RCOOH + PhCH₃</span> (tolueno). Es la única que da tolueno (ver el aviso ⚠️).',
+     'Para conservar un éster metílico: la <b>c</b>. Ácido y base también hidrolizarían el éster metílico; el H₂/Pd solo rompe el enlace bencílico.']},
+   {t:'Un Grignard en presencia de un ácido: el OBO',
+    enun:'Quieres preparar el Grignard del ácido 4-bromobutanoico para añadirlo a un aldehído y obtener, al final, un hidroxiácido. ¿Qué protector del carboxilo usarías? Justifícalo descartando los otros.',
+    steps:['El COOH libre destruiría el Grignard (H ácido). Además, el Grignard atacaría cualquier C=O que tenga la propia molécula.',
+     'Éster metílico, bencílico o incluso tBu: siguen teniendo C=O. Habría reacción intra- o intermolecular del Grignard con el éster.',
+     '<b>OBO</b>: el C del carboxilo pasa a ortoéster (tres O, sin C=O); es estable a RMgX y a bases. Se prepara el Grignard de Br–(CH₂)₃–C(OCH₂)₃CCH₃.',
+     'Tras la adición al aldehído y el tratamiento suave, se desprotege en <b>medio ácido</b> (y la hidrólisis final del éster del triol) para liberar el COOH.']}
+  ]},
+ s4:{
+  tips:`<li><b>Reactivos que hay que saber:</b> DHP/H⁺ o PPTS (THP); 1. base, 2. BnX (Bn); 1. base, 2. TrX (Tr); 1. base, 2. CH₃I, DMF (Me); ClSiR₃ o TfOSiR₃ con Et₃N, piridina o imidazol (sililo); Ac₂O o AcCl, Et₃N, 0 °C (Ac); PivCl, piridina (Piv).</li>
+   <li><b>Desprotecciones:</b> THP y Tr → ácido suave (Tr también H₂/Pd); Bn → H₂, Pd/C (da tolueno); Me → BBr₃; sililo → F⁻ (TBAF, HF, CsF) o ácido; Ac → H⁺ u OH⁻; Piv → H⁺, OH⁻ o LiAlH₄.</li>
+   <li><b>Selectividad por el 1.º:</b> tritilo, TBDPS y pivaloílo, por su volumen. Ejemplo de los apuntes: butano-1,3-diol.</li>
+   <li><b>Trampas:</b> el THP crea un estereocentro nuevo (diastereómeros); el éter bencílico no se quita si hay que conservar un alcohol bencílico o un C=C; el metilo es tan estable que se quita con condiciones duras: BBr₃ (la de los apuntes), HBr/HI o Me₃SiI.</li>`,
+  quiz:[
+   mc('¿Qué orden de reactividad frente a un protector voluminoso tienen los alcoholes?',['3.º > 2.º > 1.º','1.º > 2.º > 3.º','2.º > 1.º > 3.º','Todos igual'],1,'Cuanto menos impedido, más rápido: R–CH₂OH > R₂CHOH > R₃COH.'),
+   mc('¿Qué grupo funcional es un éter de THP?',['Un éster','Un acetal','Un éter de sililo','Un epóxido'],1,'El C2 del anillo lleva dos O (el del anillo y el del alcohol): es un acetal. Por eso cae con ácido suave.'),
+   mc('¿Cuál es el principal inconveniente del THP?',['Que no aguanta bases ni organometálicos','Que crea un estereocentro nuevo y da mezclas de diastereómeros','Que solo protege fenoles y alcoholes primarios','Que se quita sin querer con cualquier fuente de F⁻'],1,'El C2 del THP es estereogénico: si el alcohol es quiral, sale una mezcla de diastereómeros.'),
+   mc('¿Qué reactivo quita selectivamente un éter de TBS?',['H₂, Pd/C','TBAF','BBr₃','K₂CO₃/MeOH'],1,'El fluoruro tiene enorme afinidad por el silicio (enlace Si–F muy fuerte).'),
+   mc('¿Por qué el cloruro de tritilo protege casi solo alcoholes primarios?',['Por el gran volumen del grupo Ph₃C, que no cabe junto a un C 2.º o 3.º','Porque oxida los alcoholes secundarios a cetonas','Porque los 2.º no forman el alcóxido necesario','Porque el HCl que libera elimina los alcoholes 2.º y 3.º'],0,'Tres fenilos alrededor del carbono: solo los alcoholes poco impedidos llegan a reaccionar.'),
+   mc('¿Con qué se desprotege un metil aril éter (anisol → fenol)?',['H₃O⁺ diluido a reflujo','1. BBr₃, CH₂Cl₂; 2. H₃O⁺','TBAF en THF a t.a.','NaBH₄ en MeOH y después H₃O⁺'],1,'El éter metílico es estable a casi todo; el BBr₃, ácido de Lewis fuerte, lo rompe.'),
+   mc('Un éter bencílico R–OBn tratado con H₂, Pd/C en EtOH da…',['R–OH + tolueno','R–H + alcohol bencílico','R–OH + benceno','R–CHO + tolueno'],0,'Hidrogenólisis (desbencilación) del enlace O–CH₂Ph.'),
+   mc('¿Qué ventaja tiene el pivaloato frente al acetato?',['Se quita con F⁻, sin tocar ésteres ni acetales','Es más voluminoso y aguanta mejor el ataque','Es un acetal y por eso aguanta las bases','Se hidroliza antes y en condiciones más suaves'],1,'El tBu protege el C=O del ataque: es selectivo para el OH 1.º y aguanta mejor los organometálicos.'),
+   num('Proteges 1,00 g de butano-1,3-diol (C₄H₁₀O₂) en el OH 1.º como éter de TBDPS (producto C₂₀H₂₈O₂Si) con un 90 % de rendimiento. ¿Qué masa obtienes (g)?',3.28,0.02,'g','n = 1,00 / 90,12 = 0,01110 mol; 0,01110 · 0,90 · 328,53 = 3,28 g.','Masas molares: 90,12 y 328,53 g/mol.'),
+   num('Tritilas por completo 1,00 g de butan-1-ol (C₄H₁₀O). ¿Qué masa de butil tritil éter (C₂₃H₂₄O) obtendrías con un 100 % de rendimiento (g)?',4.27,0.02,'g','n = 1,00 / 74,12 = 0,01349 mol; 0,01349 · 316,44 = 4,27 g. El tritilo añade 242 g/mol: ¡la masa se multiplica por más de 4!','Masas molares: 74,12 y 316,44 g/mol.')
+  ],
+  probs:[
+   {t:'THP en una molécula polifuncional (ejemplo de los apuntes)',
+    enun:'Una decalina con un acetato, un epóxido y un OH secundario se trata con DHP/PPTS en CH₂Cl₂ y, tras otra reacción, con AcOH/H₂O. Explica qué hace cada paso y por qué el acetato y el epóxido sobreviven.',
+    steps:['DHP + PPTS: el alcohol se adiciona al enol éter del DHP (catálisis ácida suave) → <span class="fi">R–O–THP</span> (acetal).',
+     'PPTS es un ácido muy débil: suficiente para formar el oxocarbenio del DHP, pero no para abrir el epóxido ni hidrolizar el acetato.',
+     'AcOH/H₂O: hidrólisis del acetal THP → R–OH + 5-hidroxipentanal (en equilibrio con su forma cíclica).',
+     'El acetato (éster) necesita base o ácido fuerte para hidrolizarse; el epóxido aguanta un ácido tan débil. <b>Conclusión:</b> se elige la acidez justa para tocar solo el acetal.']},
+   {t:'Éter bencílico: Williamson e hidrogenólisis',
+    enun:'Escribe la protección de un alcohol primario como éter bencílico y su desprotección. ¿En qué caso NO podrías quitarlo así?',
+    steps:['Protección (Williamson): <span class="fi">R–CH₂OH + NaH → R–CH₂O⁻Na⁺</span>; <span class="fi">+ PhCH₂Br → R–CH₂–O–CH₂Ph</span> (SN2). Bases: carbonatos, NaH, NaOH; X = Cl, Br, I.',
+     'Desprotección: <span class="fi">H₂, Pd/C 10 %, EtOH → R–CH₂OH + PhCH₃</span> (tolueno).',
+     'No sirve si la molécula tiene grupos que también se hidrogenan: C=C, C≡C, NO₂, otros enlaces bencílicos C–O (un alcohol bencílico), un Cbz…',
+     'Ventaja: el éter bencílico aguanta ácidos y bases moderados, oxidantes, hidruros y organometálicos.']},
+   {t:'Tritilo: selectividad por el alcohol primario',
+    enun:'El butano-1,3-diol se trata con TrCl (1 equiv) y piridina. ¿Qué producto se forma? Propón dos formas de quitar el tritilo.',
+    steps:['El tritilo es enorme: solo reacciona con el OH 1.º → <span class="fi">CH₃CH(OH)CH₂CH₂–OTr</span>.',
+     'El mecanismo pasa por el catión tritilo (Ph₃C⁺, muy estabilizado), que discrimina mucho entre OH poco y muy impedidos.',
+     'Desprotección 1: <span class="fi">H₃O⁺, CH₃OH</span> (se regenera el catión tritilo estable).',
+     'Desprotección 2: <span class="fi">H₂, Pd/C 10 %, EtOH, 1 atm</span> (hidrogenólisis; según los apuntes).']},
+   {t:'Fenol como éter metílico',
+    enun:'Protege el fenol como anisol y desprotégelo. Indica disolventes y bases posibles. ¿Por qué no se usa para alcoholes alifáticos corrientes?',
+    steps:['<span class="fi">PhOH →(1. base; 2. CH₃I, DMF)→ PhOCH₃</span>. Disolvente: DMF, DMSO o CH₃CN. Base: NaOH, aminas o K₂CO₃ (ver ⚠️ sobre el «K₂CrO₃»).',
+     'El fenóxido (pK<sub>a</sub> del fenol ≈ 10) se forma con bases suaves y hace SN2 sobre el CH₃I.',
+     'Desprotección: <span class="fi">1. BBr₃, CH₂Cl₂; 2. H₃O⁺ → PhOH</span>.',
+     'Es casi indestructible: la desprotección con BBr₃ es dura y poco selectiva. Para alcoholes alifáticos se prefieren protectores fáciles de quitar (THP, sililo, bencilo).']},
+   {t:'Sililación selectiva del butano-1,3-diol (apuntes)',
+    enun:'El butano-1,3-diol se trata con TBDPSOTf, Et₃N, CH₂Cl₂. a) Producto. b) Papel de la Et₃N. c) Dos formas de quitar el TBDPS.',
+    steps:['a) <span class="fi">CH₃CH(OH)CH₂CH₂–O–SiPh₂tBu</span>: el TBDPS, voluminoso, va al OH 1.º.',
+     'b) La Et₃N neutraliza el TfOH que se libera (base no nucleófila).',
+     'c) <span class="fi">TBAF</span> (o HF, CsF), o medio ácido (el TBDPS es el sililo más resistente al ácido: hace falta ácido fuerte).',
+     '<b>Comentario:</b> el triflato es muy reactivo; con TBDPSCl/imidazol en DMF la selectividad por el OH 1.º es aún mejor.']},
+   {t:'Pivaloato selectivo y sus tres desprotecciones (apuntes)',
+    enun:'El butano-1,3-diol se trata con PivCl en CH₂Cl₂/piridina. Escribe el producto y sus tres desprotecciones. ¿Qué ventaja tiene frente a un acetato si después usas un Grignard?',
+    steps:['<span class="fi">CH₃CH(OH)CH₂CH₂–O–CO–C(CH₃)₃</span>: el pivaloílo, voluminoso, acila el OH 1.º.',
+     'Desprotección: <span class="fi">H⁺</span> (hidrólisis ácida), <span class="fi">OH⁻</span> (saponificación, más lenta que la de un acetato) o <span class="fi">LiAlH₄</span> (corta por el acilo y da el diol + neopentanol).',
+     'Con un Grignard: el acetato puede ser atacado en su C=O; el pivaloato, muy impedido, aguanta. (Ojo: el OH 2.º libre consumiría Grignard; habría que protegerlo también o usar exceso.)',
+     '<b>Idea de examen:</b> volumen = selectividad (por el OH 1.º) + estabilidad (frente a nucleófilos).']}
+  ]},
+ s5:{
+  tips:`<li><b>Reactivos que hay que saber:</b> BnBr (2 equiv), Et₃N, Δ (NBn₂); Ac₂O o AcCl, Et₃N, o AcOH/DCC (amida); ClCO₂R′, Et₃N (carbamatos); ClCO₂Bn, piridina (Cbz); (Boc)₂O, CH₂Cl₂ (Boc).</li>
+   <li><b>Desprotecciones:</b> NBn₂ → H₂/Pd o Na/NH₃; amida → hidrólisis dura (ver ⚠️); carbamatos → H⁺, OH⁻ o Me₃SiI; Cbz → HBr o H₂/Pd (o Na/NH₃); Boc → TFA.</li>
+   <li><b>Ortogonalidad Boc/Cbz:</b> la pregunta estrella. Boc aguanta H₂/Pd y metales disueltos; Cbz aguanta TFA.</li>
+   <li><b>Trampas:</b> solo aminas 1.ª y 2.ª (las 3.ª no tienen N–H); los bencilos no sirven si hay oxidaciones ni con H₂/Pd o metales; la amida y el carbamato pierden basicidad porque el par del N se conjuga con el C=O.</li>`,
+  quiz:[
+   mc('¿Qué aminas se pueden proteger con estos grupos?',['Solo las terciarias','Las primarias y secundarias','Solo las sales de amonio','Todas, incluidas las terciarias'],1,'Hace falta un N–H que sustituir. Las terciarias no lo tienen.'),
+   mc('¿Con qué se quita un Boc?',['H₂, Pd/C en MeOH','TFA en CH₂Cl₂','Na/NH₃ líquido, −78 °C','TBAF en THF'],1,'Ácido fuerte: sale el catión terc-butilo y el ácido carbámico pierde CO₂.'),
+   mc('¿Qué condiciones quitan un Cbz?',['H₂, Pd/C o HBr','TBAF en THF a t.a.','K₂CO₃ en MeOH a t.a.','TFA diluido en CH₂Cl₂'],0,'Hidrogenólisis del enlace O–CH₂Ph o ácido fuerte (HBr); también Na/NH₃.'),
+   mc('Una molécula tiene una amina con Boc y otra con Cbz. ¿Cómo liberas solo la del Cbz?',['TFA','H₂, Pd/C','HCl concentrado caliente','Me₃SiI'],1,'El Boc aguanta la hidrogenólisis; el Cbz no. Con TFA saldría el Boc.'),
+   mc('¿Qué reactivo introduce el Boc?',['Cloroformiato de bencilo, CbzCl','Dicarbonato de di-terc-butilo','Cloruro de pivaloílo, PivCl','Bromuro de terc-butilo, tBuBr'],1,'(Boc)₂O, dicarbonato de di-terc-butilo, en CH₂Cl₂ a temperatura ambiente.'),
+   mc('¿Cómo se prepara una N,N-dibencilamina a partir de R–NH₂?',['BnBr (2 equiv), Et₃N, CH₂Cl₂, Δ','BnOH (2 equiv), H₂SO₄, Δ','Boc₂O (2 equiv), CH₂Cl₂, t.a.','PhCHO (2 equiv), H₂O, sin reductor'],0,'Doble SN2 de la amina sobre el bromuro de bencilo; la Et₃N recoge el HBr.'),
+   mc('¿Cuál es la desprotección estándar de una acetamida (R–NHCOCH₃)?',['TFA en CH₂Cl₂ a t.a., como un Boc','HCl o NaOH acuosos, a reflujo','H₂, Pd/C en EtOH, como un Cbz','K₂CO₃ en MeOH a t.a.'],1,'La amida es muy estable: hace falta hidrólisis dura (ácida o básica, en caliente). Por eso es un protector poco práctico (ver ⚠️ sobre el DIBAL).'),
+   mc('¿Por qué una amina protegida como carbamato ya no es nucleófila?',['Porque queda protonada en el medio de reacción','Porque el par libre del N se deslocaliza sobre el C=O','Porque el N cede un electrón al carbonilo y queda radical','Porque el carbamato es aromático y su par forma parte del sexteto'],1,'Resonancia N–C=O ↔ N⁺=C–O⁻: el par ya no está disponible.'),
+   num('Proteges 2,00 g de bencilamina (C₇H₉N) con 1,1 equiv de (Boc)₂O (C₁₀H₁₈O₅). ¿Cuántos gramos de (Boc)₂O necesitas?',4.48,0.02,'g','n = 2,00 / 107,16 = 0,01866 mol; 0,01866 · 1,1 · 218,25 = 4,48 g.','Masas molares: 107,16 (amina) y 218,25 g/mol (Boc₂O).'),
+   num('Desproteges con TFA 5,00 g de N-Boc-bencilamina (C₁₂H₁₇NO₂) de forma cuantitativa. ¿Cuántos gramos de bencilamina (C₇H₉N) libres obtienes tras neutralizar?',2.58,0.02,'g','n = 5,00 / 207,27 = 0,02412 mol; 0,02412 · 107,16 = 2,58 g. Se pierden CO₂ e isobuteno (100,12 g/mol en total).','Masas molares: 207,27 y 107,16 g/mol.')
+  ],
+  probs:[
+   {t:'N,N-Dibencilamina (apuntes)',
+    enun:'Protege R–NH₂ como R–NBn₂ y desprotégelo de dos formas. ¿En qué situaciones no es buena elección?',
+    steps:['<span class="fi">R–NH₂ + 2 BrCH₂Ph →(Et₃N, CH₂Cl₂, Δ)→ R–N(CH₂Ph)₂</span>: dos SN2 sucesivas.',
+     'Desprotección 1: <span class="fi">H₂, Pd/C 10 %, EtOH, 1 atm → R–NH₂ + 2 PhCH₃</span>.',
+     'Desprotección 2: <span class="fi">Na, NH₃(l)</span> (metal disuelto).',
+     'No conviene si después hay <b>oxidaciones</b> o si hay que usar H₂/Pd o metales disueltos para otra cosa. Ventaja: aguanta bases, organometálicos e hidruros.']},
+   {t:'Amida: formación y desprotección',
+    enun:'Acetila una amina 1.ª y una 2.ª con Ac₂O/Et₃N y con AcOH/DCC. ¿Cómo quitarías la amida? Comenta lo que dicen los apuntes.',
+    steps:['<span class="fi">R–NH₂ + Ac₂O →(Et₃N, CH₂Cl₂)→ R–NH–COCH₃</span>; <span class="fi">R₂NH → R₂N–COCH₃</span>. Con AcCl igual; la Et₃N neutraliza el HCl.',
+     'Con <span class="fi">AcOH + DCC</span>: la carbodiimida activa el ácido (O-acilisourea) y la amina lo ataca; se forma diciclohexilurea.',
+     'Desprotección: <span class="fi">HCl 6 M o KOH, reflujo</span> (hidrólisis). Es dura: por eso las amidas se usan poco como protectores.',
+     'Los apuntes ponen «DIBAL»: no es la desprotección estándar y un hidruro fuerte (LiAlH₄) daría la N-etilamina, no la amina de partida. Con amidas de aminas secundarias, una reducción parcial con DIBAL a baja T puede liberar la amina (sale acetaldehído); la desprotección general, válida también para R–NHAc, es la hidrólisis en caliente (ver ⚠️).']},
+   {t:'Cbz: dos desprotecciones',
+    enun:'Protege R–CH₂–NH₂ como Cbz. Escribe la desprotección con HBr y con H₂/Pd/C, con los subproductos.',
+    steps:['<span class="fi">R–CH₂NH₂ + Cl–CO–OCH₂Ph →(piridina, CH₂Cl₂)→ R–CH₂–NH–CO–OCH₂Ph</span>.',
+     'Con <span class="fi">HBr</span> (en AcOH): se rompe el enlace O–bencilo (sale PhCH₂Br); el ácido carbámico pierde CO₂ → R–CH₂–NH₃⁺Br⁻.',
+     'Con <span class="fi">H₂, Pd/C 10 %</span>: hidrogenólisis → tolueno + R–CH₂–NH–COOH → R–CH₂NH₂ + CO₂. Condiciones neutras.',
+     'También <span class="fi">Na/NH₃</span> (apuntes). Estable frente a oxidantes, organometálicos y bases fuertes.']},
+   {t:'Boc y Cbz en la misma molécula (ortogonalidad)',
+    enun:'Una diamina tiene un NH₂ protegido con Boc y el otro con Cbz. Indica cómo liberar cada uno por separado y en qué orden harías una acilación selectiva de cada nitrógeno.',
+    steps:['Para liberar el N del Boc: <span class="fi">TFA, CH₂Cl₂</span> (el Cbz aguanta). Subproductos: CO₂ + isobuteno.',
+     'Para liberar el N del Cbz: <span class="fi">H₂, Pd/C</span> (el Boc aguanta la hidrogenólisis). Subproductos: tolueno + CO₂.',
+     'Orden: 1) TFA → amina A libre (como sal; se neutraliza con Et₃N) → acilación de A; 2) H₂/Pd → amina B libre → acilación de B.',
+     '<b>Concepto:</b> son protectores <b>ortogonales</b>. Es la base de la síntesis de péptidos (junto con el Fmoc, que se quita con base).']},
+   {t:'Carbamato general (R′ = Me, Et, Bn)',
+    enun:'Protege R–CH₂–NH₂ como carbamato de metilo, etilo o bencilo. Escribe la protección, las desprotecciones posibles y explica por qué el N ya no es nucleófilo.',
+    steps:['<span class="fi">R–CH₂NH₂ + Cl–CO–OR′ →(Et₃N, CH₂Cl₂)→ R–CH₂–NH–CO–OR′ + Et₃NH⁺Cl⁻</span>: acilación del N por el cloroformiato; la Et₃N recoge el HCl.',
+     'Por qué protege: el par del N se deslocaliza sobre el C=O (N–C=O ↔ N⁺=C–O⁻); el N deja de ser básico y nucleófilo. Aguanta nucleófilos, oxidantes, organometálicos y bases fuertes (gastando 1 equiv de RM por el N–H).',
+     'Desprotección por hidrólisis: <span class="fi">H⁺ u OH⁻ (en caliente)</span> → R–CH₂–NH–COOH (ácido carbámico) → R–CH₂NH₂ + CO₂, más R′OH.',
+     'Desprotección neutra: <span class="fi">Me₃SiI, CH₂Cl₂</span>: el I⁻ ataca al R′ (SN2 sobre Me, Et o Bn) y queda el carbamato de sililo, que con agua o MeOH da el ácido carbámico → amina + CO₂.',
+     '<b>Elección de R′:</b> Me o Et → solo hidrólisis o TMSI; Bn (= Cbz) → además H₂, Pd/C, HBr o Na/NH₃.']},
+   {t:'Secuencia Boc: protección y desprotección con TFA',
+    enun:'Protege R–CH₂–NH₂ con Boc y desprotégelo con TFA. Escribe el mecanismo de la desprotección y los subproductos.',
+    steps:['Protección: <span class="fi">R–CH₂NH₂ + (Boc)₂O →(CH₂Cl₂, t.a.)→ R–CH₂–NH–Boc</span> (R–CH₂–NH–CO–O<i>t</i>Bu); sale <i>t</i>BuOH + CO₂.',
+     'Desprotección: <span class="fi">TFA, CH₂Cl₂</span>. El ácido protona el C=O del carbamato.',
+     'Se rompe el enlace O–<i>t</i>Bu: sale el <b>catión terc-butilo</b> (3.º, estable), que pierde un H⁺ y da <b>isobuteno</b>.',
+     'Queda el <b>ácido carbámico</b> R–CH₂–NH–COOH, inestable, que pierde <b>CO₂</b> → amina (como sal de TFA; se neutraliza con base).',
+     '<b>Resumen:</b> R–CH₂NH₂ → R–CH₂NH–Boc → (TFA/CH₂Cl₂) → R–CH₂NH₂ + CO₂ + isobuteno. Es estable a bases, organometálicos, H₂/Pd y metales disueltos: ortogonal al Cbz.']}
+  ]}
+};
+
+/* ---------- reparte la posición de la respuesta correcta (rotación fija, la k se recalcula) ---------- */
+(function(){ let i=0; for(const id in EXTRA) EXTRA[id].quiz.forEach(c=>{ if(c.type!=='mc') return; const n=c.o.length, s=(i++*3+1)%n, o=c.o;
+  c.o=o.map((_,j)=>o[(j+s)%n]); c.k=(c.k-s+n)%n; }); })();
+
+/* ---------- componentes ---------- */
+function mkQ(c,onRes){
+  const d=document.createElement('div'); d.className='qitem';
+  d.innerHTML='<p class="qq">'+c.q+'</p>'; const fb=document.createElement('div'); fb.className='cfb';
+  if(c.type==='mc'){
+    c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1; const ok=j===c.k;
+      if(ok){b.classList.add('ok');fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e;}
+      else{b.classList.add('no');d.querySelectorAll('.opt')[c.k].classList.add('ok');fb.className='cfb no';fb.innerHTML='✘ No es esa. '+c.e;}
+      onRes&&onRes(ok); };
+      d.appendChild(b); });
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+c.unit+'</span> <button class="go">Comprobar</button> <button class="go">Ver solución</button>';
+    const inp=row.children[0], bOk=row.children[2], bSol=row.children[3]; let tries=0;
+    const check=()=>{ const x=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
+      tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
+      if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa el cálculo y vuelve a probar.');} };
+    bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
+    d.appendChild(row);
+  }
+  d.appendChild(fb); return d;
+}
+function mkQuiz(list,title){
+  const box=document.createElement('div'); box.className='check';
+  box.innerHTML='<div class="qhead"><h4>'+title+'</h4><span class="qscore"></span></div><div class="dots"></div><div class="qbody"></div><div class="pbar"><button>◂ Anterior</button><button>Siguiente ▸</button><button>Empezar de nuevo</button></div>';
+  const dots=box.querySelector('.dots'), body=box.querySelector('.qbody'), sc=box.querySelector('.qscore'), [bP,bN,bR]=box.querySelectorAll('.pbar button');
+  let items=[], res=[], cur=0;
+  function build(){ body.innerHTML=''; dots.innerHTML=''; res=list.map(()=>null);
+    items=list.map((c,i)=>{ const it=mkQ(c,ok=>{res[i]=ok;paint();}); body.appendChild(it);
+      const dt=document.createElement('button'); dt.className='dot'; dt.textContent=i+1; dt.onclick=()=>go(i); dots.appendChild(dt); return it; });
+    go(0); }
+  function paint(){ const a=res.filter(x=>x!==null).length, o=res.filter(x=>x===true).length;
+    sc.textContent='Aciertos: '+o+' / '+a+' respondidas de '+list.length;
+    [...dots.children].forEach((d,i)=>{d.className='dot'+(i===cur?' cur':'')+(res[i]===true?' ok':res[i]===false?' no':'');});
+    if(a===list.length) sc.textContent+=o===list.length?' · ¡Perfecto!':o>=list.length*0.7?' · ¡Bien!':' · Repasa este apartado'; }
+  function go(i){ cur=Math.max(0,Math.min(list.length-1,i)); items.forEach((it,j)=>it.style.display=j===cur?'block':'none'); bP.disabled=cur===0; bN.disabled=cur===list.length-1; paint(); }
+  bP.onclick=()=>go(cur-1); bN.onclick=()=>go(cur+1); bR.onclick=build; build(); return box;
+}
+function mkProbs(sec,probs){
+  const h2=sec.querySelector('h2'), head=document.createElement('div'); head.className='shead';
+  h2.parentNode.insertBefore(head,h2); head.appendChild(h2);
+  const btn=document.createElement('button'); btn.className='pbtn'; btn.textContent='📘 Problemas tipo examen ('+probs.length+')'; head.appendChild(btn);
+  const box=document.createElement('div'); box.className='prob'; head.after(box);
+  const tabs=document.createElement('div'); tabs.className='ptabs'; box.appendChild(tabs); const panes=[];
+  probs.forEach((p,k)=>{ const tb=document.createElement('button'); tb.textContent='Problema '+(k+1); tabs.appendChild(tb);
+    const pane=document.createElement('div'); pane.innerHTML='<h4>'+p.t+'</h4><p class="enun">'+p.enun+'</p><p style="font-size:15px;color:var(--soft);margin:0">Inténtalo primero en papel. Luego ve abriendo la solución paso a paso.</p>'+
+      p.steps.map((s,i)=>'<div class="pstep"><b class="n">'+(i+1)+'</b><div>'+s+'</div></div>').join('')+'<div class="pbar"><button>Siguiente paso ▸</button><button>Ver todo</button><button>Ocultar solución</button></div>';
+    box.appendChild(pane); panes.push([tb,pane]);
+    const st=[...pane.querySelectorAll('.pstep')], [bN,bA,bH]=pane.querySelectorAll('.pbar button'); let n=0;
+    const upd=()=>{st.forEach((x,i)=>x.classList.toggle('show',i<n)); bN.disabled=n>=st.length; bN.textContent=n>=st.length?'Solución completa ✓':'Siguiente paso ▸';};
+    bN.onclick=()=>{n=Math.min(n+1,st.length);upd();}; bA.onclick=()=>{n=st.length;upd();}; bH.onclick=()=>{n=0;upd();}; upd();
+    tb.onclick=()=>panes.forEach(([t,pn],j)=>{t.classList.toggle('on',j===k); pn.style.display=j===k?'block':'none';}); });
+  panes[0][0].onclick(); btn.onclick=()=>{box.classList.toggle('open'); btn.classList.toggle('on');};
+}
+for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
+  mkProbs(sec,e.probs);
+  const t=document.createElement('div'); t.className='exam'; t.innerHTML='<h4>🎯 Para el examen</h4><ul>'+e.tips+'</ul>'; sec.appendChild(t);
+  sec.appendChild(mkQuiz(e.quiz,'✓ Comprueba que lo has entendido · '+e.quiz.length+' preguntas')); }
+
+/* ---------- simulacro: 10 preguntas al azar de todo el tema ---------- */
+(function(){
+  const all=[].concat(...Object.values(EXTRA).map(e=>e.quiz)), host=document.getElementById('quiz');
+  function nuevo(){ const pick=all.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    host.innerHTML=''; host.appendChild(mkQuiz(pick,'Simulacro · 10 preguntas al azar')); }
+  document.getElementById('nuevoSim').onclick=nuevo; nuevo();
+})();
+
+/* ---------- examen final del tema ---------- */
+(function(){
+  const host=document.getElementById('examen'), MIN=45;
+  const NOMBRE={}; document.querySelectorAll('nav a').forEach(a=>NOMBRE[a.getAttribute('href').slice(1)]=a.textContent);
+  let timer=null;
+  function ok(c,a){ if(a==null||a==='') return false; if(c.type==='mc') return a===c.k;
+    const x=parseFloat(String(a).replace(/\s/g,'').replace(',','.')); return isFinite(x)&&Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol); }
+  function nuevo(){
+    clearInterval(timer);
+    let pick=[]; for(const id in EXTRA){ pick.push(...EXTRA[id].quiz.map(c=>[Math.random(),{id,c}]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])); }
+    pick=pick.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    host.innerHTML='<div class="exhead"><span class="extime" id="exTime"></span><button class="pbtn" id="exNew">🔀 Nuevo examen</button></div><div class="nota" id="exNota" style="display:none"></div>';
+    const items=pick.map((p,i)=>{
+      const d=document.createElement('div'); d.className='exq'; d.innerHTML='<p class="qq"><b>'+(i+1)+'.</b> '+p.c.q+'</p>'; let ans=null;
+      if(p.c.type==='mc') p.c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t;
+        b.onclick=()=>{ if(d.dataset.done)return; ans=j; d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; d.appendChild(b); });
+      else { const row=document.createElement('div'); row.className='numrow'; row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+p.c.unit+'</span>';
+        row.firstChild.oninput=e=>{ans=e.target.value;}; d.appendChild(row); }
+      host.appendChild(d); return {p,d,get:()=>ans};
+    });
+    const bar=document.createElement('div'); bar.className='pbar'; bar.innerHTML='<button class="go entregar">✅ Entregar examen</button>'; host.appendChild(bar);
+    let left=MIN*60; const tEl=document.getElementById('exTime');
+    const tick=()=>{ tEl.textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' · '+pick.length+' preguntas · sin pistas hasta entregar'; if(left--<=0) entregar(); };
+    tick(); timer=setInterval(tick,1000);
+    function entregar(){
+      clearInterval(timer); let n=0; const mal={};
+      items.forEach(({p,d,get})=>{ d.dataset.done=1; const a=get(), good=ok(p.c,a); if(good) n++; else mal[p.id]=(mal[p.id]||0)+1;
+        d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
+        if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
+        const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmt(p.c.v,p.c.v<1?4:p.c.v<100?2:0)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        d.appendChild(fb); });
+      const nota=n/items.length*10, nb=document.getElementById('exNota');
+      const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');
+      nb.innerHTML='Nota: '+fmt(nota,1)+' / 10 <small>('+n+' de '+items.length+' correctas)</small><br><small>'+(nota>=9?'¡Sobresaliente! ':nota>=7?'¡Notable! ':nota>=5?'Aprobado, pero hay que afinar. ':'Suspenso: repasa antes de volver a intentarlo. ')+(rep.length?'Repasa: '+rep.join(' · ')+'.':'Sin fallos.')+'</small>';
+      nb.style.display='block'; bar.innerHTML=''; tEl.textContent='Examen corregido · abajo tienes la explicación de cada pregunta'; nb.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    bar.querySelector('button').onclick=()=>{ const sin=items.filter(x=>x.get()==null||x.get()==='').length; if(!sin||confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?')) entregar(); };
+    document.getElementById('exNew').onclick=nuevo;
+  }
+  nuevo();
+})();
+
+/* ---------- casillas para escribir un valor exacto en cada deslizador ---------- */
+document.querySelectorAll('.ctrl input[type=range]').forEach(r=>{
+  const n=document.createElement('input'); n.className='exact'; n.inputMode='decimal'; n.value=String(+r.value).replace('.',','); n.title='Escribe un valor exacto y pulsa Intro';
+  r.after(n);
+  const aplica=()=>{ let v=parseFloat(n.value.replace(/\s/g,'').replace(',','.')); if(!isFinite(v)){n.value=String(+r.value).replace('.',',');return;}
+    v=Math.min(+r.max,Math.max(+r.min,v)); r.value=v; r.oninput&&r.oninput(); n.value=String(+r.value).replace('.',','); };
+  n.onchange=aplica; n.onkeydown=e=>{if(e.key==='Enter')aplica();};
+  r.addEventListener('input',()=>{n.value=String(+r.value).replace('.',',');});
+});
+</script>
+</body>
+</html>
