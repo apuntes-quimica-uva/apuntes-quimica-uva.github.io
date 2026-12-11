@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materiales · Tema 3 · Diagramas de fase</title>
+<style>
+:root{
+  --bg:#f8f2fb; --card:#ffffff; --ink:#2b1636; --soft:#6b5876; --line:#ead9f2;
+  --accent:#8e24aa; --accent2:#0f766e; --ok:#15803d; --bad:#b91c1c; --hl:#f3e5f8;
+  --ideal:#64748b; --real:#8e24aa; --third:#0f766e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#3b0a4f 0%,#8e24aa 100%);color:#fff;padding:42px 20px 34px}
+header .wrap{max-width:980px;margin:0 auto}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.75}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.2}
+header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;z-index:5;background:rgba(248,242,251,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+section h2{margin:0 0 4px;font-size:25px}
+section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.lead{color:var(--soft);margin:2px 0 14px}
+.key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{background:#faff3c;border-left:5px solid #d6c600;color:#1f2600;box-shadow:0 0 0 1px #e8de00 inset;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn *,mark.ojo *{color:#1f2600 !important}
+mark.ojo{background:#faff3c;color:#1f2600;padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:var(--bg);border-radius:12px;border:1px dashed var(--line)}
+.fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr} header h1{font-size:27px} section{padding:20px 16px}}
+.lab{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.lab h3{margin:0 0 8px;font-size:16px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;display:block;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+.ctrl select,.ctrl button{font:inherit;font-size:15px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.out{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.read{font-size:15.5px;color:var(--soft);margin-top:8px;min-height:24px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.step{display:flex;gap:12px;margin:10px 0}
+.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.score{font-weight:700;font-size:18px;margin-top:10px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent2);color:var(--accent2);background:#fff;cursor:pointer;white-space:nowrap}
+.pbtn:hover,.pbtn.on{background:var(--accent2);color:#fff}
+.prob{display:none;border:2px solid var(--accent2);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--bg)}
+.prob.open{display:block}
+.prob h4{margin:0 0 6px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.prob .enun{font-weight:600;margin:0 0 10px}
+.prob .pstep{display:none;gap:12px;margin:10px 0}
+.prob .pstep.show{display:flex}
+.prob .pstep b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.prob .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prob .pbar button,.check button.go{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check{border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:18px 0 4px;background:var(--bg)}
+.check h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.check p.qq{margin:0 0 8px;font-weight:600}
+.check .opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check .opt.ok{background:#e9f7ee;border-color:var(--ok)} .check .opt.no{background:#fdecec;border-color:var(--bad)}
+.check .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check input.num{font:inherit;width:140px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.check .cfb{margin-top:8px;font-size:15px}
+.check .cfb.ok{color:var(--ok)} .check .cfb.no{color:var(--bad)}
+.check .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.check .qscore{font-size:14px;font-weight:700;color:var(--soft)}
+.check .dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.check .dot{font:inherit;font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.check .dot.cur{outline:2px solid var(--accent)} .check .dot.ok{background:#e9f7ee;border-color:var(--ok)} .check .dot.no{background:#fdecec;border-color:var(--bad)}
+.check .pbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.check .pbar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check button:disabled,.prob button:disabled{opacity:.45;cursor:default}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ptabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent2);background:#fff;color:var(--accent2);cursor:pointer}
+.ptabs button.on{background:var(--accent2);color:#fff}
+.exam{border-left:5px solid var(--accent);background:var(--hl);border-radius:10px;padding:12px 16px;margin:18px 0 4px}
+.exam h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.exam ul{margin:0;padding-left:20px} .exam li{margin:5px 0;font-size:15.5px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.extime{font-weight:700;color:var(--accent2)}
+.exq{border-top:1px solid var(--line);padding:12px 0}
+.check .opt.sel{border-color:var(--accent2);background:var(--hl);font-weight:600}
+.exq.ok{background:#f3fbf6} .exq.no{background:#fef6f6}
+.nota{font-size:24px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.nota small{font-size:15px;font-weight:500}
+.check button.entregar{font-weight:700;border-color:var(--accent);color:var(--accent)}
+input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);margin-left:6px}
+
+.rx{display:block;font-family:Consolas,"Cambria Math",monospace;font-size:15px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.selout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15.5px;min-height:44px}
+.seg{flex-wrap:wrap} .seg button{margin:2px 0}
+h3{color:var(--accent2)}
+.res1{background:var(--hl);border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0} .res1 h4{margin:0 0 4px;color:var(--accent2);font-size:14px;text-transform:uppercase;letter-spacing:.06em} .res1 ul{margin:0;padding-left:20px} .res1 li{margin:3px 0;font-size:15.5px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+
+/* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.lab,.card,.box,.exam,.key,.tip,.warn,details{min-width:0;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+svg{height:auto}
+.ctrl label{flex-wrap:wrap;max-width:100%;min-width:0}
+.ctrl input[type=range]{flex:1 1 120px;min-width:100px;max-width:100%}
+.ctrl select{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f,.rx,.fi,code,pre{white-space:normal;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+canvas{touch-action:pan-y}
+@media (max-width:640px){
+  html{scroll-behavior:auto}
+  body{font-size:16px}
+  .lab{padding:10px}
+  .ctrl{gap:10px 14px}
+  input.exact{width:64px}
+}
+</style>
+<script>/*movil-resize*/(function(){var add=window.addEventListener.bind(window),w=innerWidth;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var g=f;f=function(e){if(innerWidth!==w)g(e);};}return add(t,f,o);};add('resize',function(){setTimeout(function(){w=innerWidth;},0);});})();</script>
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">3.º de Química · Universidad de Valladolid · Material interactivo</div>
+  <h1>Materiales · Tema 3 · Diagramas de fase</h1>
+  <p>Cómo leer un diagrama binario y uno ternario: regla de las fases y regla de la palanca; eutécticos, compuestos de fusión congruente e incongruente; soluciones sólidas, eutectoides y peritectoides; inmiscibilidad de líquidos; el sistema Na₂O–Nb₂O₅. Con diagramas en los que puedes arrastrar el punto, todos los ejercicios de los apuntes resueltos y examen final.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#h1">1 · Fases y palanca</a>
+  <a href="#h2">2 · Eutéctico y compuestos</a>
+  <a href="#h3">3 · Soluciones sólidas</a>
+  <a href="#h4">4 · Inmiscibilidad e invariantes</a>
+  <a href="#h5">5 · Na₂O–Nb₂O₅</a>
+  <a href="#h6">6 · Ternarios</a>
+  <a href="#ejemplo">Ejemplo</a>
+  <a href="#simul">Simulacro</a>
+  <a href="#exam">🎓 Examen final</a>
+</div></nav>
+
+<main>
+
+<!-- 1 -->
+<section id="h1">
+  <h2><span class="num">1</span>Fases, regla de las fases y regla de la palanca</h2>
+  <p class="lead">Un diagrama de fases es un mapa: para cada temperatura y composición te dice qué fases hay, de qué composición es cada una y cuánta hay de cada una.</p>
+  <p>Una <b>fase</b> es una porción de materia <b>homogénea</b> en composición y estructura, separada del resto por una superficie límite (un líquido, una disolución sólida, un cristal de A puro…). Los <b>componentes</b> (C) son las sustancias independientes con las que se describe el sistema: en un sistema binario A–B, C = 2. Un <b>diagrama de fases binario</b> se dibuja a <b>presión constante</b> (normalmente 1 atm): temperatura en el eje vertical y composición (en % de B, en peso o en moles) en el horizontal. Describe el <b>equilibrio</b>: lo que se obtiene si se enfría o calienta muy despacio.</p>
+  <ul>
+    <li><b>Liquidus:</b> por encima solo hay líquido. Al cruzarla al enfriar aparece el primer sólido.</li>
+    <li><b>Solidus:</b> por debajo ya no queda líquido.</li>
+    <li><b>Notación de los apuntes:</b> <span class="fi">L<sub>70</sub></span> = líquido con un 70 % de B; <span class="fi">α<sub>6</sub></span> = fase α con un 6 % de B.</li>
+  </ul>
+
+  <h3>Regla de las fases de Gibbs</h3>
+  <span class="f">F = C − P + 2 &nbsp;&nbsp;→&nbsp;&nbsp; a presión constante: F = C − P + 1</span>
+  <p>P es el número de fases en equilibrio y F los <b>grados de libertad</b>: cuántas variables (T, composiciones) se pueden cambiar sin que desaparezca ni aparezca una fase. Como en sólidos y líquidos la presión apenas influye, se usa la forma «condensada». En un binario (C = 2): <b>una fase</b> → F = 2 (puedes mover T y composición); <b>dos fases</b> → F = 1 (si fijas T, las composiciones de las dos fases quedan fijadas); <b>tres fases</b> → F = 0: punto <b>invariante</b> (T y composiciones fijas). Por eso un eutéctico es una <b>línea horizontal</b>: tres fases solo coexisten a una temperatura. Para un componente puro (C = 1), sólido + líquido → F = 0: funde a una temperatura fija.</p>
+
+  <h3>Línea de reparto y regla de la palanca</h3>
+  <p>En una región de <b>dos fases</b> se traza la horizontal (isoterma o <b>línea de reparto</b>) que pasa por el punto de la aleación. Sus extremos, donde corta a las fronteras de la región, dan la <b>composición de cada fase</b>. La <b>cantidad</b> de cada fase sale de un balance de materia: si la aleación tiene una composición C₀ y las fases α y β tienen C<sub>α</sub> y C<sub>β</sub>,</p>
+  <span class="f">W<sub>α</sub> = <span class="frac"><span>C<sub>β</sub> − C₀</span><span>C<sub>β</sub> − C<sub>α</sub></span></span> &nbsp;&nbsp;&nbsp; W<sub>β</sub> = <span class="frac"><span>C₀ − C<sub>α</sub></span><span>C<sub>β</sub> − C<sub>α</sub></span></span></span>
+  <p>Es decir, <b>cantidad de una fase = brazo opuesto / brazo total</b>: la fase está «más cerca» del punto cuanto más abunda. Si las composiciones están en % en peso, las fracciones salen en peso; si están en % molar, salen en moles.</p>
+
+  <h3>El ejemplo de los apuntes</h3>
+  <p>Eutéctico simple A–B (A y B sólidos no se disuelven entre sí), eutéctico al 43 % de B. Se enfría una aleación con un 70 % de B desde T₅ (líquido) hasta T₁ (por debajo del eutéctico).</p>
+  <svg viewBox="0 0 520 420" width="520" role="img" aria-label="Ejemplo de los apuntes: eutéctico simple con la aleación del 70 % de B" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:10px auto;max-width:100%;font-family:Segoe UI,sans-serif"><rect x="55.0" y="15.0" width="440.00000000000006" height="336.0" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><polyline points="55.0,141.0 244.2,267.0 495.0,57.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="55.0,267.0 495.0,267.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="363.0,36.0 363.0,342.6" style="stroke:var(--soft);stroke-width:1.4;fill:none;stroke-dasharray:5 4"/><circle cx="363.0" cy="99.0" r="5" style="fill:var(--accent2)"/><text x="374.0" y="104.0" style="fill:var(--accent2);font-size:13px;font-weight:bold" text-anchor="start">T₅</text><circle cx="363.0" cy="167.5" r="5" style="fill:var(--accent2)"/><text x="374.0" y="172.6" style="fill:var(--accent2);font-size:13px;font-weight:bold" text-anchor="start">T₄</text><circle cx="363.0" cy="211.7" r="5" style="fill:var(--accent2)"/><text x="374.0" y="216.8" style="fill:var(--accent2);font-size:13px;font-weight:bold" text-anchor="start">T₃</text><circle cx="363.0" cy="246.0" r="5" style="fill:var(--accent2)"/><text x="374.0" y="251.0" style="fill:var(--accent2);font-size:13px;font-weight:bold" text-anchor="start">T₂</text><circle cx="363.0" cy="271.2" r="5" style="fill:var(--accent2)"/><text x="374.0" y="276.2" style="fill:var(--accent2);font-size:13px;font-weight:bold" text-anchor="start">T₁</text><polyline points="310.2,211.7 495.0,211.7" style="stroke:var(--accent);stroke-width:2.5;fill:none"/><circle cx="310.2" cy="211.7" r="4" style="fill:var(--accent)"/><text x="301.4" y="207.5" style="fill:var(--accent);font-size:12px;font-weight:bold" text-anchor="end">L₅₈</text><text x="187.0" y="78.0" style="fill:var(--ink);font-size:15px;font-weight:normal" text-anchor="middle">L</text><text x="116.6" y="225.0" style="fill:var(--ink);font-size:13px;font-weight:normal" text-anchor="middle">A + L</text><text x="442.2" y="157.8" style="fill:var(--ink);font-size:13px;font-weight:normal" text-anchor="middle">L + B</text><text x="275.0" y="309.0" style="fill:var(--ink);font-size:13px;font-weight:normal" text-anchor="middle">A + B (sólidos)</text><circle cx="244.2" cy="267.0" r="5" style="fill:var(--ok)"/><text x="244.2" y="277.5" style="fill:var(--ok);font-size:12px;font-weight:normal" text-anchor="middle">E (43 %)</text><text x="49.0" y="355.0" style="fill:var(--soft);font-size:12px" text-anchor="end">400</text><line x1="51.0" x2="55.0" y1="351.0" y2="351.0" style="stroke:var(--ink)"/><text x="49.0" y="271.0" style="fill:var(--soft);font-size:12px" text-anchor="end">600</text><line x1="51.0" x2="55.0" y1="267.0" y2="267.0" style="stroke:var(--ink)"/><text x="49.0" y="187.0" style="fill:var(--soft);font-size:12px" text-anchor="end">800</text><line x1="51.0" x2="55.0" y1="183.0" y2="183.0" style="stroke:var(--ink)"/><text x="49.0" y="103.0" style="fill:var(--soft);font-size:12px" text-anchor="end">1000</text><line x1="51.0" x2="55.0" y1="99.0" y2="99.0" style="stroke:var(--ink)"/><text x="49.0" y="19.0" style="fill:var(--soft);font-size:12px" text-anchor="end">1200</text><line x1="51.0" x2="55.0" y1="15.0" y2="15.0" style="stroke:var(--ink)"/><text x="55.0" y="367.0" style="fill:var(--soft);font-size:12px" text-anchor="middle">0</text><text x="143.0" y="367.0" style="fill:var(--soft);font-size:12px" text-anchor="middle">20</text><text x="244.2" y="367.0" style="fill:var(--soft);font-size:12px" text-anchor="middle">43</text><text x="310.2" y="367.0" style="fill:var(--soft);font-size:12px" text-anchor="middle">58</text><text x="363.0" y="367.0" style="fill:var(--soft);font-size:12px" text-anchor="middle">70</text><text x="495.0" y="367.0" style="fill:var(--soft);font-size:12px" text-anchor="middle">100</text><text x="55.0" y="385.0" style="fill:var(--ink);font-size:13px;font-weight:bold" text-anchor="middle">A</text><text x="495.0" y="385.0" style="fill:var(--ink);font-size:13px;font-weight:bold" text-anchor="middle">B</text><text x="275.0" y="385.0" style="fill:var(--soft);font-size:12px" text-anchor="middle">% B</text></svg>
+  <table>
+    <tr><th>T</th><th>Fases</th><th>Composición de cada fase</th><th>Cantidad</th></tr>
+    <tr><td>T₅</td><td>L</td><td>L<sub>70</sub></td><td>100 % L</td></tr>
+    <tr><td>T₄ (liquidus)</td><td>justo encima: L; justo debajo: B + L</td><td>sólido 100 % B; líquido ≈ 70 % B (30 % A)</td><td>≈ 100 % L<sub>70</sub>, ≈ 0 % B</td></tr>
+    <tr><td>T₃</td><td>B + L</td><td>sólido 100 % B; líquido 58 % B</td><td>% sólido = 12/42 = 29 %; % líquido = 30/42 = 71 %</td></tr>
+    <tr><td>T₂ (650 °C)</td><td>B + L</td><td>sólido 100 % B; líquido 48,7 % B</td><td>% sólido = 21,3/51,3 = 41,5 %; % líquido = 58,5 %</td></tr>
+    <tr><td>Justo encima del eutéctico</td><td>B + L</td><td>sólido 100 % B; líquido 43 % B</td><td>% sólido = 27/57 = 47 %; % L = 53 %</td></tr>
+    <tr><td>T₁ (justo debajo)</td><td>A + B (sólidos)</td><td>A puro y B puro</td><td>% B = 70/100 = 70 %; % A = 30 %</td></tr>
+  </table>
+  <p>Al enfriar, el sólido B que cristaliza «roba» B al líquido, y el líquido se va empobreciendo en B por la liquidus hasta llegar al eutéctico (43 %). Allí el líquido que queda solidifica todo a la vez como mezcla íntima de A + B.</p>
+
+  <h3>Curvas de enfriamiento</h3>
+  <p>Los diagramas se construyen con <b>análisis térmico</b>: se enfrían aleaciones de varias composiciones y se registra T frente al tiempo. Cuando solidifica algo se libera calor latente y el enfriamiento se frena. Un componente puro y la composición eutéctica dan una <b>meseta</b> (T constante, F = 0); una aleación cualquiera da un <b>cambio de pendiente</b> en la liquidus (empieza a salir sólido, F = 1) y después la <b>meseta eutéctica</b>, tanto más larga cuanto más líquido llega al eutéctico.</p>
+
+  <div class="lab">
+    <h3>Simulación · arrastra el punto por el diagrama (regla de la palanca)</h3>
+    <canvas id="cvPal" height="380"></canvas>
+    <div class="ctrl">
+      <label>Composición (% B) <input id="palX" type="range" min="0" max="100" step="0.1" value="70"></label>
+      <label>Temperatura (°C) <input id="palT" type="range" min="400" max="1200" step="0.5" value="731.6"></label>
+    </div>
+    <div class="selout" id="palR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Diagrama del ejemplo con líneas rectas: T<sub>A</sub> = 900 °C, T<sub>B</sub> = 1100 °C, eutéctico a 600 °C y 43 % de B. Haz clic o arrastra dentro del diagrama, o usa los deslizadores.</p>
+  </div>
+
+  <div class="lab">
+    <h3>Simulación · curva de enfriamiento de la aleación elegida</h3>
+    <canvas id="cvEnf" height="300"></canvas>
+    <div class="ctrl">
+      <label>Composición (% B) <input id="enfX" type="range" min="0" max="100" step="0.5" value="70"></label>
+    </div>
+    <div class="read" id="enfR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo sencillo: se extrae calor a ritmo constante; el calor latente liberado es proporcional a la fracción que solidifica (calculada con la regla de la palanca en el mismo diagrama).</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> En una región de dos fases, la horizontal que pasa por el punto te da las <b>composiciones</b> (en sus extremos) y la palanca te da las <b>cantidades</b> (brazo opuesto / brazo total). Tres fases en un binario a P constante → F = 0 → línea horizontal invariante.</div>
+  <details><summary>Completa la teoría: definiciones y detalles de examen</summary>
+    <ul>
+      <li><b>Fase ≠ componente.</b> Una disolución sólida de A y B es <b>una</b> fase con <b>dos</b> componentes. Dos cristales de B son la misma fase.</li>
+      <li><b>En una región monofásica</b> no hay palanca: la fase tiene la composición de la aleación y es el 100 %.</li>
+      <li><b>En una región bifásica</b> las composiciones de las fases dependen solo de T (no de la aleación); lo que cambia con la aleación son las cantidades.</li>
+      <li><b>Deducción de la palanca:</b> balance de B: C₀ = W<sub>α</sub>C<sub>α</sub> + W<sub>β</sub>C<sub>β</sub> con W<sub>α</sub> + W<sub>β</sub> = 1.</li>
+      <li><b>Justo encima / justo debajo de la liquidus:</b> justo debajo ya hay dos fases, pero la cantidad de sólido es ≈ 0 (en los apuntes: 0,01/30 → ≈ 0 %).</li>
+      <li><b>Equilibrio:</b> el diagrama supone enfriamiento lento; con enfriamiento rápido aparecen fases fuera de equilibrio (se ve en el Tema 11).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Fase = región homogénea; componentes = sustancias independientes (binario: C = 2).</li><li>Regla de las fases condensada: F = C − P + 1. Binario: 1 fase F = 2; 2 fases F = 1; 3 fases F = 0 (invariante, horizontal).</li><li>Línea de reparto: sus extremos dan las composiciones de las fases.</li><li>Palanca: cantidad = brazo opuesto / brazo total.</li><li>Curva de enfriamiento: meseta (puro o eutéctico) y cambio de pendiente (liquidus de una aleación).</li><li><mark class="ojo">⚠️ Trampa: el brazo que se usa es el OPUESTO a la fase que calculas.</mark></li></ul></div>
+</section>
+
+<!-- 2 -->
+<section id="h2">
+  <h2><span class="num">2</span>Reacción eutéctica y compuestos intermedios</h2>
+  <p class="lead">Mezclar baja el punto de fusión; formar un compuesto parte el diagrama en dos, y el compuesto puede fundir limpio o descomponerse.</p>
+  <h3>Reacción eutéctica</h3>
+  <span class="rx">L  →  A + B          (al enfriar, a T<sub>E</sub> constante)</span>
+  <p>En el <b>punto eutéctico</b> un líquido se transforma, al enfriar, en dos sólidos a la vez. Es el líquido de <b>menor temperatura de fusión</b> del sistema (las dos liquidus bajan desde T<sub>A</sub> y T<sub>B</sub> y se cortan en él). Coexisten tres fases (L, A, B) → F = 0: temperatura y composiciones fijas. El sólido eutéctico es una mezcla íntima de los dos sólidos (láminas o glóbulos alternos). Una aleación con menos B que el eutéctico es <b>hipoeutéctica</b> (primero cristaliza A, «proeutéctico»); con más B, <b>hipereutéctica</b> (primero cristaliza B).</p>
+
+  <h3>Compuestos intermedios</h3>
+  <p>Si A y B forman un compuesto <b>AB</b> (o A<sub>2</sub>B, AB<sub>3</sub>…), aparece una línea vertical a su composición. Un compuesto de estequiometría definida es una <b>línea recta</b>; si admite exceso de A o de B es una región (compuesto no estequiométrico, apartado 3). Según cómo se comporta al calentarlo hay tres casos:</p>
+  <div class="grid2">
+    <div class="step"><b class="n">1</b><div><b>Fusión congruente:</b> el compuesto funde dando un líquido <b>de su misma composición</b>. En el diagrama es un <b>máximo</b> de la liquidus. El diagrama se divide en dos eutécticos simples (A–AB y AB–B). En el ejemplo de los apuntes, en el máximo: 50 % A, 50 % B, 100 % L.</div></div>
+    <div class="step"><b class="n">2</b><div><b>Fusión incongruente (punto peritéctico):</b> al calentarlo, el compuesto se descompone en <b>otro sólido + un líquido de distinta composición</b>. Al enfriar: <span class="fi">L + A → AB</span>. En el ejemplo de los apuntes: sólido 100 % A y líquido con 70 % B (30 % A). En el diagrama, la vertical del compuesto acaba en una horizontal en forma de «T».</div></div>
+  </div>
+  <div class="step"><b class="n">3</b><div><b>Compuesto con límite (superior) de estabilidad:</b> AB solo existe por debajo de cierta temperatura; al calentarlo se descompone <b>en estado sólido</b> en A + B, mucho antes de fundir: <span class="fi">AB → A + B</span>. <b>No tiene punto de fusión</b> y no es un punto peritéctico (no interviene líquido). También hay compuestos con <b>límite inferior</b> de estabilidad, que solo existen por encima de cierta temperatura (West).</div></div>
+
+  <div class="lab">
+    <h3>Simulación · cuatro diagramas con el mismo punto</h3>
+    <canvas id="cvCmp" height="380"></canvas>
+    <div class="ctrl">
+      <label>Diagrama <select id="cmpD"><option value="eut">Eutéctico simple</option><option value="cong">Compuesto AB de fusión congruente</option><option value="inc">Compuesto AB de fusión incongruente (peritéctico)</option><option value="lim">AB con límite superior de estabilidad</option></select></label>
+      <label>Composición (% B) <input id="cmpX" type="range" min="0" max="100" step="0.1" value="50"></label>
+      <label>Temperatura (°C) <input id="cmpT" type="range" min="300" max="1200" step="0.5" value="760"></label>
+    </div>
+    <div class="selout" id="cmpR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Diagramas esquemáticos (temperaturas inventadas para el ejemplo). AB tiene un 50 % de B, salvo en el último, donde tiene un 40 %. Pon el punto justo encima y justo debajo de cada horizontal y mira qué reacción ocurre.</p>
+  </div>
+
+  <div class="key"><b>Aplicación (seminario de metálicos).</b> El <b>Nitinol</b> es el compuesto intermetálico NiTi (≈ 50 % atómico de cada uno): en el diagrama Ni–Ti es una fase intermedia con un intervalo estrecho de composición, y de esa composición dependen sus temperaturas de transformación (memoria de forma, Tema 11).</div>
+  <div class="key"><b>Idea clave.</b> Máximo en la liquidus = fusión <b>congruente</b> (líquido de igual composición). «T» con líquido = fusión <b>incongruente</b> = peritéctico (L + A → AB). Horizontal sin líquido que corta la vertical por arriba = <b>límite de estabilidad</b> (AB → A + B en sólido).</div>
+  <details><summary>Completa la teoría: matices de examen</summary>
+    <ul>
+      <li><b>El eutéctico es un mínimo</b> de la liquidus; el compuesto congruente, un <b>máximo</b>.</li>
+      <li><b>Peritéctico:</b> «peri» = alrededor; el compuesto nuevo crece rodeando al sólido primario (A), que queda envuelto. Por eso, con enfriamiento real, la reacción peritéctica suele quedar incompleta.</li>
+      <li><b>Composición del líquido peritéctico:</b> queda fuera del intervalo entre los dos sólidos (en el ejemplo, L<sub>70</sub> está a la derecha de A y de AB). En el eutéctico, en cambio, el líquido está entre los dos sólidos.</li>
+      <li><b>Después del peritéctico</b>, según la aleación: si tiene justo la composición de AB, todo pasa a AB; si tiene más B, sobra líquido (AB + L); si tiene menos B, sobra A (A + AB).</li>
+      <li><b>Límite de estabilidad:</b> la horizontal separa A + B (arriba) de A + AB y AB + B (abajo). Es una reacción en estado sólido: A + B → AB al enfriar.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Eutéctico: L → A + B, mínimo de la liquidus, F = 0.</li><li>Hipoeutéctica: primero sale A; hipereutéctica: primero sale B.</li><li>Fusión congruente: máximo; el diagrama se parte en dos eutécticos.</li><li>Fusión incongruente = peritéctico: L + A → AB (ejemplo: A puro + L<sub>70</sub>).</li><li>Límite de estabilidad: AB → A + B en sólido; sin punto de fusión.</li><li><mark class="ojo">⚠️ Trampa: un compuesto con límite de estabilidad NO funde ni es peritéctico.</mark></li></ul></div>
+</section>
+
+<!-- 3 -->
+<section id="h3">
+  <h2><span class="num">3</span>Sistemas con soluciones sólidas: solvus, eutectoide y peritectoide</h2>
+  <p class="lead">Cuando un sólido admite átomos del otro componente en su red, los campos de los sólidos puros se ensanchan y aparece la línea solvus.</p>
+  <h3>Solución sólida total (sistema isomorfo)</h3>
+  <p>Si A y B tienen la misma estructura cristalina, radios parecidos (diferencia &lt; 15 %), electronegatividades y valencias similares (<b>reglas de Hume-Rothery</b>, Callister), se disuelven en cualquier proporción en estado sólido: una sola fase sólida α en todo el intervalo (Cu–Ni). El diagrama es una «lente»: liquidus arriba, solidus abajo y L + α entre ambas.</p>
+  <h3>Soluciones sólidas parciales</h3>
+  <p>Lo más frecuente: A disuelve algo de B (solución sólida <b>A<sub>ss</sub></b> o α) y B disuelve algo de A (<b>B<sub>ss</sub></b> o β), pero no en cualquier proporción. Los campos de α y β aparecen pegados a los bordes, y entre ellos un campo bifásico α + β. La frontera entre α y α + β (y entre β y α + β) es la <b>línea solvus</b>: marca la <b>solubilidad máxima en estado sólido</b>, que casi siempre <b>disminuye al bajar T</b>. Si en un diagrama ves solvus, sabes que hay solución sólida. El eutéctico es ahora <span class="fi">L → α + β</span>, con α y β de composiciones distintas de 0 y 100 %.</p>
+  <p>Los apuntes muestran también un diagrama con un <b>compuesto intermedio que forma solución sólida</b> (AB<sub>ss</sub>), con un peritéctico y un eutéctico. Si el campo de AB<sub>ss</sub> se ensancha hacia el lado de B, el compuesto admite exceso de B (B se disuelve en AB) pero no de A. Un compuesto de estequiometría fija sería una línea recta; uno no estequiométrico, una región.</p>
+  <h3>Eutectoide y peritectoide</h3>
+  <p>Son las mismas reacciones que el eutéctico y el peritéctico, pero <b>solo entre sólidos</b>:</p>
+  <ul>
+    <li><b>Eutectoide:</b> <span class="fi">γ → α + β</span> (en los apuntes, C → A + B): un sólido se descompone al enfriar en otros dos. «Lo mismo que el eutéctico, pero sin L». Ejemplo clásico: el acero, γ (austenita) → α (ferrita) + Fe<sub>3</sub>C a 727 °C (Callister; Tema 11).</li>
+    <li><b>Peritectoide:</b> <span class="fi">α + β → γ</span> (en los apuntes, C + A → B): dos sólidos reaccionan al enfriar y dan un tercero. «Lo mismo que el peritéctico, pero solo sólidos».</li>
+  </ul>
+  <div class="grid2"><svg viewBox="0 0 260 250" width="260" role="img" aria-label="Punto eutectoide" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:10px auto;max-width:100%;font-family:Segoe UI,sans-serif"><rect x="40.0" y="15.0" width="200.0" height="240.0" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><polyline points="40.0,55.0 120.0,135.0 240.0,55.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="40.0,55.0 60.0,135.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="240.0,55.0 190.0,135.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="60.0,135.0 190.0,135.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="60.0,135.0 59.4,143.6 58.9,152.1 58.3,160.7 57.7,169.3 57.1,177.9 56.6,186.4 56.0,195.0 55.4,203.6 54.9,212.1 54.3,220.7 53.7,229.3 53.1,237.9 52.6,246.4 52.0,255.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="190.0,135.0 191.0,143.6 192.0,152.1 193.0,160.7 194.0,169.3 195.0,177.9 196.0,186.4 197.0,195.0 198.0,203.6 199.0,212.1 200.0,220.7 201.0,229.3 202.0,237.9 203.0,246.4 204.0,255.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><circle cx="120.0" cy="135.0" r="5" style="fill:var(--accent2)"/><text x="140.0" y="35.0" style="fill:var(--ink);font-size:15px;font-weight:normal" text-anchor="middle">γ</text><text x="72.0" y="103.0" style="fill:var(--ink);font-size:11px;font-weight:normal" text-anchor="middle">α+γ</text><text x="196.0" y="103.0" style="fill:var(--ink);font-size:11px;font-weight:normal" text-anchor="middle">γ+β</text><text x="48.0" y="195.0" style="fill:var(--ink);font-size:13px;font-weight:normal" text-anchor="middle">α</text><text x="226.0" y="195.0" style="fill:var(--ink);font-size:13px;font-weight:normal" text-anchor="middle">β</text><text x="128.0" y="199.0" style="fill:var(--ink);font-size:13px;font-weight:normal" text-anchor="middle">α + β</text><text x="120.0" y="146.2" style="fill:var(--accent2);font-size:11px;font-weight:bold" text-anchor="middle">γ → α + β</text><text x="40.0" y="289.0" style="fill:var(--ink);font-size:13px;font-weight:bold" text-anchor="middle">A</text><text x="240.0" y="289.0" style="fill:var(--ink);font-size:13px;font-weight:bold" text-anchor="middle">B</text><text x="140.0" y="289.0" style="fill:var(--soft);font-size:12px" text-anchor="middle"></text></svg><svg viewBox="0 0 260 250" width="260" role="img" aria-label="Punto peritectoide" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:10px auto;max-width:100%;font-family:Segoe UI,sans-serif"><rect x="40.0" y="15.0" width="200.0" height="240.0" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><polyline points="50.0,55.0 60.0,175.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="216.0,55.0 200.0,175.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="60.0,175.0 200.0,175.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="60.0,175.0 54.0,255.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="130.0,175.0 116.0,255.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="130.0,175.0 146.0,255.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="200.0,175.0 212.0,255.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><circle cx="130.0" cy="175.0" r="5" style="fill:var(--accent2)"/><text x="46.0" y="115.0" style="fill:var(--ink);font-size:13px;font-weight:normal" text-anchor="middle">α</text><text x="230.0" y="115.0" style="fill:var(--ink);font-size:13px;font-weight:normal" text-anchor="middle">β</text><text x="132.0" y="111.0" style="fill:var(--ink);font-size:13px;font-weight:normal" text-anchor="middle">α + β</text><text x="84.0" y="227.0" style="fill:var(--ink);font-size:11px;font-weight:normal" text-anchor="middle">α+γ</text><text x="130.0" y="235.0" style="fill:var(--ink);font-size:13px;font-weight:normal" text-anchor="middle">γ</text><text x="176.0" y="227.0" style="fill:var(--ink);font-size:11px;font-weight:normal" text-anchor="middle">γ+β</text><text x="130.0" y="165.0" style="fill:var(--accent2);font-size:11px;font-weight:bold" text-anchor="middle">α + β → γ</text><text x="40.0" y="289.0" style="fill:var(--ink);font-size:13px;font-weight:bold" text-anchor="middle">A</text><text x="240.0" y="289.0" style="fill:var(--ink);font-size:13px;font-weight:bold" text-anchor="middle">B</text><text x="140.0" y="289.0" style="fill:var(--soft);font-size:12px" text-anchor="middle"></text></svg></div>
+
+  <div class="lab">
+    <h3>Simulación · eutéctico con soluciones sólidas y sistema isomorfo</h3>
+    <canvas id="cvSS" height="380"></canvas>
+    <div class="ctrl">
+      <label>Diagrama <select id="ssD"><option value="ss">Eutéctico con solubilidad parcial (α, β, solvus)</option><option value="iso">Solución sólida total (isomorfo)</option></select></label>
+      <label>Composición (% B) <input id="ssX" type="range" min="0" max="100" step="0.1" value="40"></label>
+      <label>Temperatura (°C) <input id="ssT" type="range" min="300" max="1450" step="0.5" value="590"></label>
+    </div>
+    <div class="selout" id="ssR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Eutéctico a 600 °C: α con un 15 % de B, L con un 60 % y β con un 90 %; a 300 °C las solvus llegan al 5 % y al 97 %. Baja el punto por debajo del eutéctico y mira cómo cambian las composiciones de α y β al seguir enfriando.</p>
+  </div>
+
+  <div class="key"><b>Aplicación (seminario de metálicos).</b> Las aleaciones de aluminio 2024 (Al–Cu) y 7075 (Al–Zn–Mg) aprovechan la solvus: a alta T el soluto está disuelto en α; al enfriar rápido queda sobresaturado y, con un envejecimiento, precipita en partículas finas que endurecen la aleación (endurecimiento por precipitación, Callister).</div>
+  <div class="key"><b>Idea clave.</b> Solvus = límite de solubilidad en estado sólido; si la hay, hay solución sólida. Eutectoide y peritectoide = eutéctico y peritéctico sin líquido. La terminación <b>-oide</b> significa «todo sólido».</div>
+  <details><summary>Completa la teoría: lo que más se pregunta</summary>
+    <ul>
+      <li><b>En la lente isomorfa</b>, a una T dada el líquido es más rico en el componente de menor punto de fusión y el sólido en el de mayor punto de fusión.</li>
+      <li><b>Al enfriar una solución sólida</b> en equilibrio, el sólido cambia de composición por la solidus y el líquido por la liquidus; la última gota de líquido es la más pobre en el componente de alto punto de fusión. Con enfriamiento rápido: segregación (Tema 11).</li>
+      <li><b>Por debajo del eutéctico</b> con solvus inclinada, α expulsa B y β expulsa A al enfriar: precipita β dentro de α y viceversa.</li>
+      <li><b>Línea de estequiometría definida</b> = compuesto con composición fija (recta vertical); <b>región</b> = compuesto no estequiométrico.</li>
+      <li><b>Eutectoide:</b> V con el vértice abajo en una región sólida; <b>peritectoide:</b> V invertida (vértice arriba) bajo una región de dos sólidos.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Isomorfo: miscibles en todo el intervalo (Hume-Rothery); lente L / L + α / α.</li><li>Parcial: α y β en los bordes, α + β en medio; la solvus marca la solubilidad sólida.</li><li>Eutéctico con soluciones sólidas: L → α + β.</li><li>Eutectoide: γ → α + β; peritectoide: α + β → γ (solo sólidos).</li><li>Compuesto con región (AB<sub>ss</sub>) = no estequiométrico.</li><li><mark class="ojo">⚠️ Trampa: la solubilidad sólida suele bajar al enfriar; por eso precipita la otra fase.</mark></li></ul></div>
+</section>
+
+<!-- 4 -->
+<section id="h4">
+  <h2><span class="num">4</span>Inmiscibilidad de líquidos y reacciones invariantes</h2>
+  <p class="lead">A veces ni los líquidos se mezclan: aparece una «cúpula» de dos líquidos y una nueva reacción, la monotéctica. Con ella completamos la colección de invariantes.</p>
+  <h3>Laguna de miscibilidad líquida y punto monotéctico</h3>
+  <p>Si A y B líquidos solo son miscibles parcialmente, dentro de una cúpula coexisten dos líquidos, <b>L₁ + L₂</b>, de composiciones distintas (dadas por la línea de reparto, como siempre). Por encima del máximo de la cúpula los líquidos se mezclan en cualquier proporción. La base de la cúpula es una horizontal invariante, la <b>reacción monotéctica</b>:</p>
+  <span class="rx">L₁  →  L₂ + sólido          (al enfriar, a T constante)</span>
+  <p>En el diagrama de los apuntes la cúpula va del 60 % al 90 % de B y el sólido es B: <span class="fi">L₁(90 % B) → L₂(60 % B) + B</span>. Se parece a un eutéctico, pero uno de los productos es un líquido.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> debajo de la reacción que L₁ es el líquido de «mayor [B]» y L₂ el de «menor [B]». Eso vale solo para ese dibujo. La regla general es que <b>el líquido que reacciona tiene una composición intermedia entre la del sólido y la del otro líquido</b>. En el ejercicio de la misma página, por ejemplo, L₁(40) → γ₂₆ + L₂(56): ahí L₁ tiene <b>menos</b> B que L₂.</div>
+
+  <h3>Las reacciones invariantes de un binario</h3>
+  <table>
+    <tr><th>Reacción (al enfriar)</th><th>Esquema</th><th>Cómo reconocerla</th></tr>
+    <tr><td><b>Eutéctica</b></td><td>L → S₁ + S₂</td><td>Dos liquidus bajan y se juntan en un mínimo encima de la horizontal (V).</td></tr>
+    <tr><td><b>Peritéctica</b> (fusión incongruente)</td><td>L + S₁ → S₂</td><td>La fase nueva aparece por debajo de la horizontal; el líquido queda en un extremo.</td></tr>
+    <tr><td><b>Monotéctica</b></td><td>L₁ → L₂ + S</td><td>Horizontal en la base de una cúpula de dos líquidos.</td></tr>
+    <tr><td><b>Eutectoide</b></td><td>S₁ → S₂ + S₃</td><td>Como la eutéctica, pero dentro de la zona sólida.</td></tr>
+    <tr><td><b>Peritectoide</b></td><td>S₁ + S₂ → S₃</td><td>Como la peritéctica, solo con sólidos (la nueva fase cuelga de la horizontal).</td></tr>
+  </table>
+  <p>Truco: en las «-ecticas/-ectoides» <b>una</b> fase se rompe en <b>dos</b>; en las «peri-», <b>dos</b> fases se juntan en <b>una</b>. Siempre hay tres fases en la horizontal → F = 0. La fase que se rompe (eutéctico, eutectoide, monotéctico) tiene la composición <b>intermedia</b>; en las peri-, la fase que se forma es la intermedia.</p>
+
+  <h3>Ejercicio de los apuntes: diagrama con siete fases</h3>
+  <svg viewBox="0 0 560 500" width="560" role="img" aria-label="Diagrama del ejercicio con fases alfa, beta, gamma, mu, delta, L1 y L2" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:10px auto;max-width:100%;font-family:Segoe UI,sans-serif"><rect x="50.0" y="15.0" width="459.99999999999994" height="416.0" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><polyline points="50.0,31.0 188.0,63.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="50.0,31.0 73.0,63.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="50.0,47.0 73.0,63.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="50.0,47.0 119.0,63.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="73.0,63.0 188.0,63.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="188.0,63.0 191.3,66.4 194.6,70.2 197.9,74.1 201.1,78.3 204.4,82.8 207.7,87.6 211.0,92.6 214.3,97.9 217.6,103.4 220.9,109.2 224.1,115.3 227.4,121.6 230.7,128.2 234.0,135.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="119.0,63.0 122.6,68.1 126.2,73.3 129.8,78.4 133.5,83.6 137.1,88.7 140.7,93.9 144.3,99.0 147.9,104.1 151.5,109.3 155.1,114.4 158.8,119.6 162.4,124.7 166.0,129.9 169.6,135.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="234.0,135.0 234.3,129.8 235.3,124.6 236.8,119.7 238.9,115.0 241.6,110.6 244.8,106.7 248.4,103.3 252.4,100.4 256.7,98.0 261.3,96.4 266.0,95.3 270.8,95.0 275.6,95.3 280.3,96.4 284.9,98.0 289.2,100.4 293.2,103.3 296.8,106.7 300.0,110.6 302.7,115.0 304.8,119.7 306.3,124.6 307.3,129.8 307.6,135.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="169.6,135.0 307.6,135.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="307.6,135.0 312.2,137.3 316.8,139.9 321.4,142.7 326.0,145.8 330.6,149.1 335.2,152.7 339.8,156.6 344.4,160.7 349.0,165.1 353.6,169.8 358.2,174.7 362.8,179.9 367.4,185.3 372.0,191.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="169.6,135.0 160.4,191.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="160.4,191.0 459.4,191.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="372.0,191.0 381.9,179.3 391.7,168.0 401.6,157.1 411.4,146.6 421.3,136.5 431.1,126.7 441.0,117.4 450.9,108.5 460.7,99.9 470.6,91.7 480.4,84.0 490.3,76.6 500.1,69.6 510.0,63.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="459.4,191.0 463.0,181.0 466.6,171.1 470.2,161.4 473.9,151.8 477.5,142.3 481.1,133.0 484.7,123.8 488.3,114.7 491.9,105.8 495.5,97.0 499.2,88.3 502.8,79.7 506.4,71.3 510.0,63.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="160.4,191.0 159.1,197.9 157.8,204.7 156.5,211.6 155.1,218.4 153.8,225.3 152.5,232.1 151.2,239.0 149.9,245.9 148.6,252.7 147.3,259.6 145.9,266.4 144.6,273.3 143.3,280.1 142.0,287.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="459.4,191.0 473.2,287.0 487.0,335.0 491.6,431.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="50.0,239.0 142.0,287.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="50.0,239.0 86.8,287.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="86.8,287.0 473.2,287.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="86.8,287.0 77.6,335.0 73.0,431.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="77.6,335.0 487.0,335.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="280.0,335.0 278.0,341.9 276.1,348.7 274.1,355.6 272.1,362.4 270.1,369.3 268.2,376.1 266.2,383.0 264.2,389.9 262.3,396.7 260.3,403.6 258.3,410.4 256.3,417.3 254.4,424.1 252.4,431.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="280.0,335.0 282.6,341.9 285.3,348.7 287.9,355.6 290.5,362.4 293.1,369.3 295.8,376.1 298.4,383.0 301.0,389.9 303.7,396.7 306.3,403.6 308.9,410.4 311.5,417.3 314.2,424.1 316.8,431.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><text x="142.0" y="35.8" style="fill:var(--ink);font-size:15px;font-weight:normal" text-anchor="middle">L₁</text><text x="427.2" y="42.2" style="fill:var(--ink);font-size:15px;font-weight:normal" text-anchor="middle">L₂</text><text x="201.8" y="91.8" style="fill:var(--ink);font-size:11px;font-weight:normal" text-anchor="middle">γ+L₁</text><text x="270.8" y="123.8" style="fill:var(--ink);font-size:10px;font-weight:normal" text-anchor="middle">L₁+L₂</text><text x="247.8" y="162.2" style="fill:var(--ink);font-size:12px;font-weight:normal" text-anchor="middle">γ + L₂</text><text x="441.0" y="165.4" style="fill:var(--ink);font-size:11px;font-weight:normal" text-anchor="middle">L₂+β</text><text x="96.0" y="143.0" style="fill:var(--ink);font-size:15px;font-weight:normal" text-anchor="middle">γ</text><text x="303.0" y="239.0" style="fill:var(--ink);font-size:13px;font-weight:normal" text-anchor="middle">γ + β</text><text x="496.2" y="239.0" style="fill:var(--ink);font-size:13px;font-weight:normal" text-anchor="middle">β</text><text x="280.0" y="314.2" style="fill:var(--ink);font-size:12px;font-weight:normal" text-anchor="middle">α + β</text><text x="61.5" y="357.4" style="fill:var(--ink);font-size:13px;font-weight:normal" text-anchor="middle">α</text><text x="165.0" y="386.2" style="fill:var(--ink);font-size:12px;font-weight:normal" text-anchor="middle">α + μ</text><text x="284.6" y="402.2" style="fill:var(--ink);font-size:13px;font-weight:normal" text-anchor="middle">μ</text><text x="395.0" y="386.2" style="fill:var(--ink);font-size:12px;font-weight:normal" text-anchor="middle">μ + β</text><text x="57.4" y="51.8" style="fill:var(--ink);font-size:11px;font-weight:normal" text-anchor="middle">δ</text><text x="77.6" y="251.8" style="fill:var(--ink);font-size:10px;font-weight:normal" text-anchor="middle">γ+α</text><circle cx="188.0" cy="63.0" r="5" style="fill:var(--accent2)"/><circle cx="234.0" cy="135.0" r="5" style="fill:var(--accent)"/><circle cx="372.0" cy="191.0" r="5" style="fill:var(--third)"/><circle cx="142.0" cy="287.0" r="5" style="fill:var(--accent2)"/><circle cx="280.0" cy="335.0" r="5" style="fill:var(--ok)"/><text x="192.6" y="58.2" style="fill:var(--soft);font-size:11px;font-weight:normal" text-anchor="start">1150 °C</text><text x="312.2" y="131.8" style="fill:var(--soft);font-size:11px;font-weight:normal" text-anchor="start">925</text><text x="376.6" y="195.8" style="fill:var(--soft);font-size:11px;font-weight:normal" text-anchor="start">750</text><text x="146.6" y="282.2" style="fill:var(--soft);font-size:11px;font-weight:normal" text-anchor="start">450</text><text x="284.6" y="331.8" style="fill:var(--soft);font-size:11px;font-weight:normal" text-anchor="start">300</text><text x="44.0" y="435.0" style="fill:var(--soft);font-size:12px" text-anchor="end">0</text><line x1="46.0" x2="50.0" y1="431.0" y2="431.0" style="stroke:var(--ink)"/><text x="44.0" y="339.0" style="fill:var(--soft);font-size:12px" text-anchor="end">300</text><line x1="46.0" x2="50.0" y1="335.0" y2="335.0" style="stroke:var(--ink)"/><text x="44.0" y="291.0" style="fill:var(--soft);font-size:12px" text-anchor="end">450</text><line x1="46.0" x2="50.0" y1="287.0" y2="287.0" style="stroke:var(--ink)"/><text x="44.0" y="195.0" style="fill:var(--soft);font-size:12px" text-anchor="end">750</text><line x1="46.0" x2="50.0" y1="191.0" y2="191.0" style="stroke:var(--ink)"/><text x="44.0" y="139.0" style="fill:var(--soft);font-size:12px" text-anchor="end">925</text><line x1="46.0" x2="50.0" y1="135.0" y2="135.0" style="stroke:var(--ink)"/><text x="44.0" y="67.0" style="fill:var(--soft);font-size:12px" text-anchor="end">1150</text><line x1="46.0" x2="50.0" y1="63.0" y2="63.0" style="stroke:var(--ink)"/><text x="44.0" y="19.0" style="fill:var(--soft);font-size:12px" text-anchor="end">1300</text><line x1="46.0" x2="50.0" y1="15.0" y2="15.0" style="stroke:var(--ink)"/><text x="50.0" y="447.0" style="fill:var(--soft);font-size:12px" text-anchor="middle">0</text><text x="142.0" y="447.0" style="fill:var(--soft);font-size:12px" text-anchor="middle">20</text><text x="234.0" y="447.0" style="fill:var(--soft);font-size:12px" text-anchor="middle">40</text><text x="307.6" y="447.0" style="fill:var(--soft);font-size:12px" text-anchor="middle">56</text><text x="372.0" y="447.0" style="fill:var(--soft);font-size:12px" text-anchor="middle">70</text><text x="459.4" y="447.0" style="fill:var(--soft);font-size:12px" text-anchor="middle">89</text><text x="510.0" y="447.0" style="fill:var(--soft);font-size:12px" text-anchor="middle">100</text><text x="50.0" y="465.0" style="fill:var(--ink);font-size:13px;font-weight:bold" text-anchor="middle">A</text><text x="510.0" y="465.0" style="fill:var(--ink);font-size:13px;font-weight:bold" text-anchor="middle">B</text><text x="280.0" y="465.0" style="fill:var(--soft);font-size:12px" text-anchor="middle">% B</text></svg>
+  <p style="font-size:14px;color:var(--soft)">Diagrama redibujado a partir del esquema de los apuntes con las composiciones y temperaturas de la resolución; las demás líneas son aproximadas. Se resuelve completo en «📘 Problemas tipo examen».</p>
+
+  <div class="lab">
+    <h3>Simulación · sistema con laguna de miscibilidad líquida</h3>
+    <canvas id="cvMon" height="380"></canvas>
+    <div class="ctrl">
+      <label>Composición (% B) <input id="monX" type="range" min="0" max="100" step="0.1" value="75"></label>
+      <label>Temperatura (°C) <input id="monT" type="range" min="400" max="1200" step="0.5" value="910"></label>
+    </div>
+    <div class="selout" id="monR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Monotéctico de los apuntes (60 % y 90 % de B) a 900 °C; eutéctico A + B a 600 °C y 20 % de B; temperaturas inventadas. Cruza los 900 °C con una aleación del 75 % y compara.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Cúpula = dos líquidos. Monotéctico: L₁ → L₂ + S, con L₁ de composición intermedia. Cinco invariantes binarias: eutéctica, peritéctica, monotéctica, eutectoide y peritectoide; todas con tres fases y F = 0.</div>
+  <details><summary>Completa la teoría: más invariantes y detalles</summary>
+    <ul>
+      <li><b>Punto crítico (consoluto)</b> de la cúpula: su máximo; por encima, un solo líquido.</li>
+      <li><b>Sintéctica</b> (menos frecuente, Askeland): L₁ + L₂ → S.</li>
+      <li><b>Transformación congruente:</b> una fase pasa a otra de igual composición (fusión congruente de un compuesto, transformaciones polimórficas de un componente puro).</li>
+      <li><b>Polimorfismo</b> de un componente: sus formas aparecen como campos distintos pegados al mismo borde (en el ejercicio, A tiene tres: α, γ y δ).</li>
+      <li><b>Para escribir una reacción invariante:</b> T de la horizontal, las tres fases con su composición (extremos y punto especial) y la dirección «al enfriar».</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Inmiscibilidad líquida: cúpula L₁ + L₂.</li><li>Monotéctico: L₁ → L₂ + S (en los apuntes, L₁(90) → L₂(60) + B).</li><li>«-éctico/-ectoide»: 1 fase → 2; «peri-»: 2 fases → 1.</li><li>Ejercicio: peritéctico 1150 °C, monotéctico 925 °C, eutéctico 750 °C, eutectoide 450 °C, peritectoide 300 °C.</li><li><mark class="ojo">⚠️ Trampa: L₁ no es siempre el líquido más rico en B; es el de composición intermedia.</mark></li></ul></div>
+</section>
+
+<!-- 5 -->
+<section id="h5">
+  <h2><span class="num">5</span>Un sistema real de óxidos: Na₂O–Nb₂O₅</h2>
+  <p class="lead">En cerámica los componentes son óxidos y la composición se da en % molar. Primero hay que saber qué compuesto hay en cada vertical.</p>
+  <p>En los diagramas de óxidos, A y B son óxidos (aquí Na₂O y Nb₂O₅ = B) y el eje horizontal suele ir en <b>% molar de B</b>. Un compuesto <span class="fi">a Na₂O · b Nb₂O₅</span> está en</p>
+  <span class="f">% molar de B = <span class="frac"><span>b</span><span>a + b</span></span> · 100</span>
+  <p>y su fórmula sale de sumar los átomos: Na<sub>2a</sub>Nb<sub>2b</sub>O<sub>a+5b</sub>, simplificada. Así, una vertical al 25 % es 3 Na₂O : 1 Nb₂O₅ = Na₆Nb₂O₈ = <b>Na₃NbO₄</b>; al 50 %, 1 : 1 = Na₂Nb₂O₆ = <b>NaNbO₃</b>.</p>
+  <svg viewBox="0 0 560 500" width="560" role="img" aria-label="Esquema del diagrama Na2O-Nb2O5 de los apuntes" xmlns="http://www.w3.org/2000/svg" style="display:block;margin:10px auto;max-width:100%;font-family:Segoe UI,sans-serif"><rect x="55.0" y="15.0" width="450.0" height="418.5" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><polyline points="55.0,69.0 58.2,74.7 61.4,81.1 64.6,88.2 67.9,95.9 71.1,104.3 74.3,113.3 77.5,123.0 80.7,133.4 83.9,144.4 87.1,156.1 90.4,168.4 93.6,181.4 96.8,195.1 100.0,209.4" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="55.0,209.4 167.5,209.4" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="100.0,209.4 104.8,205.5 109.6,201.8 114.5,198.3 119.3,194.9 124.1,191.7 128.9,188.7 133.8,185.8 138.6,183.1 143.4,180.5 148.2,178.1 153.0,175.9 157.9,173.9 162.7,172.0 167.5,170.2" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="167.5,170.2 169.4,170.4 171.4,170.6 173.3,170.8 175.2,171.1 177.1,171.4 179.1,171.8 181.0,172.3 182.9,172.8 184.9,173.3 186.8,174.0 188.7,174.6 190.6,175.4 192.6,176.2 194.5,177.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="194.5,177.0 200.6,164.0 206.7,151.7 212.8,140.1 218.9,129.1 225.0,118.7 231.1,109.1 237.2,100.1 243.4,91.7 249.5,84.0 255.6,77.0 261.7,70.6 267.8,64.9 273.9,59.9 280.0,55.5" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="280.0,55.5 281.6,56.8 283.2,58.3 284.8,60.0 286.4,61.9 288.0,64.0 289.6,66.4 291.2,69.0 292.9,71.8 294.5,74.8 296.1,78.1 297.7,81.6 299.3,85.3 300.9,89.2 302.5,93.3" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="302.5,93.3 306.7,92.0 310.9,90.7 315.0,89.5 319.2,88.3 323.4,87.2 327.6,86.2 331.8,85.2 335.9,84.3 340.1,83.4 344.3,82.6 348.5,81.8 352.6,81.1 356.8,80.4 361.0,79.8" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="361.0,79.8 364.2,78.8 367.4,77.9 370.6,76.9 373.9,76.1 377.1,75.2 380.3,74.4 383.5,73.6 386.7,72.8 389.9,72.1 393.1,71.4 396.4,70.8 399.6,70.1 402.8,69.6 406.0,69.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="406.0,69.0 413.1,64.9 420.1,61.0 427.2,57.3 434.3,53.8 441.4,50.5 448.4,47.5 455.5,44.7 462.6,42.1 469.6,39.7 476.7,37.6 483.8,35.7 490.9,34.0 497.9,32.5 505.0,31.2" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="167.5,177.0 280.0,177.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="280.0,93.3 415.0,93.3" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="361.0,79.8 464.1,79.8" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="406.0,69.0 505.0,69.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="167.5,433.5 167.5,170.2" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="280.0,433.5 280.0,55.5" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="415.0,433.5 415.0,79.8" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="464.1,433.5 464.1,69.0" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="167.5,352.5 415.0,352.5" style="stroke:var(--ink);stroke-width:2;fill:none"/><polyline points="167.5,274.2 415.0,274.2" style="stroke:var(--ink);stroke-width:2;fill:none"/><text x="280.0" y="28.5" style="fill:var(--ink);font-size:15px;font-weight:normal" text-anchor="middle">L</text><text x="73.0" y="195.9" style="fill:var(--ink);font-size:9px;font-weight:normal" text-anchor="middle">Na₂O+L</text><text x="140.5" y="195.9" style="fill:var(--ink);font-size:10px;font-weight:normal" text-anchor="middle">L+1</text><text x="109.0" y="312.0" style="fill:var(--ink);font-size:11px;font-weight:normal" text-anchor="middle">Na₂O + 1</text><text x="221.5" y="231.0" style="fill:var(--ink);font-size:12px;font-weight:normal" text-anchor="middle">1 + γ2</text><text x="221.5" y="317.4" style="fill:var(--ink);font-size:12px;font-weight:normal" text-anchor="middle">1 + β2</text><text x="221.5" y="395.7" style="fill:var(--ink);font-size:12px;font-weight:normal" text-anchor="middle">1 + α2</text><text x="347.5" y="231.0" style="fill:var(--ink);font-size:12px;font-weight:normal" text-anchor="middle">γ2 + 3</text><text x="347.5" y="317.4" style="fill:var(--ink);font-size:12px;font-weight:normal" text-anchor="middle">β2 + 3</text><text x="347.5" y="395.7" style="fill:var(--ink);font-size:12px;font-weight:normal" text-anchor="middle">α2 + 3</text><text x="439.8" y="271.5" style="fill:var(--ink);font-size:10px;font-weight:normal" text-anchor="middle">3+4</text><text x="484.8" y="271.5" style="fill:var(--ink);font-size:10px;font-weight:normal" text-anchor="middle">4+B</text><text x="167.5" y="163.5" style="fill:var(--ink);font-size:13px;font-weight:bold" text-anchor="middle">1</text><text x="280.0" y="48.8" style="fill:var(--ink);font-size:13px;font-weight:bold" text-anchor="middle">2</text><text x="415.0" y="74.4" style="fill:var(--ink);font-size:13px;font-weight:bold" text-anchor="middle">3</text><text x="464.1" y="63.6" style="fill:var(--ink);font-size:13px;font-weight:bold" text-anchor="middle">4</text><text x="49.0" y="437.5" style="fill:var(--soft);font-size:12px" text-anchor="end">0</text><line x1="51.0" x2="55.0" y1="433.5" y2="433.5" style="stroke:var(--ink)"/><text x="49.0" y="370.0" style="fill:var(--soft);font-size:12px" text-anchor="end">250</text><line x1="51.0" x2="55.0" y1="366.0" y2="366.0" style="stroke:var(--ink)"/><text x="49.0" y="302.5" style="fill:var(--soft);font-size:12px" text-anchor="end">500</text><line x1="51.0" x2="55.0" y1="298.5" y2="298.5" style="stroke:var(--ink)"/><text x="49.0" y="235.0" style="fill:var(--soft);font-size:12px" text-anchor="end">750</text><line x1="51.0" x2="55.0" y1="231.0" y2="231.0" style="stroke:var(--ink)"/><text x="49.0" y="213.4" style="fill:var(--soft);font-size:12px" text-anchor="end">830</text><line x1="51.0" x2="55.0" y1="209.4" y2="209.4" style="stroke:var(--ink)"/><text x="49.0" y="174.2" style="fill:var(--soft);font-size:12px" text-anchor="end">975</text><line x1="51.0" x2="55.0" y1="170.2" y2="170.2" style="stroke:var(--ink)"/><text x="49.0" y="100.0" style="fill:var(--soft);font-size:12px" text-anchor="end">1250</text><line x1="51.0" x2="55.0" y1="96.0" y2="96.0" style="stroke:var(--ink)"/><text x="49.0" y="32.5" style="fill:var(--soft);font-size:12px" text-anchor="end">1500</text><line x1="51.0" x2="55.0" y1="28.5" y2="28.5" style="stroke:var(--ink)"/><text x="55.0" y="449.5" style="fill:var(--soft);font-size:12px" text-anchor="middle">0</text><text x="100.0" y="449.5" style="fill:var(--soft);font-size:12px" text-anchor="middle">10</text><text x="167.5" y="449.5" style="fill:var(--soft);font-size:12px" text-anchor="middle">25</text><text x="194.5" y="449.5" style="fill:var(--soft);font-size:12px" text-anchor="middle">31</text><text x="280.0" y="449.5" style="fill:var(--soft);font-size:12px" text-anchor="middle">50</text><text x="415.0" y="449.5" style="fill:var(--soft);font-size:12px" text-anchor="middle">80</text><text x="464.5" y="449.5" style="fill:var(--soft);font-size:12px" text-anchor="middle">91</text><text x="505.0" y="449.5" style="fill:var(--soft);font-size:12px" text-anchor="middle">100</text><text x="55.0" y="467.5" style="fill:var(--ink);font-size:13px;font-weight:bold" text-anchor="middle">Na₂O</text><text x="505.0" y="467.5" style="fill:var(--ink);font-size:13px;font-weight:bold" text-anchor="middle">Nb₂O₅ (B)</text><text x="280.0" y="467.5" style="fill:var(--soft);font-size:12px" text-anchor="middle">% molar de Nb₂O₅</text></svg>
+  <p style="font-size:14px;color:var(--soft)">Esquema del diagrama de los apuntes (temperaturas aproximadas leídas de la hoja). 1 = Na₃NbO₄; 2 = NaNbO₃ (con tres formas α2, β2 y γ2; transiciones hacia 300 y 590 °C); 3 = Na₂Nb₈O₂₁; 4 = Na₂Nb₂₀O₅₁; B = Nb₂O₅.</p>
+  <table>
+    <tr><th>Compuesto</th><th>Na₂O : Nb₂O₅</th><th>% molar de Nb₂O₅</th><th>Cómo funde (según el esquema)</th></tr>
+    <tr><td>(1) Na₃NbO₄</td><td>3 : 1</td><td>25 %</td><td>congruente (máximo hacia 975 °C)</td></tr>
+    <tr><td>(2) NaNbO₃</td><td>1 : 1</td><td>50 %</td><td>congruente (máximo, el más alto del diagrama)</td></tr>
+    <tr><td>(3) Na₂Nb₈O₂₁</td><td>1 : 4</td><td>80 %</td><td>incongruente (su vertical acaba en una «T»)</td></tr>
+    <tr><td>(4) Na₂Nb₂₀O₅₁</td><td>1 : 10</td><td>90,9 %</td><td>incongruente</td></tr>
+  </table>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «Na₂O + 4 NbO₅ → Na₂Nb₄O₂₁» y «Na₂O + 10 NbO₅ → Na₂Nb₁₀O₅₁». El óxido es <b>Nb₂O₅</b>, así que las reacciones ajustadas son <b>Na₂O + 4 Nb₂O₅ → Na₂Nb₈O₂₁</b> y <b>Na₂O + 10 Nb₂O₅ → Na₂Nb₂₀O₅₁</b> (las fórmulas del margen, Na₂Nb₈O₂₁ y Na₂Nb₂₀O₅₁, sí están bien). Además, la proporción 1 : 10 corresponde a 10/11 = <b>90,9 %</b>, no a un 90 % exacto.</div>
+  <p>Las horizontales que atraviesan los campos bifásicos de NaNbO₃ (hacia 300 y 590 °C en el esquema) son <b>transformaciones polimórficas</b> del NaNbO₃ (α2 → β2 → γ2 al calentar): no cambia la composición, cambia la estructura. Los campos se nombran con las dos fases que coexisten (1 + γ2, β2 + 3…).</p>
+
+  <div class="lab">
+    <h3>Simulación · de la proporción de óxidos a la fórmula y al % molar o en peso</h3>
+    <canvas id="cvNb" height="300"></canvas>
+    <div class="ctrl">
+      <label>moles de Na₂O (a) <input id="nbA" type="range" min="1" max="12" step="1" value="1"></label>
+      <label>moles de Nb₂O₅ (b) <input id="nbB" type="range" min="1" max="12" step="1" value="2"></label>
+    </div>
+    <div class="selout" id="nbR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">M(Na₂O) = 61,98 g/mol; M(Nb₂O₅) = 265,81 g/mol. La curva compara el % molar con el % en peso de Nb₂O₅: el mismo compuesto cae en sitios muy distintos según el eje.</p>
+  </div>
+
+  <div class="key"><b>Aplicación.</b> El NaNbO₃ es una perovskita (antiferroeléctrica a temperatura ambiente, West), de la familia de los dieléctricos del Tema 7. Para sintetizar cerámicas así (Tema 4) se mira el diagrama: a qué T se puede calcinar sin fundir y qué compuestos vecinos pueden aparecer si la mezcla no tiene la proporción exacta.</div>
+  <div class="key"><b>Idea clave.</b> Proporción a : b de óxidos → % molar = b/(a + b) → fórmula sumando átomos. En el esquema, máximos = fusión congruente (1 y 2); «T» = incongruente (3 y 4); horizontales que no tocan el líquido dentro de un campo bifásico = polimorfismo.</div>
+  <details><summary>Completa la teoría: % molar, % en peso y lectura del diagrama</summary>
+    <ul>
+      <li><b>% en peso de B</b> = b·M<sub>B</sub> / (a·M<sub>A</sub> + b·M<sub>B</sub>) · 100. Como el Nb₂O₅ pesa mucho más que el Na₂O, el % en peso es siempre mayor que el % molar (NaNbO₃: 50 % molar = 81,1 % en peso).</li>
+      <li><b>La palanca</b> en un diagrama en % molar da fracciones en moles (de unidades Na₂O + Nb₂O₅).</li>
+      <li><b>Entre dos compuestos</b> (por ejemplo, entre 25 y 50 %), por debajo del solidus coexisten esos dos compuestos: el diagrama se lee como varios binarios pegados.</li>
+      <li><b>Mezcla con exceso</b> de Na₂O respecto a NaNbO₃ (p. ej., 40 %) da NaNbO₃ + Na₃NbO₄; si el exceso es de Nb₂O₅, NaNbO₃ + compuesto 3.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Óxidos: eje en % molar del óxido B.</li><li>3:1 → 25 % (Na₃NbO₄); 1:1 → 50 % (NaNbO₃); 1:4 → 80 % (Na₂Nb₈O₂₁); 1:10 → 90,9 % (Na₂Nb₂₀O₅₁).</li><li>Fórmula: Na<sub>2a</sub>Nb<sub>2b</sub>O<sub>a+5b</sub>, simplificada.</li><li>Máximo = congruente; «T» = incongruente; horizontales internas = polimorfos α2, β2, γ2.</li><li><mark class="ojo">⚠️ Trampa: Nb₂O₅, no «NbO₅»; y 1:10 es el 90,9 %.</mark></li></ul></div>
+</section>
+
+<!-- 6 -->
+<section id="h6">
+  <h2><span class="num">6</span>Sistemas ternarios</h2>
+  <p class="lead">Con tres componentes la composición necesita un triángulo; la temperatura se representa aparte (proyecciones o cortes a T constante).</p>
+  <p>La composición de un sistema A–B–C se dibuja en un <b>triángulo equilátero</b> (triángulo de Gibbs): cada <b>vértice</b> es un componente puro, cada <b>lado</b> es un binario y cada punto interior es una mezcla de los tres, con %A + %B + %C = 100. Para leer el % de un componente se usan las líneas <b>paralelas al lado opuesto</b> a su vértice: en el vértice C hay un 100 % de C; en el lado AB, un 0 %.</p>
+  <ul>
+    <li>Ejemplo de los apuntes: <b>A-10 %B-10 %C</b> significa 10 % de B, 10 % de C y, por diferencia, <b>80 % de A</b>: un punto cerca del vértice A.</li>
+    <li>Los puntos de una recta que pasa por un vértice tienen la <b>misma proporción</b> entre los otros dos componentes.</li>
+    <li>Si una mezcla está formada por dos fases, su punto está <b>en la recta que las une</b> y se aplica la palanca sobre esa recta; si son tres fases, está dentro del <b>triángulo</b> que forman (triángulo de compatibilidad).</li>
+  </ul>
+  <h3>Cómo se representa la temperatura</h3>
+  <p>El diagrama completo es un prisma (triángulo en la base, T hacia arriba). En la práctica se usan: la <b>proyección de la liquidus</b>, con isotermas y <b>campos de fase primaria</b> (la fase primaria es el primer sólido que cristaliza al enfriar una mezcla del campo), y las <b>secciones isotermas</b> (qué fases hay a una T dada). Regla de las fases: C = 3 → a P constante F = 4 − P; con cuatro fases (L + tres sólidos), F = 0: <b>eutéctico ternario</b>.</p>
+  <p>En la clase se leyeron sobre un diagrama (que no está en los apuntes) tres mezclas: A-10 %B-10 %C, cuya fase primaria es α (aparece a 400 °C) y a 25 °C es solo α; A-10 %B-60 %C, que a 260 °C es γ y a 25 °C γ + α; y A-40 %B-40 %C, que a 350 °C es β y a 25 °C α + β + γ. La idea: localizar el punto, ver en qué campo cae a cada temperatura y leer las fases de ese campo.</p>
+
+  <div class="lab">
+    <h3>Simulación · coloca y lee composiciones en el triángulo</h3>
+    <canvas id="cvTer" height="380"></canvas>
+    <div class="ctrl">
+      <label>% B <input id="terB" type="range" min="0" max="100" step="0.5" value="10"></label>
+      <label>% C <input id="terC" type="range" min="0" max="100" step="0.5" value="10"></label>
+      <label>Puntos de los apuntes <select id="terP"><option value="">—</option><option value="10,10">A-10 %B-10 %C</option><option value="10,60">A-10 %B-60 %C</option><option value="40,40">A-40 %B-40 %C</option></select></label>
+    </div>
+    <div class="selout" id="terR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Haz clic dentro del triángulo para mover el punto. Las líneas de color son las paralelas que se usan para leer cada porcentaje. Si %B + %C pasa de 100, se recorta.</p>
+  </div>
+
+  <div class="key"><b>Aplicación (Tema 12).</b> La porcelana se diseña en el ternario feldespato–arcilla–cuarzo: cada producto (porcelana dura, gres, loza) ocupa una zona del triángulo, y las mismas reglas de lectura sirven para saber qué proporción de cada materia prima lleva.</div>
+  <div class="key"><b>Idea clave.</b> Vértice = puro; lado = binario; % de un componente = paralela al lado opuesto a su vértice. Dos fases → recta y palanca; tres fases → triángulo de compatibilidad. Fase primaria = campo de la proyección de la liquidus donde cae el punto.</div>
+  <details><summary>Completa la teoría: lectura de ternarios</summary>
+    <ul>
+      <li><b>Comprobación:</b> los tres porcentajes deben sumar 100; si te dan dos, el tercero sale por diferencia.</li>
+      <li><b>Altura del triángulo</b> = 100 % del componente del vértice; las paralelas se cuentan de 10 en 10 desde el lado opuesto.</li>
+      <li><b>Recta desde un vértice:</b> al añadir A a una mezcla B–C, el punto se mueve sobre la recta que une la mezcla con el vértice A.</li>
+      <li><b>Palanca ternaria</b> (dos fases): fracción de α = distancia P–β / distancia α–β, medida sobre la recta.</li>
+      <li><b>Cristalización:</b> al enfriar, primero sale la fase primaria; el líquido se aleja del vértice de esa fase hasta una línea cotéctica (dos sólidos) y termina en el eutéctico ternario (tres sólidos).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Triángulo de Gibbs: vértices puros, lados binarios, %A + %B + %C = 100.</li><li>Lectura: paralelas al lado opuesto al vértice.</li><li>A-10 %B-10 %C = 80 % de A.</li><li>T: proyección de la liquidus (fase primaria) y secciones isotermas.</li><li>Ternario a P constante: F = 4 − P; eutéctico ternario F = 0.</li><li><mark class="ojo">⚠️ Trampa: el 0 % de un componente está en el lado OPUESTO a su vértice, no en los otros vértices solamente.</mark></li></ul></div>
+</section>
+
+<!-- Ejemplo -->
+<section id="ejemplo">
+  <h2><span class="num">✎</span>Ejemplo resuelto: enfriar una aleación a través de un peritéctico y un eutéctico</h2>
+  <p class="lead">Todo el tema en una aleación: fases, composiciones, palanca, regla de las fases y reacciones invariantes.</p>
+  <p><b>Enunciado:</b> en un sistema A–B hay un compuesto AB (50 % de B) de <b>fusión incongruente</b>: peritéctico a 750 °C con un líquido del 70 % de B. Entre AB y B hay un eutéctico a 650 °C con un líquido del 85 % de B. A, AB y B no forman soluciones sólidas. Describe el enfriamiento en equilibrio de una aleación con un <b>60 % de B</b> desde el estado líquido y calcula las cantidades de fases justo encima y justo debajo de cada invariante.</p>
+  <div class="step"><b class="n">1</b><div><b>Líquido y primer sólido.</b> Por encima de la liquidus: una fase, L<sub>60</sub> (F = 2). Al cruzar la liquidus del lado de A, el primer sólido que cristaliza es <b>A</b> (fase primaria): A + L, F = 1. El líquido se enriquece en B y baja por la liquidus hacia el 70 %.</div></div>
+  <div class="step"><b class="n">2</b><div><b>Justo encima de 750 °C</b>: A (0 % B) + L<sub>70</sub>. % A = (70 − 60)/(70 − 0) = <b>14,3 %</b>; % L = 60/70 = <b>85,7 %</b>.</div></div>
+  <div class="step"><b class="n">3</b><div><b>A 750 °C, peritéctico:</b> <span class="fi">L<sub>70</sub> + A → AB</span>; tres fases, F = 0. Como la aleación (60 %) tiene más B que AB (50 %), se acaba el A y sobra líquido. <b>Justo debajo</b>: AB + L<sub>70</sub>: % AB = (70 − 60)/(70 − 50) = <b>50 %</b>; % L = <b>50 %</b>.</div></div>
+  <div class="step"><b class="n">4</b><div><b>Entre 750 y 650 °C:</b> sigue cristalizando AB y el líquido baja por la liquidus hasta el 85 %. <b>Justo encima de 650 °C</b>: AB + L<sub>85</sub>: % AB = (85 − 60)/(85 − 50) = <b>71,4 %</b>; % L = <b>28,6 %</b>.</div></div>
+  <div class="step"><b class="n">5</b><div><b>A 650 °C, eutéctico:</b> <span class="fi">L<sub>85</sub> → AB + B</span> (F = 0). <b>Justo debajo</b>: AB + B: % AB = (100 − 60)/(100 − 50) = <b>80 %</b>; % B = <b>20 %</b>. De todo el sólido, un 28,6 % es «constituyente eutéctico» (mezcla fina de AB + B que procede del líquido eutéctico) y el resto es AB formado antes.</div></div>
+  <div class="step"><b class="n">6</b><div><b>Curva de enfriamiento:</b> cambio de pendiente en la liquidus (sale A), meseta a 750 °C (peritéctico), tramo con pendiente suave (sale AB) y meseta a 650 °C (eutéctico), más corta cuanto menos líquido llega (aquí, el 28,6 %).</div></div>
+  <div class="key"><b>Qué te enseña.</b> 1) Las composiciones salen de los extremos de la horizontal; las cantidades, de la palanca. 2) En una invariante se acaba una de las fases de la izquierda de la reacción, y cuál depende de la aleación. 3) Las mesetas marcan las invariantes (F = 0). 4) Contar fases y aplicar F = C − P + 1 te avisa de si te has equivocado.</div>
+</section>
+
+<!-- Simulacro -->
+<section id="simul">
+  <h2><span class="num">?</span>Simulacro del tema</h2>
+  <p class="lead">Diez preguntas al azar de las 60 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
+  <div id="quiz"></div>
+</section>
+
+<!-- Examen final -->
+<section id="exam">
+  <h2><span class="num">🎓</span>Examen final del Tema 3</h2>
+  <p class="lead">Como el de verdad: 18 preguntas (3 de cada apartado), 45 minutos y ninguna pista hasta que entregues. Después te doy la nota sobre 10, la explicación de cada pregunta y qué apartados repasar.</p>
+  <p style="font-size:15px;color:var(--soft)">Ten a mano papel y calculadora. Composiciones en % de B salvo que se diga otra cosa. En los resultados numéricos puedes usar coma decimal.</p>
+  <div class="check" id="examen"></div>
+</section>
+
+</main>
+<footer>Material de estudio · Materiales (3.º de Química, UVa) · Tema 3 completo · 6 apartados, 60 preguntas, problemas resueltos (con todos los ejercicios de los apuntes) y examen final · basado en los apuntes del tema, con los huecos completados con Callister y West</footer>
+
+<script>
+"use strict";
+function fmtR(v){if(!isFinite(v))return String(v);if(v!==0&&Math.abs(v)<1e-3){var e=Math.floor(Math.log10(Math.abs(v)));return (+(v/Math.pow(10,e)).toPrecision(3)).toLocaleString('es-ES')+'·10<sup>'+e+'</sup>';}return (+v.toPrecision(4)).toLocaleString('es-ES',{maximumFractionDigits:6});}
+const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css = (()=>{ const m={}; return v => (v in m) ? m[v] : (m[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()); })(); /*movil-v2*/
+const $ = id => document.getElementById(id);
+/* ---------- gráfica genérica ---------- */
+function setup(cv){ /*movil-v2*/ const r=window.devicePixelRatio||1, w=cv.clientWidth||cv._w||600, h=+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+  if(cv._w!==w||cv._h!==h||cv._r!==r){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); cv.style.height=h+'px'; cv._w=w; cv._h=h; cv._r=r; }
+  const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h); c.setLineDash([]); c.globalAlpha=1; return {c,w,h}; }
+function nice(span){ const p=Math.pow(10,Math.floor(Math.log10(span/5))); const m=span/5/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function plot(cv,o){
+  const {c,w,h}=setup(cv), L=62,Rt=18,T=16,B=46, W=w-L-Rt, H=h-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*W, Y=y=>T+(1-(y-o.ymin)/(o.ymax-o.ymin))*H;
+  c.font='13px Segoe UI, sans-serif'; c.fillStyle=css('--soft'); c.strokeStyle=css('--line'); c.lineWidth=1;
+  const sx=nice(o.xmax-o.xmin), sy=nice(o.ymax-o.ymin);
+  if(o.xcat) o.xcat.forEach((t,i)=>{const x=i+1;c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(t,X(x),T+H+18);});
+  else for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(fmt(x,sx<1?(sx<0.1?2:1):0),X(x),T+H+18);}
+  for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax+1e-9;y+=sy){c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+W,Y(y));c.stroke();c.textAlign='right';c.fillText(fmt(y,sy<1?(sy<0.1?2:1):0),L-8,Y(y)+4);}
+  c.strokeStyle=css('--ideal'); c.strokeRect(L,T,W,H);
+  if(o.ymin<0&&o.ymax>0){c.strokeStyle=css('--ideal');c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+W,Y(0));c.stroke();}
+  c.fillStyle=css('--ink'); c.textAlign='center'; c.fillText(o.xlabel,L+W/2,h-8);
+  c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillText(o.ylabel,0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,W,H); c.clip();
+  for(const b of (o.bands||[])){ c.fillStyle=b.color; c.globalAlpha=b.alpha||0.15; c.fillRect(X(b.x1),T,X(b.x2)-X(b.x1),H); c.globalAlpha=1; }
+  for(const s of o.series){ c.strokeStyle=s.color; c.lineWidth=s.width||2.5; c.setLineDash(s.dash||[]); c.beginPath(); let first=true;
+    for(const [x,y] of s.pts){ if(!isFinite(y)){first=true;continue;} if(first){c.moveTo(X(x),Y(y));first=false;} else c.lineTo(X(x),Y(y)); } c.stroke(); }
+  c.setLineDash([]);
+  for(const m of (o.marks||[])){ c.fillStyle=m.color; c.beginPath(); c.arc(X(m.x),Y(m.y),m.r||6,0,7); c.fill(); if(m.label){c.fillStyle=css('--ink');c.textAlign='left';c.fillText(m.label,X(m.x)+9,Y(m.y)-8);} }
+  for(const v of (o.vlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(X(v.x),T); c.lineTo(X(v.x),T+H); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,X(v.x)+6,T+16);} }
+  for(const v of (o.hlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(L,Y(v.y)); c.lineTo(L+W,Y(v.y)); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,L+6,Y(v.y)-5);} }
+  c.restore();
+}
+
+/* ===================== motor de diagramas binarios ===================== */
+const cur=(p0,p1,b,n=16)=>{const a=[];for(let i=0;i<=n;i++){const t=i/n;a.push([p0[0]+(p1[0]-p0[0])*t,p0[1]+(p1[1]-p0[1])*t+4*b*t*(1-t)]);}return a;};
+const rv=a=>a.slice().reverse();
+const domo=(x1,x2,T0,Ta,n=24)=>{const a=[];for(let i=0;i<=n;i++){const th=Math.PI*i/n;a.push([(x1+x2)/2-(x2-x1)/2*Math.cos(th),T0+(Ta-T0)*Math.sin(th)]);}return a;};
+const fun=(x1,x2,f,n=16)=>{const a=[];for(let i=0;i<=n;i++){const x=x1+(x2-x1)*i/n;a.push([x,f(x)]);}return a;};
+const R=(poly,ph,lab,name)=>({poly,ph,lab,name:name||ph.join(' + ')});
+const DG={};
+(function(){
+  let lA,lB,l1,l2,lP,sA,sB,liq,sol,lE,dm;
+  // eutéctico simple de los apuntes (rectas)
+  DG.eut={tmin:400,tmax:1200,regions:[
+    R([[0,900],[43,600],[100,1100],[100,1200],[0,1200]],['L'],[45,1080]),
+    R([[0,900],[0,600],[43,600]],['A','L'],[12,680]),
+    R([[43,600],[100,600],[100,1100]],['L','B'],[80,720]),
+    R([[0,600],[100,600],[100,400],[0,400]],['A','B'],[50,500])],
+    inv:[{T:600,x1:0,x2:100,txt:'eutéctico L<sub>43</sub> → A + B a 600 °C'}],pts:[[43,600]]};
+  // compuesto congruente
+  lA=cur([0,900],[25,700],25); l1=fun(25,50,x=>1000-300*Math.pow((50-x)/25,2)); l2=fun(50,75,x=>1000-200*Math.pow((x-50)/25,2)); lB=cur([75,800],[100,1100],25);
+  DG.cong={tmin:300,tmax:1200,regions:[
+    R([...lA,...l1.slice(1),...l2.slice(1),...lB.slice(1),[100,1200],[0,1200]],['L'],[50,1120]),
+    R([...lA,[0,700]],['A','L'],[8,740]),
+    R([...l1,[50,700]],['L','AB'],[42,760]),
+    R([...l2,[50,800]],['AB','L'],[57,860]),
+    R([...lB,[100,800]],['L','B'],[92,860]),
+    R([[0,700],[50,700],[50,300],[0,300]],['A','AB'],[25,500]),
+    R([[50,800],[100,800],[100,300],[50,300]],['AB','B'],[75,550])],
+    inv:[{T:700,x1:0,x2:50,txt:'eutéctico L<sub>25</sub> → A + AB a 700 °C'},{T:800,x1:50,x2:100,txt:'eutéctico L<sub>75</sub> → AB + B a 800 °C'},{T:1000,x1:49,x2:51,txt:'fusión congruente de AB a 1000 °C (el líquido tiene su misma composición)'}],pts:[[25,700],[75,800],[50,1000]]};
+  // compuesto incongruente (peritéctico)
+  lA=cur([0,1100],[70,750],40); lP=cur([70,750],[85,650],5); lB=cur([85,650],[100,800],10);
+  DG.inc={tmin:300,tmax:1200,regions:[
+    R([...lA,...lP.slice(1),...lB.slice(1),[100,1200],[0,1200]],['L'],[60,1050]),
+    R([...lA,[0,750]],['A','L'],[18,850]),
+    R([[50,750],...lP,[50,650]],['AB','L'],[62,700]),
+    R([...lB,[100,650]],['L','B'],[93,690]),
+    R([[0,750],[50,750],[50,300],[0,300]],['A','AB'],[25,520]),
+    R([[50,650],[100,650],[100,300],[50,300]],['AB','B'],[75,480])],
+    inv:[{T:750,x1:0,x2:70,txt:'peritéctico L<sub>70</sub> + A → AB a 750 °C (fusión incongruente de AB)'},{T:650,x1:50,x2:100,txt:'eutéctico L<sub>85</sub> → AB + B a 650 °C'}],pts:[[70,750],[85,650]]};
+  // AB con límite superior de estabilidad
+  lA=cur([0,900],[65,600],30); lB=cur([65,600],[100,1000],20);
+  DG.lim={tmin:300,tmax:1200,regions:[
+    R([...lA,...lB.slice(1),[100,1200],[0,1200]],['L'],[50,1050]),
+    R([...lA,[0,600]],['A','L'],[15,680]),
+    R([...lB,[100,600]],['L','B'],[88,700]),
+    R([[0,600],[100,600],[100,450],[0,450]],['A','B'],[50,525]),
+    R([[0,450],[40,450],[40,300],[0,300]],['A','AB'],[20,375]),
+    R([[40,450],[100,450],[100,300],[40,300]],['AB','B'],[70,375])],
+    inv:[{T:600,x1:0,x2:100,txt:'eutéctico L<sub>65</sub> → A + B a 600 °C'},{T:450,x1:0,x2:100,txt:'límite de estabilidad de AB: A + B → AB al enfriar, sin líquido (no es un punto de fusión)'}],pts:[[65,600],[40,450]]};
+  // eutéctico con soluciones sólidas parciales
+  lA=cur([0,1000],[60,600],30); sA=cur([0,1000],[15,600],-10); lB=cur([60,600],[100,800],20); sB=cur([90,600],[100,800],-5);
+  DG.ss={tmin:300,tmax:1100,regions:[
+    R([...lA,...lB.slice(1),[100,1100],[0,1100]],['L'],[50,1000]),
+    R([...sA,[5,300],[0,300]],['α'],[4,500]),
+    R([...lA,...rv(sA).slice(0,-1)],['α','L'],[20,780]),
+    R([...lB,...rv(sB).slice(1)],['L','β'],[85,680]),
+    R([...rv(sB),[97,300],[100,300]],['β'],[97,450]),
+    R([[15,600],[90,600],[97,300],[5,300]],['α','β'],[50,450])],
+    inv:[{T:600,x1:15,x2:90,txt:'eutéctico L<sub>60</sub> → α<sub>15</sub> + β<sub>90</sub> a 600 °C'}],pts:[[60,600]]};
+  // isomorfo
+  liq=fun(0,100,x=>1000+4*x+40*Math.sin(Math.PI*x/100),25); sol=fun(0,100,x=>1000+4*x-60*Math.sin(Math.PI*x/100),25);
+  DG.iso={tmin:900,tmax:1500,regions:[
+    R([...liq,[100,1500],[0,1500]],['L'],[30,1420]),
+    R([...sol,[100,900],[0,900]],['α'],[70,1000]),
+    R([...liq,...rv(sol).slice(1,-1)],['L','α'],[50,1205])],inv:[],pts:[]};
+  // monotéctico
+  lA=cur([0,850],[20,600],15); lE=cur([20,600],[60,900],20); dm=domo(60,90,900,1000); lB=cur([90,900],[100,1100],10);
+  DG.mono={tmin:400,tmax:1200,regions:[
+    R([...lA,...lE.slice(1),...dm.slice(1),...lB.slice(1),[100,1200],[0,1200]],['L'],[35,1100]),
+    R([...dm],['L₂','L₁'],[75,940]),
+    R([...lB,[100,900]],['L₁','B'],[96,930]),
+    R([...lE,[100,900],[100,600]],['L','B'],[75,720]),
+    R([...lA,[0,600]],['A','L'],[7,660]),
+    R([[0,600],[100,600],[100,400],[0,400]],['A','B'],[50,500])],
+    inv:[{T:900,x1:60,x2:100,txt:'monotéctico L₁(90 % B) → L₂(60 % B) + B a 900 °C'},{T:600,x1:0,x2:100,txt:'eutéctico L<sub>20</sub> → A + B a 600 °C'}],pts:[[90,900],[20,600]]};
+})();
+function pip(poly,x,y){ let ins=false; for(let i=0,j=poly.length-1;i<poly.length;j=i++){ const [xi,yi]=poly[i],[xj,yj]=poly[j];
+  if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi)) ins=!ins; } return ins; }
+function findR(D,x,T){ const xc=Math.min(99.98,Math.max(0.02,x)), Tc=Math.min(D.tmax-0.01,Math.max(D.tmin+0.01,T))+1e-7; return D.regions.find(r=>pip(r.poly,xc,Tc)); }
+function span(poly,x,T){ T+=1e-7; const xs=[]; for(let i=0,j=poly.length-1;i<poly.length;j=i++){ const p=poly[j],q=poly[i];
+    if(p[1]===q[1]) continue; if((p[1]-T)*(q[1]-T)<=0) xs.push(p[0]+(T-p[1])*(q[0]-p[0])/(q[1]-p[1])); }
+  const xc=Math.min(99.98,Math.max(0.02,x)); const l=Math.max(...xs.filter(v=>v<=xc+1e-9)), r=Math.min(...xs.filter(v=>v>=xc-1e-9)); return [l,r]; }
+function readPD(D,x,T){
+  const r=findR(D,x,T); let s='<b>'+fmt(x,1)+' % de B a '+fmt(T,0)+' °C</b> → ';
+  if(!r) return s+'fuera del diagrama.';
+  if(r.ph.length===1) s+='<b>una fase: '+r.ph[0]+'</b>, con la composición de la aleación ('+fmt(x,1)+' % B); es el 100 %. Regla de las fases: F = 2 − 1 + 1 = <b>2</b>.';
+  else { const [a,b]=span(r.poly,x,T), fa=(b-x)/(b-a);
+    s+='<b>dos fases: '+r.ph[0]+' + '+r.ph[1]+'</b> (F = 2 − 2 + 1 = 1).<br>Composiciones (extremos de la línea de reparto): <span style="color:var(--accent);font-weight:600">'+r.ph[0]+' con '+fmt(a,1)+' % B</span> y <span style="color:var(--third);font-weight:600">'+r.ph[1]+' con '+fmt(b,1)+' % B</span>.<br>Palanca: % '+r.ph[0]+' = ('+fmt(b,1)+' − '+fmt(x,1)+')/('+fmt(b,1)+' − '+fmt(a,1)+') = <b>'+fmt(100*fa,1)+' %</b>; % '+r.ph[1]+' = <b>'+fmt(100-100*fa,1)+' %</b>.'; }
+  const tol=(D.tmax-D.tmin)*0.006, iv=D.inv.find(v=>Math.abs(T-v.T)<=tol&&x>=v.x1-0.5&&x<=v.x2+0.5);
+  if(iv) s+='<br>📍 Estás sobre una horizontal invariante: <b>'+iv.txt+'</b>; ahí coexisten tres fases (F = 0). Sube o baja el punto un poco para ver qué hay a cada lado.';
+  return s; }
+function drawPD(cv,D,x,T){
+  const {c,w,h}=setup(cv), L=52,Rt=14,Tp=12,B=38,W=w-L-Rt,H=h-Tp-B;
+  const X=v=>L+v/100*W, Y=t=>Tp+(1-(t-D.tmin)/(D.tmax-D.tmin))*H; cv._map={L,W,Tp,H,D};
+  const r0=findR(D,x,T);
+  c.save(); c.beginPath(); c.rect(L,Tp,W,H); c.clip();
+  D.regions.forEach(r=>{ c.beginPath(); r.poly.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1]))); c.closePath();
+    c.fillStyle=r.ph.length===1?css('--hl'):css('--card'); c.fill(); if(r===r0){ c.fillStyle=css('--accent'); c.globalAlpha=0.10; c.fill(); c.globalAlpha=1; } });
+  c.strokeStyle=css('--ink'); c.lineWidth=1.7; D.regions.forEach(r=>{ c.beginPath(); r.poly.forEach((p,i)=>i?c.lineTo(X(p[0]),Y(p[1])):c.moveTo(X(p[0]),Y(p[1]))); c.closePath(); c.stroke(); });
+  c.font='13px Segoe UI, sans-serif'; c.textAlign='center'; c.fillStyle=css('--ink');
+  D.regions.forEach(r=>c.fillText(r.name,X(r.lab[0]),Y(r.lab[1])));
+  (D.pts||[]).forEach(p=>{ c.fillStyle=css('--ok'); c.beginPath(); c.arc(X(p[0]),Y(p[1]),4,0,7); c.fill(); });
+  if(r0&&r0.ph.length===2){ const [a,b]=span(r0.poly,x,T); c.lineWidth=3.5;
+    c.strokeStyle=css('--accent'); c.beginPath(); c.moveTo(X(a),Y(T)); c.lineTo(X(x),Y(T)); c.stroke();
+    c.strokeStyle=css('--third'); c.beginPath(); c.moveTo(X(x),Y(T)); c.lineTo(X(b),Y(T)); c.stroke();
+    [[a,'--accent'],[b,'--third']].forEach(([v,k])=>{ c.fillStyle=css(k); c.beginPath(); c.arc(X(v),Y(T),4.5,0,7); c.fill(); }); }
+  c.strokeStyle=css('--soft'); c.setLineDash([4,4]); c.lineWidth=1; c.beginPath(); c.moveTo(X(x),Tp); c.lineTo(X(x),Tp+H); c.stroke(); c.setLineDash([]);
+  c.fillStyle=css('--accent2'); c.beginPath(); c.arc(X(x),Y(T),7,0,7); c.fill(); c.strokeStyle=css('--card'); c.lineWidth=2; c.stroke();
+  c.restore();
+  c.strokeStyle=css('--ink'); c.lineWidth=1.5; c.strokeRect(L,Tp,W,H);
+  c.fillStyle=css('--soft'); c.font='12px Segoe UI, sans-serif'; c.textAlign='center';
+  for(let v=0;v<=100;v+=10) c.fillText(v,X(v),Tp+H+15);
+  c.fillStyle=css('--ink'); c.font='bold 13px Segoe UI, sans-serif'; c.fillText('A',X(0),h-6); c.fillText('B',X(100),h-6);
+  c.font='12px Segoe UI, sans-serif'; c.fillStyle=css('--soft'); c.fillText('% de B',L+W/2,h-6);
+  const st=nice(D.tmax-D.tmin); c.textAlign='right';
+  for(let t=Math.ceil(D.tmin/st)*st;t<=D.tmax+1e-9;t+=st) c.fillText(t,L-6,Y(t)+4);
+  c.save(); c.translate(12,Tp+H/2); c.rotate(-Math.PI/2); c.textAlign='center'; c.fillText('T (°C)',0,0); c.restore();
+}
+function mkPD(cvId,selId,xId,tId,outId,keys){
+  const cv=$(cvId), sel=selId?$(selId):null, sx=$(xId), sT=$(tId), out=$(outId); let D=DG[keys[0]], drag=false;
+  function draw(){ drawPD(cv,D,+sx.value,+sT.value); out.innerHTML=readPD(D,+sx.value,+sT.value); }
+  function setD(){ D=DG[sel.value]; sT.min=D.tmin; sT.max=D.tmax; if(+sT.value>D.tmax||+sT.value<D.tmin) sT.value=(D.tmin+D.tmax)/2; draw(); }
+  function at(e){ const m=cv._map, rc=cv.getBoundingClientRect(); const x=Math.min(100,Math.max(0,(e.clientX-rc.left-m.L)/m.W*100)), T=Math.min(D.tmax,Math.max(D.tmin,D.tmin+(1-(e.clientY-rc.top-m.Tp)/m.H)*(D.tmax-D.tmin)));
+    sx.value=Math.round(x*10)/10; sT.value=Math.round(T*2)/2; sx.dispatchEvent(new Event('input')); sT.dispatchEvent(new Event('input')); }
+  cv.addEventListener('pointerdown',e=>{drag=true;at(e);}); cv.addEventListener('pointermove',e=>{if(drag)at(e);});
+  ['pointerup','pointerleave','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=false));
+  sx.oninput=draw; sT.oninput=draw; if(sel){ sel.onchange=setD; D=DG[sel.value]; }
+  addEventListener('resize',draw); draw();
+}
+mkPD('cvPal',null,'palX','palT','palR',['eut']);
+mkPD('cvCmp','cmpD','cmpX','cmpT','cmpR',['eut']);
+mkPD('cvSS','ssD','ssX','ssT','ssR',['ss']);
+(function(){ const s=$('ssT'); s.min=300; s.max=1100; s.value=590; })();
+mkPD('cvMon',null,'monX','monT','monR',['mono']);
+
+/* ===================== 1b. Curva de enfriamiento ===================== */
+(function(){
+  const cv=$('cvEnf'), sx=$('enfX'), rd=$('enfR'), D=DG.eut, H=300, T0=1150;
+  function fs(x,T){ const r=findR(D,x,T); if(!r) return 0; if(r.ph.length===1) return r.ph[0]==='L'?0:1;
+    const i=r.ph.indexOf('L'); if(i<0) return 1; const [a,b]=span(r.poly,x,T), fa=(b-x)/(b-a); return i===0?1-fa:fa; }
+  function draw(){ const x=+sx.value, pts=[]; let Tliq=null, fE=null;
+    for(let T=T0;T>=450;T-=0.5){ const f=fs(x,T); if(Tliq===null&&f>1e-6) Tliq=T; if(Math.abs(T-600.5)<0.01) fE=1-f; pts.push([(T0-T)+H*f,T]); }
+    const tmax=pts[pts.length-1][0];
+    plot(cv,{xmin:0,xmax:tmax*1.02,ymin:400,ymax:1200,xlabel:'tiempo (unidades arbitrarias, calor extraído)',ylabel:'T (°C)',series:[{pts,color:css('--real')}],
+      hlines:[{y:600,color:css('--ok'),label:'eutéctico 600 °C'}]});
+    const pure=(x<=0.05||x>=99.95);
+    rd.innerHTML='Aleación con <b>'+fmt(x,1)+' % de B</b>: '+(pure?'componente puro: una sola <b>meseta</b> a '+(x<1?'900':'1100')+' °C (C = 1, P = 2 → F = 0).':
+      (Math.abs(x-43)<0.3?'composición <b>eutéctica</b>: no hay cambio de pendiente previo, solo una meseta larga a 600 °C (todo el líquido es eutéctico).':
+      'empieza a solidificar hacia <b>'+fmt(Tliq,0)+' °C</b> (cambio de pendiente: sale '+(x<43?'A':'B')+' primario) y a 600 °C hay una <b>meseta eutéctica</b> con el '+fmt(100*fE,1)+' % de líquido que queda (meseta tanto más larga cuanto más cerca del 43 %).')); }
+  sx.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 5. Na2O-Nb2O5 ===================== */
+(function(){
+  const cv=$('cvNb'), sA=$('nbA'), sB=$('nbB'), rd=$('nbR'), MA=2*22.98977+15.999, MB=2*92.90637+5*15.999;
+  const gcd=(a,b)=>b?gcd(b,a%b):a, wt=x=>100*x*MB/(x*MB+(1-x)*MA), sub=n=>String(n).split('').map(d=>'₀₁₂₃₄₅₆₇₈₉'[+d]).join('');
+  const K={'3:1':'Na₃NbO₄ (compuesto 1 de los apuntes)','1:1':'NaNbO₃ (compuesto 2)','1:4':'Na₂Nb₈O₂₁ (compuesto 3)','1:10':'Na₂Nb₂₀O₅₁ (compuesto 4)','1:2':'Na₂Nb₄O₁₁','1:3':'Na₂Nb₆O₁₆'};
+  function draw(){ const a=+sA.value, b=+sB.value, x=b/(a+b), g0=gcd(a,b), key=(a/g0)+':'+(b/g0);
+    let na=2*a, nb=2*b, o=a+5*b; const g=gcd(gcd(na,nb),o); na/=g; nb/=g; o/=g; const pts=[];
+    for(let i=0;i<=200;i++){ const xx=i/200; pts.push([100*xx,wt(xx)]); }
+    plot(cv,{xmin:0,xmax:100,ymin:0,ymax:100,xlabel:'% molar de Nb₂O₅',ylabel:'% en peso de Nb₂O₅',series:[{pts,color:css('--real')},{pts:[[0,0],[100,100]],color:css('--ideal'),dash:[6,5]}],
+      marks:[[25,'1'],[50,'2'],[80,'3'],[100*10/11,'4']].map(([m,l])=>({x:m,y:wt(m/100),color:css('--third'),r:4,label:l})).concat([{x:100*x,y:wt(x),color:css('--accent2'),r:7}])});
+    rd.innerHTML='<span class="fi">'+a+' Na₂O + '+b+' Nb₂O₅ → Na'+sub(2*a)+'Nb'+sub(2*b)+'O'+sub(a+5*b)+'</span> = <b>Na'+(na>1?sub(na):'')+'Nb'+(nb>1?sub(nb):'')+'O'+sub(o)+'</b>. Proporción '+key+'.<br>% molar de Nb₂O₅ = '+b+'/('+a+' + '+b+') = <b>'+fmt(100*x,2)+' %</b>; % en peso = <b>'+fmt(wt(x),2)+' %</b>.'+(K[key]?' Es el <b>'+K[key]+'</b>.':''); }
+  [sA,sB].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 6. Triángulo ternario ===================== */
+(function(){
+  const cv=$('cvTer'), sB=$('terB'), sC=$('terC'), sel=$('terP'), rd=$('terR'); let drag=false, G=null;
+  const NOTAS=[[10,10,'A-10B-10C'],[10,60,'A-10B-60C'],[40,40,'A-40B-40C']];
+  function P(b,c){ return [G.x0+G.s*(b/100+c/200), G.y0-G.s*Math.sqrt(3)/2*c/100]; }
+  function line(c,p,q){ c.beginPath(); c.moveTo(p[0],p[1]); c.lineTo(q[0],q[1]); c.stroke(); }
+  function draw(){ const {c,w,h}=setup(cv), b=+sB.value, cc=+sC.value, a=100-b-cc;
+    const s=Math.min(w-80,(h-60)*2/Math.sqrt(3)); G={s,x0:(w-s)/2,y0:h-30};
+    c.strokeStyle=css('--line'); c.lineWidth=1;
+    for(let k=10;k<100;k+=10){ line(c,P(0,k),P(100-k,k)); line(c,P(k,0),P(k,100-k)); line(c,P(0,100-k),P(100-k,0)); }
+    c.strokeStyle=css('--ink'); c.lineWidth=2; c.beginPath(); [P(0,0),P(100,0),P(0,100)].forEach((p,i)=>i?c.lineTo(...p):c.moveTo(...p)); c.closePath(); c.stroke();
+    c.fillStyle=css('--ink'); c.font='bold 15px Segoe UI, sans-serif'; c.textAlign='center';
+    c.fillText('A',P(0,0)[0]-12,P(0,0)[1]+14); c.fillText('B',P(100,0)[0]+12,P(100,0)[1]+14); c.fillText('C',P(0,100)[0],P(0,100)[1]-8);
+    c.font='11px Segoe UI, sans-serif'; c.fillStyle=css('--soft');
+    for(let k=20;k<100;k+=20){ const p=P(k,0); c.fillText(k+' % B',p[0],p[1]+16); }
+    NOTAS.forEach(([nb,nc,t])=>{ const p=P(nb,nc); c.fillStyle=css('--ideal'); c.beginPath(); c.arc(p[0],p[1],3.5,0,7); c.fill(); c.textAlign='left'; c.fillText(t,p[0]+6,p[1]+4); });
+    const p=P(b,cc); c.lineWidth=2.2; c.setLineDash([6,4]);
+    c.strokeStyle=css('--accent'); line(c,P(0,cc),P(100-cc,cc));
+    c.strokeStyle=css('--third'); line(c,P(b,0),P(b,100-b));
+    c.strokeStyle=css('--ok'); line(c,P(0,100-a),P(100-a,0)); c.setLineDash([]);
+    c.fillStyle=css('--ink'); c.beginPath(); c.arc(p[0],p[1],7,0,7); c.fill();
+    rd.innerHTML='Punto: <b style="color:var(--ok)">'+fmt(a,1)+' % A</b> · <span style="color:var(--third);font-weight:600">'+fmt(b,1)+' % B</span> · <span style="color:var(--accent);font-weight:600">'+fmt(cc,1)+' % C</span> (suman 100).<br>Línea morada: paralela a AB → lee el % de C. Línea verde azulada: paralela a AC → lee el % de B. Línea verde: paralela a BC → lee el % de A. '+
+      (a>=60?'Está cerca del vértice A: mezcla rica en A.':cc>=60?'Está cerca del vértice C.':b>=60?'Está cerca del vértice B.':'Mezcla intermedia de los tres.')+(Math.abs(b-cc)<0.01&&a<100?' B y C están 1 : 1: el punto está en la recta que sale de A y corta BC en su punto medio.':''); }
+  function fixB(){ if(+sB.value+ +sC.value>100){ sC.value=100-sB.value; sC.dispatchEvent(new Event('input')); } }
+  function fixC(){ if(+sB.value+ +sC.value>100){ sB.value=100-sC.value; sB.dispatchEvent(new Event('input')); } }
+  sB.oninput=()=>{fixB();draw();}; sC.oninput=()=>{fixC();draw();};
+  sel.onchange=()=>{ if(!sel.value) return; const [b,c]=sel.value.split(',').map(Number); sB.value=b; sC.value=c; sB.dispatchEvent(new Event('input')); sC.dispatchEvent(new Event('input')); };
+  function at(e){ const rc=cv.getBoundingClientRect(), X=e.clientX-rc.left, Y=e.clientY-rc.top; let c=(G.y0-Y)/(G.s*Math.sqrt(3)/2)*100, b=((X-G.x0)/G.s-c/200)*100;
+    c=Math.max(0,Math.min(100,c)); b=Math.max(0,Math.min(100-c,b)); sC.value=Math.round(c*2)/2; sB.value=Math.round(b*2)/2; sB.dispatchEvent(new Event('input')); sC.dispatchEvent(new Event('input')); }
+  cv.addEventListener('pointerdown',e=>{drag=true;at(e);}); cv.addEventListener('pointermove',e=>{if(drag)at(e);});
+  ['pointerup','pointerleave','pointercancel'].forEach(t=>cv.addEventListener(t,()=>drag=false));
+  addEventListener('resize',draw); draw();
+})();
+
+/* ---------- contenido por apartado: pistas de examen, 10 preguntas, problemas ---------- */
+const mc=(q,o,k,e)=>({type:'mc',q,o,k,e}), num=(q,v,tol,unit,e,hint,abs)=>({type:'num',q,v,tol,unit,e,hint,abs});
+const T_=t=>'<mark class="ojo">⚠️ '+t+'</mark>';
+const EXTRA = {
+ h1:{
+  tips:`<li><b>Fórmulas:</b> F = C − P + 1 (P constante); W<sub>α</sub> = (C<sub>β</sub> − C₀)/(C<sub>β</sub> − C<sub>α</sub>); cantidad = brazo opuesto / brazo total.</li>
+   <li><b>Pregunta típica:</b> «enfría la aleación X desde el líquido y di fases, composiciones y cantidades a T₅…T₁» (como el ejemplo de los apuntes).</li>
+   <li><b>Composición frente a cantidad:</b> la composición de cada fase se lee en los extremos de la horizontal; la cantidad, con la palanca.</li>
+   <li><b>Error típico:</b> usar el brazo de la propia fase en vez del opuesto, o dar la composición de la aleación como si fuera la de una fase.</li>
+   <li><b>Trampa:</b> <mark class="ojo">justo debajo de la liquidus ya hay dos fases, aunque el sólido sea ≈ 0 %</mark>; y en % molar la palanca da fracciones en moles.</li>`,
+  quiz:[
+   mc('¿Qué es una fase?',['Una porción de materia homogénea en composición y estructura, separada del resto por una superficie límite','Cada una de las sustancias químicas independientes que forman el sistema','Cualquier zona del diagrama limitada por dos líneas','Un cristal de tamaño microscópico'],0,'Fase = parte homogénea (composición y estructura) con una frontera definida. Lo de «sustancias independientes» es la definición de componente.'),
+   mc('En un binario a presión constante, ¿cuántos grados de libertad hay en una región de dos fases?',['Ninguno: es invariante','Uno: fijada T, quedan fijadas las composiciones','Dos: se pueden variar libremente la temperatura y la composición de cada fase por separado','Tres'],1,'F = C − P + 1 = 2 − 2 + 1 = 1. Si eliges la temperatura, las composiciones de las dos fases quedan determinadas (extremos de la línea de reparto).'),
+   mc('Según la regla de la palanca, la fracción de la fase α en una mezcla α + β es…',['(C₀ − C<sub>α</sub>)/(C<sub>β</sub> − C<sub>α</sub>), el brazo que va desde α hasta el punto','C₀ dividido entre C<sub>α</sub>, sin restar nada a ninguno de los dos','(C<sub>β</sub> − C₀)/(C<sub>β</sub> − C<sub>α</sub>)','C<sub>α</sub>/100'],2,'Brazo opuesto / brazo total: para α se usa el brazo que va del punto a β. '+T_('Trampa: (C₀ − C<sub>α</sub>)/(C<sub>β</sub> − C<sub>α</sub>) es la fracción de β, no la de α.')),
+   mc('¿Qué indica la liquidus?',['La temperatura por debajo de la cual ya no queda nada de líquido en la aleación','El límite de solubilidad de B en el sólido A a cada temperatura','La línea de las reacciones invariantes del sistema','Dónde empieza a aparecer sólido'],3,'Por encima de la liquidus solo hay líquido; al cruzarla al enfriar aparece el primer sólido. '+T_('La que marca el final de la solidificación es la solidus.')),
+   mc('En una curva de enfriamiento, ¿qué da una meseta (T constante)?',['Un componente puro o una composición eutéctica, que solidifican a T fija porque F = 0','Solo una aleación cualquiera al cruzar la liquidus','La región de una sola fase líquida','Un sólido que se enfría'],0,'Meseta = F = 0: puro (C = 1, dos fases) o eutéctico (C = 2, tres fases). Una aleación cualquiera da un cambio de pendiente en la liquidus y después la meseta eutéctica.'),
+   mc('Una aleación está en una región de dos fases. Si cambias un poco su composición a T constante (sin salir de la región), ¿qué pasa?',['Cambian a la vez las composiciones de las dos fases y también sus cantidades relativas en la mezcla','Cambian las cantidades, no las composiciones de las fases','No cambia absolutamente nada','Aparece otra fase'],1,'La línea de reparto es la misma (misma T): mismos extremos, mismas composiciones. Lo que se mueve es el punto sobre ella, y con él la palanca.'),
+   mc('Con un eutéctico simple, ¿qué fases hay justo debajo de la temperatura eutéctica en una aleación del 20 % de B?',['Líquido eutéctico y sólido A en equilibrio, porque todavía no ha terminado de solidificar','Solo líquido, porque está por debajo del eutéctico','A + B, ambos sólidos','Solo B'],2,'Por debajo de la horizontal eutéctica todo es sólido: A + B. El líquido que quedaba solidificó a T<sub>E</sub> como mezcla eutéctica.'),
+   mc('¿Qué significa L<sub>70</sub> en los apuntes?',['Una aleación que funde exactamente a 70 °C','Un líquido con un 70 % de A y un 30 % de B','El 70 % de la aleación está en estado líquido','Líquido con 70 % de B'],3,'El subíndice es la composición en % de B. '+T_('Trampa: no es la cantidad de líquido ni el % de A.')),
+   num('Eutéctico simple de los apuntes (eutéctico al 43 % de B; A y B sólidos puros). ¿Qué porcentaje de líquido hay justo encima del eutéctico en una aleación del 20 % de B?',46.51,0.01,'%','Fases: A (0 % B) + L<sub>43</sub>. % L = (20 − 0)/(43 − 0) · 100 = 46,5 %; el 53,5 % restante es A primario.','Para el líquido, el brazo opuesto va desde A (0 %) hasta el punto (20 %).'),
+   num('Una pieza de 3,00 kg con un 80 % de B está, a cierta temperatura, en la región B + L, con un líquido del 60 % de B y sólido B puro. ¿Cuántos kg de sólido hay?',1.5,0.01,'kg','Fracción de sólido = (80 − 60)/(100 − 60) = 0,500 → 0,500 · 3,00 = 1,50 kg de B sólido.','Brazo opuesto al sólido: desde el líquido (60) hasta el punto (80).')
+  ],
+  probs:[
+   {t:'Ejemplo de los apuntes: aleación del 70 % de B',
+    enun:'Eutéctico simple A–B con el eutéctico al 43 % de B. Una aleación con un 70 % de B se enfría desde T₅ (líquido). En T₃ el líquido tiene un 58 % de B. Da fases, composiciones y cantidades en T₅, T₄ (justo encima y justo debajo de la liquidus), T₃, justo encima del eutéctico y en T₁ (justo debajo).',
+    steps:['<b>T₅:</b> una fase, L<sub>70</sub>, 100 %. F = 2.',
+     '<b>T₄:</b> justo encima, L<sub>70</sub> (una fase). Justo debajo, dos fases B + L: sólido 100 % B y líquido ≈ 70 % B. Cantidades: % L ≈ 29,99/30 ≈ 100 %; % B ≈ 0,01/30 ≈ 0 %.',
+     '<b>T₃:</b> B (100 %) + L<sub>58</sub>. % sólido = (70 − 58)/(100 − 58) = 12/42 = <b>29 %</b>; % líquido = 30/42 = <b>71 %</b> (71 % de L<sub>58</sub>).',
+     '<b>Justo encima del eutéctico:</b> B + L<sub>43</sub>: % B = 27/57 = <b>47,4 %</b>; % L = 30/57 = <b>52,6 %</b>.',
+     '<b>T₁:</b> A + B sólidos (puros). % B = (70 − 0)/(100 − 0) = <b>70 %</b>; % A = <b>30 %</b>. El 52,6 % de la aleación es constituyente eutéctico (procede del líquido L<sub>43</sub>).']},
+   {t:'Masas de las fases',
+    enun:'2,00 kg de una aleación con un 30 % de B del mismo sistema (eutéctico al 43 %) están justo por encima de la temperatura eutéctica. Calcula la masa de cada fase y comprueba el balance de B.',
+    steps:['Fases: A puro (0 % B) + L<sub>43</sub>.',
+     'Fracción de líquido = (30 − 0)/(43 − 0) = 0,6977 → 0,6977 · 2,00 = <b>1,395 kg de L</b>. Sólido A: 2,00 − 1,395 = <b>0,605 kg</b>.',
+     'Comprobación: B en el líquido = 1,395 · 0,43 = 0,600 kg; B total = 2,00 · 0,30 = 0,600 kg. ✓',
+     'Al enfriar por debajo de T<sub>E</sub>, esos 1,395 kg de líquido dan constituyente eutéctico (A + B), y los 0,605 kg de A son A «proeutéctico».']},
+   {t:'Regla de las fases en un binario',
+    enun:'Aplica F = C − P + 1 a: a) un punto del campo L; b) un punto del campo A + L; c) el punto eutéctico; d) A puro en su punto de fusión. Interpreta cada resultado.',
+    steps:['a) C = 2, P = 1 → <b>F = 2</b>: se pueden variar T y composición sin salir del campo.',
+     'b) C = 2, P = 2 → <b>F = 1</b>: si fijas T, las composiciones de A y del líquido quedan fijas (extremos de la horizontal).',
+     'c) C = 2, P = 3 (L, A, B) → <b>F = 0</b>: T y composiciones fijas. Por eso el eutéctico es una horizontal y da una meseta.',
+     'd) C = 1, P = 2 → <b>F = 0</b>: un puro funde a temperatura fija (otra meseta).']},
+   {t:'Curvas de enfriamiento',
+    enun:'Dibuja (cualitativamente) las curvas de enfriamiento de aleaciones con 0 %, 43 % y 70 % de B en el sistema del ejemplo, y compara la longitud de la meseta eutéctica de las dos últimas.',
+    steps:['<b>0 % (A puro):</b> enfriamiento del líquido, meseta a T<sub>A</sub> y enfriamiento del sólido.',
+     '<b>43 % (eutéctica):</b> sin cambio de pendiente previo; meseta a T<sub>E</sub> en la que solidifica el 100 % del líquido.',
+     '<b>70 %:</b> cambio de pendiente en la liquidus (sale B primario, se frena el enfriamiento), tramo inclinado y meseta a T<sub>E</sub>.',
+     'Longitud relativa: a T<sub>E</sub> la aleación del 70 % tiene un 52,6 % de líquido; su meseta es ≈ 0,53 veces la de la eutéctica (con la misma masa y el mismo ritmo de extracción de calor).']}
+  ]},
+ h2:{
+  tips:`<li><b>Reacciones (al enfriar):</b> eutéctica L → A + B; peritéctica L + A → AB; límite de estabilidad A + B → AB (sólido).</li>
+   <li><b>Pregunta típica:</b> «identifica en el diagrama los compuestos y di si funden de forma congruente o incongruente».</li>
+   <li><b>Cómo reconocerlos:</b> máximo de la liquidus = congruente; vertical que acaba en «T» con líquido a un lado = incongruente; horizontal sin líquido sobre la vertical = límite de estabilidad.</li>
+   <li><b>Error típico:</b> llamar peritéctico a un compuesto con límite de estabilidad (no interviene líquido), o decir que funde.</li>
+   <li><b>Trampa:</b> <mark class="ojo">tras el peritéctico, lo que sobra (A o L) depende de si la aleación está a un lado u otro de AB</mark>.</li>`,
+  quiz:[
+   mc('¿Qué ocurre en la reacción eutéctica, al enfriar?',['Un sólido se transforma en otros dos sólidos distintos sin que intervenga líquido','Un líquido da dos sólidos a la vez, a T constante','Dos sólidos dan un líquido','Un líquido y un sólido dan otro sólido'],1,'L → A + B a T<sub>E</sub> constante (tres fases, F = 0). Sin líquido sería eutectoide; L + sólido → sólido sería peritéctica.'),
+   mc('En el diagrama, un compuesto de fusión congruente se reconoce por…',['una horizontal en forma de «T» donde acaba su vertical, con un líquido a un lado','una línea solvus que se ensancha hacia el lado de B','un máximo de la liquidus','una cúpula'],2,'Funde dando un líquido de su misma composición: la liquidus tiene un máximo sobre su vertical. La «T» es la fusión incongruente.'),
+   mc('Al calentar un compuesto de fusión incongruente…',['funde a T fija dando un líquido de su misma composición, como un elemento puro','se descompone en estado sólido en A + B sin que aparezca líquido','se transforma en otra forma polimórfica del mismo compuesto','da otro sólido + un líquido'],3,'AB → A + L (al calentar); al enfriar, L + A → AB: es el punto peritéctico. '+T_('Descomponerse en A + B sin líquido es un límite de estabilidad, no una fusión.')),
+   mc('¿Qué es el punto peritéctico en el ejemplo de los apuntes (A puro, L<sub>70</sub> y AB)?',['El punto invariante de la reacción L + A → AB, en el que el compuesto AB funde de forma incongruente','El mínimo de la liquidus: L → A + AB','El máximo de la liquidus de AB','Un límite de estabilidad'],0,'En el peritéctico coexisten A (100 % A), L<sub>70</sub> y AB; al enfriar, el líquido reacciona con A y forma AB.'),
+   mc('Un compuesto AB solo existe por debajo de una horizontal que no toca el líquido. Al calentarlo por encima…',['funde de forma congruente dando un líquido que tiene el 50 % de A y el 50 % de B','se descompone en sólido: AB → A + B','reacciona con el líquido','no cambia'],1,'Es un límite superior de estabilidad: AB → A + B en estado sólido. '+T_('Trampa: no tiene punto de fusión y no es un peritéctico.')),
+   mc('¿Por qué el eutéctico es una línea horizontal en un binario a P constante?',['Porque en ella el sólido y el líquido tienen siempre la misma composición que la aleación de partida','Porque a esa temperatura la presión de vapor del líquido iguala a la atmosférica','Porque coexisten tres fases: F = 0','Por convenio de dibujo'],2,'F = 2 − 3 + 1 = 0: tres fases solo coexisten a una temperatura fija, para cualquier aleación del tramo.'),
+   mc('Una aleación con menos B que la composición eutéctica (eutéctico simple A–B) se llama… y el primer sólido que sale es…',['hipereutéctica, y el primer sólido que cristaliza al enfriar es el componente B puro','eutectoide, y el primer sólido que cristaliza es una mezcla íntima de A y B','peritéctica, y sale el compuesto AB','hipoeutéctica; sale A'],3,'A la izquierda del eutéctico (menos B): hipoeutéctica; cruza la liquidus del lado de A y cristaliza A «proeutéctico».'),
+   mc('En el ejemplo de fusión incongruente (AB al 50 % de B; peritéctico con A puro y L<sub>70</sub>), una aleación del 65 % de B está justo encima del peritéctico en A + L<sub>70</sub>. ¿Qué tiene justo debajo?',['AB + L<sub>70</sub>: la aleación tiene más B que AB, así que se acaba el A y sobra líquido','Solo AB','A + AB','A + B'],0,'En la reacción L + A → AB se agota la fase que «falta»: con más B que AB (65 &gt; 50) se acaba el A y queda líquido. '+T_('Trampa: solo con la composición exacta de AB sale 100 % AB.')),
+   num('Sistema con compuesto AB (50 % de B) de fusión incongruente: peritéctico con A puro y L<sub>70</sub>. ¿Qué porcentaje de líquido hay justo encima del peritéctico en una aleación del 40 % de B?',57.14,0.01,'%','A (0 %) + L<sub>70</sub>: % L = (40 − 0)/(70 − 0) = 57,1 %; % A = 42,9 %. Justo debajo será A + AB (la aleación tiene menos B que AB: sobra A).','Los extremos de la horizontal son A (0 %) y L (70 %).'),
+   num('Compuesto AB de fusión congruente (50 % de B); entre A y AB hay un eutéctico simple. ¿Qué porcentaje de AB hay a temperatura ambiente en una aleación del 20 % de B?',40,0.01,'%','Por debajo del eutéctico A–AB: A (0 %) + AB (50 %). % AB = (20 − 0)/(50 − 0) = 40 %.','El diagrama A–AB se lee como un eutéctico simple cuyo «componente B» es AB (50 %).')
+  ],
+  probs:[
+   {t:'Ejemplo de los apuntes: compuesto de fusión congruente',
+    enun:'En el primer diagrama de la página de compuestos intermedios hay un compuesto AB con un máximo en la liquidus. a) ¿Qué tipo de fusión tiene y qué hay en el máximo? b) ¿Cómo se lee el resto del diagrama? c) Fases y cantidades a temperatura ambiente de una aleación del 30 % de B.',
+    steps:['a) Máximo de la liquidus → <b>fusión congruente</b>: en el máximo, el compuesto (50 % A, 50 % B) está en equilibrio con un líquido de su misma composición: 100 % L al fundir del todo.',
+     'b) La vertical de AB parte el diagrama en <b>dos eutécticos simples</b>: A–AB (campos A + L, AB + L, A + AB) y AB–B (AB + L, B + L, AB + B).',
+     'c) A 30 % de B y temperatura ambiente: A + AB. % AB = (30 − 0)/(50 − 0) = <b>60 %</b>; % A = <b>40 %</b>.']},
+   {t:'Ejemplo de los apuntes: punto peritéctico (fusión incongruente)',
+    enun:'En el segundo diagrama de los apuntes el compuesto AB tiene fusión incongruente: en el peritéctico coexisten A sólido (100 % A), un líquido con un 70 % de B (30 % A) y AB (50 % de B). a) Escribe la reacción. b) Para una aleación con la composición de AB, da fases y cantidades justo encima y justo debajo del peritéctico.',
+    steps:['a) Al enfriar: <span class="fi">L<sub>70</sub> + A → AB</span>. Al calentar: AB → A + L<sub>70</sub> (el compuesto no da un líquido de su composición).',
+     'b) Justo encima: A + L<sub>70</sub>. % A = (70 − 50)/(70 − 0) = <b>28,6 %</b>; % L = 50/70 = <b>71,4 %</b>.',
+     'Justo debajo: el A y el líquido reaccionan en la proporción justa → <b>100 % AB</b>.',
+     'En el peritéctico, P = 3 → F = 0: la reacción ocurre a T constante (meseta en la curva de enfriamiento).']},
+   {t:'Ejemplo de los apuntes: compuesto con límite de estabilidad',
+    enun:'En el tercer diagrama de los apuntes, AB solo aparece por debajo de una horizontal que no toca el líquido. Supón AB con un 40 % de B. a) ¿Qué le pasa a AB al calentarlo? b) ¿Es un punto peritéctico? c) Fases y cantidades de una aleación del 70 % de B justo debajo y justo encima de esa horizontal.',
+    steps:['a) Al pasar la horizontal se descompone <b>en estado sólido</b>: AB → A + B. Por encima solo hay A + B (y, más arriba, los campos con líquido).',
+     'b) <b>No</b>: no interviene líquido, así que AB <b>no tiene punto de fusión</b> y la horizontal no es un peritéctico; es un límite (superior) de estabilidad.',
+     'c) Justo debajo: AB (40 %) + B. % AB = (100 − 70)/(100 − 40) = <b>50 %</b>; % B = <b>50 %</b>.',
+     'Justo encima: A + B. % B = 70/100 = <b>70 %</b>; % A = <b>30 %</b>.']},
+   {t:'Congruente o incongruente',
+    enun:'De un compuesto se sabe: a) al calentarlo a 1240 °C aparece un líquido con su misma composición; b) otro, al calentarlo a 980 °C, da un sólido distinto y un líquido más rico en B. Clasifica cada uno y di cómo se ve en el diagrama.',
+    steps:['a) Líquido de igual composición → <b>fusión congruente</b>: máximo de la liquidus sobre su vertical, a 1240 °C.',
+     'b) Sólido + líquido de otra composición → <b>fusión incongruente</b>: punto peritéctico a 980 °C; la vertical acaba en una horizontal y por encima el compuesto ya no existe.',
+     'En b), al enfriar ocurre L + sólido → compuesto, y el líquido peritéctico queda fuera del intervalo entre los dos sólidos.']}
+  ]},
+ h3:{
+  tips:`<li><b>Reacciones sin líquido:</b> eutectoide γ → α + β; peritectoide α + β → γ.</li>
+   <li><b>Pregunta típica:</b> «¿qué indica la solvus?», «di fases y cantidades justo debajo del eutéctico y a temperatura ambiente» en un eutéctico con soluciones sólidas.</li>
+   <li><b>Hume-Rothery:</b> misma estructura, radios con menos del 15 % de diferencia, electronegatividad y valencia parecidas → solución sólida total.</li>
+   <li><b>Error típico:</b> tomar α y β como A y B puros (0 y 100 %) en la palanca cuando hay soluciones sólidas.</li>
+   <li><b>Trampa:</b> <mark class="ojo">por debajo del eutéctico las composiciones de α y β siguen cambiando con T (siguen la solvus)</mark>.</li>`,
+  quiz:[
+   mc('¿Qué indica una línea solvus?',['La temperatura a la que empieza a solidificar cualquier aleación del sistema al enfriarla','La temperatura de una transformación polimórfica de uno de los componentes puros','El límite de solubilidad en estado sólido','Dónde funde el compuesto'],2,'Separa α de α + β (o β de α + β): la solubilidad máxima de un componente en el sólido del otro a cada T.'),
+   mc('¿Qué condiciones favorecen la solubilidad sólida total (reglas de Hume-Rothery)?',['Estructuras cristalinas distintas y una diferencia de radios atómicos mayor del 30 %','Electronegatividades muy diferentes, para que se forme un compuesto iónico estable','Valencias muy distintas y radios lo más diferentes posible','Igual estructura y radios parecidos'],3,'Misma estructura cristalina, radios con menos del 15 % de diferencia y electronegatividad y valencia similares (Cu–Ni).'),
+   mc('¿Qué es una reacción eutectoide?',['Una fase sólida que, al enfriar, se descompone a T constante en otras dos fases sólidas','Un líquido que da dos sólidos','Dos sólidos que dan un tercero','La fusión de un compuesto'],0,'γ → α + β: como el eutéctico, pero sin líquido (acero: austenita → ferrita + cementita a 727 °C).'),
+   mc('La reacción α + β → γ al enfriar, sin líquido, es…',['una reacción eutectoide, porque en ella solo intervienen fases sólidas en equilibrio','una peritectoide: como el peritéctico, pero solo con sólidos','una monotéctica','una eutéctica normal'],1,'Dos fases se juntan en una → «peri-»; todo sólido → «-oide». '+T_('Trampa: que solo haya sólidos no la hace eutectoide; la eutectoide es una fase que se rompe en dos.')),
+   mc('En un eutéctico con soluciones sólidas parciales, ¿cómo cambia la composición de α al enfriar por debajo del eutéctico si la solvus se inclina hacia A?',['Se enriquece en B, porque la solubilidad de B en α aumenta siempre al bajar la temperatura','Permanece constante, porque por debajo del eutéctico ya no hay ningún líquido','Se empobrece en B (precipita β)','Pasa a ser A puro'],2,'La solubilidad de B en α baja con T: α expulsa B y precipita β. Es la base del endurecimiento por precipitación.'),
+   mc('En la lente de un sistema isomorfo, a una temperatura dentro de L + α, ¿cuál de las dos fases es más rica en el componente de mayor punto de fusión?',['El líquido, porque al estar más caliente disuelve más cantidad de ese componente','Las dos tienen la misma composición, la de la aleación de partida','Depende solo de la masa total de la muestra','El sólido α'],3,'La solidus está del lado del componente de alto punto de fusión: el sólido es más rico en él y el líquido, en el de bajo punto de fusión.'),
+   mc('En el diagrama de los apuntes con AB<sub>ss</sub>, el campo del compuesto se ensancha hacia el lado de B. ¿Qué significa?',['Que el compuesto AB admite un exceso de B en su red (B se disuelve en AB) pero no de A','Que AB funde de forma congruente','Que A se disuelve en AB','Que AB no existe'],0,'El campo de una sola fase se extiende hacia composiciones más ricas en B: AB disuelve B. Hacia el lado de A no se ensancha.'),
+   mc('Si en un diagrama ves que el campo de un compuesto es una línea vertical recta, el compuesto…',['admite cualquier proporción de A y de B en su red porque forma una solución sólida total','tiene una estequiometría definida','es un líquido','es metaestable'],1,'Recta vertical = composición fija (estequiométrico). Si fuera una región, sería no estequiométrico.'),
+   num('Eutéctico con soluciones sólidas: a la temperatura eutéctica α tiene un 10 % de B y β un 85 %. ¿Qué porcentaje de β hay justo debajo del eutéctico en una aleación del 30 % de B?',26.67,0.01,'%','α<sub>10</sub> + β<sub>85</sub>: % β = (30 − 10)/(85 − 10) = 20/75 = 26,7 %. '+T_('No uses 0 y 100: α y β no son puros.'),'Los extremos de la horizontal son 10 y 85, no 0 y 100.'),
+   num('Sistema isomorfo: a cierta T, el líquido tiene un 30 % de B y el sólido α un 55 %. ¿Qué porcentaje de α hay en una aleación del 40 % de B?',40,0.01,'%','% α = (40 − 30)/(55 − 30) = 10/25 = 40 %; % L = 60 %.','Brazo opuesto a α: desde el líquido (30) hasta el punto (40).')
+  ],
+  probs:[
+   {t:'Eutéctico con soluciones sólidas parciales',
+    enun:'En el diagrama de la simulación, el eutéctico está a 600 °C con α<sub>15</sub>, L<sub>60</sub> y β<sub>90</sub>; a 300 °C las solvus llegan al 5 % y al 97 %. Para una aleación del 40 % de B: a) fases y cantidades justo debajo del eutéctico; b) a 300 °C; c) interpreta el cambio.',
+    steps:['a) α<sub>15</sub> + β<sub>90</sub>: % α = (90 − 40)/(90 − 15) = 50/75 = <b>66,7 %</b>; % β = <b>33,3 %</b>.',
+     'b) α<sub>5</sub> + β<sub>97</sub>: % α = (97 − 40)/(97 − 5) = 57/92 = <b>62,0 %</b>; % β = <b>38,0 %</b>.',
+     'c) Al enfriar, α expulsa B (de 15 a 5 %) y β expulsa A (de 90 a 97 %): precipita β dentro de α (y algo de α dentro de β). La cantidad de β crece.',
+     'Fíjate en que la palanca usa siempre los extremos de la horizontal a esa T, que aquí no son 0 y 100.']},
+   {t:'Sistema isomorfo (solución sólida total)',
+    enun:'En un sistema isomorfo, a cierta T el líquido tiene un 35 % de B y el sólido α un 62 %. a) Fases y cantidades de una aleación del 50 % de B. b) ¿Por qué el líquido es más pobre en B? (B es el de mayor punto de fusión.)',
+    steps:['a) L<sub>35</sub> + α<sub>62</sub>: % L = (62 − 50)/(62 − 35) = 12/27 = <b>44,4 %</b>; % α = <b>55,6 %</b>.',
+     'b) En la lente, la liquidus queda más cerca del componente de bajo punto de fusión: a una T dada, el sólido se enriquece en el componente que funde más alto (B) y el líquido en el otro.',
+     'Al seguir enfriando, el sólido cambia por la solidus y el líquido por la liquidus hasta que la solidus llega al 50 %: allí se acaba el líquido (en equilibrio).']},
+   {t:'Eutectoide: escribir la reacción y aplicar la palanca',
+    enun:'Una fase sólida γ con un 40 % de B se descompone a 700 °C en α (10 % de B) y β (75 % de B). a) Nombra y escribe la reacción. b) Calcula las cantidades de α y β justo debajo de 700 °C para la aleación del 40 %. c) ¿Qué cambiaría si en vez de γ fuese un líquido?',
+    steps:['a) Una fase sólida → dos sólidos: <b>eutectoide</b>, <span class="fi">γ<sub>40</sub> → α<sub>10</sub> + β<sub>75</sub></span> (700 °C).',
+     'b) % α = (75 − 40)/(75 − 10) = 35/65 = <b>53,8 %</b>; % β = <b>46,2 %</b>.',
+     'c) Sería una reacción <b>eutéctica</b> (L → α + β). La regla de las fases es la misma (tres fases, F = 0).']},
+   {t:'Ejemplo de los apuntes: compuesto intermedio con solución sólida',
+    enun:'En el segundo diagrama de soluciones sólidas parciales de los apuntes aparecen A<sub>ss</sub>, B<sub>ss</sub> y AB<sub>ss</sub>, un punto peritéctico y un punto eutéctico. a) ¿Qué distingue un compuesto «de estequiometría definida» de AB<sub>ss</sub>? b) ¿Qué significa que el campo de AB<sub>ss</sub> se abra hacia B? c) ¿Dónde están la liquidus y la solidus?',
+    steps:['a) Estequiometría definida → <b>línea recta vertical</b>. AB<sub>ss</sub> → <b>región</b> de una fase con un intervalo de composiciones (no estequiométrico).',
+     'b) El compuesto admite <b>exceso de B</b> en su red (B se disuelve en AB) pero no de A.',
+     'c) <b>Liquidus</b>: las curvas que limitan el campo L por abajo. <b>Solidus</b>: las líneas por debajo de las cuales todo es sólido (incluidas las horizontales peritéctica y eutéctica).',
+     'Las reacciones: peritéctico L + A<sub>ss</sub> → AB<sub>ss</sub> y eutéctico L → AB<sub>ss</sub> + B<sub>ss</sub>.']}
+  ]},
+ h4:{
+  tips:`<li><b>Reacción monotéctica:</b> L₁ → L₂ + S (al enfriar), en la base de la cúpula L₁ + L₂.</li>
+   <li><b>Pregunta típica (como el ejercicio):</b> identificar todas las reacciones invariantes de un diagrama, con sus composiciones y temperaturas, y aplicar la palanca en una de ellas.</li>
+   <li><b>Regla de memoria:</b> «-éctico/-ectoide» = una fase da dos; «peri-» = dos fases dan una; «-oide» = solo sólidos.</li>
+   <li><b>Error típico:</b> escribir una reacción con la fase intermedia a la derecha cuando es eutéctica (la que se rompe es la de composición intermedia).</li>
+   <li><b>Trampa:</b> <mark class="ojo">L₁ no tiene por qué ser el líquido más rico en B: es el de composición intermedia</mark>.</li>`,
+  quiz:[
+   mc('¿Qué ocurre en la reacción monotéctica, al enfriar?',['Dos líquidos inmiscibles se combinan para formar un único sólido de composición fija','Un sólido se descompone en otros dos sólidos de distinta composición','Un líquido y un sólido reaccionan para dar un compuesto','L₁ → L₂ + sólido'],3,'Un líquido se descompone en otro líquido y un sólido, en la base de la laguna de miscibilidad. L₁ + L₂ → S sería la sintéctica.'),
+   mc('En el diagrama de los apuntes, ¿qué hay dentro de la cúpula que va del 60 % al 90 % de B?',['Dos líquidos inmiscibles, L₁ y L₂, cuyas composiciones dan los extremos de la línea de reparto','Un líquido y B sólido','Una solución sólida','Un compuesto intermedio'],0,'Laguna de miscibilidad líquida: dos líquidos de composición distinta. Por encima del máximo, un solo líquido.'),
+   mc('Para cualquier reacción monotéctica L₁ → L₂ + S, ¿qué se cumple siempre?',['L₁ es el líquido con más B, como dicen los apuntes para cualquier sistema con laguna de miscibilidad','L₁ tiene composición intermedia entre S y L₂','L₂ siempre es B puro','S siempre es A'],1,'La fase que se rompe está entre las dos que se forman. '+T_('Trampa: lo de «mayor [B]» de los apuntes solo vale para su dibujo; en el ejercicio, L₁(40) tiene menos B que L₂(56).')),
+   mc('¿Qué reacción es «una fase da dos», solo con sólidos?',['La peritectoide, en la que dos sólidos dan uno nuevo al enfriar el sistema','La monotéctica, en la que un líquido da otro líquido y un sólido','La eutectoide','La fusión'],2,'Eutectoide: S₁ → S₂ + S₃. La peritectoide es al revés (dos dan una).'),
+   mc('En el ejercicio de los apuntes, la reacción a 1150 °C, δ₅ + L₁(30) → γ₁₅, es…',['una eutéctica, porque un líquido se transforma a la vez en las dos fases sólidas δ y γ','una monotéctica, porque en ella intervienen dos líquidos','una eutectoide, porque solo hay sólidos','peritéctica'],3,'Líquido + sólido → sólido nuevo de composición intermedia (15 está entre 5 y 30): peritéctica (fusión incongruente de γ).'),
+   mc('En el ejercicio, ¿por qué la fase μ no es un compuesto estequiométrico?',['Porque en el diagrama ocupa una región con un intervalo de composiciones, no una línea vertical','Porque funde de forma congruente','Porque contiene A','Porque es líquida'],0,'μ es un campo con anchura (se ensancha por debajo de 300 °C): admite composiciones variables alrededor del 50 % de B.'),
+   mc('En el ejercicio, ¿qué indica que A tenga tres campos α, γ y δ pegados a su borde?',['Que A forma tres compuestos estequiométricos distintos con B a diferentes temperaturas','Que A es polimórfico: tiene tres formas cristalinas','Que A no funde','Que hay tres líquidos'],1,'Tres soluciones sólidas terminales del lado de A = tres formas de A estables en distintos intervalos de T (δ arriba, γ en medio, α abajo).'),
+   mc('¿Cuántas fases coexisten en una horizontal invariante de un binario a P constante?',['Dos, porque una horizontal siempre separa dos regiones de una sola fase cada una','Cuatro, una por cada región que toca la línea en el diagrama','Tres (F = 0)','Una'],2,'F = 2 − P + 1 = 0 → P = 3. Las tres fases son las de los extremos y la del punto especial.'),
+   num('Monotéctico de los apuntes (cúpula del 60 % al 90 % de B). ¿Qué porcentaje de L₁ (el líquido del 90 %) hay justo encima de la temperatura monotéctica en una aleación del 70 % de B?',33.33,0.01,'%','Dentro de la cúpula: L₂(60) + L₁(90). % L₁ = (70 − 60)/(90 − 60) = 10/30 = 33,3 %.','La palanca funciona igual con dos líquidos: brazo opuesto a L₁, desde L₂ (60) hasta el punto.'),
+   num('Ejercicio de los apuntes, eutectoide γ₂₀ → α₈ + β₉₂ a 450 °C. ¿Qué porcentaje de β hay justo debajo de 450 °C en una aleación del 15 % de B?',8.33,0.02,'%','α₈ + β₉₂: % β = (15 − 8)/(92 − 8) = 7/84 = 8,3 %.','Extremos de la horizontal: 8 y 92.')
+  ],
+  probs:[
+   {t:'Ejercicio de los apuntes (diagrama con α, β, γ, μ, δ, L₁ y L₂)',
+    enun:'Sobre el diagrama del ejercicio (redibujado arriba): 1) ¿Hay compuestos intermedios? 2) ¿Son estequiométricos? 3) ¿Qué fases sólidas hay? 4) ¿Qué componente es polimórfico? 5) Identifica todas las reacciones invariantes con composiciones y temperaturas, y aplica la palanca a la peritectoide. (Las preguntas se han deducido de las respuestas de los apuntes.)',
+    steps:['1) <b>Sí: μ</b>, en medio del diagrama (≈ 50 % de B). 2) <b>No estequiométrico</b>: ocupa una región, no una línea.',
+     '3) Soluciones sólidas: <b>α, β, γ, μ y δ</b>. 4) <b>A</b>, con tres formas: α, γ y δ (campos pegados al borde de A).',
+     '5a) 300 °C, <b>peritectoide</b>: <span class="fi">α₆ + β₉₅ → μ₅₀</span> (μ 50 % B, β 95 % B, α 6 % B). Cantidades que reaccionan (palanca en 300 °C para la composición de μ): % α = (95 − 50)/(95 − 6) = 45/89 = <b>51 %</b>; % β = <b>49 %</b> → 51 % α₆ + 49 % β₉₅ → μ₅₀.',
+     '5b) 450 °C, <b>eutectoide</b>: <span class="fi">γ₂₀ → α₈ + β₉₂</span>. 5c) 750 °C, <b>eutéctico</b>: <span class="fi">L₂(70) → γ₂₄ + β₈₉</span>.',
+     '5d) 925 °C, <b>monotéctico</b>: <span class="fi">L₁(40) → γ₂₆ + L₂(56)</span>. 5e) 1150 °C, <b>peritéctico</b> (fusión incongruente de γ): <span class="fi">δ₅ + L₁(30) → γ₁₅</span>.',
+     'Comprobación de cada una: la fase que se rompe (eutéctico, eutectoide, monotéctico) o la que se forma (peri-) tiene la composición intermedia: 70 entre 24 y 89; 20 entre 8 y 92; 40 entre 26 y 56; 15 entre 5 y 30; 50 entre 6 y 95. ✓']},
+   {t:'Monotéctico de los apuntes',
+    enun:'En el diagrama con laguna de miscibilidad de los apuntes (L₂ al 60 %, L₁ al 90 %, sólido B), una aleación del 75 % de B se enfría a través de la temperatura monotéctica. Da fases y cantidades justo encima y justo debajo, y escribe la reacción.',
+    steps:['Justo encima, dentro de la cúpula: L₂(60) + L₁(90). % L₁ = (75 − 60)/(90 − 60) = <b>50 %</b>; % L₂ = <b>50 %</b>.',
+     'Reacción a T<sub>m</sub>: <span class="fi">L₁(90) → L₂(60) + B</span>; tres fases, F = 0.',
+     'Justo debajo: B + L₂(60). % B = (75 − 60)/(100 − 60) = <b>37,5 %</b>; % L = <b>62,5 %</b>.',
+     'Al seguir enfriando, el líquido baja por la liquidus de B hasta el eutéctico, donde da A + B.']},
+   {t:'Palanca en el eutéctico del ejercicio',
+    enun:'En el ejercicio, eutéctico L₂(70) → γ₂₄ + β₈₉ a 750 °C. Para una aleación del 80 % de B, da fases y cantidades justo encima y justo debajo de 750 °C.',
+    steps:['Justo encima: L₂(70) + β₈₉ (la aleación está entre el líquido y β). % β = (80 − 70)/(89 − 70) = 10/19 = <b>52,6 %</b>; % L = <b>47,4 %</b>.',
+     'A 750 °C ese líquido da γ₂₄ + β₈₉ (eutéctico).',
+     'Justo debajo: γ₂₄ + β₈₉. % γ = (89 − 80)/(89 − 24) = 9/65 = <b>13,8 %</b>; % β = <b>86,2 %</b>.']},
+   {t:'Clasificar reacciones invariantes',
+    enun:'Clasifica (al enfriar): a) L(45) → α(12) + β(85); b) α(20) + L(60) → β(35); c) γ(30) → α(5) + β(70); d) α(10) + β(80) → γ(40); e) L₁(35) → α(5) + L₂(70).',
+    steps:['a) Un líquido da dos sólidos: <b>eutéctica</b>.',
+     'b) Sólido + líquido dan un sólido de composición intermedia: <b>peritéctica</b>.',
+     'c) Un sólido da dos sólidos: <b>eutectoide</b>. d) Dos sólidos dan uno: <b>peritectoide</b>.',
+     'e) Un líquido da un sólido y otro líquido: <b>monotéctica</b>. En todas, la fase «única» tiene la composición intermedia.']}
+  ]},
+ h5:{
+  tips:`<li><b>Fórmulas:</b> % molar de B = b/(a + b) · 100; fórmula Na<sub>2a</sub>Nb<sub>2b</sub>O<sub>a+5b</sub>; % en peso = b·M<sub>B</sub>/(a·M<sub>A</sub> + b·M<sub>B</sub>) · 100.</li>
+   <li><b>Pregunta típica (como la de los apuntes):</b> «identifica los compuestos intermedios del sistema según su composición y di cómo funden».</li>
+   <li><b>Lectura:</b> máximo = congruente; «T» = incongruente; horizontales internas que no tocan el líquido = transformaciones polimórficas.</li>
+   <li><b>Error típico:</b> escribir NbO₅ en lugar de Nb₂O₅ (como en los apuntes) o confundir % molar con % en peso.</li>
+   <li><b>Trampa:</b> <mark class="ojo">1 : 10 es el 90,9 %, no el 90 %; y la palanca en % molar da moles, no masas</mark>.</li>`,
+  quiz:[
+   mc('Un compuesto 3 Na₂O · 1 Nb₂O₅, ¿dónde cae en un diagrama en % molar de Nb₂O₅ y qué fórmula tiene?',['Al 25 % molar de Nb₂O₅; Na₆Nb₂O₈, que simplificado es Na₃NbO₄','Al 75 %; Na₃NbO₄','Al 25 %; NaNbO₃','Al 33 %; Na₂NbO₃'],0,'1/(3 + 1) = 25 %. Átomos: 6 Na, 2 Nb, 3 + 5 = 8 O → Na₆Nb₂O₈ = Na₃NbO₄.'),
+   mc('¿Qué fórmula tiene el compuesto 1 Na₂O : 4 Nb₂O₅?',['Na₂Nb₄O₂₁, porque se suman cuatro unidades «NbO₅» a una de Na₂O como en los apuntes','Na₂Nb₈O₂₁ (2 Na, 8 Nb y 1 + 20 = 21 O)','NaNb₄O₁₁','Na₂Nb₄O₁₁'],1,'Cada Nb₂O₅ aporta 2 Nb y 5 O: 4 · 2 = 8 Nb; 1 + 4 · 5 = 21 O. '+T_('Trampa: la errata de los apuntes (NbO₅) da un Na₂Nb₄O₂₁ imposible de ajustar.')),
+   mc('¿Qué % molar de Nb₂O₅ corresponde a la proporción 1 : 10?',['El 90 % exacto, porque hay diez partes de Nb₂O₅ por cada una de Na₂O','El 10 %, porque se cuenta la fracción de Na₂O en la mezcla','90,9 % (10/11)','50 %'],2,'b/(a + b) = 10/11 = 0,909. '+T_('Trampa: 10 partes de 11 no son el 90 %.')),
+   mc('¿Por qué en un diagrama de óxidos conviene fijarse en si el eje está en % molar o en peso?',['Porque el % en peso es siempre menor que el molar cuando el óxido B es el más pesado','Porque con % en peso los compuestos estequiométricos dejan de ser líneas verticales','Porque la palanca solo se puede aplicar en % en peso, nunca en moles','Porque el compuesto cae en otro sitio'],3,'El NaNbO₃ está al 50 % molar pero al 81,1 % en peso. La palanca vale en los dos; da moles o masas según el eje.'),
+   mc('En el esquema Na₂O–Nb₂O₅, ¿qué representan las horizontales hacia 300 y 590 °C a ambos lados de NaNbO₃?',['Transformaciones polimórficas del NaNbO₃ (α2 → β2 → γ2 al calentar), sin cambio de composición','Eutécticos entre compuestos','Las fusiones de 1 y 3','Límites de solvus'],0,'Los campos pasan de 1 + α2 a 1 + β2 y a 1 + γ2 (y lo mismo con 3): cambia la forma cristalina del NaNbO₃.'),
+   mc('Según el esquema de los apuntes, el compuesto 3 (Na₂Nb₈O₂₁)…',['funde de forma congruente a la temperatura más alta de todo el diagrama, por encima del NaNbO₃','funde de forma incongruente (su vertical acaba en «T»)','no funde','es líquido a 25 °C'],1,'Su vertical termina en una horizontal peritéctica: al calentarlo da el compuesto 4 + líquido.'),
+   mc('Una mezcla con un 30 % molar de Nb₂O₅, ¿qué fases tiene a 700 °C según el esquema?',['NaNbO₃ y el compuesto 3, porque está entre el 50 % y el 80 % de Nb₂O₅','Na₂O y Na₃NbO₄, que son las fases del lado rico en sodio','Na₃NbO₄ + γ-NaNbO₃','Solo líquido'],2,'30 % está entre el 25 % (Na₃NbO₄) y el 50 % (NaNbO₃); por encima de ≈ 590 °C el NaNbO₃ es γ2: campo 1 + γ2.'),
+   mc('Si el NaNbO₃ tiene un 50 % molar de Nb₂O₅, su % en peso de Nb₂O₅ es…',['menor del 50 %, porque el Nb₂O₅ es la parte más ligera de la fórmula','exactamente el 50 %, porque la proporción es 1 : 1 en moles','independiente de las masas molares','81,1 %'],3,'265,81/(61,98 + 265,81) = 0,811. El Nb₂O₅ pesa unas 4,3 veces más que el Na₂O.'),
+   num('¿Qué porcentaje en peso de Nb₂O₅ tiene el Na₂Nb₈O₂₁? (M(Na₂O) = 61,98 g/mol; M(Nb₂O₅) = 265,81 g/mol)',94.49,0.005,'%','Na₂O · 4 Nb₂O₅: 4 · 265,81 = 1063,2 g; total 1125,2 g → 94,5 %.','Escríbelo como a Na₂O · b Nb₂O₅ con a = 1 y b = 4.'),
+   num('¿En qué % molar de Nb₂O₅ cae el compuesto Na₂Nb₄O₁₁ (Na₂O · 2 Nb₂O₅)?',66.67,0.005,'%','b/(a + b) = 2/3 = 66,7 %. Comprobación de la fórmula: 2 Na, 4 Nb, 1 + 10 = 11 O.','a = 1, b = 2.')
+  ],
+  probs:[
+   {t:'Problema de los apuntes: compuestos del sistema Na₂O–Nb₂O₅',
+    enun:'En el diagrama Na₂O–Nb₂O₅ (B = Nb₂O₅, en % molar) hay verticales al 25, 50, 80 y ≈ 91 %. Identifica los compuestos intermedios escribiendo la reacción de formación a partir de los óxidos y di cómo funden según el esquema.',
+    steps:['(1) 25 %: 3 : 1 → <span class="fi">3 Na₂O + Nb₂O₅ → Na₆Nb₂O₈ = 2 Na₃NbO₄</span>. <b>Na₃NbO₄</b>, fusión congruente (máximo hacia 975 °C).',
+     '(2) 50 %: 1 : 1 → <span class="fi">Na₂O + Nb₂O₅ → Na₂Nb₂O₆ = 2 NaNbO₃</span>. <b>NaNbO₃</b>, congruente (el máximo más alto), con tres formas α2, β2 y γ2.',
+     '(3) 80 %: 1 : 4 → <span class="fi">Na₂O + 4 Nb₂O₅ → Na₂Nb₈O₂₁</span>. Incongruente (vertical en «T»). <mark class="ojo">⚠️ En los apuntes pone «Na₂O + 4 NbO₅ → Na₂Nb₄O₂₁»: el óxido es Nb₂O₅.</mark>',
+     '(4) 1 : 10 → 10/11 = <b>90,9 %</b>: <span class="fi">Na₂O + 10 Nb₂O₅ → Na₂Nb₂₀O₅₁</span>. Incongruente. <mark class="ojo">⚠️ En los apuntes pone «90 %» y «Na₂Nb₁₀O₅₁».</mark>',
+     'Las horizontales a ≈ 300 y ≈ 590 °C dentro de los campos de NaNbO₃ son sus transformaciones polimórficas (α2 → β2 → γ2).']},
+   {t:'De % molar a % en peso',
+    enun:'Calcula el % en peso de Nb₂O₅ del Na₃NbO₄ y del NaNbO₃ (M(Na₂O) = 61,98 g/mol; M(Nb₂O₅) = 265,81 g/mol) y compáralo con su % molar.',
+    steps:['Na₃NbO₄ = 3 Na₂O · Nb₂O₅: masa de Nb₂O₅ = 265,81 g; masa total = 3 · 61,98 + 265,81 = 451,74 g → <b>58,8 %</b> en peso (25 % molar).',
+     'NaNbO₃ = Na₂O · Nb₂O₅ (por cada 2 NaNbO₃): 265,81/(61,98 + 265,81) = <b>81,1 %</b> en peso (50 % molar).',
+     'El % en peso es mucho mayor porque el Nb₂O₅ pesa unas 4,3 veces más que el Na₂O: en un diagrama en peso, todos los compuestos se desplazan hacia la derecha.']},
+   {t:'Palanca en un diagrama de óxidos',
+    enun:'Una mezcla con un 40 % molar de Nb₂O₅ está a 700 °C. Según el esquema, ¿qué fases tiene y en qué proporción?',
+    steps:['40 % está entre los compuestos 1 (25 %) y 2 (50 %); a 700 °C, por encima de ≈ 590 °C, el NaNbO₃ es γ2 → campo <b>1 + γ2</b>.',
+     '% de NaNbO₃ = (40 − 25)/(50 − 25) = 15/25 = <b>60 %</b>; % Na₃NbO₄ = <b>40 %</b>.',
+     'Como el eje está en % molar, estas fracciones son molares (en moles de unidades Na₂O + Nb₂O₅ repartidas entre las dos fases), no en masa.']},
+   {t:'Calentar NaNbO₃ y el compuesto 3',
+    enun:'Describe qué le pasa, según el esquema, a NaNbO₃ puro y al compuesto 3 al calentarlos desde 25 °C hasta fundir.',
+    steps:['<b>NaNbO₃:</b> α2 hasta ≈ 300 °C → β2 hasta ≈ 590 °C → γ2; funde de forma <b>congruente</b> en el máximo (≈ 1400 °C según el esquema) dando un líquido del 50 %.',
+     'Cada cambio α2 → β2 → γ2 ocurre a T fija (C = 1, dos fases → F = 0) y sin cambio de composición.',
+     '<b>Compuesto 3:</b> estable hasta su horizontal (≈ 1310 °C en el esquema); allí se descompone de forma <b>incongruente</b>: 3 → 4 + L (líquido más pobre en Nb₂O₅). Al enfriar, la reacción es la peritéctica L + 4 → 3.']}
+  ]},
+ h6:{
+  tips:`<li><b>Lectura:</b> vértice = 100 % de ese componente; lado opuesto = 0 %; % de C con la paralela a AB, % de B con la paralela a AC, % de A con la paralela a BC.</li>
+   <li><b>Pregunta típica (como la de los apuntes):</b> situar A-x %B-y %C en el triángulo y decir qué fases hay a varias temperaturas.</li>
+   <li><b>Regla de las fases:</b> C = 3 → F = 4 − P a P constante; eutéctico ternario: 4 fases, F = 0.</li>
+   <li><b>Error típico:</b> olvidar que el tercer % sale por diferencia (A-10 %B-10 %C = 80 % de A).</li>
+   <li><b>Trampa:</b> <mark class="ojo">dos fases → el punto en la recta que las une (palanca); tres fases → dentro de su triángulo</mark>.</li>`,
+  quiz:[
+   mc('En el triángulo de Gibbs, ¿qué representa cada lado?',['Una temperatura constante del sistema ternario, como una isoterma de la proyección','Un sistema binario (0 % del tercer componente)','Un componente puro','Un compuesto'],1,'Cada lado une dos vértices: mezclas de dos componentes sin nada del tercero.'),
+   mc('¿Qué composición tiene el punto «A-10 %B-10 %C» de los apuntes?',['10 % de A, 10 % de B y el resto de C, porque A va primero en el nombre','10 % de B y 10 % de C, sin nada de A en la mezcla','80 % A, 10 % B, 10 % C','33 % de cada uno'],2,'Se dan B y C; A es el resto: 100 − 10 − 10 = 80 %. Queda cerca del vértice A.'),
+   mc('¿Cómo se lee el % de C en un punto del triángulo (C en el vértice superior)?',['Con la recta que une el punto con el vértice C, midiendo su longitud total','Con las líneas perpendiculares al lado AC que pasan por el punto','Por la distancia al vértice A','Con la paralela al lado AB'],3,'El lado AB (opuesto a C) es el 0 % de C; las paralelas a AB marcan el 10, 20… % de C hasta el vértice.'),
+   mc('¿Qué tienen en común todos los puntos de una recta que sale del vértice A?',['La misma proporción entre B y C; solo cambia la cantidad de A que contiene la mezcla','El mismo % de A','El mismo % de B','La misma temperatura de fusión'],0,'Al añadir o quitar A, el punto se mueve hacia o desde el vértice A sin cambiar la relación B : C.'),
+   mc('¿Qué es la fase primaria de una mezcla ternaria?',['La fase que queda la última al final de la solidificación, en el eutéctico ternario del sistema','El primer sólido que cristaliza al enfriar','El componente mayoritario','El líquido'],1,'Es el sólido del campo de la proyección de la liquidus donde cae el punto: el primero que sale del líquido.'),
+   mc('Un sistema ternario a presión constante, ¿cuántas fases coexisten en el eutéctico ternario?',['Tres, igual que en un eutéctico binario, porque siempre hay un líquido y dos sólidos','Cinco, porque se suman las fases de los tres binarios de los lados','Cuatro (F = 0)','Dos'],2,'F = C − P + 1 = 3 − P + 1 = 0 → P = 4: líquido + tres sólidos.'),
+   mc('Una mezcla está formada por dos fases α y β. ¿Dónde está su punto en el triángulo?',['En el centro del triángulo, porque una mezcla de fases siempre tiene un tercio de cada componente','En el vértice del componente mayoritario de la mezcla','Fuera del triángulo','En la recta α–β'],3,'Balance de materia: la mezcla es una media ponderada de α y β, así que está en el segmento que las une (palanca).'),
+   mc('En el ejemplo de clase, A-40 %B-40 %C es β a 350 °C y α + β + γ a 25 °C. ¿Qué indica eso a 25 °C?',['Que a 25 °C el punto cae dentro de un triángulo de compatibilidad de tres fases sólidas','Que la mezcla está fundida','Que hay un error','Que solo hay β'],0,'Tres fases en equilibrio en un ternario: el punto está dentro del triángulo que forman sus composiciones.'),
+   num('Un punto del triángulo tiene un 25 % de B y un 35 % de C. ¿Qué % de A tiene?',40,0.005,'%','%A = 100 − 25 − 35 = 40 %.','Los tres porcentajes suman 100.'),
+   num('Una mezcla ternaria (40 % A, 35 % B, 25 % C) está formada por α (70 % A, 20 % B, 10 % C) y β (10 % A, 50 % B, 40 % C). ¿Qué porcentaje de α hay?',50,0.01,'%','Palanca sobre la recta α–β con el % de A: fracción de α = (40 − 10)/(70 − 10) = 30/60 = 50 %. Con B: (50 − 35)/(50 − 20) = 50 % ✓; con C: (40 − 25)/(40 − 10) = 50 % ✓.','Usa cualquiera de los tres componentes: brazo opuesto / brazo total sobre la recta α–β.')
+  ],
+  probs:[
+   {t:'Problema de los apuntes: situar mezclas en el triángulo',
+    enun:'Sitúa en el triángulo A–B–C (C arriba) las mezclas A-10 %B-10 %C, A-10 %B-60 %C y A-40 %B-40 %C, y explica lo que se concluyó en clase sobre sus fases.',
+    steps:['<b>A-10 %B-10 %C</b> = 80 % A: paralela a AB al 10 % de C y paralela a AC al 10 % de B; se cortan cerca del vértice A. En clase: fase primaria <b>α</b> (aparece a 400 °C); a 25 °C, solo α.',
+     '<b>A-10 %B-60 %C</b> = 30 % A: paralela a AB al 60 % (bastante arriba) y al 10 % de B. En clase: a 260 °C, <b>γ</b>; a 25 °C, <b>γ + α</b> (está en una región bifásica: en una recta γ–α).',
+     '<b>A-40 %B-40 %C</b> = 20 % A: en la recta que sale de A con B : C = 1 : 1. En clase: a 350 °C, <b>β</b>; a 25 °C, <b>α + β + γ</b> (dentro del triángulo de compatibilidad).',
+     'Método general: localizar el punto, ver en qué campo cae a cada T (proyección o sección isoterma) y leer las fases de ese campo. El diagrama de clase no está en los apuntes; aquí se explica cómo se razona.']},
+   {t:'Leer un punto y una recta desde un vértice',
+    enun:'a) Un punto está sobre la paralela a AB que marca el 30 % de C y sobre la paralela a AC que marca el 50 % de B. ¿Composición? b) Si a esa mezcla se le añade A, ¿por dónde se mueve el punto y qué se conserva?',
+    steps:['a) C = 30 %, B = 50 % → A = 100 − 30 − 50 = <b>20 %</b>.',
+     'b) Se mueve por la recta que une el punto con el vértice A, acercándose a A.',
+     'Se conserva la relación B : C = 50 : 30 = 5 : 3. Por ejemplo, con un 60 % de A quedaría B = 40 · 5/8 = 25 % y C = 15 %.']},
+   {t:'Palanca en un ternario',
+    enun:'Una mezcla con un 50 % de A, un 25 % de B y un 25 % de C se separa en dos fases: α (80 % A, 10 % B, 10 % C) y β (20 % A, 40 % B, 40 % C). ¿Qué fracción hay de cada fase?',
+    steps:['El punto debe estar en la recta α–β: comprobamos con f·α + (1 − f)·β = mezcla.',
+     'Con el % de A: 50 = 80 f + 20 (1 − f) → f = 30/60 = <b>0,50</b>: 50 % de α y 50 % de β.',
+     'Comprobación con B: 0,5 · 10 + 0,5 · 40 = 25 % ✓; con C igual ✓.']},
+   {t:'Regla de las fases en un ternario',
+    enun:'Para un sistema ternario a presión constante, calcula los grados de libertad con 1, 2, 3 y 4 fases e interpreta el caso de 4 fases.',
+    steps:['F = C − P + 1 = 4 − P.',
+     'P = 1 → F = 3 (T y dos composiciones); P = 2 → F = 2; P = 3 → F = 1 (una línea, p. ej., una cotéctica con L + dos sólidos).',
+     'P = 4 → <b>F = 0</b>: punto invariante, el <b>eutéctico ternario</b> (L → tres sólidos a T fija).']}
+  ]}
+};
+
+for(const id in EXTRA){ const mcs=EXTRA[id].quiz.filter(c=>c.type==='mc');
+  const slots=mcs.map((_,i)=>i%4).map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  mcs.forEach((c,i)=>{ const t=Math.min(slots[i],c.o.length-1);
+    const rest=c.o.map((_,j)=>j).filter(j=>j!==c.k).map(j=>[Math.random(),j]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    rest.splice(t,0,c.k); c.o=rest.map(j=>c.o[j]); c.k=t; }); }
+
+/* ---------- componentes ---------- */
+/* ---------- componentes ---------- */
+function mkQ(c,onRes){
+  const d=document.createElement('div'); d.className='qitem';
+  d.innerHTML='<p class="qq">'+c.q+'</p>'; const fb=document.createElement('div'); fb.className='cfb';
+  if(c.type==='mc'){
+    c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1; const ok=j===c.k;
+      if(ok){b.classList.add('ok');fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e;}
+      else{b.classList.add('no');d.querySelectorAll('.opt')[c.k].classList.add('ok');fb.className='cfb no';fb.innerHTML='✘ No es esa. '+c.e;}
+      onRes&&onRes(ok); };
+      d.appendChild(b); });
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+c.unit+'</span> <button class="go">Comprobar</button> <button class="go">Ver solución</button>';
+    const inp=row.children[0], bOk=row.children[2], bSol=row.children[3]; let tries=0;
+    const check=()=>{ const x=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
+      tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
+      if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa las unidades y vuelve a probar.');} };
+    bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
+    d.appendChild(row);
+  }
+  d.appendChild(fb); return d;
+}
+function mkQuiz(list,title){
+  const box=document.createElement('div'); box.className='check';
+  box.innerHTML='<div class="qhead"><h4>'+title+'</h4><span class="qscore"></span></div><div class="dots"></div><div class="qbody"></div><div class="pbar"><button>◂ Anterior</button><button>Siguiente ▸</button><button>Empezar de nuevo</button></div>';
+  const dots=box.querySelector('.dots'), body=box.querySelector('.qbody'), sc=box.querySelector('.qscore'), [bP,bN,bR]=box.querySelectorAll('.pbar button');
+  let items=[], res=[], cur=0;
+  function build(){ body.innerHTML=''; dots.innerHTML=''; res=list.map(()=>null);
+    items=list.map((c,i)=>{ const it=mkQ(c,ok=>{res[i]=ok;paint();}); body.appendChild(it);
+      const dt=document.createElement('button'); dt.className='dot'; dt.textContent=i+1; dt.onclick=()=>go(i); dots.appendChild(dt); return it; });
+    go(0); }
+  function paint(){ const a=res.filter(x=>x!==null).length, o=res.filter(x=>x===true).length;
+    sc.textContent='Aciertos: '+o+' / '+a+' respondidas de '+list.length;
+    [...dots.children].forEach((d,i)=>{d.className='dot'+(i===cur?' cur':'')+(res[i]===true?' ok':res[i]===false?' no':'');});
+    if(a===list.length) sc.textContent+=o===list.length?' · ¡Perfecto!':o>=list.length*0.7?' · ¡Bien!':' · Repasa este apartado'; }
+  function go(i){ cur=Math.max(0,Math.min(list.length-1,i)); items.forEach((it,j)=>it.style.display=j===cur?'block':'none'); bP.disabled=cur===0; bN.disabled=cur===list.length-1; paint(); }
+  bP.onclick=()=>go(cur-1); bN.onclick=()=>go(cur+1); bR.onclick=build; build(); return box;
+}
+function mkProbs(sec,probs){
+  const h2=sec.querySelector('h2'), head=document.createElement('div'); head.className='shead';
+  h2.parentNode.insertBefore(head,h2); head.appendChild(h2);
+  const btn=document.createElement('button'); btn.className='pbtn'; btn.textContent='📘 Problemas tipo examen ('+probs.length+')'; head.appendChild(btn);
+  const box=document.createElement('div'); box.className='prob'; head.after(box);
+  const tabs=document.createElement('div'); tabs.className='ptabs'; box.appendChild(tabs); const panes=[];
+  probs.forEach((p,k)=>{ const tb=document.createElement('button'); tb.textContent='Problema '+(k+1); tabs.appendChild(tb);
+    const pane=document.createElement('div'); pane.innerHTML='<h4>'+p.t+'</h4><p class="enun">'+p.enun+'</p><p style="font-size:15px;color:var(--soft);margin:0">Inténtalo primero en papel. Luego ve abriendo la solución paso a paso.</p>'+
+      p.steps.map((s,i)=>'<div class="pstep"><b class="n">'+(i+1)+'</b><div>'+s+'</div></div>').join('')+'<div class="pbar"><button>Siguiente paso ▸</button><button>Ver todo</button><button>Ocultar solución</button></div>';
+    box.appendChild(pane); panes.push([tb,pane]);
+    const st=[...pane.querySelectorAll('.pstep')], [bN,bA,bH]=pane.querySelectorAll('.pbar button'); let n=0;
+    const upd=()=>{st.forEach((x,i)=>x.classList.toggle('show',i<n)); bN.disabled=n>=st.length; bN.textContent=n>=st.length?'Solución completa ✓':'Siguiente paso ▸';};
+    bN.onclick=()=>{n=Math.min(n+1,st.length);upd();}; bA.onclick=()=>{n=st.length;upd();}; bH.onclick=()=>{n=0;upd();}; upd();
+    tb.onclick=()=>panes.forEach(([t,pn],j)=>{t.classList.toggle('on',j===k); pn.style.display=j===k?'block':'none';}); });
+  panes[0][0].onclick(); btn.onclick=()=>{box.classList.toggle('open'); btn.classList.toggle('on');};
+}
+for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
+  mkProbs(sec,e.probs);
+  const t=document.createElement('div'); t.className='exam'; t.innerHTML='<h4>🎯 Para el examen</h4><ul>'+e.tips+'</ul>'; sec.appendChild(t);
+  sec.appendChild(mkQuiz(e.quiz,'✓ Comprueba que lo has entendido · '+e.quiz.length+' preguntas')); }
+
+/* ---------- simulacro: 10 preguntas al azar de todo el tema ---------- */
+(function(){
+  const all=[].concat(...Object.values(EXTRA).map(e=>e.quiz)), host=document.getElementById('quiz');
+  function nuevo(){ const pick=all.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    host.innerHTML=''; host.appendChild(mkQuiz(pick,'Simulacro · 10 preguntas al azar')); }
+  document.getElementById('nuevoSim').onclick=nuevo; nuevo();
+})();
+
+/* ---------- examen final del tema ---------- */
+(function(){
+  const host=document.getElementById('examen'), MIN=45;
+  const NOMBRE={}; document.querySelectorAll('nav a').forEach(a=>NOMBRE[a.getAttribute('href').slice(1)]=a.textContent);
+  let timer=null;
+  function ok(c,a){ if(a==null||a==='') return false; if(c.type==='mc') return a===c.k;
+    const x=parseFloat(String(a).replace(/\s/g,'').replace(',','.')); return isFinite(x)&&Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol); }
+  function nuevo(){
+    clearInterval(timer);
+    let pick=[]; for(const id in EXTRA){ pick.push(...EXTRA[id].quiz.map(c=>[Math.random(),{id,c}]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])); }
+    pick=pick.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    host.innerHTML='<div class="exhead"><span class="extime" id="exTime"></span><button class="pbtn" id="exNew">🔀 Nuevo examen</button></div><div class="nota" id="exNota" style="display:none"></div>';
+    const items=pick.map((p,i)=>{
+      const d=document.createElement('div'); d.className='exq'; d.innerHTML='<p class="qq"><b>'+(i+1)+'.</b> '+p.c.q+'</p>'; let ans=null;
+      if(p.c.type==='mc') p.c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t;
+        b.onclick=()=>{ if(d.dataset.done)return; ans=j; d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; d.appendChild(b); });
+      else { const row=document.createElement('div'); row.className='numrow'; row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+p.c.unit+'</span>';
+        row.firstChild.oninput=e=>{ans=e.target.value;}; d.appendChild(row); }
+      host.appendChild(d); return {p,d,get:()=>ans};
+    });
+    const bar=document.createElement('div'); bar.className='pbar'; bar.innerHTML='<button class="go entregar">✅ Entregar examen</button>'; host.appendChild(bar);
+    let left=MIN*60; const tEl=document.getElementById('exTime');
+    const tick=()=>{ tEl.textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' · '+pick.length+' preguntas · sin pistas hasta entregar'; if(left--<=0) entregar(); };
+    tick(); timer=setInterval(tick,1000);
+    function entregar(){
+      clearInterval(timer); let n=0; const mal={};
+      items.forEach(({p,d,get})=>{ d.dataset.done=1; const a=get(), good=ok(p.c,a); if(good) n++; else mal[p.id]=(mal[p.id]||0)+1;
+        d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
+        if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
+        const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmtR(p.c.v)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        d.appendChild(fb); });
+      const nota=n/items.length*10, nb=document.getElementById('exNota');
+      const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');
+      nb.innerHTML='Nota: '+fmt(nota,1)+' / 10 <small>('+n+' de '+items.length+' correctas)</small><br><small>'+(nota>=9?'¡Sobresaliente! ':nota>=7?'¡Notable! ':nota>=5?'Aprobado, pero hay que afinar. ':'Suspenso: repasa antes de volver a intentarlo. ')+(rep.length?'Repasa: '+rep.join(' · ')+'.':'Sin fallos.')+'</small>';
+      nb.style.display='block'; bar.innerHTML=''; tEl.textContent='Examen corregido · abajo tienes la explicación de cada pregunta'; nb.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    bar.querySelector('button').onclick=()=>{ const sin=items.filter(x=>x.get()==null||x.get()==='').length; if(!sin||confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?')) entregar(); };
+    document.getElementById('exNew').onclick=nuevo;
+  }
+  nuevo();
+})();
+
+/* ---------- casillas para escribir un valor exacto en cada deslizador ---------- */
+document.querySelectorAll('.ctrl input[type=range]').forEach(r=>{
+  const n=document.createElement('input'); n.className='exact'; n.inputMode='decimal'; n.value=String(+r.value).replace('.',','); n.title='Escribe un valor exacto y pulsa Intro';
+  r.after(n);
+  const aplica=()=>{ let v=parseFloat(n.value.replace(/\s/g,'').replace(',','.')); if(!isFinite(v)){n.value=String(+r.value).replace('.',',');return;}
+    v=Math.min(+r.max,Math.max(+r.min,v)); r.value=v; r.oninput&&r.oninput(); n.value=String(+r.value).replace('.',','); };
+  n.onchange=aplica; n.onkeydown=e=>{if(e.key==='Enter')aplica();};
+  r.addEventListener('input',()=>{n.value=String(+r.value).replace('.',',');});
+  const sel=r.closest('.ctrl').querySelector('select'); if(sel) sel.addEventListener('change',()=>{n.value=String(+r.value).replace('.',',');});
+});
+</script>
+</body>
+</html>

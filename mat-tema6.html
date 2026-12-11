@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materiales · Tema 6 · Catálisis</title>
+<style>
+:root{
+  --bg:#f8f2fb; --card:#ffffff; --ink:#2b1636; --soft:#6b5876; --line:#ead9f2;
+  --accent:#8e24aa; --accent2:#0f766e; --ok:#15803d; --bad:#b91c1c; --hl:#f3e5f8;
+  --ideal:#64748b; --real:#8e24aa; --third:#0f766e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#3b0a4f 0%,#8e24aa 100%);color:#fff;padding:42px 20px 34px}
+header .wrap{max-width:980px;margin:0 auto}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.75}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.2}
+header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+section h2{margin:0 0 4px;font-size:25px}
+section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.lead{color:var(--soft);margin:2px 0 14px}
+.key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{background:#faff3c;border-left:5px solid #d6c600;color:#1f2600;box-shadow:0 0 0 1px #e8de00 inset;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn *,mark.ojo *{color:#1f2600 !important}
+mark.ojo{background:#faff3c;color:#1f2600;padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:var(--bg);border-radius:12px;border:1px dashed var(--line)}
+.fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr} header h1{font-size:27px} section{padding:20px 16px}}
+.lab{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.lab h3{margin:0 0 8px;font-size:16px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;display:block;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+.ctrl select,.ctrl button{font:inherit;font-size:15px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.out{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.read{font-size:15.5px;color:var(--soft);margin-top:8px;min-height:24px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.step{display:flex;gap:12px;margin:10px 0}
+.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.score{font-weight:700;font-size:18px;margin-top:10px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent2);color:var(--accent2);background:#fff;cursor:pointer;white-space:nowrap}
+.pbtn:hover,.pbtn.on{background:var(--accent2);color:#fff}
+.prob{display:none;border:2px solid var(--accent2);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--bg)}
+.prob.open{display:block}
+.prob h4{margin:0 0 6px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.prob .enun{font-weight:600;margin:0 0 10px}
+.prob .pstep{display:none;gap:12px;margin:10px 0}
+.prob .pstep.show{display:flex}
+.prob .pstep b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.prob .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prob .pbar button,.check button.go{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check{border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:18px 0 4px;background:var(--bg)}
+.check h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.check p.qq{margin:0 0 8px;font-weight:600}
+.check .opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check .opt.ok{background:#e9f7ee;border-color:var(--ok)} .check .opt.no{background:#fdecec;border-color:var(--bad)}
+.check .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check input.num{font:inherit;width:140px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.check .cfb{margin-top:8px;font-size:15px}
+.check .cfb.ok{color:var(--ok)} .check .cfb.no{color:var(--bad)}
+.check .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.check .qscore{font-size:14px;font-weight:700;color:var(--soft)}
+.check .dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.check .dot{font:inherit;font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.check .dot.cur{outline:2px solid var(--accent)} .check .dot.ok{background:#e9f7ee;border-color:var(--ok)} .check .dot.no{background:#fdecec;border-color:var(--bad)}
+.check .pbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.check .pbar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check button:disabled,.prob button:disabled{opacity:.45;cursor:default}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ptabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent2);background:#fff;color:var(--accent2);cursor:pointer}
+.ptabs button.on{background:var(--accent2);color:#fff}
+.exam{border-left:5px solid var(--accent);background:var(--hl);border-radius:10px;padding:12px 16px;margin:18px 0 4px}
+.exam h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.exam ul{margin:0;padding-left:20px} .exam li{margin:5px 0;font-size:15.5px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.extime{font-weight:700;color:var(--accent2)}
+.exq{border-top:1px solid var(--line);padding:12px 0}
+.check .opt.sel{border-color:var(--accent2);background:var(--hl);font-weight:600}
+.exq.ok{background:#f3fbf6} .exq.no{background:#fef6f6}
+.nota{font-size:24px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.nota small{font-size:15px;font-weight:500}
+.check button.entregar{font-weight:700;border-color:var(--accent);color:var(--accent)}
+input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);margin-left:6px}
+
+.rx{display:block;font-family:Consolas,"Cambria Math",monospace;font-size:15px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.selout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15.5px;min-height:44px}
+.seg{flex-wrap:wrap} .seg button{margin:2px 0}
+h3{color:var(--accent2)}
+.res1{background:var(--hl);border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0} .res1 h4{margin:0 0 4px;color:var(--accent2);font-size:14px;text-transform:uppercase;letter-spacing:.06em} .res1 ul{margin:0;padding-left:20px} .res1 li{margin:3px 0;font-size:15.5px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+
+
+svg{display:block;margin:12px auto;width:100%;max-width:680px;height:auto}
+svg .ln{stroke:var(--ink);stroke-width:2;fill:none} svg .dash{stroke-dasharray:5 4;stroke-width:1.2}
+svg .la{stroke:var(--accent);stroke-width:3} svg .lo{stroke:var(--accent2);stroke-width:3}
+svg .lf{stroke:var(--ideal);stroke-width:2;stroke-dasharray:6 4}
+svg .lid{stroke:var(--ideal);stroke-width:2.5;fill:none;stroke-dasharray:7 5} svg .lre{stroke:var(--accent);stroke-width:3;fill:none}
+svg .lar{stroke:var(--accent2);stroke-width:2;fill:none;marker-end:url(#arr)}
+svg .cyc{stroke:var(--accent);stroke-width:2.5;fill:none} svg .memb{fill:var(--hl);stroke:var(--accent2);stroke-width:2}
+svg .bandbox{fill:var(--card);stroke:var(--accent);stroke-width:2} svg .hat{stroke:var(--accent);stroke-width:1.5}
+svg text{font:13px "Segoe UI",system-ui,sans-serif} svg .tx{fill:var(--ink)} svg .ts{fill:var(--soft)}
+svg .tr{fill:var(--accent)} svg .tok{fill:var(--ok);font-weight:700} svg .tbad{fill:var(--accent2);font-weight:700}
+
+/* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.lab,.card,.box,.exam,.key,.tip,.warn,details{min-width:0;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+svg{height:auto}
+.ctrl label{flex-wrap:wrap;max-width:100%;min-width:0}
+.ctrl input[type=range]{flex:1 1 120px;min-width:100px;max-width:100%}
+.ctrl select{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f,.rx,.fi,code,pre{white-space:normal;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+canvas{touch-action:pan-y}
+@media (max-width:640px){
+  html{scroll-behavior:auto}
+  body{font-size:16px}
+  .lab{padding:10px}
+  .ctrl{gap:10px 14px}
+  input.exact{width:64px}
+}
+</style>
+</style>
+<script>/*movil-resize*/(function(){var add=window.addEventListener.bind(window),w=innerWidth;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var g=f;f=function(e){if(innerWidth!==w)g(e);};}return add(t,f,o);};add('resize',function(){setTimeout(function(){w=innerWidth;},0);});})();</script>
+
+</head>
+<body>
+<header><div class="wrap">
+  <div class="kicker">3.º de Química · Universidad de Valladolid · Material interactivo</div>
+  <h1>Materiales · Tema 6 · Catálisis</h1>
+  <p>Catálisis homogénea y heterogénea; las etapas sobre la superficie (adsorción, migración y desorción) y el principio de Sabatier; por qué una molécula se pega a un metal, explicado con orbitales y el nivel de Fermi; y los grandes procesos: hidrogenación, amoniaco, ácido sulfúrico, Fischer-Tropsch, pilas de combustible y catálisis híbrida. Con simulaciones, problemas resueltos y examen final.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#h1">1 · Catálisis heterogénea</a>
+  <a href="#h2">2 · Orbitales y nivel de Fermi</a>
+  <a href="#h3">3 · Hidrogenación, NH₃ y SO₂</a>
+  <a href="#h4">4 · Fischer-Tropsch, pilas e híbrida</a>
+  <a href="#ejemplo">Ejemplo</a>
+  <a href="#simul">Simulacro</a>
+  <a href="#exam">🎓 Examen final</a>
+</div></nav>
+
+<main>
+<svg width="0" height="0" style="position:absolute;width:0;height:0;margin:0" aria-hidden="true"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--accent2)"/></marker></defs></svg>
+
+<!-- 1 -->
+<section id="h1">
+  <h2><span class="num">1</span>Catálisis: conceptos y catálisis heterogénea</h2>
+  <p class="lead">Un catalizador abre un camino más fácil para la reacción. En un sólido, ese camino pasa por la superficie: la molécula se pega, se mueve, reacciona y se suelta.</p>
+  <p>Un <b>catalizador</b> es una sustancia que <b>aumenta la velocidad</b> de una reacción <b>sin cambiar su ΔG° global</b>: se consume en un paso y se regenera en otro, así que al final aparece intacto (definición IUPAC). Lo consigue ofreciendo un <b>mecanismo alternativo con menor energía de activación</b>. Como acelera por igual la reacción directa y la inversa, <b>no cambia la constante de equilibrio</b> ni el rendimiento máximo: solo hace que se llegue antes al equilibrio.</p>
+
+  <svg viewBox="0 0 620 250" role="img" aria-label="Perfil de energía con y sin catalizador">
+    <line class="ln" x1="50" y1="20" x2="50" y2="225"/><line class="ln" x1="50" y1="225" x2="600" y2="225"/>
+    <text class="tx" x="14" y="30">E</text><text class="tx" x="470" y="244">coordenada de reacción</text>
+    <path class="lid" d="M60,150 L130,150 C210,150 230,40 300,40 C370,40 390,190 470,190 L590,190"/>
+    <path class="lre" d="M60,150 L110,150 C140,150 145,175 170,180 C195,185 210,110 240,110 C270,110 280,160 310,165 C340,170 355,120 385,120 C415,120 430,195 470,190"/>
+    <text class="tx" x="62" y="140">reactivos (gas)</text><text class="tx" x="480" y="182">productos</text>
+    <text class="ts" x="270" y="30">sin catalizador</text>
+    <text class="tr" x="150" y="202">adsorción</text><text class="tr" x="205" y="100">reacción en superficie</text><text class="tr" x="380" y="112">desorción</text>
+    <line class="ln dash" x1="300" y1="44" x2="300" y2="148"/><text class="ts" x="306" y="95">E<tspan font-size="10" dy="4">a</tspan></text>
+  </svg>
+
+  <h3>Homogénea frente a heterogénea</h3>
+  <p>En los apuntes la frontera se traza por el tipo de sólido que actúa de catalizador:</p>
+  <div class="grid2">
+    <div class="step"><b class="n">Ho</b><div><b>Catálisis homogénea:</b> el catalizador es un <b>sólido molecular que se disuelve</b> (un complejo metálico, por ejemplo). Catalizador y reactivos están en la <b>misma fase</b>.</div></div>
+    <div class="step"><b class="n">He</b><div><b>Catálisis heterogénea:</b> el catalizador es un <b>sólido no molecular</b> (metal, óxido…) y los reactivos son gases o líquidos. La reacción ocurre en la <b>superficie</b>. Es la que estudia este tema.</div></div>
+  </div>
+  <p>La eficacia se mide con la <b>actividad</b>: la velocidad de formación del producto B referida a la cantidad de catalizador Q, <span class="fi">ρ = d[B] / ([Q]·dt)</span>. Si se cuenta por <b>sitio activo</b> se llama <b>frecuencia de recambio</b> (TOF, <i>turnover frequency</i>): moléculas que convierte cada sitio por segundo (IUPAC).</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «ρ = d[B]/[Q]dt» sin decir qué es Q. Por el contexto, Q es el <b>catalizador</b> (su cantidad o su número de sitios activos): ρ es la velocidad <b>por unidad de catalizador</b>, lo que permite comparar catalizadores distintos.</div>
+
+  <h3>Las etapas de la catálisis heterogénea</h3>
+  <div class="step"><b class="n">1</b><div><b>Adsorción.</b> El reactivo se pega a la superficie. Si se adsorbe <b>demasiado fuerte</b>, después <b>no se desorbe</b> y bloquea los sitios (envenena el catalizador). Si se adsorbe <b>demasiado débil</b>, no se activa y <b>no hay catálisis</b>. Funcionan mejor los sistemas con una <b>fuerza de adsorción intermedia</b>: es el <b>principio de Sabatier</b>, que da la famosa <b>curva en volcán</b>.</div></div>
+  <div class="step"><b class="n">2</b><div><b>Migración por la superficie.</b> La especie adsorbida se desplaza (difusión superficial) hasta encontrar el <b>sitio activo</b> del catalizador o al otro reactivo.</div></div>
+  <div class="step"><b class="n">3</b><div><b>Desorción.</b> El producto, una vez formado, se «despega» y deja libre el sitio para la siguiente molécula.</div></div>
+  <p><b>Efecto de la temperatura.</b> Subir T acelera la etapa de reacción (Arrhenius), pero la adsorción es <b>exotérmica</b>, así que a T alta el reactivo <b>se separa de la superficie</b> y baja el recubrimiento θ. Por eso la velocidad pasa por un <b>máximo</b> a cierta temperatura.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «los que tengan una energía de <b>activación</b> intermedia» (con «adsorción» tachado). Lo correcto era lo tachado: el principio de Sabatier habla de la <b>energía (entalpía) de adsorción</b> intermedia. Una energía de activación siempre conviene que sea baja.</div>
+
+  <table>
+    <tr><th></th><th>Fisisorción</th><th>Quimisorción</th></tr>
+    <tr><td>Fuerzas</td><td>van der Waals (sin enlace)</td><td>enlace químico con la superficie</td></tr>
+    <tr><td>|ΔH<sub>ads</sub>|</td><td>pequeña, del orden de la de condensación (≈ 20 kJ/mol)</td><td>grande, del orden de un enlace (≈ 100–400 kJ/mol)</td></tr>
+    <tr><td>Capas</td><td>puede haber multicapa</td><td>monocapa</td></tr>
+    <tr><td>Especificidad</td><td>poca</td><td>mucha (depende de superficie y molécula)</td></tr>
+    <tr><td>Activación</td><td>no activada, rápida</td><td>puede ser activada; puede romper la molécula (disociativa)</td></tr>
+  </table>
+
+  <div class="lab">
+    <h3>Simulación · temperatura óptima: Arrhenius frente a desorción</h3>
+    <canvas id="cvTopt" height="300"></canvas>
+    <div class="ctrl">
+      <label>E<sub>a</sub> de la etapa superficial (kJ/mol) <input id="toEa" type="range" min="20" max="120" step="0.5" value="60"></label>
+      <label>|ΔH<sub>ads</sub>| = Q (kJ/mol) <input id="toQ" type="range" min="40" max="200" step="0.5" value="80"></label>
+      <label>T (K) <input id="toT" type="range" min="300" max="1100" step="1" value="500"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>velocidad relativa r = k·θ</span><span><i style="background:var(--third)"></i>recubrimiento θ (Langmuir)</span><span><i style="background:var(--ideal)"></i>k de Arrhenius (relativa)</span></div>
+    <div class="read" id="toR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo: r = A·e<sup>−E<sub>a</sub>/RT</sup>·θ, con θ = KP/(1 + KP) y K = K<sub>0</sub>·e<sup>Q/RT</sup> (K<sub>0</sub> = 10<sup>−7</sup> bar<sup>−1</sup>, P = 1 bar). Derivando, el máximo cumple (1 − θ)·Q = E<sub>a</sub>, es decir, θ<sub>óptimo</sub> = 1 − E<sub>a</sub>/Q. Las curvas se normalizan a su máximo.</p>
+  </div>
+
+  <div class="lab">
+    <h3>Simulación · el volcán de Sabatier</h3>
+    <canvas id="cvVol" height="300"></canvas>
+    <div class="ctrl">
+      <label>Fuerza de adsorción Q (kJ/mol) <input id="voQ" type="range" min="0" max="200" step="0.5" value="40"></label>
+      <label>E<sub>0</sub> (kJ/mol) <input id="voE" type="range" min="80" max="200" step="0.5" value="150"></label>
+      <label>γ (pendiente BEP) <input id="voG" type="range" min="0.2" max="0.9" step="0.01" value="0.5"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>log velocidad global</span><span><i style="background:var(--ideal)"></i>activación (sube con Q)</span><span><i style="background:var(--third)"></i>desorción (baja con Q)</span></div>
+    <div class="read" id="voR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo didáctico a 600 K: la etapa de activación tiene E<sub>a</sub> = E<sub>0</sub> − γQ (cuanto más fuerte se pega, más fácil se rompe la molécula: relación de Brønsted-Evans-Polanyi) y la desorción tiene E<sub>a</sub> = Q. Las dos etapas van en serie: 1/r = 1/r<sub>1</sub> + 1/r<sub>2</sub>. El máximo cae cerca de Q ≈ E<sub>0</sub>/(1 + γ), donde las dos barreras se igualan.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> El catalizador baja E<sub>a</sub> sin cambiar ΔG° ni K. En la heterogénea: adsorción → migración → (reacción) → desorción. La adsorción tiene que ser <b>intermedia</b> (Sabatier): ni tan fuerte que no se suelte ni tan débil que no active. Subir T acelera, pero desorbe: hay una T óptima.</div>
+  <details><summary>Completa la teoría: definiciones y detalles de examen</summary>
+    <ul>
+      <li><b>Catalizador (IUPAC):</b> aumenta la velocidad sin modificar el cambio de energía de Gibbs estándar global; es a la vez reactivo y producto de la reacción.</li>
+      <li><b>No cambia K</b> porque K depende solo de ΔG°; baja por igual E<sub>a</sub> directa e inversa (la diferencia entre ambas es ΔH, que no cambia).</li>
+      <li><b>Actividad, selectividad y estabilidad:</b> un buen catalizador es activo (TOF alta), selectivo (da el producto deseado) y duradero (no se envenena ni se sinteriza).</li>
+      <li><b>Veneno:</b> especie que se adsorbe tan fuerte que no se desorbe y bloquea los sitios activos (caso extremo del «adsorción muy fuerte» de Sabatier).</li>
+      <li><b>Isoterma de Langmuir:</b> θ = KP/(1 + KP); a P baja θ ≈ KP (orden 1), a P alta θ → 1 (orden 0). Como la adsorción es exotérmica, K disminuye al subir T.</li>
+      <li><b>Temperatura óptima:</b> con r = k·θ, el máximo está donde (1 − θ)Q = E<sub>a</sub>.</li>
+      <li><b>Sólido molecular disuelto</b> → homogénea; <b>sólido no molecular</b> → heterogénea.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Catalizador: camino alternativo con menos E<sub>a</sub>; no cambia ΔG° ni K.</li><li>Homogénea = catalizador molecular disuelto; heterogénea = sólido no molecular, todo pasa en la superficie.</li><li>Etapas: adsorción, migración, desorción.</li><li>Sabatier: adsorción intermedia → volcán.</li><li>Fisisorción débil y multicapa; quimisorción fuerte, específica y monocapa.</li><li><mark class="ojo">⚠️ Trampa: lo intermedio es la energía de <b>adsorción</b>, no la de activación.</mark></li></ul></div>
+</section>
+
+<!-- 2 -->
+<section id="h2">
+  <h2><span class="num">2</span>Interacción de orbitales con la superficie: el papel del nivel de Fermi</h2>
+  <p class="lead">Por qué una molécula que no se «pegaría» a otra molécula sí se pega a un metal: el metal es un depósito de electrones que puede quitarlos o ponerlos.</p>
+  <p>Cuando dos orbitales se solapan, se combinan en uno <b>enlazante</b> (más bajo) y otro <b>antienlazante</b> (más alto). Con solapamiento, el antienlazante <b>sube más</b> de lo que baja el enlazante: ΔE<sub>1</sub> (desestabilización) &gt; ΔE<sub>2</sub> (estabilización). Lo que pase depende de cuántos electrones haya:</p>
+
+  <svg viewBox="0 0 680 210" role="img" aria-label="Casos de interacción entre dos orbitales">
+    <g transform="translate(0,0)">
+      <text class="tx" x="10" y="18">① 2 e⁻ (lleno + vacío)</text>
+      <line class="ln" x1="15" y1="120" x2="45" y2="120"/><text class="tx" x="18" y="114">↑↓</text>
+      <line class="ln" x1="120" y1="80" x2="150" y2="80"/>
+      <line class="la" x1="68" y1="45" x2="98" y2="45"/>
+      <line class="la" x1="68" y1="150" x2="98" y2="150"/><text class="tx" x="71" y="144">↑↓</text>
+      <line class="ln dash" x1="45" y1="120" x2="68" y2="150"/><line class="ln dash" x1="120" y1="80" x2="98" y2="150"/>
+      <line class="ln dash" x1="45" y1="120" x2="68" y2="45"/><line class="ln dash" x1="120" y1="80" x2="98" y2="45"/>
+      <text class="tok" x="40" y="190">atracción</text>
+    </g>
+    <g transform="translate(170,0)">
+      <text class="tx" x="10" y="18">② 1 + 1 e⁻ (radicales)</text>
+      <line class="ln" x1="15" y1="100" x2="45" y2="100"/><text class="tx" x="24" y="94">↑</text>
+      <line class="ln" x1="120" y1="100" x2="150" y2="100"/><text class="tx" x="130" y="94">↓</text>
+      <line class="la" x1="68" y1="55" x2="98" y2="55"/>
+      <line class="la" x1="68" y1="135" x2="98" y2="135"/><text class="tx" x="71" y="129">↑↓</text>
+      <line class="ln dash" x1="45" y1="100" x2="68" y2="135"/><line class="ln dash" x1="120" y1="100" x2="98" y2="135"/>
+      <line class="ln dash" x1="45" y1="100" x2="68" y2="55"/><line class="ln dash" x1="120" y1="100" x2="98" y2="55"/>
+      <text class="tok" x="40" y="190">atracción</text>
+    </g>
+    <g transform="translate(340,0)">
+      <text class="tx" x="10" y="18">③ 4 e⁻ (lleno + lleno)</text>
+      <line class="ln" x1="15" y1="100" x2="45" y2="100"/><text class="tx" x="18" y="94">↑↓</text>
+      <line class="ln" x1="120" y1="100" x2="150" y2="100"/><text class="tx" x="123" y="94">↑↓</text>
+      <line class="lo" x1="68" y1="50" x2="98" y2="50"/><text class="tx" x="71" y="44">↑↓</text>
+      <line class="la" x1="68" y1="135" x2="98" y2="135"/><text class="tx" x="71" y="129">↑↓</text>
+      <line class="ln dash" x1="45" y1="100" x2="68" y2="135"/><line class="ln dash" x1="120" y1="100" x2="98" y2="135"/>
+      <line class="ln dash" x1="45" y1="100" x2="68" y2="50"/><line class="ln dash" x1="120" y1="100" x2="98" y2="50"/>
+      <text class="ts" x="102" y="72">ΔE₁</text><text class="ts" x="102" y="125">ΔE₂</text>
+      <text class="tbad" x="20" y="190">repulsión (ΔE₁ &gt; ΔE₂)</text>
+    </g>
+    <g transform="translate(510,0)">
+      <text class="tx" x="10" y="18">④ 0 e⁻ (vacío + vacío)</text>
+      <line class="ln" x1="15" y1="100" x2="45" y2="100"/>
+      <line class="ln" x1="120" y1="100" x2="150" y2="100"/>
+      <line class="la" x1="68" y1="55" x2="98" y2="55"/><line class="la" x1="68" y1="135" x2="98" y2="135"/>
+      <line class="ln dash" x1="45" y1="100" x2="68" y2="135"/><line class="ln dash" x1="120" y1="100" x2="98" y2="135"/>
+      <line class="ln dash" x1="45" y1="100" x2="68" y2="55"/><line class="ln dash" x1="120" y1="100" x2="98" y2="55"/>
+      <text class="ts" x="40" y="190">sin efecto</text>
+    </g>
+  </svg>
+  <ul>
+    <li><b>① y ②:</b> los dos electrones van al <b>enlazante</b>, que está más bajo: <b>atracción</b>, interacción favorable («prefieren estar juntos»).</li>
+    <li><b>③:</b> se llenan enlazante y antienlazante. Como el antienlazante se desestabiliza más de lo que se estabiliza el enlazante, el balance es <b>repulsivo</b>. Es la repulsión de capa cerrada (por eso dos átomos de He, o dos moléculas saturadas, no se enlazan).</li>
+    <li><b>④:</b> no hay electrones que ganen o pierdan energía: <b>no hay efecto</b>.</li>
+  </ul>
+
+  <h3>⑤ Molécula frente a un metal: entra en juego el nivel de Fermi</h3>
+  <p>Un metal tiene una <b>banda</b> llena hasta el <b>nivel de Fermi</b> (N<sub>F</sub>, E<sub>F</sub>). Ese nivel actúa como un <b>depósito de electrones</b>: los electrones de la molécula pueden irse a él si están por encima, y los del metal pueden pasar a la molécula si hay un orbital vacío por debajo. Eso cambia el balance:</p>
+
+  <svg viewBox="0 0 680 230" role="img" aria-label="Interacción de una molécula con la banda de un metal">
+    <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" class="hat"/></pattern></defs>
+    <g transform="translate(0,0)">
+      <text class="tx" x="8" y="18">a) antienlazante por encima de N<tspan font-size="10" dy="3">F</tspan></text>
+      <line class="ln" x1="15" y1="125" x2="45" y2="125"/><text class="tx" x="18" y="119">↑↓</text>
+      <line class="lo" x1="70" y1="70" x2="100" y2="70"/><text class="ts" x="73" y="64">(vacío)</text>
+      <line class="la" x1="70" y1="160" x2="100" y2="160"/><text class="tx" x="73" y="154">↑↓</text>
+      <rect class="bandbox" x="140" y="35" width="45" height="160"/><rect x="140" y="105" width="45" height="90" fill="url(#hatch)"/>
+      <line class="lf" x1="134" y1="105" x2="192" y2="105"/><text class="tx" x="194" y="109">N<tspan font-size="10" dy="3">F</tspan></text>
+      <path class="lar" d="M100,66 C120,60 135,80 150,100"/>
+      <text class="tok" x="40" y="218">atracción</text>
+    </g>
+    <g transform="translate(230,0)">
+      <text class="tx" x="8" y="18">b) antienlazante por debajo de N<tspan font-size="10" dy="3">F</tspan></text>
+      <line class="ln" x1="15" y1="125" x2="45" y2="125"/><text class="tx" x="18" y="119">↑↓</text>
+      <line class="lo" x1="70" y1="85" x2="100" y2="85"/><text class="tx" x="73" y="79">↑↓</text>
+      <line class="la" x1="70" y1="160" x2="100" y2="160"/><text class="tx" x="73" y="154">↑↓</text>
+      <rect class="bandbox" x="140" y="35" width="45" height="160"/><rect x="140" y="55" width="45" height="140" fill="url(#hatch)"/>
+      <line class="lf" x1="134" y1="55" x2="192" y2="55"/><text class="tx" x="194" y="59">N<tspan font-size="10" dy="3">F</tspan></text>
+      <text class="tbad" x="40" y="218">repulsión</text>
+    </g>
+    <g transform="translate(460,0)">
+      <text class="tx" x="8" y="18">c) orbital vacío por debajo de N<tspan font-size="10" dy="3">F</tspan></text>
+      <line class="ln" x1="15" y1="135" x2="45" y2="135"/><text class="ts" x="14" y="129">(vacío)</text>
+      <line class="la" x1="70" y1="165" x2="100" y2="165"/><text class="tx" x="73" y="159">↑↓</text>
+      <rect class="bandbox" x="140" y="35" width="45" height="160"/><rect x="140" y="110" width="45" height="85" fill="url(#hatch)"/>
+      <line class="lf" x1="134" y1="110" x2="192" y2="110"/><text class="tx" x="194" y="114">N<tspan font-size="10" dy="3">F</tspan></text>
+      <path class="lar" d="M150,112 C130,130 115,150 100,160"/>
+      <text class="tok" x="40" y="218">atracción</text>
+    </g>
+  </svg>
+  <ul>
+    <li><b>a) Cuatro electrones, pero con el antienlazante por encima de N<sub>F</sub>:</b> los electrones del antienlazante «saltan» al nivel de Fermi del metal, que está más bajo. Solo queda ocupado el enlazante: lo que era repulsión se convierte en <b>atracción</b> (ahora gana ΔE<sub>2</sub>).</li>
+    <li><b>b) Antienlazante por debajo de N<sub>F</sub>:</b> sigue lleno; ΔE<sub>1</sub> &gt; ΔE<sub>2</sub> y hay <b>repulsión</b>, como en ③.</li>
+    <li><b>c) Orbital vacío de la molécula cuya combinación enlazante queda por debajo de N<sub>F</sub>:</b> los electrones del metal pasan a ese orbital enlazante y el sistema es más estable: <b>atracción</b>.</li>
+  </ul>
+  <p><b>Conclusión de los apuntes:</b> las moléculas son <b>más estables pegadas a las superficies</b> metálicas, porque el metal siempre puede vaciar los antienlazantes o llenar los enlazantes.</p>
+
+  <h3>La curva de energía potencial de la adsorción</h3>
+  <p>Al acercar la molécula a la superficie (de derecha a izquierda en la simulación):</p>
+  <div class="step"><b class="n">1</b><div><b>Lejos:</b> casi no hay solapamiento, el enlazante y el antienlazante apenas se separan en energía. Energía ≈ 0.</div></div>
+  <div class="step"><b class="n">2</b><div><b>Acercándose:</b> todos los orbitales siguen ocupados (caso b): <b>repulsión</b>, la energía sube.</div></div>
+  <div class="step"><b class="n">3</b><div><b>Máximo:</b> el solapamiento ya es tan grande que el antienlazante <b>sube por encima de N<sub>F</sub></b>; sus electrones pasan al metal y la interacción cambia de repulsiva a atractiva (caso a). Es la barrera de la quimisorción activada.</div></div>
+  <div class="step"><b class="n">4</b><div><b>Pozo:</b> la molécula está quimisorbida. Si se acerca todavía más, aunque el dibujo de orbitales siga diciendo «atracción», los núcleos y las capas internas están tan pegados que domina la <b>repulsión</b>: es la pared izquierda del pozo.</div></div>
+  <p><b>Por qué esto cataliza:</b> al quitar electrones de los orbitales <b>enlazantes</b> de la molécula (o meterlos en sus <b>antienlazantes</b>), se <b>redistribuye</b> la densidad electrónica y el enlace interno de la molécula se <b>debilita</b>. Así la molécula reacciona con otros reactivos con más facilidad, o incluso se rompe (H₂ → 2 H adsorbidos).</p>
+
+  <div class="lab">
+    <h3>Simulación · dos orbitales llenos y un metal: ¿atracción o repulsión?</h3>
+    <canvas id="cvOrb" height="320"></canvas>
+    <div class="ctrl">
+      <span class="seg" id="orbSeg"><button data-m="4" class="on">4 e⁻</button><button data-m="2">2 e⁻</button><button data-m="0">0 e⁻</button></span>
+      <label><select id="orbMet"><option value="0">Molécula–molécula</option><option value="1" selected>Molécula–metal (con nivel de Fermi)</option></select></label>
+      <label>Solapamiento S <input id="orbS" type="range" min="0" max="0.4" step="0.005" value="0.12"></label>
+      <label>E<sub>F</sub> (eV) <input id="orbF" type="range" min="-9.9" max="-6" step="0.05" value="-9"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>enlazante E₊</span><span><i style="background:var(--third)"></i>antienlazante E₋</span><span><i style="background:var(--ideal)"></i>nivel de Fermi</span><span><i style="background:var(--ok)"></i>energía neta ΔE (escala derecha)</span></div>
+    <div class="read" id="orbR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo de Hückel con solapamiento para dos orbitales iguales (α = −10 eV) y β = 1,75·α·S (aproximación de Wolfsberg-Helmholz): E₊ = (α + β)/(1 + S), E₋ = (α − β)/(1 − S). Con metal, los electrones que estarían en un nivel por encima de E<sub>F</sub> se van al metal y cuentan con energía E<sub>F</sub>. ΔE = suma de energías de los electrones − energía antes de interaccionar.</p>
+  </div>
+
+  <div class="lab">
+    <h3>Simulación · curva de energía potencial (puntos 1 a 4 de los apuntes)</h3>
+    <canvas id="cvPot" height="320"></canvas>
+    <div class="ctrl">
+      <label>Distancia r (Å) <input id="poR" type="range" min="0.9" max="4" step="0.01" value="3.2"></label>
+      <label>Coste de la transferencia Δ (eV) <input id="poD" type="range" min="0.4" max="2" step="0.01" value="1.2"></label>
+      <label>Acoplamiento V (eV) <input id="poV" type="range" min="0.1" max="1" step="0.01" value="0.5"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>curva real (adiabática)</span><span><i style="background:var(--third)"></i>repulsión de capa cerrada</span><span><i style="background:var(--ideal)"></i>estado quimisorbido</span></div>
+    <div class="read" id="poR2"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo de dos curvas que se cruzan: repulsión 3·e<sup>−(r−1)/0,45</sup> eV (molécula intacta, todo ocupado) y un pozo de Morse de 2 eV centrado en 1,2 Å y desplazado Δ hacia arriba (estado con electrones transferidos al metal). La curva real es la menor de las dos mezcladas con un acoplamiento V·e<sup>−(r−1,2)/0,5</sup>. Más acoplamiento o menos coste Δ → barrera más baja.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Dos orbitales con 2 e⁻ se atraen; con 4 e⁻ se repelen (ΔE₁ &gt; ΔE₂); con 0 e⁻ no pasa nada. Frente a un metal, el nivel de Fermi vacía el antienlazante si queda por encima o llena el enlazante si queda por debajo: casi siempre gana la atracción. Esa redistribución <b>debilita el enlace interno</b> de la molécula y la activa.</div>
+  <details><summary>Completa la teoría: lo que hay que saber explicar</summary>
+    <ul>
+      <li><b>Por qué ΔE₁ &gt; ΔE₂:</b> por el solapamiento S. En la normalización aparece 1 + S (enlazante) y 1 − S (antienlazante): el antienlazante sube más de lo que baja el enlazante.</li>
+      <li><b>Lejos de la superficie:</b> poco solapamiento → enlazante y antienlazante con poca diferencia de energía → el antienlazante sigue por debajo de N<sub>F</sub> → repulsión (punto 2).</li>
+      <li><b>En el máximo (punto 3):</b> el antienlazante cruza N<sub>F</sub>; sus electrones pasan al metal y la curva cambia de repulsiva a atractiva.</li>
+      <li><b>Pozo (punto 4):</b> quimisorción. A distancias aún menores domina la repulsión entre núcleos y capas internas.</li>
+      <li><b>Activación de la molécula:</b> quitar electrones del enlazante o poner electrones en el antienlazante de la molécula baja su orden de enlace interno: se rompe o reacciona con más facilidad (base de la quimisorción disociativa del H₂ en la hidrogenación).</li>
+      <li><b>El metal como depósito:</b> su banda es casi continua, así que puede aceptar o dar electrones a la energía E<sub>F</sub> sin apenas coste; una molécula aislada no puede.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>① 2 e⁻ y ② 1+1 e⁻: atracción. ③ 4 e⁻: repulsión. ④ 0 e⁻: nada.</li><li>Antienlazante por encima de N<sub>F</sub> → se vacía → atracción. Por debajo → repulsión.</li><li>Orbital vacío cuyo enlazante queda bajo N<sub>F</sub> → se llena desde el metal → atracción.</li><li>Curva: 1 lejos (0), 2 repulsión, 3 máximo (cruce de N<sub>F</sub>), 4 pozo de quimisorción.</li><li>Conclusión: las moléculas son más estables pegadas a superficies, y su enlace se debilita.</li><li><mark class="ojo">⚠️ Trampa: ΔE₁ (antienlazante) &gt; ΔE₂ (enlazante); no son iguales.</mark></li></ul></div>
+</section>
+
+<!-- 3 -->
+<section id="h3">
+  <h2><span class="num">3</span>Procesos catalíticos (I): hidrogenación, amoniaco y oxidación del SO₂</h2>
+  <p class="lead">Tres reacciones industriales que se entienden con lo anterior: adsorción, debilitamiento de enlaces, migración y desorción.</p>
+
+  <h3>Hidrogenación de alquenos sobre níquel</h3>
+  <span class="rx">C₂H₄(g) + H₂(g) → C₂H₆(g)      ΔH° = −136,4 kJ/mol   (catalizador: Ni)</span>
+  <p>Los apuntes empiezan con dos hechos del níquel: con CO forma un carbonilo volátil, <span class="fi">Ni(s) + 4 CO → Ni(CO)₄</span> (proceso Mond), pero con eteno <b>no</b> forma un compuesto estable Ni(C₂H₄): la flecha está tachada. El eteno solo queda <b>sobre la superficie</b>, y si hay H₂ se hidrogena a etano. El mecanismo (de Horiuti-Polanyi) tiene cuatro etapas:</p>
+  <div class="step"><b class="n">1</b><div><b>Adsorción.</b> El H₂ se <b>quimisorbe disociativamente</b>: rompe su enlace y cada H queda unido a un átomo de Ni. El C₂H₄ se adsorbe por su enlace π.</div></div>
+  <div class="step"><b class="n">2</b><div><b>Migración.</b> Los H adsorbidos se mueven por la superficie hasta el alqueno.</div></div>
+  <div class="step"><b class="n">3</b><div><b>Adición sucesiva de H.</b> Primero se forma un etilo adsorbido (–CH₂CH₃, «semihidrogenado») y luego el etano. El primer paso es <b>reversible y rápido</b>: por eso, con alquenos mayores, aparecen <b>isómeros</b> (el doble enlace cambia de sitio o pasa de cis a trans) y, con D₂, intercambio H/D. Esa reversibilidad ocurre <b>antes</b> de la etapa siguiente.</div></div>
+  <div class="step"><b class="n">4</b><div><b>Desorción del etano.</b> El etano formado se libera de la superficie. En clase se dio como la <b>etapa lenta</b>.</div></div>
+  <p><b>Matiz sobre la etapa lenta:</b> en clase, desorción = etapa lenta; en la bibliografía (mecanismo de Horiuti-Polanyi) a menudo se cita como etapa lenta la <b>segunda adición de H</b> (etilo + H → etano, irreversible). Depende del sistema y de las condiciones; en el examen, da la versión de clase y, si puedes, menciona el matiz.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que el C₂H₄ se «absorbe» por fisisorción (interacciones débiles). Dos correcciones: 1) es <b>adsorbe</b>, no «absorbe» (se queda en la superficie, no entra en el sólido); 2) el eteno puede llegar fisisorbido, pero para reaccionar se <b>quimisorbe</b> por su enlace π sobre el Ni.</div>
+
+  <h3>Síntesis del amoniaco (Haber-Bosch)</h3>
+  <span class="rx">N₂(g) + 3 H₂(g) ⇄ 2 NH₃(g)      ΔH° = −91,8 kJ   ΔS° = −198,1 J/K   ΔG°₂₉₈ = −32,8 kJ</span>
+  <p>Es <b>exotérmica</b> y, a 25 °C, <b>exergónica</b>; pero el N≡N (945 kJ/mol) es tan fuerte que sin catalizador no avanza. El catalizador es <b>hierro</b> con promotores (K₂O, que dona electrones, y Al₂O₃, que evita que el hierro se sinterice), a unos 400–500 °C y 150–300 bar. En los apuntes el subrayado ondulado indica <b>especie adsorbida</b>:</p>
+  <span class="rx">N₂(g) → N₂(ads) → 2 N(ads)      H₂(g) → 2 H(ads)</span>
+  <span class="rx">N(ads) + H(ads) → NH(ads) → NH₂(ads) → NH₃(ads) → NH₃(g)  (desorción)</span>
+  <p>La etapa lenta es la <b>adsorción disociativa del N₂</b>: el metal mete densidad electrónica en los π* del N₂ y debilita el triple enlace (apartado 2). Por eso el Fe funciona: une el N con fuerza intermedia (Sabatier).</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «N₂(g) → N₂(g)» como primer paso: el segundo es N₂ <b>adsorbido</b> (va subrayado). Y junto al título aparece «muy rápida»: la reacción es favorable termodinámicamente, pero <b>sin catalizador es lentísima</b>. Además, al ser exotérmica con ΔS° &lt; 0, ΔG° se hace positiva por encima de unos <b>463 K</b>: a 450 °C la K es pequeña, y se compensa con presión alta (Le Chatelier: 4 moles de gas → 2).</div>
+
+  <div class="lab">
+    <h3>Simulación · equilibrio del amoniaco: temperatura frente a presión</h3>
+    <canvas id="cvNH3" height="320"></canvas>
+    <div class="ctrl">
+      <label>P (bar) <input id="nhP" type="range" min="1" max="400" step="1" value="200"></label>
+      <label>T (°C) <input id="nhT" type="range" min="200" max="700" step="1" value="450"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>% NH₃ en el equilibrio a la P elegida</span><span><i style="background:var(--ideal)"></i>a 1 bar</span><span><i style="background:var(--third)"></i>a 400 bar</span></div>
+    <div class="read" id="nhR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Alimentación N₂:H₂ = 1:3, gas ideal, ΔH° = −45,9 kJ/mol y ΔS° = −99,05 J/(mol·K) por mol de NH₃, supuestos constantes. K = y<sub>NH₃</sub>/(y<sub>N₂</sub><sup>1/2</sup>·y<sub>H₂</sub><sup>3/2</sup>·P). El catalizador no mueve estas curvas: solo hace que se llegue a ellas en un tiempo razonable.</p>
+  </div>
+
+  <h3>Oxidación del dióxido de azufre (ácido sulfúrico)</h3>
+  <span class="rx">2 SO₂(g) + O₂(g) ⇄ 2 SO₃(g)      ΔH° = −197,8 kJ   (catalizador de vanadio, 400–600 °C)</span>
+  <p>El SO₂ y el O₂ se <b>adsorben</b> sobre el catalizador de vanadio. El vanadio cambia de estado de oxidación en un ciclo (mecanismo redox, de tipo Mars-van Krevelen): el V(V) oxida al SO₂ con un O²⁻ de la red y pasa a V(IV); después el O₂ reoxida el V(IV) a V(V) y repone el óxido. El SO₃ formado se desorbe.</p>
+  <svg viewBox="0 0 560 210" role="img" aria-label="Ciclo catalítico del vanadio">
+    <ellipse class="cyc" cx="280" cy="105" rx="120" ry="62"/>
+    <text class="tx" x="225" y="38">O²⁻ + 2 V(V)</text><text class="tx" x="232" y="190">2 V(IV)</text>
+    <path class="lar" d="M392,80 C420,95 420,120 392,135"/><text class="tx" x="430" y="100">+ SO₂</text><text class="tr" x="430" y="122">→ SO₃ (se desorbe)</text>
+    <path class="lar" d="M168,130 C140,115 140,95 168,80"/><text class="tx" x="40" y="100">+ ½ O₂</text><text class="ts" x="20" y="122">reoxida el vanadio</text>
+  </svg>
+  <span class="rx">SO₂ + O²⁻ + 2 V⁵⁺ → SO₃ + 2 V⁴⁺        2 V⁴⁺ + ½ O₂ → 2 V⁵⁺ + O²⁻</span>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «K₃VO₄, vanadato de potasio» y «se absorbe el O₂ y el SO₂». Es <b>adsorbe</b>. Y el catalizador industrial se describe como <b>V₂O₅ con sulfato de potasio como promotor</b>, sobre sílice; en las condiciones de trabajo forma una fase de sulfatos y vanadatos de potasio, que es a lo que apunta el dato de los apuntes. En el examen, nombra el V₂O₅ (promotor de K) y el ciclo V(V)/V(IV).</div>
+
+  <div class="key"><b>Idea clave.</b> Hidrogenación sobre Ni: H₂ disociado + alqueno adsorbido → etilo (reversible, da isómeros) → etano. NH₃ sobre Fe: lo lento es disociar el N₂; exotérmica → T moderada y P alta. SO₂ sobre vanadio: ciclo redox V(V)/V(IV) con el oxígeno de la red.</div>
+  <details><summary>Completa la teoría: detalles que caen</summary>
+    <ul>
+      <li><b>Proceso Mond:</b> Ni(s) + 4 CO ⇄ Ni(CO)₄ (gas, ~50 °C); a ~200 °C se descompone y deposita Ni puro. Muestra que el Ni une muy fuerte el CO: el CO envenena los catalizadores de Ni.</li>
+      <li><b>Evidencia de la reversibilidad</b> en la hidrogenación: isomerización de alquenos (migración del doble enlace, cis ⇄ trans) e intercambio H/D con D₂.</li>
+      <li><b>Haber-Bosch:</b> Fe (de magnetita reducida) + K₂O (promotor electrónico) + Al₂O₃ (promotor estructural); 400–500 °C, 150–300 bar; se recicla el gas sin reaccionar.</li>
+      <li><b>Por qué no se trabaja a T baja</b> en el NH₃, si el equilibrio es mejor: la velocidad sería demasiado pequeña incluso con catalizador.</li>
+      <li><b>SO₂:</b> ΔH° = 2·(−395,7) − 2·(−296,8) = −197,8 kJ. Exotérmica: se enfría entre lechos de catalizador para desplazar el equilibrio.</li>
+      <li><b>Adsorber</b> (en la superficie) ≠ <b>absorber</b> (dentro del volumen).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Hidrogenación (Ni): adsorción (H₂ disociado), migración, adición de H (reversible → isómeros), desorción del etano (lenta, según clase).</li><li>NH₃ (Fe + K₂O + Al₂O₃): N₂ → 2 N(ads) es la etapa lenta; luego NH, NH₂, NH₃ y desorción.</li><li>Exotérmica y exergónica a 25 °C; ΔG° &gt; 0 por encima de ~463 K → presión alta.</li><li>SO₂ → SO₃ con vanadio: V(V) → V(IV) → V(V).</li><li><mark class="ojo">⚠️ Trampa: el catalizador no cambia el % de NH₃ en el equilibrio; solo la velocidad.</mark></li></ul></div>
+</section>
+
+<!-- 4 -->
+<section id="h4">
+  <h2><span class="num">4</span>Procesos catalíticos (II): Fischer-Tropsch, pilas de combustible y catálisis híbrida</h2>
+  <p class="lead">Combustibles a partir de gas de síntesis, electricidad a partir de hidrógeno y la manera de juntar lo mejor de la catálisis homogénea y la heterogénea.</p>
+
+  <h3>Síntesis de Fischer-Tropsch</h3>
+  <p>En los apuntes solo aparece el título; aquí tienes lo esencial. Convierte el <b>gas de síntesis</b> (CO + H₂, obtenido de carbón, gas natural o biomasa) en hidrocarburos líquidos:</p>
+  <span class="rx">n CO + (2n + 1) H₂ → CₙH₂ₙ₊₂ + n H₂O      (también alquenos: n CO + 2n H₂ → CₙH₂ₙ + n H₂O)</span>
+  <p>Catalizadores de <b>Fe</b> o <b>Co</b> (también Ru), a unos 200–350 °C. El CO se adsorbe y se disocia sobre el metal; el C superficial se hidrogena a fragmentos CH<sub>x</sub> que se van uniendo en cadena. En cada paso la cadena puede <b>crecer</b> (probabilidad α) o <b>terminar</b> y desorberse (1 − α). Eso da la distribución de <b>Anderson-Schulz-Flory</b> (ASF), con fracción en masa de cadenas de n carbonos:</p>
+  <span class="f">W<sub>n</sub> = n·(1 − α)²·α<sup>n−1</sup></span>
+  <p>Con α pequeña sale sobre todo metano y gases; con α grande, ceras. La fracción gasolina (C₅–C₁₁) tiene un techo de alrededor del <b>48 %</b> (para α ≈ 0,76): la síntesis no es selectiva para un solo producto.</p>
+
+  <div class="lab">
+    <h3>Simulación · distribución de Anderson-Schulz-Flory</h3>
+    <canvas id="cvASF" height="300"></canvas>
+    <div class="ctrl">
+      <label>Probabilidad de crecimiento α <input id="asA" type="range" min="0.3" max="0.97" step="0.005" value="0.8"></label>
+      <label>Ver hasta n = <input id="asN" type="range" min="10" max="40" step="1" value="25"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>W<sub>n</sub> (fracción en masa)</span><span><i style="background:var(--third)"></i>zona C₅–C₁₁ (gasolina)</span></div>
+    <div class="read" id="asR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">El máximo de W<sub>n</sub> está en n* ≈ −1/ln α. Las fracciones suman 1 (W<sub>n</sub> se suma hasta n infinito).</p>
+  </div>
+
+  <h3>Pilas de combustible</h3>
+  <p>Generan <b>electricidad</b> directamente a partir de una reacción química, sin combustión. En la pila de membrana polimérica (PEM):</p>
+  <span class="rx">Ánodo:   H₂ → 2 H⁺ + 2 e⁻</span>
+  <span class="rx">Cátodo:  O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O</span>
+  <span class="rx">Global:  2 H₂ + O₂ → 2 H₂O + energía eléctrica      E° = 1,229 V</span>
+  <svg viewBox="0 0 560 200" role="img" aria-label="Esquema de una pila de combustible PEM">
+    <rect class="bandbox" x="90" y="40" width="100" height="120"/><rect class="memb" x="240" y="40" width="80" height="120"/><rect class="bandbox" x="370" y="40" width="100" height="120"/>
+    <text class="tx" x="108" y="32">ánodo (Pt)</text><text class="tx" x="243" y="32">membrana</text><text class="tx" x="386" y="32">cátodo (Pt)</text>
+    <text class="tx" x="20" y="95">H₂ →</text><text class="tx" x="490" y="80">← O₂</text><text class="tx" x="490" y="125">H₂O →</text>
+    <text class="tx" x="250" y="95">H⁺ →</text><text class="ts" x="246" y="120">pasa el H⁺</text><text class="ts" x="246" y="138">no el e⁻</text>
+    <path class="lar" d="M140,40 C140,0 420,0 420,40"/><text class="tx" x="240" y="14">e⁻ por el circuito externo →</text>
+  </svg>
+  <p>La <b>membrana</b> (p. ej., Nafion) deja pasar los <b>iones H⁺</b> pero <b>no los electrones</b>, que tienen que ir por el circuito exterior: ahí está la corriente. Los electrodos llevan <b>platino</b> como catalizador: oxida el H₂ y, sobre todo, acelera la reducción del O₂, que es la reacción lenta. Ventaja que señalan los apuntes: el único producto es <b>agua</b>, además de la energía eléctrica.</p>
+  <span class="f">ΔG° = −n·F·E°  →  E° = 237,1 kJ/mol / (2 · 96 485 C/mol) = 1,229 V;   eficiencia máxima = ΔG°/ΔH° = 237,1/285,8 = 83 %</span>
+
+  <h3>Catálisis híbrida</h3>
+  <p>La <b>homogénea</b> es <b>más selectiva y eficiente</b> (todos los centros metálicos están accesibles y son iguales), pero es <b>difícil separar</b> el catalizador (caro, a menudo de Rh, Pd…) de los productos. La <b>heterogénea</b> se separa fácil (se filtra o se queda en el reactor), pero es menos selectiva. Soluciones híbridas:</p>
+  <div class="grid2">
+    <div class="step"><b class="n">S</b><div><b>Catálisis soportada:</b> el complejo metálico se <b>ancla</b> (por enlace o adsorción) a un sólido (sílice, polímero). Conserva el centro activo molecular y se separa como un catalizador heterogéneo.</div></div>
+    <div class="step"><b class="n">B</b><div><b>Sistemas bifásicos:</b> el catalizador está disuelto en una fase líquida (por ejemplo, agua, con ligandos sulfonados) y reactivos y productos en otra (orgánica) inmiscible. Al terminar, se separan las dos fases por decantación y el catalizador se reutiliza. Ejemplo industrial: la hidroformilación del propeno con Rh en agua (proceso Ruhrchemie/Rhône-Poulenc).</div></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Fischer-Tropsch: CO + H₂ → cadenas CₙH₂ₙ₊₂ sobre Fe/Co, con la distribución ASF (W<sub>n</sub> = n(1 − α)²α<sup>n−1</sup>): poco selectiva. Pila PEM: H₂ se oxida en el ánodo, O₂ se reduce en el cátodo, la membrana pasa H⁺ y no e⁻, Pt de catalizador; E° = 1,229 V. Híbrida: catalizador homogéneo soportado o en sistema bifásico, para separarlo fácil.</div>
+  <details><summary>Completa la teoría: lo examinable</summary>
+    <ul>
+      <li><b>Gas de síntesis:</b> CO + H₂; relación H₂/CO ≈ 2 para alcanos largos (2n + 1 por cada n).</li>
+      <li><b>Metales:</b> Co (alcanos lineales, poco desplazamiento de gas de agua); Fe (más barato, también alquenos; cataliza CO + H₂O ⇄ CO₂ + H₂). El Ni da sobre todo metano.</li>
+      <li><b>ASF:</b> crecimiento = probabilidad α en cada paso; W<sub>n</sub> = n(1 − α)²α<sup>n−1</sup>; máximo en n* ≈ −1/ln α; gasolina C₅–C₁₁ como mucho ≈ 48 %.</li>
+      <li><b>Pila PEM:</b> ánodo = oxidación (H₂ → 2 H⁺ + 2 e⁻), cátodo = reducción (O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O). Por el circuito, los e⁻ van del ánodo al cátodo; por la membrana, los H⁺ también.</li>
+      <li><b>E° = −ΔG°/(nF)</b> con n = 2 por mol de H₂; eficiencia teórica ΔG°/ΔH° ≈ 83 % (agua líquida), más alta que la de un motor térmico limitado por Carnot.</li>
+      <li><b>«Limpia»</b> solo si el H₂ se ha producido sin emisiones (electrólisis con energía renovable).</li>
+      <li><b>Híbrida:</b> selectividad de la homogénea + separación de la heterogénea.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Fischer-Tropsch: gas de síntesis → hidrocarburos sobre Fe o Co; ASF, poco selectiva.</li><li>Pila de combustible: H₂ → 2H⁺ + 2e⁻ (ánodo); O₂ + 4H⁺ + 4e⁻ → 2H₂O (cátodo).</li><li>Membrana: iones sí, electrones no. Catalizador: Pt.</li><li>E° = 1,229 V; ΔG° = −237,1 kJ/mol.</li><li>Híbrida: soportada o bifásica.</li><li><mark class="ojo">⚠️ Trampa: ánodo = oxidación siempre; en la pila es el polo negativo y en la electrólisis, el positivo. No lo identifiques por el signo.</mark></li></ul></div>
+</section>
+
+<!-- Ejemplo -->
+<section id="ejemplo">
+  <h2><span class="num">✎</span>Ejemplo resuelto: el amoniaco de principio a fin</h2>
+  <p class="lead">Termodinámica, cinética, catálisis y orbitales en un mismo problema.</p>
+  <p><b>Enunciado:</b> Para N₂ + 3 H₂ ⇄ 2 NH₃: ΔH° = −91,8 kJ y ΔS° = −198,1 J/K (constantes). a) Calcula ΔG° y K a 25 °C y a 450 °C. b) ¿Por qué se trabaja a 450 °C y 200 bar? c) Si el catalizador de hierro bajara la energía de activación en 100 kJ/mol, ¿cuánto se aceleraría la reacción a 450 °C? d) Explica con orbitales por qué el hierro rompe el N₂. e) ¿Por qué no sirve un metal que adsorba el N muchísimo más fuerte?</p>
+  <div class="step"><b class="n">1</b><div><b>a) 25 °C:</b> ΔG° = −91,8 − 298·(−0,1981) = <b>−32,8 kJ</b> → K = e<sup>32 766/(8,314·298)</sup> = <b>5,6·10⁵</b>. <b>450 °C (723 K):</b> ΔG° = −91,8 + 723·0,1981 = <b>+51,4 kJ</b> → K = e<sup>−51 426/(8,314·723)</sup> = <b>1,9·10⁻⁴</b>. ΔG° cambia de signo a T = 91 800/198,1 = <b>463 K</b>.</div></div>
+  <div class="step"><b class="n">2</b><div><b>b)</b> A 25 °C el equilibrio es estupendo, pero la velocidad es nula aun con catalizador. A 450 °C la velocidad es aceptable, aunque K es pequeña; para compensarlo se sube la presión (4 moles de gas → 2): con el modelo de la simulación, a 450 °C y 200 bar hay un <b>36 %</b> de NH₃ en el equilibrio, frente a un 0,45 % a 1 bar. El gas que no reacciona se recicla.</div></div>
+  <div class="step"><b class="n">3</b><div><b>c)</b> k<sub>cat</sub>/k = e<sup>ΔE<sub>a</sub>/RT</sup> = e<sup>100 000/(8,314·723)</sup> = e<sup>16,6</sup> ≈ <b>1,7·10⁷</b> veces (suponiendo igual factor preexponencial). El catalizador no cambia K: la del apartado a) sigue siendo 1,9·10⁻⁴.</div></div>
+  <div class="step"><b class="n">4</b><div><b>d)</b> El N₂ se adsorbe; el metal le dona electrones desde su nivel de Fermi a los orbitales π* (antienlazantes, vacíos) y acepta densidad de sus orbitales llenos. Poblar antienlazantes y vaciar enlazantes baja el orden de enlace del N≡N: se debilita y se disocia en 2 N(ads). Es el caso c) del apartado 2.</div></div>
+  <div class="step"><b class="n">5</b><div><b>e)</b> Principio de Sabatier: si el N queda unido demasiado fuerte, las etapas siguientes (hidrogenar a NH, NH₂, NH₃ y desorber) se hacen lentísimas y los sitios se bloquean. El Fe (y el Ru) quedan cerca de la cima del volcán; los metales que unen el N muy fuerte quedan en la rama izquierda y los que lo unen muy débil, en la derecha.</div></div>
+  <div class="key"><b>Qué te enseña.</b> 1) Termodinámica (ΔG°, K, signo con T) y cinética son cosas distintas; 2) el catalizador solo actúa sobre la cinética; 3) la presión rescata el equilibrio a T alta; 4) la activación se entiende con orbitales y nivel de Fermi; 5) Sabatier explica qué metal elegir.</div>
+</section>
+
+<!-- Simulacro -->
+<section id="simul">
+  <h2><span class="num">?</span>Simulacro del tema</h2>
+  <p class="lead">Diez preguntas al azar de las 40 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
+  <div id="quiz"></div>
+</section>
+
+<!-- Examen final -->
+<section id="exam">
+  <h2><span class="num">🎓</span>Examen final del Tema 6</h2>
+  <p class="lead">Como el de verdad: 12 preguntas (3 de cada apartado), 45 minutos y ninguna pista hasta que entregues. Después te doy la nota sobre 10, la explicación de cada pregunta y qué apartados repasar.</p>
+  <p style="font-size:15px;color:var(--soft)">Ten a mano papel y calculadora. R = 8,314 J/(mol·K); F = 96 485 C/mol. En los resultados numéricos puedes usar coma decimal.</p>
+  <div class="check" id="examen"></div>
+</section>
+
+</main>
+<footer>Material de estudio · Materiales (UVa) · Tema 6 completo · 4 apartados, 40 preguntas, problemas resueltos y examen final · basado en los apuntes del tema, con los huecos completados con fuentes de referencia (IUPAC y libros de química del estado sólido)</footer>
+
+<script>
+"use strict";
+function fmtR(v){if(!isFinite(v))return String(v);if(v!==0&&Math.abs(v)<1e-3){var e=Math.floor(Math.log10(Math.abs(v)));return (+(v/Math.pow(10,e)).toPrecision(3)).toLocaleString('es-ES')+'·10<sup>'+e+'</sup>';}return (+v.toPrecision(4)).toLocaleString('es-ES',{maximumFractionDigits:6});}
+const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css = (()=>{ const m={}; return v => (v in m) ? m[v] : (m[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()); })(); /*movil-v2*/
+const $ = id => document.getElementById(id);
+const sci = (x,d=2) => { if(x===0||!isFinite(x)) return String(x); const e=Math.floor(Math.log10(Math.abs(x))); if(e>=-2&&e<5) return fmt(x, Math.max(0,Math.min(4,d+1-Math.max(e,0)))); return fmt(x/Math.pow(10,e),d)+'·10<sup>'+e+'</sup>'; };
+/* ---------- gráfica genérica ---------- */
+function setup(cv){ /*movil-v2*/ const r=window.devicePixelRatio||1, w=cv.clientWidth||cv._w||600, h=+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+  if(cv._w!==w||cv._h!==h||cv._r!==r){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); cv.style.height=h+'px'; cv._w=w; cv._h=h; cv._r=r; }
+  const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h); c.setLineDash([]); c.globalAlpha=1; return {c,w,h}; }
+function nice(span){ const p=Math.pow(10,Math.floor(Math.log10(span/5))); const m=span/5/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function plot(cv,o){
+  const {c,w,h}=setup(cv), L=62,Rt=18,T=16,B=46, W=w-L-Rt, H=h-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*W, Y=y=>T+(1-(y-o.ymin)/(o.ymax-o.ymin))*H;
+  c.font='13px Segoe UI, sans-serif'; c.fillStyle=css('--soft'); c.strokeStyle=css('--line'); c.lineWidth=1;
+  const sx=nice(o.xmax-o.xmin), sy=nice(o.ymax-o.ymin);
+  if(o.xcat) o.xcat.forEach((t,i)=>{const x=i+1;c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(t,X(x),T+H+18);});
+  else for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(fmt(x,sx<1?(sx<0.1?2:1):0),X(x),T+H+18);}
+  for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax+1e-9;y+=sy){c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+W,Y(y));c.stroke();c.textAlign='right';c.fillText(fmt(y,sy<1?(sy<0.1?2:1):0),L-8,Y(y)+4);}
+  c.strokeStyle=css('--ideal'); c.strokeRect(L,T,W,H);
+  if(o.ymin<0&&o.ymax>0){c.strokeStyle=css('--ideal');c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+W,Y(0));c.stroke();}
+  c.fillStyle=css('--ink'); c.textAlign='center'; c.fillText(o.xlabel,L+W/2,h-8);
+  c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillText(o.ylabel,0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,W,H); c.clip();
+  for(const b of (o.bands||[])){ c.fillStyle=b.color; c.globalAlpha=b.alpha||0.15; c.fillRect(X(b.x1),T,X(b.x2)-X(b.x1),H); c.globalAlpha=1; }
+  for(const s of o.series){ c.strokeStyle=s.color; c.lineWidth=s.width||2.5; c.setLineDash(s.dash||[]); c.beginPath(); let first=true;
+    for(const [x,y] of s.pts){ if(!isFinite(y)){first=true;continue;} if(first){c.moveTo(X(x),Y(y));first=false;} else c.lineTo(X(x),Y(y)); } c.stroke(); }
+  c.setLineDash([]);
+  for(const m of (o.marks||[])){ c.fillStyle=m.color; c.beginPath(); c.arc(X(m.x),Y(m.y),m.r||6,0,7); c.fill(); if(m.label){c.fillStyle=css('--ink');c.textAlign='left';c.fillText(m.label,X(m.x)+9,Y(m.y)-8);} }
+  for(const v of (o.vlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(X(v.x),T); c.lineTo(X(v.x),T+H); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,X(v.x)+6,T+16);} }
+  for(const v of (o.hlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(L,Y(v.y)); c.lineTo(L+W,Y(v.y)); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,L+6,Y(v.y)-5);} }
+  c.restore();
+}
+
+const RG=8.314;
+/* ===================== 1a. Temperatura óptima ===================== */
+(function(){
+  const cv=$('cvTopt'), sE=$('toEa'), sQ=$('toQ'), sT=$('toT'), rd=$('toR'), K0=1e-7, P=1;
+  const th=(T,Q)=>{ const K=K0*Math.exp(Q*1000/(RG*T)); return K*P/(1+K*P); };
+  const kk=(T,Ea)=>Math.exp(-Ea*1000/(RG*T));
+  function draw(){ const Ea=+sE.value, Q=+sQ.value, T=+sT.value, xs=[]; for(let i=0;i<=400;i++) xs.push(300+i*2);
+    const r=xs.map(t=>kk(t,Ea)*th(t,Q)), k=xs.map(t=>kk(t,Ea)), rm=Math.max(...r), km=Math.max(...k);
+    let ib=0; r.forEach((v,i)=>{if(v>r[ib])ib=i;}); const Tb=xs[ib];
+    plot(cv,{xmin:300,xmax:1100,ymin:0,ymax:1.05,xlabel:'T (K)',ylabel:'valor relativo',
+      series:[{pts:xs.map((t,i)=>[t,r[i]/rm]),color:css('--real')},{pts:xs.map(t=>[t,th(t,Q)]),color:css('--third')},{pts:xs.map((t,i)=>[t,k[i]/km]),color:css('--ideal'),dash:[6,5]}],
+      vlines:[{x:T,color:css('--accent2'),label:'T = '+T+' K'}],
+      marks:[{x:Tb,y:1,color:css('--real'),label:'óptimo ≈ '+Tb+' K'}]});
+    const t0=th(T,Q);
+    rd.innerHTML='A <b>'+T+' K</b>: θ = <b>'+fmt(t0,3)+'</b>; velocidad = <b>'+fmt(100*kk(T,Ea)*t0/rm,1)+' %</b> del máximo. Óptimo hacia <b>'+Tb+' K</b>, donde θ ≈ '+fmt(th(Tb,Q),3)+
+      (Ea<Q?' (teoría: 1 − E<sub>a</sub>/Q = '+fmt(1-Ea/Q,3)+').':'. Con E<sub>a</sub> ≥ Q la desorción nunca frena a Arrhenius en este intervalo: no hay óptimo interior.')+
+      (T<Tb-40?' Por debajo del óptimo manda Arrhenius: casi todo está cubierto, pero la etapa superficial es lenta.':T>Tb+40?' Por encima del óptimo el reactivo se desorbe: θ cae más deprisa de lo que sube k.':''); }
+  [sE,sQ,sT].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 1b. Volcán de Sabatier ===================== */
+(function(){
+  const cv=$('cvVol'), sQ=$('voQ'), sE=$('voE'), sG=$('voG'), rd=$('voR'), T=600;
+  const l1=(Q,E0,g)=>-Math.max(0,E0-g*Q)*1000/(RG*T)/Math.LN10, l2=Q=>-Q*1000/(RG*T)/Math.LN10;
+  const lr=(Q,E0,g)=>{ const a=l1(Q,E0,g), b=l2(Q), m=Math.max(a,b); return m-Math.log10(1+Math.pow(10,-Math.abs(a-b))); };
+  function draw(){ const Q=+sQ.value, E0=+sE.value, g=+sG.value, xs=[]; for(let i=0;i<=400;i++) xs.push(i*0.5);
+    const ys=xs.map(q=>lr(q,E0,g)); let ib=0; ys.forEach((v,i)=>{if(v>ys[ib])ib=i;});
+    plot(cv,{xmin:0,xmax:200,ymin:-18,ymax:0,xlabel:'fuerza de adsorción Q (kJ/mol)',ylabel:'log₁₀ (r/A)',
+      series:[{pts:xs.map(q=>[q,l1(q,E0,g)]),color:css('--ideal'),dash:[6,5],width:1.8},{pts:xs.map(q=>[q,l2(q)]),color:css('--third'),dash:[6,5],width:1.8},{pts:xs.map((q,i)=>[q,ys[i]]),color:css('--real')}],
+      vlines:[{x:Q,color:css('--accent2'),label:'Q = '+fmt(Q,1)}],
+      marks:[{x:xs[ib],y:ys[ib],color:css('--real'),label:'cima ≈ '+fmt(xs[ib],1)+' kJ/mol'}]});
+    const a=l1(Q,E0,g), b=l2(Q);
+    rd.innerHTML='Con Q = <b>'+fmt(Q,1)+' kJ/mol</b>: log r = <b>'+fmt(lr(Q,E0,g),2)+'</b>. '+(a<b-0.3?'Rama <b>izquierda</b> del volcán: adsorción demasiado débil, la molécula no se activa (manda la activación).':b<a-0.3?'Rama <b>derecha</b>: adsorción demasiado fuerte: el producto no se suelta y envenena los sitios (manda la desorción).':'Cerca de la cima: las dos etapas van a la par (Sabatier).')+
+      ' Cima en ≈ '+fmt(xs[ib],1)+' kJ/mol (E<sub>0</sub>/(1+γ) = '+fmt(E0/(1+g),1)+').'; }
+  [sQ,sE,sG].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 2a. Dos orbitales y nivel de Fermi ===================== */
+(function(){
+  const cv=$('cvOrb'), sS=$('orbS'), sF=$('orbF'), sM=$('orbMet'), rd=$('orbR'), A=-10, KW=1.75; let ne=4;
+  const Ep=S=>A*(1+KW*S)/(1+S), Em=S=>A*(1-KW*S)/(1-S);
+  function net(S,EF,met){ const p=Ep(S), m=Em(S);
+    if(ne===0){ if(!met) return 0; return (p<EF?2*(p-EF):0)+(m<EF?2*(m-EF):0); }
+    if(ne===2) return 2*(p-A);
+    return 2*((met?Math.min(p,EF):p)-A)+2*((met?Math.min(m,EF):m)-A); }
+  document.querySelectorAll('#orbSeg button').forEach(b=>b.onclick=()=>{ document.querySelectorAll('#orbSeg button').forEach(x=>x.classList.remove('on')); b.classList.add('on'); ne=+b.dataset.m; draw(); });
+  function draw(){ const S=+sS.value, EF=+sF.value, met=sM.value==='1', xs=[]; for(let i=0;i<=200;i++) xs.push(i*0.002);
+    const sh=-10; /* ΔE se dibuja desplazado: eje derecho = ΔE + (−10) */
+    const ser=[{pts:xs.map(s=>[s,Ep(s)]),color:css('--real')},{pts:xs.map(s=>[s,Em(s)]),color:css('--third')},{pts:xs.map(s=>[s,net(s,EF,met)+sh]),color:css('--ok'),dash:[4,3],width:2}];
+    const hl=[{y:sh,color:css('--ok'),label:'ΔE = 0'}]; if(met) hl.push({y:EF,color:css('--ideal'),label:'E_F = '+fmt(EF,2)+' eV'});
+    plot(cv,{xmin:0,xmax:0.4,ymin:-15,ymax:-4,xlabel:'solapamiento S',ylabel:'energía (eV)',series:ser,hlines:hl,vlines:[{x:S,color:css('--accent2'),label:'S = '+fmt(S,3)}],
+      marks:[{x:S,y:Ep(S),color:css('--real')},{x:S,y:Em(S),color:css('--third')},{x:S,y:net(S,EF,met)+sh,color:css('--ok')}]});
+    const p=Ep(S), m=Em(S), d=net(S,EF,met);
+    let txt='E₊ = <b>'+fmt(p,3)+' eV</b> (baja '+fmt(A-p,3)+'), E₋ = <b>'+fmt(m,3)+' eV</b> (sube '+fmt(m-A,3)+'). ';
+    if(ne===4) txt+= met&&m>EF ? 'El antienlazante está <b>por encima de E<sub>F</sub></b>: sus 2 e⁻ se van al metal. ' : 'El antienlazante sigue lleno. ';
+    if(ne===2) txt+='Los 2 e⁻ ocupan el enlazante. ';
+    if(ne===0) txt+= met&&p<EF ? 'E₊ queda por debajo de E<sub>F</sub>: <b>el metal llena el enlazante → atracción</b> (caso c de los apuntes). ' : met ? 'E₊ está por encima de E<sub>F</sub>: el metal no puede llenarlo. ' : 'No hay electrones: la interacción no cambia la energía. ';
+    txt+='Energía neta ΔE = <b>'+fmt(d,3)+' eV</b> → '+(d<-1e-9?'<b>atracción</b>.':d>1e-9?'<b>repulsión</b>.':'sin efecto.');
+    rd.innerHTML=txt; }
+  [sS,sF].forEach(s=>s.oninput=draw); sM.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 2b. Curva de energía potencial ===================== */
+(function(){
+  const cv=$('cvPot'), sR=$('poR'), sD=$('poD'), sV=$('poV'), rd=$('poR2');
+  const E1=r=>3*Math.exp(-(r-1)/0.45), E2=(r,D)=>2*(Math.pow(1-Math.exp(-1.8*(r-1.2)),2)-1)+D;
+  const Ead=(r,D,V)=>{ const a=E1(r), b=E2(r,D), v=V*Math.exp(-(r-1.2)/0.5); return (a+b)/2-Math.sqrt(Math.pow((a-b)/2,2)+v*v); };
+  function draw(){ const r=+sR.value, D=+sD.value, V=+sV.value, xs=[]; for(let i=0;i<=620;i++) xs.push(0.9+i*0.005);
+    const ys=xs.map(x=>Ead(x,D,V)); let im=0; ys.forEach((y,i)=>{if(y<ys[im])im=i;}); let ib=im; for(let i=im;i<ys.length;i++) if(ys[i]>ys[ib]) ib=i;
+    plot(cv,{xmin:0.9,xmax:4,ymin:-2,ymax:2,xlabel:'distancia a la superficie r (Å)',ylabel:'energía (eV)',
+      series:[{pts:xs.map(x=>[x,E1(x)]),color:css('--third'),dash:[6,5],width:1.6},{pts:xs.map(x=>[x,E2(x,D)]),color:css('--ideal'),dash:[6,5],width:1.6},{pts:xs.map((x,i)=>[x,ys[i]]),color:css('--real')}],
+      marks:[{x:r,y:Ead(r,D,V),color:css('--accent2'),r:7},{x:xs[im],y:ys[im],color:css('--real'),r:4,label:'4'},{x:xs[ib],y:ys[ib],color:css('--real'),r:4,label:'3'}]});
+    const e=Ead(r,D,V); let z;
+    if(r>xs[ib]+0.9) z='<b>Punto 1</b>: lejos, casi sin solapamiento; energía ≈ 0.';
+    else if(r>xs[ib]+0.02) z='<b>Punto 2</b>: se acerca con todos los orbitales ocupados: repulsión, la energía sube.';
+    else if(r>=xs[ib]-0.06) z='<b>Punto 3</b>: el máximo. El antienlazante cruza el nivel de Fermi y la interacción pasa de repulsiva a atractiva.';
+    else if(r>xs[im]-0.05) z='<b>Punto 4</b>: zona del pozo, molécula quimisorbida.';
+    else z='<b>Pared del pozo</b>: demasiado cerca; domina la repulsión entre núcleos y capas internas.';
+    rd.innerHTML='r = <b>'+fmt(r,2)+' Å</b>, E = <b>'+fmt(e,3)+' eV</b>. '+z+' Barrera = <b>'+fmt(ys[ib],3)+' eV</b> (en '+fmt(xs[ib],2)+' Å); pozo = <b>'+fmt(ys[im],3)+' eV</b> (en '+fmt(xs[im],2)+' Å).'; }
+  [sR,sD,sV].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 3. Equilibrio del NH3 ===================== */
+function yNH3(T,P){ const K=Math.exp(-(-45900-T*(-99.05))/(RG*T)); let lo=0, hi=1-1e-12, x=0;
+  for(let i=0;i<120;i++){ x=(lo+hi)/2; const n=4-2*x, y3=2*x/n, y1=(1-x)/n, y2=3*(1-x)/n; const f=y3/(Math.sqrt(y1)*Math.pow(y2,1.5))/P-K; if(f>0) hi=x; else lo=x; }
+  return 2*x/(4-2*x); }
+(function(){
+  const cv=$('cvNH3'), sP=$('nhP'), sT=$('nhT'), rd=$('nhR');
+  function draw(){ const P=+sP.value, Tc=+sT.value, xs=[]; for(let i=0;i<=250;i++) xs.push(200+i*2);
+    plot(cv,{xmin:200,xmax:700,ymin:0,ymax:100,xlabel:'T (°C)',ylabel:'% NH₃ en el equilibrio',
+      series:[{pts:xs.map(t=>[t,100*yNH3(t+273.15,1)]),color:css('--ideal'),width:1.8},{pts:xs.map(t=>[t,100*yNH3(t+273.15,400)]),color:css('--third'),width:1.8},{pts:xs.map(t=>[t,100*yNH3(t+273.15,P)]),color:css('--real')}],
+      bands:[{x1:400,x2:500,color:css('--accent'),alpha:0.08}],
+      vlines:[{x:Tc,color:css('--accent2'),label:fmt(Tc,0)+' °C'}],
+      marks:[{x:Tc,y:100*yNH3(Tc+273.15,P),color:css('--real'),label:fmt(100*yNH3(Tc+273.15,P),1)+' %'}]});
+    const T=Tc+273.15, G=-45.9+T*0.09905;
+    rd.innerHTML='A <b>'+fmt(Tc,0)+' °C y '+P+' bar</b>: <b>'+fmt(100*yNH3(T,P),1)+' %</b> de NH₃ en el equilibrio. ΔG° = '+fmt(G,1)+' kJ por mol de NH₃ ('+(G<0?'exergónica':'endergónica')+' en condiciones estándar). '+
+      'La banda sombreada (400–500 °C) es la zona industrial: compromiso entre velocidad (T alta) y rendimiento (T baja, P alta).'; }
+  [sP,sT].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 4. Distribución ASF ===================== */
+(function(){
+  const cv=$('cvASF'), sA=$('asA'), sN=$('asN'), rd=$('asR');
+  const W=(n,a)=>n*Math.pow(1-a,2)*Math.pow(a,n-1);
+  function draw(){ const a=+sA.value, N=+sN.value, pts=[]; let ym=0;
+    for(let n=1;n<=N;n++){ const w=W(n,a); ym=Math.max(ym,w); pts.push([n-0.35,0],[n-0.35,w],[n+0.35,w],[n+0.35,0]); }
+    let g=0; for(let n=5;n<=11;n++) g+=W(n,a); let c14=0; for(let n=1;n<=4;n++) c14+=W(n,a);
+    plot(cv,{xmin:0,xmax:N+1,ymin:0,ymax:Math.max(0.05,ym*1.15),xlabel:'número de carbonos n',ylabel:'W_n (fracción en masa)',
+      series:[{pts,color:css('--real'),width:2}], bands:[{x1:4.5,x2:11.5,color:css('--third'),alpha:0.14}]});
+    rd.innerHTML='α = <b>'+fmt(a,3)+'</b>: C₁–C₄ (gases) <b>'+fmt(100*c14,1)+' %</b> · C₅–C₁₁ (gasolina) <b>'+fmt(100*g,1)+' %</b> · C₁₂ y más <b>'+fmt(100*(1-c14-g),1)+' %</b>. Máximo de W<sub>n</sub> en n* ≈ −1/ln α = <b>'+fmt(-1/Math.log(a),2)+'</b>. '+
+      (a<0.6?'Casi todo sale como metano y gases.':a>0.9?'Predominan las ceras (cadenas largas), que luego se craquean.':''); }
+  [sA,sN].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+
+/* ---------- contenido por apartado: pistas de examen, 10 preguntas, problemas ---------- */
+const mc=(q,o,k,e)=>({type:'mc',q,o,k,e}), num=(q,v,tol,unit,e,hint,abs)=>({type:'num',q,v,tol,unit,e,hint,abs});
+const EXTRA = {
+ h1:{
+  tips:`<li><b>Definición de catalizador</b> (cae tal cual): acelera sin cambiar ΔG° ni K; se regenera; camino alternativo con menor E<sub>a</sub>.</li>
+   <li><b>Fórmulas:</b> k<sub>cat</sub>/k = e<sup>ΔE<sub>a</sub>/RT</sup>; θ = KP/(1 + KP); óptimo de T con (1 − θ)Q = E<sub>a</sub>.</li>
+   <li><b>Pregunta típica:</b> etapas de la catálisis heterogénea y qué pasa si la adsorción es muy fuerte o muy débil (Sabatier, volcán).</li>
+   <li><b>Tabla fisisorción/quimisorción:</b> fuerzas, |ΔH|, monocapa o multicapa, especificidad, activación.</li>
+   <li><mark class="ojo"><b>Trampa:</b> lo intermedio es la energía de <b>adsorción</b>, no la de activación; y el catalizador no mueve el equilibrio.</mark></li>`,
+  quiz:[
+   mc('¿Qué hace un catalizador?',['Abre un camino con menor energía de activación y acelera igual la reacción directa y la inversa, sin cambiar ΔG° ni K','Desplaza el equilibrio hacia los productos','Aumenta la constante de equilibrio porque hace más negativa la ΔG° de la reacción','Se consume de forma irreversible conforme avanza la reacción'],0,'Baja E<sub>a</sub> por un mecanismo alternativo; como acelera por igual ambos sentidos, <mark class="ojo">K y ΔG° no cambian</mark>: solo se llega antes al equilibrio.'),
+   mc('Según los apuntes, si el catalizador es un sólido molecular que se disuelve, la catálisis es…',['heterogénea, porque el catalizador era un sólido antes de disolverse','homogénea','enzimática, porque solo las proteínas disueltas catalizan en disolución','heterogénea solo si los reactivos son gases'],1,'Sólido molecular disuelto → catalizador y reactivos en la misma fase → homogénea. Sólido no molecular → heterogénea.'),
+   mc('¿Cuál es el orden de las etapas de la catálisis heterogénea en los apuntes?',['Desorción, migración y adsorción','Adsorción, desorción del reactivo y migración del producto por el interior del sólido','Adsorción, migración por la superficie y desorción','Absorción en el volumen y difusión hacia fuera'],2,'1) Adsorción del reactivo; 2) migración por la superficie hasta el sitio activo; 3) desorción del producto.'),
+   mc('¿Qué ocurre si un reactivo se adsorbe muchísimo más fuerte de lo óptimo?',['La reacción va más rápida cuanto más fuerte se pega, sin ningún límite','No llega a activarse porque apenas interacciona con la superficie','Se forma una multicapa de fisisorción que acelera la reacción','No se desorbe, bloquea los sitios activos y la catálisis se detiene'],3,'Rama de «adsorción fuerte» del volcán: los sitios quedan ocupados (envenenamiento). <mark class="ojo">Muy débil también falla, pero por no activarse.</mark>'),
+   mc('¿Qué dice el principio de Sabatier?',['Que conviene una fuerza de adsorción intermedia: ni tan fuerte que no se suelte, ni tan débil que no active','Que la energía de activación del catalizador debe ser intermedia','Que la mejor superficie es la que adsorbe más fuerte','Que la velocidad solo depende del área del catalizador'],0,'Adsorción intermedia → cima de la curva en volcán. <mark class="ojo">Los apuntes escriben «activación»; lo correcto es adsorción.</mark>'),
+   mc('¿Qué característica es propia de la quimisorción y no de la fisisorción?',['Puede formar varias capas superpuestas, una encima de otra, sobre la superficie','Forma un enlace químico, es específica y no pasa de la monocapa','Tiene una entalpía del orden de la de condensación del gas','Se debe solo a fuerzas de van der Waals entre la molécula y la superficie'],1,'Quimisorción: enlace químico, |ΔH| grande, específica, monocapa, a veces activada y disociativa. La fisisorción es débil, poco específica y puede ser multicapa.'),
+   mc('Al subir mucho la temperatura en una reacción catalizada en superficie, la velocidad acaba bajando porque…',['el catalizador cambia la constante de equilibrio de la reacción global','la etapa superficial deja de seguir la ley de Arrhenius a temperatura alta','la adsorción es exotérmica y el reactivo se desorbe: baja θ','la energía de activación de la etapa superficial aumenta con la temperatura'],2,'K de adsorción baja con T (adsorción exotérmica), así que θ cae; por eso r = k·θ tiene un máximo.'),
+   mc('¿Qué mide la frecuencia de recambio (TOF)?',['El tiempo que tarda el catalizador en envenenarse por completo en condiciones de trabajo','La fracción de la superficie del catalizador que queda cubierta en el equilibrio de adsorción','La masa de catalizador necesaria por mol de producto','Las moléculas de producto que forma cada sitio activo por unidad de tiempo'],3,'TOF = moléculas convertidas por sitio activo y por segundo; es la actividad (ρ) contada por sitio.'),
+   num('Un catalizador baja la energía de activación en 40 kJ/mol. Con el mismo factor preexponencial, ¿cuántas veces se acelera la reacción a 500 K? (R = 8,314 J/(mol·K))',15098,0.02,'veces','k<sub>cat</sub>/k = e<sup>40 000/(8,314·500)</sup> = e<sup>9,62</sup> ≈ 1,51·10⁴.','Divide las dos expresiones de Arrhenius: el factor A se cancela y queda e<sup>ΔE<sub>a</sub>/RT</sup>.'),
+   num('Con la isoterma de Langmuir, K = 0,5 bar⁻¹ y P = 4 bar. ¿Qué recubrimiento θ hay?',0.667,0.01,'','θ = KP/(1 + KP) = 2/(1 + 2) = 0,667.','θ = KP/(1 + KP), con KP adimensional.')
+  ],
+  probs:[
+   {t:'Factor de aceleración de un catalizador',
+    enun:'Una reacción tiene E<sub>a</sub> = 180 kJ/mol sin catalizador y 105 kJ/mol con él. a) ¿Cuántas veces más rápida es a 600 K? b) ¿Y a 400 K? c) ¿Cambia la constante de equilibrio?',
+    steps:['Con el mismo A: k<sub>cat</sub>/k = e<sup>(E<sub>a</sub> − E<sub>a,cat</sub>)/RT</sup>, con ΔE<sub>a</sub> = 75 kJ/mol.',
+     'a) 600 K: e<sup>75 000/(8,314·600)</sup> = e<sup>15,03</sup> = <b>3,4·10⁶</b>.',
+     'b) 400 K: e<sup>75 000/(8,314·400)</sup> = e<sup>22,55</sup> = <b>6,2·10⁹</b>. El efecto relativo del catalizador es mayor a T baja.',
+     'c) <b>No</b>: baja igual la barrera directa e inversa; K solo depende de ΔG°. <mark class="ojo">Trampa: «más rápido» no es «más producto en el equilibrio».</mark>']},
+   {t:'Temperatura óptima (modelo de los apuntes: «↑T aumenta la velocidad pero se separa de la superficie»)',
+    enun:'Para r = k·θ con E<sub>a</sub> = 50 kJ/mol y una entalpía de adsorción Q = 125 kJ/mol, ¿qué recubrimiento hay a la temperatura óptima? Razona por qué existe ese óptimo.',
+    steps:['ln r = ln A − E<sub>a</sub>/RT + ln θ; con Langmuir, d ln θ/dT = −(1 − θ)Q/RT².',
+     'd ln r/dT = [E<sub>a</sub> − (1 − θ)Q]/RT² = 0 → (1 − θ)Q = E<sub>a</sub>.',
+     'θ<sub>óptimo</sub> = 1 − E<sub>a</sub>/Q = 1 − 50/125 = <b>0,60</b>.',
+     'Por debajo, casi todo está cubierto y manda Arrhenius (subir T acelera); por encima, la desorción vacía la superficie más deprisa de lo que crece k. Compruébalo en la primera simulación.']},
+   {t:'Sabatier: elegir catalizador',
+    enun:'Para una misma reacción se prueban tres metales: A adsorbe el reactivo con 15 kJ/mol, B con 110 kJ/mol y C con 420 kJ/mol. ¿Cuál será mejor catalizador y qué falla en los otros dos?',
+    steps:['A (15 kJ/mol): eso es fisisorción; la molécula casi no interacciona, no se debilita su enlace → <b>no se activa</b>.',
+     'C (420 kJ/mol): quimisorción muy fuerte; el adsorbato (o el producto) <b>no se desorbe</b> y bloquea los sitios: envenenamiento.',
+     'B (110 kJ/mol): fuerza intermedia, cerca de la cima del volcán: <b>el mejor</b>.',
+     '<mark class="ojo">Lo que se compara es la energía de adsorción, no la de activación.</mark>']},
+   {t:'Fisisorción o quimisorción',
+    enun:'Clasifica: a) N₂ sobre carbón activo a 77 K, |ΔH| ≈ 10 kJ/mol, varias capas; b) H₂ sobre Ni a 300 K, |ΔH| ≈ 90 kJ/mol, el H₂ se rompe; c) CO sobre Pt, |ΔH| ≈ 140 kJ/mol, monocapa.',
+    steps:['a) <b>Fisisorción</b>: |ΔH| pequeña (como una condensación), multicapa, a T baja.',
+     'b) <b>Quimisorción disociativa</b>: enlace con el metal y rotura del H–H (base de la hidrogenación).',
+     'c) <b>Quimisorción</b>: enlace fuerte y monocapa.',
+     'Criterios: fuerzas, |ΔH|, capas, especificidad y si la molécula se rompe.']}
+  ]},
+ h2:{
+  tips:`<li><b>Casos ①–⑤ de los apuntes</b> (dibujarlos): 2 e⁻ y 1+1 e⁻ atraen; 4 e⁻ repelen; 0 e⁻ nada; con metal, el N<sub>F</sub> decide.</li>
+   <li><b>Fórmulas del modelo:</b> E₊ = (α + β)/(1 + S), E₋ = (α − β)/(1 − S); ΔE₁ &gt; ΔE₂.</li>
+   <li><b>Pregunta típica:</b> explicar la curva de energía potencial (puntos 1–4) con orbitales y el nivel de Fermi.</li>
+   <li><b>Conclusión que piden:</b> las moléculas son más estables pegadas a superficies y su enlace interno se debilita (activación).</li>
+   <li><mark class="ojo"><b>Trampa:</b> ΔE₁ y ΔE₂ no son iguales; el antienlazante sube más. Y en el pozo, a distancias muy cortas, vuelve a mandar la repulsión.</mark></li>`,
+  quiz:[
+   mc('Dos orbitales llenos (4 electrones) interaccionan entre dos moléculas. ¿Qué ocurre?',['Repulsión: el antienlazante se desestabiliza más de lo que se estabiliza el enlazante','Atracción, porque se forma un enlace','Ningún efecto, porque se compensan exactamente','Atracción débil de van der Waals'],0,'Con solapamiento, ΔE₁ (antienlazante) &gt; ΔE₂ (enlazante). Con los dos llenos, el balance es repulsivo. <mark class="ojo">No se compensan.</mark>'),
+   mc('¿Qué pasa al interaccionar dos orbitales vacíos?',['Repulsión muy fuerte entre las dos moléculas','Nada: no hay electrones que cambien de energía','Atracción, porque los dos niveles quedan libres','Se transfieren electrones del más alto al más bajo'],1,'Caso ④: sin electrones no hay ganancia ni pérdida de energía.'),
+   mc('Una molécula con un orbital lleno se acerca a un metal y el antienlazante resultante queda por encima del nivel de Fermi. ¿Qué ocurre?',['Hay repulsión, porque se llenan tanto el enlazante como el antienlazante de la pareja','No hay efecto porque el metal no tiene orbitales','Sus electrones pasan al metal, solo queda lleno el enlazante y hay atracción','El metal cede electrones al antienlazante'],2,'Caso a): el N<sub>F</sub> está más bajo que el antienlazante; sus electrones se van al metal. Lo que sería repulsión pasa a atracción.'),
+   mc('Si el antienlazante queda por debajo del nivel de Fermi del metal…',['se vacía hacia el metal, solo queda el enlazante ocupado y hay atracción neta','se llena el orbital vacío de la molécula','la molécula se ioniza y sale de la superficie','sigue lleno y hay repulsión, como entre dos moléculas de capa cerrada'],3,'Por debajo de N<sub>F</sub> no puede vaciarse: ΔE₁ &gt; ΔE₂ y hay repulsión (punto 2 de la curva).'),
+   mc('¿Por qué, lejos de la superficie, hay repulsión (punto 2 de la curva)?',['Porque hay poco solapamiento, el antienlazante sube poco, sigue bajo N<sub>F</sub> y queda lleno','Porque el solapamiento ya es enorme y el enlazante baja muchísimo más de lo que sube el antienlazante','Porque el metal no tiene electrones','Porque la molécula ya está disociada en átomos y cada átomo repele por separado a la superficie'],0,'Poco solapamiento → enlazante y antienlazante poco separados → el antienlazante sigue por debajo de N<sub>F</sub>: todo ocupado, repulsión.'),
+   mc('¿Qué ocurre en el máximo de la curva de energía potencial (punto 3)?',['La molécula se desorbe porque la temperatura de la superficie supera la de desorción','El antienlazante cruza el nivel de Fermi: de repulsión se pasa a atracción','Se forma la multicapa de fisisorción, con varias capas de moléculas apiladas encima','Se alcanza el mínimo de energía, que corresponde a la molécula ya quimisorbida'],1,'Al crecer el solapamiento, el antienlazante sube por encima de N<sub>F</sub>; sus electrones van al metal y empieza la atracción hacia el pozo (punto 4).'),
+   mc('¿Por qué la adsorción sobre un metal activa la molécula para reaccionar?',['Porque aumenta el orden de enlace interno de la molécula','Porque la molécula se calienta al chocar con la superficie','Porque se redistribuyen sus electrones: salen del enlazante o entran en el antienlazante, y su enlace se debilita','Porque el metal la convierte en un ion estable en disolución'],2,'Vaciar enlazantes o llenar antienlazantes baja el orden de enlace: la molécula se rompe o reacciona con más facilidad.'),
+   mc('¿Cuál es la conclusión de los apuntes sobre la interacción con superficies?',['Las moléculas se repelen siempre de los metales, sea cual sea la distancia','Solo se adsorben las moléculas que tienen algún orbital vacío de baja energía','La adsorción no depende para nada de la posición del nivel de Fermi del metal','Las moléculas son más estables pegadas a las superficies metálicas'],3,'El metal vacía antienlazantes o llena enlazantes según convenga: casi siempre gana la atracción.'),
+   num('Dos orbitales iguales (α = −10 eV) con S = 0,2 y β = 1,75·α·S dan E₊ = (α + β)/(1 + S) y E₋ = (α − β)/(1 − S). Si los dos estaban llenos (4 e⁻) y no hay metal, ¿cuál es la energía neta de la interacción, en eV?',1.25,0.02,'eV','E₊ = −10·1,35/1,2 = −11,25 eV; E₋ = −10·0,65/0,8 = −8,125 eV. ΔE = 2(−11,25 + 10) + 2(−8,125 + 10) = −2,5 + 3,75 = <b>+1,25 eV</b>: <mark class="ojo">repulsión</mark>.','Calcula E₊ y E₋ y suma 2(E₊ − α) + 2(E₋ − α).'),
+   num('Mismo par de orbitales (α = −10 eV, S = 0,2, β = 1,75·α·S, E₊ = −11,25 eV, E₋ = −8,125 eV) con 4 e⁻, pero ahora frente a un metal con E<sub>F</sub> = −9,0 eV. ¿Energía neta en eV? (Los electrones de un nivel por encima de E<sub>F</sub> pasan al metal con energía E<sub>F</sub>.)',-0.5,0.02,'eV','E₋ = −8,125 eV está por encima de E<sub>F</sub>: sus 2 e⁻ pasan al metal. ΔE = 2(−11,25 + 10) + 2(−9,0 + 10) = −2,5 + 2,0 = <b>−0,5 eV</b>: atracción.','Los dos electrones del antienlazante cuentan con energía E<sub>F</sub>, no E₋.')
+  ],
+  probs:[
+   {t:'Ejemplo de los apuntes: los casos ① a ④',
+    enun:'Dibuja el diagrama de orbitales e indica si hay atracción, repulsión o nada para la interacción de dos orbitales con: ① un orbital lleno y otro vacío; ② dos orbitales con un electrón cada uno; ③ dos orbitales llenos; ④ dos orbitales vacíos.',
+    steps:['En todos se forma un enlazante (más bajo) y un antienlazante (más alto); el antienlazante sube ΔE₁ y el enlazante baja ΔE₂, con ΔE₁ &gt; ΔE₂.',
+     '① 2 e⁻ al enlazante: gana 2ΔE₂ → <b>atracción</b>.',
+     '② 1 + 1 e⁻: los dos acaban en el enlazante → <b>atracción</b> (formación de enlace entre radicales).',
+     '③ 4 e⁻: 2 al enlazante y 2 al antienlazante: −2ΔE₂ + 2ΔE₁ &gt; 0 → <b>repulsión</b>.',
+     '④ 0 e⁻: <b>no hay efecto</b>.']},
+   {t:'Ejemplo de los apuntes: molécula frente a un metal (caso ⑤)',
+    enun:'Una molécula con un orbital lleno interacciona con la banda de un metal. Explica qué ocurre si el antienlazante queda a) por encima y b) por debajo del nivel de Fermi. c) ¿Y si la molécula tiene un orbital vacío cuya combinación enlazante queda por debajo de N<sub>F</sub>?',
+    steps:['a) El antienlazante está más alto que N<sub>F</sub>: sus electrones caen al metal (al N<sub>F</sub>, más estable). Solo queda lleno el enlazante: <b>atracción</b> (ΔE₂ &gt; ΔE₁ en el balance de los apuntes).<div class="warn">⚠️ <b>Ojo con los símbolos:</b> aquí ΔE₁ no es el desdoblamiento del antienlazante (que sigue siendo mayor que ΔE₂). En el caso ⑤ de los apuntes, ΔE₁ es la <b>bajada de los electrones del antienlazante hasta N<sub>F</sub></b>; como esa bajada es pequeña frente a la estabilización ΔE₂ del enlazante, el balance sale atractivo. No contradice que el antienlazante se desestabilice más de lo que se estabiliza el enlazante.</div>',
+     'b) El antienlazante está bajo N<sub>F</sub>: sigue lleno; ΔE₁ &gt; ΔE₂ → <b>repulsión</b>.',
+     'c) Los electrones del metal (por encima de ese nivel) pasan al enlazante: <b>atracción</b>.',
+     'Conclusión: el metal hace de depósito de electrones, y por eso las moléculas son más estables pegadas a la superficie.']},
+   {t:'La curva de energía potencial (puntos 1 a 4)',
+    enun:'Explica con orbitales y el nivel de Fermi la forma de la curva energía–distancia de una molécula que se quimisorbe en un metal. ¿Por qué hay una barrera?',
+    steps:['<b>1, lejos:</b> sin solapamiento, energía ≈ 0.',
+     '<b>2, acercándose:</b> poco solapamiento; enlazante y antienlazante poco separados; el antienlazante sigue bajo N<sub>F</sub> y lleno → repulsión, la energía sube.',
+     '<b>3, máximo:</b> el antienlazante cruza N<sub>F</sub>; sus electrones van al metal y empieza la atracción. La barrera es el coste de llegar hasta ese cruce.',
+     '<b>4, pozo:</b> quimisorción. Más cerca aún domina la repulsión entre núcleos (pared izquierda). <mark class="ojo">No confundir el pozo (mínimo) con la barrera (máximo).</mark>']},
+   {t:'Solapamiento y repulsión',
+    enun:'Con α = −10 eV y β = 1,75·α·S, calcula E₊ y E₋ para S = 0,3 y la energía neta con 4 e⁻ y con 2 e⁻ (sin metal). ¿Qué se deduce al compararlo con S menores?',
+    steps:['β = 1,75·(−10)·0,3 = −5,25 eV.',
+     'E₊ = (−10 − 5,25)/1,3 = <b>−11,73 eV</b>; E₋ = (−10 + 5,25)/0,7 = <b>−6,79 eV</b>.',
+     '4 e⁻: 2(−1,73) + 2(3,21) = <b>+2,97 eV</b> (repulsión). 2 e⁻: 2(−1,73) = <b>−3,46 eV</b> (atracción).',
+     'Al crecer S, el antienlazante sube mucho más que baja el enlazante: la repulsión de capa cerrada crece rápido. Con metal, ese mismo ascenso es lo que lo lleva por encima de N<sub>F</sub>.']}
+  ]},
+ h3:{
+  tips:`<li><b>Reacciones con su catalizador:</b> hidrogenación (Ni), NH₃ (Fe + K₂O + Al₂O₃), SO₂ → SO₃ (V₂O₅/K).</li>
+   <li><b>Mecanismos que hay que escribir:</b> Horiuti-Polanyi; N₂ → 2N(ads), NH, NH₂, NH₃, desorción; ciclo V(V)/V(IV).</li>
+   <li><b>Termodinámica del NH₃:</b> ΔH° = −91,8 kJ, ΔS° = −198,1 J/K, ΔG°₂₉₈ = −32,8 kJ; cambia de signo a ~463 K.</li>
+   <li><b>Pregunta típica:</b> por qué aparecen isómeros en la hidrogenación (primer paso reversible y rápido).</li>
+   <li><mark class="ojo"><b>Trampa:</b> adsorber ≠ absorber; el catalizador no cambia el % de NH₃ en el equilibrio; lo lento en el NH₃ es disociar el N₂.</mark></li>`,
+  quiz:[
+   mc('En la hidrogenación del eteno sobre Ni, ¿qué le pasa al H₂ al adsorberse?',['Se quimisorbe disociativamente: se rompe y cada H se une al níquel','Se fisisorbe sin romperse y queda unido solo por fuerzas de van der Waals débiles','Forma Ni(H₂)₄ volátil, como el Ni(CO)₄','Se absorbe en el interior del metal, donde queda atrapado y ya no puede reaccionar'],0,'Quimisorción disociativa: H₂ → 2 H(ads). Luego los H migran hasta el alqueno.'),
+   mc('¿Por qué en la hidrogenación de alquenos sobre Ni aparecen isómeros del alqueno?',['Porque la desorción del alqueno es irreversible','Porque el primer paso de adición de H es reversible y rápido, y el intermedio puede volver a dar alqueno con el doble enlace movido','Porque el catalizador cambia el equilibrio cis/trans','Porque el Ni se disuelve y cataliza en fase homogénea'],1,'El paso alqueno + H ⇄ alquilo es un equilibrio rápido; al revertir se puede formar otro isómero. Por eso la reversibilidad ocurre antes de la etapa siguiente.'),
+   mc('¿Qué etapa limita la velocidad de la síntesis del amoniaco sobre hierro?',['La desorción del NH₃','La adsorción del H₂','La adsorción disociativa del N₂','La formación de NH₂ a partir de NH'],2,'El triple enlace N≡N (945 kJ/mol) es lo difícil: su disociación sobre el Fe es la etapa lenta.'),
+   mc('¿Para qué sirven el K₂O y el Al₂O₃ en el catalizador de Haber-Bosch?',['Son los centros activos que rompen el N₂ mientras el hierro solo sirve de soporte','Desplazan el equilibrio hacia el NH₃','Absorben el agua que se forma en la reacción para desplazar el equilibrio','K₂O cede electrones al Fe; Al₂O₃ impide que el Fe se sinterice'],3,'Promotores: K₂O electrónico (ayuda a romper el N₂) y Al₂O₃ estructural (mantiene la superficie).'),
+   mc('¿Por qué la síntesis del NH₃ se hace a 400–500 °C si el equilibrio es más favorable a baja temperatura?',['Porque a baja T la velocidad sería demasiado pequeña, incluso con catalizador','Porque a temperatura baja el propio catalizador hace mucho más pequeña la constante K','Porque la reacción es endotérmica y el calor desplaza el equilibrio hacia el amoniaco','Porque a temperatura alta aumenta la constante de equilibrio y sale bastante más amoniaco'],0,'Compromiso cinética/termodinámica: T alta para la velocidad y P alta para recuperar rendimiento. <mark class="ojo">La K baja al subir T (exotérmica).</mark>'),
+   mc('En el ciclo de oxidación del SO₂ sobre el catalizador de vanadio…',['el SO₂ se reduce a azufre elemental mientras el vanadio se oxida','el V(V) oxida al SO₂ y pasa a V(IV); el O₂ lo reoxida','el vanadio no cambia nunca de estado de oxidación durante el ciclo','el SO₃ queda adsorbido de forma permanente sobre los sitios de vanadio'],1,'Mecanismo redox: SO₂ + O²⁻ + 2V⁵⁺ → SO₃ + 2V⁴⁺; 2V⁴⁺ + ½O₂ → 2V⁵⁺ + O²⁻. El SO₃ se desorbe.'),
+   mc('¿Qué muestra la reacción Ni(s) + 4 CO → Ni(CO)₄ citada en los apuntes?',['Que el CO es el mejor reactivo de hidrogenación','Que el Ni es inerte frente al CO','Que el Ni forma un carbonilo volátil con el CO, mientras que con eteno no forma un compuesto estable','Que el eteno también da un carbonilo de Ni volátil'],2,'Contraste de los apuntes: con CO, compuesto molecular (proceso Mond); con C₂H₄, la flecha va tachada: solo se queda adsorbido y, con H₂, se hidrogena.'),
+   mc('En «se absorbe el O₂ y el SO₂» (apuntes), ¿cuál es el término correcto?',['Absorbe, porque entran en el interior del catalizador','Disuelve, porque el catalizador es líquido','Desorbe, porque salen del catalizador','Adsorbe, porque quedan unidos a la superficie'],3,'<mark class="ojo">Adsorber = quedar en la superficie; absorber = entrar en el volumen.</mark> En catálisis heterogénea, todo pasa en la superficie.'),
+   num('Para N₂ + 3 H₂ ⇄ 2 NH₃, ΔH° = −91,8 kJ y ΔS° = −198,1 J/K (constantes). ¿Cuánto vale ΔG° a 350 K, en kJ?',-22.47,0.01,'kJ','ΔG° = ΔH° − TΔS° = −91,8 − 350·(−0,1981) = <b>−22,47 kJ</b>: sigue siendo exergónica a 350 K.','Pasa ΔS° a kJ/K antes de multiplicar por T.'),
+   num('Con ΔfH°(SO₂) = −296,8 kJ/mol y ΔfH°(SO₃) = −395,7 kJ/mol, ¿cuánto vale ΔH° de la oxidación por mol de SO₃ formado (SO₂ + ½ O₂ → SO₃), en kJ?',-98.9,0.01,'kJ','ΔH° = −395,7 − (−296,8) − 0 = <b>−98,9 kJ</b> por mol de SO₃ (el O₂ es un elemento: ΔfH° = 0). <mark class="ojo">Ojo con la estequiometría: por la reacción escrita con 2 SO₂ sería el doble.</mark>','Productos menos reactivos, cada uno por su coeficiente.')
+  ],
+  probs:[
+   {t:'Ejemplo de los apuntes: mecanismo de la hidrogenación sobre Ni',
+    enun:'Escribe las etapas de la hidrogenación del eteno sobre níquel según los apuntes, di qué tipo de adsorción tiene cada reactivo y explica por qué aparecen isómeros.',
+    steps:['1) <b>Adsorción:</b> H₂ → 2 H(ads), quimisorción disociativa (rompe su enlace y cada H se une a un Ni). C₂H₄ → C₂H₄(ads) (llega con interacciones débiles y se une por su enlace π).',
+     '2) <b>Migración</b> de los H por la superficie hasta el alqueno.',
+     '3) <b>Adiciones de H:</b> C₂H₄(ads) + H(ads) ⇄ C₂H₅(ads) (reversible y rápido) → C₂H₅(ads) + H(ads) → C₂H₆.',
+     'Isómeros: como el paso 3 es un equilibrio rápido, el alquilo puede volver a perder un H distinto y dar el alqueno con el doble enlace desplazado o cis/trans cambiado.',
+     '4) <b>Desorción del etano</b>, la etapa lenta según clase. Matiz: en la bibliografía (Horiuti-Polanyi) a menudo se cita como etapa lenta la segunda adición de H; depende del sistema.']},
+   {t:'Ejemplo de los apuntes: mecanismo de la síntesis del NH₃',
+    enun:'Escribe la secuencia de etapas de la síntesis del amoniaco sobre hierro señalando las especies adsorbidas, e indica cuál es la etapa lenta y por qué.',
+    steps:['N₂(g) → N₂(ads) → 2 N(ads) (adsorción y disociación).',
+     'H₂(g) → 2 H(ads).',
+     'N(ads) + H(ads) → NH(ads); NH(ads) + H(ads) → NH₂(ads); NH₂(ads) + H(ads) → NH₃(ads).',
+     'NH₃(ads) → NH₃(g) (desorción).',
+     'Etapa lenta: la <b>disociación del N₂</b>, por la fortaleza del N≡N (945 kJ/mol). El Fe la facilita metiendo electrones en los π* del N₂.']},
+   {t:'Ejemplo de los apuntes: ciclo del vanadio',
+    enun:'Escribe las dos semirreacciones del ciclo catalítico de la oxidación del SO₂ sobre el catalizador de vanadio, comprueba que suman la reacción global y calcula ΔH° de 2 SO₂ + O₂ → 2 SO₃ con ΔfH°(SO₂) = −296,8 y ΔfH°(SO₃) = −395,7 kJ/mol.',
+    steps:['(1) SO₂ + O²⁻ + 2 V⁵⁺ → SO₃ + 2 V⁴⁺ (el SO₃ se desorbe).',
+     '(2) 2 V⁴⁺ + ½ O₂ → 2 V⁵⁺ + O²⁻ (se regenera el catalizador).',
+     '(1) + (2): SO₂ + ½ O₂ → SO₃; el vanadio y el O²⁻ se cancelan: es un catalizador. Por 2: 2 SO₂ + O₂ → 2 SO₃.',
+     'ΔH° = 2(−395,7) − 2(−296,8) = <b>−197,8 kJ</b>: exotérmica, así que se enfría entre lechos de catalizador.']},
+   {t:'Termodinámica del amoniaco a distintas temperaturas',
+    enun:'Con ΔH° = −91,8 kJ y ΔS° = −198,1 J/K para N₂ + 3 H₂ ⇄ 2 NH₃ (constantes), calcula ΔG° y K a 400 K y a 600 K, y la temperatura a la que ΔG° = 0.',
+    steps:['400 K: ΔG° = −91,8 + 400·0,1981 = <b>−12,6 kJ</b> → K = e<sup>12 560/(8,314·400)</sup> = <b>43,7</b>.',
+     '600 K: ΔG° = −91,8 + 600·0,1981 = <b>+27,1 kJ</b> → K = e<sup>−27 060/(8,314·600)</sup> = <b>4,4·10⁻³</b>.',
+     'ΔG° = 0 → T = ΔH°/ΔS° = 91 800/198,1 = <b>463 K</b>.',
+     'Por encima de 463 K, K &lt; 1: hay que trabajar a presión alta. <mark class="ojo">El catalizador no cambia ninguno de estos valores.</mark>']}
+  ]},
+ h4:{
+  tips:`<li><b>Fischer-Tropsch:</b> n CO + (2n+1) H₂ → CₙH₂ₙ₊₂ + n H₂O; Fe o Co; distribución ASF W<sub>n</sub> = n(1 − α)²α<sup>n−1</sup>.</li>
+   <li><b>Pila PEM:</b> ánodo H₂ → 2H⁺ + 2e⁻; cátodo O₂ + 4H⁺ + 4e⁻ → 2H₂O; membrana pasa H⁺, no e⁻; Pt; E° = 1,229 V.</li>
+   <li><b>Fórmulas:</b> ΔG° = −nFE°; eficiencia máxima = ΔG°/ΔH° ≈ 83 %.</li>
+   <li><b>Híbrida:</b> homogénea selectiva pero difícil de separar → soportada o bifásica.</li>
+   <li><mark class="ojo"><b>Trampa:</b> en la pila, ánodo = oxidación del H₂; la membrana no conduce electrones.</mark></li>`,
+  quiz:[
+   mc('¿Qué convierte la síntesis de Fischer-Tropsch?',['Gas de síntesis (CO + H₂) en hidrocarburos, sobre catalizadores de Fe o Co','N₂ e H₂ en amoniaco','SO₂ en SO₃ sobre vanadio','H₂ y O₂ en electricidad'],0,'CO + H₂ → cadenas de hidrocarburos (y agua), sobre Fe o Co, a 200–350 °C.'),
+   mc('¿Por qué la síntesis de Fischer-Tropsch es poco selectiva?',['Porque el catalizador se disuelve','Porque en cada paso la cadena puede crecer o terminar con probabilidades fijas, lo que da una distribución amplia de longitudes (ASF)','Porque solo se forma metano','Porque el CO no se adsorbe'],1,'Crecimiento con probabilidad α y terminación con 1 − α → distribución de Anderson-Schulz-Flory; la gasolina no pasa de ≈ 48 %.'),
+   mc('En una pila de combustible de H₂, ¿qué ocurre en el ánodo?',['O₂ + 4H⁺ + 4e⁻ → 2H₂O','2H₂O → 2H₂ + O₂','H₂ → 2H⁺ + 2e⁻','H⁺ + e⁻ → ½ H₂'],2,'Ánodo = oxidación: el H₂ cede electrones. <mark class="ojo">La reducción del O₂ es en el cátodo.</mark>'),
+   mc('¿Qué papel tiene la membrana de una pila de combustible PEM?',['Conduce los electrones de un electrodo a otro para cerrar el circuito interno de la pila','Almacena el hidrógeno','Cataliza la combustión del H₂','Deja pasar los iones H⁺ pero no los electrones, que van por el circuito externo'],3,'Si la membrana condujera electrones, la pila estaría en cortocircuito. Pasa H⁺ y obliga a los e⁻ a ir por fuera.'),
+   mc('¿Qué catalizador llevan los electrodos de una pila PEM?',['Platino','Níquel Raney','Óxido de vanadio','Hierro con K₂O'],0,'El Pt cataliza la oxidación del H₂ y, sobre todo, la reducción del O₂, que es la lenta.'),
+   mc('¿Cuál es la principal desventaja de la catálisis homogénea que busca resolver la catálisis híbrida?',['Su baja selectividad frente a la de los catalizadores sólidos clásicos','La dificultad de separar el catalizador de los productos','Que no funciona en disolución','Que necesita temperaturas altísimas'],1,'La homogénea es selectiva y eficiente, pero recuperar el catalizador (caro) es difícil.'),
+   mc('¿En qué consiste un sistema bifásico de catálisis?',['En usar a la vez dos catalizadores sólidos distintos, cada uno en un lecho separado del reactor','En alternar dos temperaturas de trabajo, una para la reacción y otra para regenerar el catalizador','Catalizador en una fase líquida y productos en otra inmiscible; se separan decantando','En mezclar un gas y un sólido'],2,'El catalizador queda en una fase (p. ej., agua con ligandos sulfonados) y los productos en la otra (orgánica).'),
+   mc('¿Qué es la catálisis soportada?',['Un sólido que no contiene ningún centro metálico y actúa solo por su superficie ácida','Una reacción que transcurre sin catalizador sobre un soporte inerte de sílice o alúmina','Un catalizador que se va consumiendo durante la reacción y hay que reponer continuamente','Un catalizador homogéneo anclado a un sólido para separarlo fácilmente'],3,'El complejo metálico se fija sobre sílice o un polímero: mantiene el centro activo molecular y se separa como un heterogéneo.'),
+   num('En una síntesis de Fischer-Tropsch con α = 0,8, ¿qué fracción en masa (en %) corresponde a cadenas de 4 carbonos? (W<sub>n</sub> = n(1 − α)²α<sup>n−1</sup>)',8.19,0.01,'%','W₄ = 4·(0,2)²·0,8³ = 4·0,04·0,512 = 0,0819 → <b>8,19 %</b>.','Sustituye n = 4 y α = 0,8 en la fórmula ASF.'),
+   num('Si el agua sale como vapor, H₂ + ½ O₂ → H₂O(g) tiene ΔG° = −228,6 kJ/mol. ¿Cuál es el potencial estándar de la pila, en V? (F = 96 485 C/mol, n = 2)',1.185,0.005,'V','E° = −ΔG°/(nF) = 228 600/(2·96 485) = <b>1,185 V</b>, algo menos que con agua líquida.','ΔG° = −nFE°; pasa los kJ a J.')
+  ],
+  probs:[
+   {t:'Ejemplo de los apuntes: reacciones de la pila de combustible',
+    enun:'Escribe las reacciones del ánodo y del cátodo de una pila de H₂/O₂ con membrana de intercambio de protones, la global, y explica el papel de la membrana. Calcula la eficiencia teórica sabiendo que ΔG° = −237,1 kJ/mol y ΔH° = −285,8 kJ/mol por mol de H₂.',
+    steps:['Ánodo (oxidación): H₂ → 2 H⁺ + 2 e⁻.',
+     'Cátodo (reducción): O₂ + 4 H⁺ + 4 e⁻ → 2 H₂O. Global (ánodo ×2 + cátodo): 2 H₂ + O₂ → 2 H₂O + energía eléctrica.',
+     'Membrana: deja pasar los H⁺ del ánodo al cátodo y no los electrones, que van por el circuito externo y dan la corriente.',
+     'Eficiencia máxima = ΔG°/ΔH° = 237,1/285,8 = <b>83,0 %</b>. Un motor térmico está limitado por Carnot.']},
+   {t:'Distribución de Fischer-Tropsch',
+    enun:'Para α = 0,7, calcula W₁ (metano), W₃ y la fracción C₁–C₄. ¿Dónde está el máximo de W<sub>n</sub>?',
+    steps:['W<sub>n</sub> = n(1 − α)²α<sup>n−1</sup> con (1 − α)² = 0,09.',
+     'W₁ = 0,09 → <b>9,0 %</b>; W₃ = 3·0,09·0,49 = <b>13,2 %</b>.',
+     'C₁–C₄: 0,09 + 0,126 + 0,1323 + 0,1235 = <b>47,2 %</b> (gases).',
+     'Máximo en n* ≈ −1/ln 0,7 = <b>2,8</b> → entre C₂ y C₃ (W₂ = 12,6 %, W₃ = 13,2 %, W₄ = 12,3 %). Para más gasolina hay que subir α (catalizador y condiciones).']},
+   {t:'Ejemplo de los apuntes: catálisis híbrida',
+    enun:'Compara catálisis homogénea y heterogénea y explica las dos soluciones híbridas que dan los apuntes.',
+    steps:['Homogénea: más selectiva y eficiente (centros iguales y accesibles), pero difícil de separar de los productos.',
+     'Heterogénea: fácil de separar y robusta, pero menos selectiva.',
+     '<b>Catálisis soportada:</b> el complejo se ancla a un sólido (sílice, polímero) → se filtra y se reutiliza.',
+     '<b>Sistema bifásico:</b> catalizador en una fase líquida y productos en otra inmiscible → se separan por decantación (p. ej., Rh con ligandos sulfonados en agua para la hidroformilación del propeno).']},
+   {t:'Potencial y trabajo eléctrico de una pila',
+    enun:'Una pila PEM consume 2,00 mol de H₂. Con E° = 1,229 V, ¿cuánto trabajo eléctrico máximo da, en kJ? ¿Cuántos culombios circulan?',
+    steps:['Cada H₂ cede 2 e⁻: carga = 2,00·2·96 485 = <b>3,86·10⁵ C</b>.',
+     'Trabajo máximo = carga·E° = 3,859·10⁵·1,229 = <b>4,74·10⁵ J = 474 kJ</b>.',
+     'Comprobación: 2,00 mol · 237,1 kJ/mol = 474,2 kJ = −ΔG°.',
+     'En la práctica se obtiene menos: sobrepotenciales (sobre todo en la reducción del O₂) y resistencia de la membrana.']}
+  ]}
+};
+
+/* ---------- baraja las opciones de cada pregunta de test (la correcta cambia de letra) ---------- */
+/* reparto equilibrado: en cada apartado la correcta cae el mismo número de veces en cada letra (2/2/2/2 con 8 de test) */
+for(const id in EXTRA){ const mcs=EXTRA[id].quiz.filter(c=>c.type==='mc');
+  const slots=mcs.map((_,i)=>i%4).map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  mcs.forEach((c,i)=>{ const t=Math.min(slots[i],c.o.length-1);
+    const rest=c.o.map((_,j)=>j).filter(j=>j!==c.k).map(j=>[Math.random(),j]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    rest.splice(t,0,c.k); c.o=rest.map(j=>c.o[j]); c.k=t; }); }
+
+/* ---------- componentes ---------- */
+/* ---------- componentes ---------- */
+function mkQ(c,onRes){
+  const d=document.createElement('div'); d.className='qitem';
+  d.innerHTML='<p class="qq">'+c.q+'</p>'; const fb=document.createElement('div'); fb.className='cfb';
+  if(c.type==='mc'){
+    c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1; const ok=j===c.k;
+      if(ok){b.classList.add('ok');fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e;}
+      else{b.classList.add('no');d.querySelectorAll('.opt')[c.k].classList.add('ok');fb.className='cfb no';fb.innerHTML='✘ No es esa. '+c.e;}
+      onRes&&onRes(ok); };
+      d.appendChild(b); });
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+c.unit+'</span> <button class="go">Comprobar</button> <button class="go">Ver solución</button>';
+    const inp=row.children[0], bOk=row.children[2], bSol=row.children[3]; let tries=0;
+    const check=()=>{ const x=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
+      tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
+      if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa las unidades y vuelve a probar.');} };
+    bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
+    d.appendChild(row);
+  }
+  d.appendChild(fb); return d;
+}
+function mkQuiz(list,title){
+  const box=document.createElement('div'); box.className='check';
+  box.innerHTML='<div class="qhead"><h4>'+title+'</h4><span class="qscore"></span></div><div class="dots"></div><div class="qbody"></div><div class="pbar"><button>◂ Anterior</button><button>Siguiente ▸</button><button>Empezar de nuevo</button></div>';
+  const dots=box.querySelector('.dots'), body=box.querySelector('.qbody'), sc=box.querySelector('.qscore'), [bP,bN,bR]=box.querySelectorAll('.pbar button');
+  let items=[], res=[], cur=0;
+  function build(){ body.innerHTML=''; dots.innerHTML=''; res=list.map(()=>null);
+    items=list.map((c,i)=>{ const it=mkQ(c,ok=>{res[i]=ok;paint();}); body.appendChild(it);
+      const dt=document.createElement('button'); dt.className='dot'; dt.textContent=i+1; dt.onclick=()=>go(i); dots.appendChild(dt); return it; });
+    go(0); }
+  function paint(){ const a=res.filter(x=>x!==null).length, o=res.filter(x=>x===true).length;
+    sc.textContent='Aciertos: '+o+' / '+a+' respondidas de '+list.length;
+    [...dots.children].forEach((d,i)=>{d.className='dot'+(i===cur?' cur':'')+(res[i]===true?' ok':res[i]===false?' no':'');});
+    if(a===list.length) sc.textContent+=o===list.length?' · ¡Perfecto!':o>=list.length*0.7?' · ¡Bien!':' · Repasa este apartado'; }
+  function go(i){ cur=Math.max(0,Math.min(list.length-1,i)); items.forEach((it,j)=>it.style.display=j===cur?'block':'none'); bP.disabled=cur===0; bN.disabled=cur===list.length-1; paint(); }
+  bP.onclick=()=>go(cur-1); bN.onclick=()=>go(cur+1); bR.onclick=build; build(); return box;
+}
+function mkProbs(sec,probs){
+  const h2=sec.querySelector('h2'), head=document.createElement('div'); head.className='shead';
+  h2.parentNode.insertBefore(head,h2); head.appendChild(h2);
+  const btn=document.createElement('button'); btn.className='pbtn'; btn.textContent='📘 Problemas tipo examen ('+probs.length+')'; head.appendChild(btn);
+  const box=document.createElement('div'); box.className='prob'; head.after(box);
+  const tabs=document.createElement('div'); tabs.className='ptabs'; box.appendChild(tabs); const panes=[];
+  probs.forEach((p,k)=>{ const tb=document.createElement('button'); tb.textContent='Problema '+(k+1); tabs.appendChild(tb);
+    const pane=document.createElement('div'); pane.innerHTML='<h4>'+p.t+'</h4><p class="enun">'+p.enun+'</p><p style="font-size:15px;color:var(--soft);margin:0">Inténtalo primero en papel. Luego ve abriendo la solución paso a paso.</p>'+
+      p.steps.map((s,i)=>'<div class="pstep"><b class="n">'+(i+1)+'</b><div>'+s+'</div></div>').join('')+'<div class="pbar"><button>Siguiente paso ▸</button><button>Ver todo</button><button>Ocultar solución</button></div>';
+    box.appendChild(pane); panes.push([tb,pane]);
+    const st=[...pane.querySelectorAll('.pstep')], [bN,bA,bH]=pane.querySelectorAll('.pbar button'); let n=0;
+    const upd=()=>{st.forEach((x,i)=>x.classList.toggle('show',i<n)); bN.disabled=n>=st.length; bN.textContent=n>=st.length?'Solución completa ✓':'Siguiente paso ▸';};
+    bN.onclick=()=>{n=Math.min(n+1,st.length);upd();}; bA.onclick=()=>{n=st.length;upd();}; bH.onclick=()=>{n=0;upd();}; upd();
+    tb.onclick=()=>panes.forEach(([t,pn],j)=>{t.classList.toggle('on',j===k); pn.style.display=j===k?'block':'none';}); });
+  panes[0][0].onclick(); btn.onclick=()=>{box.classList.toggle('open'); btn.classList.toggle('on');};
+}
+for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
+  mkProbs(sec,e.probs);
+  const t=document.createElement('div'); t.className='exam'; t.innerHTML='<h4>🎯 Para el examen</h4><ul>'+e.tips+'</ul>'; sec.appendChild(t);
+  sec.appendChild(mkQuiz(e.quiz,'✓ Comprueba que lo has entendido · '+e.quiz.length+' preguntas')); }
+
+/* ---------- simulacro: 10 preguntas al azar de todo el tema ---------- */
+(function(){
+  const all=[].concat(...Object.values(EXTRA).map(e=>e.quiz)), host=document.getElementById('quiz');
+  function nuevo(){ const pick=all.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    host.innerHTML=''; host.appendChild(mkQuiz(pick,'Simulacro · 10 preguntas al azar')); }
+  document.getElementById('nuevoSim').onclick=nuevo; nuevo();
+})();
+
+/* ---------- examen final del tema ---------- */
+(function(){
+  const host=document.getElementById('examen'), MIN=45;
+  const NOMBRE={}; document.querySelectorAll('nav a').forEach(a=>NOMBRE[a.getAttribute('href').slice(1)]=a.textContent);
+  let timer=null;
+  function ok(c,a){ if(a==null||a==='') return false; if(c.type==='mc') return a===c.k;
+    const x=parseFloat(String(a).replace(/\s/g,'').replace(',','.')); return isFinite(x)&&Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol); }
+  function nuevo(){
+    clearInterval(timer);
+    let pick=[]; for(const id in EXTRA){ pick.push(...EXTRA[id].quiz.map(c=>[Math.random(),{id,c}]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])); }
+    pick=pick.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    host.innerHTML='<div class="exhead"><span class="extime" id="exTime"></span><button class="pbtn" id="exNew">🔀 Nuevo examen</button></div><div class="nota" id="exNota" style="display:none"></div>';
+    const items=pick.map((p,i)=>{
+      const d=document.createElement('div'); d.className='exq'; d.innerHTML='<p class="qq"><b>'+(i+1)+'.</b> '+p.c.q+'</p>'; let ans=null;
+      if(p.c.type==='mc') p.c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t;
+        b.onclick=()=>{ if(d.dataset.done)return; ans=j; d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; d.appendChild(b); });
+      else { const row=document.createElement('div'); row.className='numrow'; row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+p.c.unit+'</span>';
+        row.firstChild.oninput=e=>{ans=e.target.value;}; d.appendChild(row); }
+      host.appendChild(d); return {p,d,get:()=>ans};
+    });
+    const bar=document.createElement('div'); bar.className='pbar'; bar.innerHTML='<button class="go entregar">✅ Entregar examen</button>'; host.appendChild(bar);
+    let left=MIN*60; const tEl=document.getElementById('exTime');
+    const tick=()=>{ tEl.textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' · '+pick.length+' preguntas · sin pistas hasta entregar'; if(left--<=0) entregar(); };
+    tick(); timer=setInterval(tick,1000);
+    function entregar(){
+      clearInterval(timer); let n=0; const mal={};
+      items.forEach(({p,d,get})=>{ d.dataset.done=1; const a=get(), good=ok(p.c,a); if(good) n++; else mal[p.id]=(mal[p.id]||0)+1;
+        d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
+        if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
+        const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmtR(p.c.v)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        d.appendChild(fb); });
+      const nota=n/items.length*10, nb=document.getElementById('exNota');
+      const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');
+      nb.innerHTML='Nota: '+fmt(nota,1)+' / 10 <small>('+n+' de '+items.length+' correctas)</small><br><small>'+(nota>=9?'¡Sobresaliente! ':nota>=7?'¡Notable! ':nota>=5?'Aprobado, pero hay que afinar. ':'Suspenso: repasa antes de volver a intentarlo. ')+(rep.length?'Repasa: '+rep.join(' · ')+'.':'Sin fallos.')+'</small>';
+      nb.style.display='block'; bar.innerHTML=''; tEl.textContent='Examen corregido · abajo tienes la explicación de cada pregunta'; nb.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    bar.querySelector('button').onclick=()=>{ const sin=items.filter(x=>x.get()==null||x.get()==='').length; if(!sin||confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?')) entregar(); };
+    document.getElementById('exNew').onclick=nuevo;
+  }
+  nuevo();
+})();
+
+/* ---------- casillas para escribir un valor exacto en cada deslizador ---------- */
+document.querySelectorAll('.ctrl input[type=range]').forEach(r=>{
+  const n=document.createElement('input'); n.className='exact'; n.inputMode='decimal'; n.value=String(+r.value).replace('.',','); n.title='Escribe un valor exacto y pulsa Intro';
+  r.after(n);
+  const aplica=()=>{ let v=parseFloat(n.value.replace(/\s/g,'').replace(',','.')); if(!isFinite(v)){n.value=String(+r.value).replace('.',',');return;}
+    v=Math.min(+r.max,Math.max(+r.min,v)); r.value=v; r.oninput&&r.oninput(); n.value=String(+r.value).replace('.',','); };
+  n.onchange=aplica; n.onkeydown=e=>{if(e.key==='Enter')aplica();};
+  r.addEventListener('input',()=>{n.value=String(+r.value).replace('.',',');});
+  const sel=r.closest('.ctrl').querySelector('select'); if(sel) sel.addEventListener('change',()=>{n.value=String(+r.value).replace('.',',');});
+});
+</script>
+</body>
+</html>

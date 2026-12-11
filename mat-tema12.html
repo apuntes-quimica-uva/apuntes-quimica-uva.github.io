@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materiales · Tema 12 · Materiales cerámicos y vidrios</title>
+<style>
+:root{
+  --bg:#f8f2fb; --card:#ffffff; --ink:#2b1636; --soft:#6b5876; --line:#ead9f2;
+  --accent:#8e24aa; --accent2:#0f766e; --ok:#15803d; --bad:#b91c1c; --hl:#f3e5f8;
+  --ideal:#64748b; --real:#8e24aa; --third:#0f766e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#3b0a4f 0%,#8e24aa 100%);color:#fff;padding:42px 20px 34px}
+header .wrap{max-width:980px;margin:0 auto}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.75}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.2}
+header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;z-index:5;background:rgba(248,242,251,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+section h2{margin:0 0 4px;font-size:25px}
+section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.lead{color:var(--soft);margin:2px 0 14px}
+.key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{background:#faff3c;border-left:5px solid #d6c600;color:#1f2600;box-shadow:0 0 0 1px #e8de00 inset;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn *,mark.ojo *{color:#1f2600 !important}
+mark.ojo{background:#faff3c;color:#1f2600;padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:#faf5fc;border-radius:12px;border:1px dashed var(--line)}
+.fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr} header h1{font-size:27px} section{padding:20px 16px}}
+.lab{background:#faf5fc;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.lab h3{margin:0 0 8px;font-size:16px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;display:block;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+.ctrl select,.ctrl button{font:inherit;font-size:15px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.out{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.read{font-size:15.5px;color:var(--soft);margin-top:8px;min-height:24px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;background:#fcf9fd}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.step{display:flex;gap:12px;margin:10px 0}
+.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.score{font-weight:700;font-size:18px;margin-top:10px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent2);color:var(--accent2);background:#fff;cursor:pointer;white-space:nowrap}
+.pbtn:hover,.pbtn.on{background:var(--accent2);color:#fff}
+.prob{display:none;border:2px solid var(--accent2);border-radius:14px;padding:16px 18px;margin:14px 0;background:#f0f8f7}
+.prob.open{display:block}
+.prob h4{margin:0 0 6px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.prob .enun{font-weight:600;margin:0 0 10px}
+.prob .pstep{display:none;gap:12px;margin:10px 0}
+.prob .pstep.show{display:flex}
+.prob .pstep b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.prob .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prob .pbar button,.check button.go{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check{border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:18px 0 4px;background:#faf5fc}
+.check h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.check p.qq{margin:0 0 8px;font-weight:600}
+.check .opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check .opt.ok{background:#e9f7ee;border-color:var(--ok)} .check .opt.no{background:#fdecec;border-color:var(--bad)}
+.check .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check input.num{font:inherit;width:140px;padding:6px 10px;border-radius:8px;border:1px solid #dcc6e6;background:#fff;color:var(--ink)}
+.check .cfb{margin-top:8px;font-size:15px}
+.check .cfb.ok{color:var(--ok)} .check .cfb.no{color:var(--bad)}
+.check .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.check .qscore{font-size:14px;font-weight:700;color:var(--soft)}
+.check .dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.check .dot{font:inherit;font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.check .dot.cur{outline:2px solid var(--accent)} .check .dot.ok{background:#e9f7ee;border-color:var(--ok)} .check .dot.no{background:#fdecec;border-color:var(--bad)}
+.check .pbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.check .pbar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check button:disabled,.prob button:disabled{opacity:.45;cursor:default}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ptabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent2);background:#fff;color:var(--accent2);cursor:pointer}
+.ptabs button.on{background:var(--accent2);color:#fff}
+.exam{border-left:5px solid var(--accent);background:#f6eefa;border-radius:10px;padding:12px 16px;margin:18px 0 4px}
+.exam h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.exam ul{margin:0;padding-left:20px} .exam li{margin:5px 0;font-size:15.5px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.extime{font-weight:700;color:var(--accent2)}
+.exq{border-top:1px solid var(--line);padding:12px 0}
+.check .opt.sel{border-color:var(--accent2);background:#e6f4f2;font-weight:600}
+.exq.ok{background:#f3fbf6} .exq.no{background:#fef6f6}
+.nota{font-size:24px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.nota small{font-size:15px;font-weight:500}
+.check button.entregar{font-weight:700;border-color:var(--accent);color:var(--accent)}
+input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px solid #dcc6e6;border-radius:6px;background:#fff;color:var(--ink);margin-left:6px}
+
+.rx{display:block;font-family:Consolas,"Cambria Math",monospace;font-size:15px;background:#faf5fc;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.selout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15.5px;min-height:44px}
+.seg{flex-wrap:wrap} .seg button{margin:2px 0}
+h3{color:var(--accent2)}
+.res1{background:#eef7f6;border:1px solid #b9ddd8;border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0} .res1 h4{margin:0 0 4px;color:var(--accent2);font-size:14px;text-transform:uppercase;letter-spacing:.06em} .res1 ul{margin:0;padding-left:20px} .res1 li{margin:3px 0;font-size:15.5px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+
+/* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.lab,.card,.box,.exam,.key,.tip,.warn,details{min-width:0;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+svg{height:auto}
+.ctrl label{flex-wrap:wrap;max-width:100%;min-width:0}
+.ctrl input[type=range]{flex:1 1 120px;min-width:100px;max-width:100%}
+.ctrl select{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f,.rx,.fi,code,pre{white-space:normal;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+canvas{touch-action:pan-y}
+@media (max-width:640px){
+  html{scroll-behavior:auto}
+  body{font-size:16px}
+  .lab{padding:10px}
+  .ctrl{gap:10px 14px}
+  input.exact{width:64px}
+}
+</style>
+<script>/*movil-resize*/(function(){var add=window.addEventListener.bind(window),w=innerWidth;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var g=f;f=function(e){if(innerWidth!==w)g(e);};}return add(t,f,o);};add('resize',function(){setTimeout(function(){w=innerWidth;},0);});})();</script>
+
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">3.º de Química · Universidad de Valladolid · Material interactivo</div>
+  <h1>Materiales · Tema 12 · Materiales cerámicos y vidrios</h1>
+  <p>Silicatos y arcillas, cómo se fabrica una cerámica, óxidos y sinterización, cerámicos no óxidos (SiC, Si₃N₄, B₄C, BN, AlN y boruros); vidrios: vitrificación y nucleación, separación de fases y textura, descomposición espinodal, vidrios comerciales (sílice, ventanas, VYCOR, PYREX) y vitrocerámicos. Con simulaciones, problemas resueltos y examen final.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#h1">1 · Silicatos y arcillas</a>
+  <a href="#h2">2 · Procesado y feldespato</a>
+  <a href="#h3">3 · Óxidos y sinterización</a>
+  <a href="#h4">4 · No óxidos</a>
+  <a href="#h5">5 · Vitrificación y nucleación</a>
+  <a href="#h6">6 · Separación de fases y textura</a>
+  <a href="#h7">7 · Espinodal frente a nucleación</a>
+  <a href="#h8">8 · Vidrios comerciales</a>
+  <a href="#ejemplo">Ejemplo</a>
+  <a href="#simul">Simulacro</a>
+  <a href="#exam">🎓 Examen final</a>
+</div></nav>
+
+<main>
+
+<!-- 1 -->
+<section id="h1">
+  <h2><span class="num">1</span>Cerámicos, silicatos y arcillas</h2>
+  <p class="lead">Qué es un cerámico, en qué familias se divide y por qué la arcilla se puede moldear con agua y el cuarzo no.</p>
+  <p>Un <b>material cerámico</b> es un sólido <b>inorgánico</b>, <b>no molecular</b> (una red extendida, no moléculas sueltas) y <b>no metálico</b>. Sus enlaces son iónicos y covalentes, muy direccionales y fuertes; por eso los cerámicos son <b>duros, refractarios y frágiles</b>: no se deforman plásticamente, y ante un golpe o aguantan o se rompen (Callister, cap. 12). Los apuntes los dividen en tres familias:</p>
+  <div class="grid2">
+    <div class="step"><b class="n">S</b><div><b>Silicatos</b> (cerámica tradicional): cuarzo, arcilla y feldespato. Ladrillo, loza, gres, porcelana.</div></div>
+    <div class="step"><b class="n">O</b><div><b>Óxidos</b> de un solo metal: Al₂O₃, ZrO₂, BeO, UO₂… (apartado 3).</div></div>
+    <div class="step"><b class="n">N</b><div><b>No óxidos</b>: carburos, nitruros y boruros: SiC, Si₃N₄, B₄C, BN, AlN (apartado 4).</div></div>
+    <div class="step"><b class="n">V</b><div><b>Vidrios</b>: también inorgánicos y no metálicos, pero <b>amorfos</b> (apartados 5–8).</div></div>
+  </div>
+
+  <h3>Las tres materias primas de los silicatos</h3>
+  <table>
+    <tr><th>Componente</th><th>Qué es</th><th>Qué aporta a la pasta</th></tr>
+    <tr><td><b>Cuarzo</b></td><td>SiO₂ cristalino</td><td>Esqueleto o relleno: barato, duro y refractario; apenas cambia al cocer</td></tr>
+    <tr><td><b>Arcilla</b></td><td>Aluminosilicato hidratado <b>en capas</b> (p. ej., caolinita Al₂Si₂O₅(OH)₄)</td><td><b>Plasticidad</b>: el agua entra entre las capas, las lubrica y la pasta se puede moldear</td></tr>
+    <tr><td><b>Feldespato</b></td><td>Aluminosilicato con K⁺, Na⁺ o Ca²⁺ (p. ej., KAlSi₃O₈)</td><td><b>Fundente</b>: es lo primero que funde al cocer; forma un vidrio que pega los granos (apartado 2)</td></tr>
+  </table>
+
+  <h3>Estructura de las arcillas: capas T y O</h3>
+  <p>Las arcillas se construyen con dos tipos de lámina: una <b>tetraédrica (T)</b>, de tetraedros SiO₄ que comparten tres vértices, y una <b>octaédrica (O)</b>, de octaedros AlO₆ (con OH). Según cómo se apilen:</p>
+  <svg viewBox="0 0 720 230" role="img" aria-label="Apilamiento de capas TO y TOT en caolinita, illita y esmectita" style="width:100%;max-width:720px;display:block;margin:6px auto">
+    <g font-family="Segoe UI,sans-serif" font-size="13">
+      <text x="100" y="18" text-anchor="middle" style="fill:var(--ink);font-weight:600">Caolinita 1:1 (TO)</text>
+      <rect x="40" y="30" width="120" height="16" rx="3" style="fill:var(--accent)"/><text x="100" y="42" text-anchor="middle" fill="#fff">SiO₄ (T)</text>
+      <rect x="40" y="48" width="120" height="16" rx="3" style="fill:var(--ideal)"/><text x="100" y="60" text-anchor="middle" fill="#fff">AlO₆ (O)</text>
+      <text x="100" y="80" text-anchor="middle" style="fill:var(--soft)" font-size="12">enlaces de H (no entra agua)</text>
+      <rect x="40" y="88" width="120" height="16" rx="3" style="fill:var(--accent)"/><text x="100" y="100" text-anchor="middle" fill="#fff">SiO₄ (T)</text>
+      <rect x="40" y="106" width="120" height="16" rx="3" style="fill:var(--ideal)"/><text x="100" y="118" text-anchor="middle" fill="#fff">AlO₆ (O)</text>
+
+      <text x="360" y="18" text-anchor="middle" style="fill:var(--ink);font-weight:600">Illita 2:1 (TOT)</text>
+      <rect x="300" y="30" width="120" height="14" rx="3" style="fill:var(--accent)"/><rect x="300" y="46" width="120" height="14" rx="3" style="fill:var(--ideal)"/><rect x="300" y="62" width="120" height="14" rx="3" style="fill:var(--accent)"/>
+      <g style="fill:var(--accent2)"><circle cx="320" cy="86" r="5"/><circle cx="345" cy="86" r="5"/><circle cx="370" cy="86" r="5"/><circle cx="395" cy="86" r="5"/></g>
+      <text x="430" y="90" style="fill:var(--accent2)" font-size="12">K⁺ (fija las capas)</text>
+      <rect x="300" y="96" width="120" height="14" rx="3" style="fill:var(--accent)"/><rect x="300" y="112" width="120" height="14" rx="3" style="fill:var(--ideal)"/><rect x="300" y="128" width="120" height="14" rx="3" style="fill:var(--accent)"/>
+
+      <text x="610" y="18" text-anchor="middle" style="fill:var(--ink);font-weight:600">Esmectita 2:1 (TOT)</text>
+      <rect x="550" y="30" width="120" height="14" rx="3" style="fill:var(--accent)"/><rect x="550" y="46" width="120" height="14" rx="3" style="fill:var(--ideal)"/><rect x="550" y="62" width="120" height="14" rx="3" style="fill:var(--accent)"/>
+      <g style="fill:#fff;stroke:var(--soft)"><circle cx="562" cy="88" r="5"/><circle cx="582" cy="98" r="5"/><circle cx="602" cy="86" r="5"/><circle cx="622" cy="100" r="5"/><circle cx="642" cy="90" r="5"/><circle cx="660" cy="99" r="5"/></g>
+      <g style="fill:var(--accent2)"><circle cx="592" cy="92" r="4"/><circle cx="650" cy="93" r="4"/></g>
+      <text x="610" y="128" text-anchor="middle" style="fill:var(--soft)" font-size="12">H₂O + Na⁺ hidratado: se hincha</text>
+      <rect x="550" y="136" width="120" height="14" rx="3" style="fill:var(--accent)"/><rect x="550" y="152" width="120" height="14" rx="3" style="fill:var(--ideal)"/><rect x="550" y="168" width="120" height="14" rx="3" style="fill:var(--accent)"/>
+      <text x="360" y="215" text-anchor="middle" style="fill:var(--soft)" font-size="12">Morado: lámina tetraédrica SiO₄ · gris: lámina octaédrica AlO₆ · verde azulado: cationes interlaminares · círculos blancos: agua</text>
+    </g>
+  </svg>
+  <ul>
+    <li><b>Caolinita (caolín), 1:1 o TO:</b> una lámina T y una O. Las capas TO se unen entre sí por enlaces de hidrógeno (OH de una con O de la siguiente): el agua no entra entre ellas, no se hincha. Es la arcilla de la porcelana.</li>
+    <li><b>Illita, 2:1 o TOT:</b> una O entre dos T. En el hueco entre capas TOT hay <b>K⁺</b>, que las une con fuerza y no deja entrar agua.</li>
+    <li><b>Esmectita, 2:1 o TOT:</b> capas TOT unidas por <b>enlaces débiles</b>; en esos huecos entran el <b>agua</b> y <b>cationes hidratados</b> (Na⁺): la arcilla se <b>hincha</b> y es muy plástica.</li>
+  </ul>
+
+  <div class="lab">
+    <h3>Simulación · ¿qué arcilla se hincha al mojarla?</h3>
+    <canvas id="cvClay" height="260"></canvas>
+    <div class="ctrl">
+      <label>Arcilla <select id="clT"><option value="k">Caolinita (1:1, TO)</option><option value="i">Illita (2:1, TOT con K⁺)</option><option value="e" selected>Esmectita (2:1, TOT con Na⁺ hidratado)</option></select></label>
+      <label>Humedad relativa (%) <input id="clH" type="range" min="0" max="100" step="1" value="60"></label>
+    </div>
+    <div class="read" id="clR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Esquema cualitativo: solo el espacio entre capas de la esmectita crece con el agua; la separación dibujada no es un dato medido.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Cerámico = inorgánico, no molecular y no metálico: duro, refractario y frágil. Familias: silicatos, óxidos y no óxidos (y los vidrios, amorfos). En los silicatos, el <b>cuarzo</b> es el esqueleto, la <b>arcilla</b> da la plasticidad (agua entre capas) y el <b>feldespato</b> es el fundente.</div>
+  <details><summary>Completa la teoría: definiciones y detalles de examen</summary>
+    <ul>
+      <li><b>«No molecular»:</b> la red se extiende en todo el sólido (SiO₂ es una red de tetraedros, no moléculas de SiO₂).</li>
+      <li><b>«No deformables»:</b> sus enlaces direccionales impiden que los planos se deslicen como en un metal; por eso no hay deformación plástica y la rotura es frágil.</li>
+      <li><b>Lámina T:</b> tetraedros SiO₄ que comparten 3 vértices (Si₂O₅²⁻ en la lámina). <b>Lámina O:</b> octaedros de Al³⁺ rodeado de O y OH.</li>
+      <li><b>Nomenclatura 1:1 y 2:1:</b> número de láminas T por cada lámina O.</li>
+      <li><b>Hinchamiento:</b> esmectita sí (enlaces débiles + cationes hidratados); illita no (K⁺ sin hidratar, que encaja y une las capas); caolinita no (enlaces de H).</li>
+      <li><b>Al calentar la caolinita</b> pierde sus OH como agua: Al₂Si₂O₅(OH)₄ → Al₂Si₂O₇ + 2 H₂O (metacaolín), un 13,96 % de su masa.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Cerámico: inorgánico, no molecular, no metálico → duro y frágil.</li><li>Familias: silicatos, óxidos, no óxidos (+ vidrios).</li><li>Cuarzo = esqueleto; arcilla = plasticidad; feldespato = fundente.</li><li>Caolinita TO (1:1, enlaces de H); illita TOT con K⁺; esmectita TOT con agua y Na⁺ → se hincha.</li><li><mark class="ojo">⚠️ Trampa: illita y esmectita son ambas 2:1; solo se hincha la esmectita.</mark></li></ul></div>
+</section>
+
+<!-- 2 -->
+<section id="h2">
+  <h2><span class="num">2</span>Fabricación de cerámicas de silicato y el triángulo feldespato–arcilla–cuarzo</h2>
+  <p class="lead">Cinco pasos, del barro a la pieza, y cómo la cantidad de feldespato decide si sale un ladrillo poroso o una porcelana translúcida.</p>
+  <h3>Síntesis en cinco pasos</h3>
+  <div class="step"><b class="n">1</b><div><b>Mezcla</b> de los componentes (cuarzo, arcilla, feldespato y agua).</div></div>
+  <div class="step"><b class="n">2</b><div><b>Moldeado</b>: <b>extrusión</b> (la pasta se empuja a presión por un tubo y sale por una boquilla con la forma deseada: tubos, ladrillos), <b>molde de yeso</b> (el yeso absorbe el agua de la pasta, la pieza encoge un poco y se desmolda con facilidad) o <b>torno</b>.</div></div>
+  <div class="step"><b class="n">3</b><div><b>Secado</b>: es la etapa <b>crítica</b>. Hay que eliminar el agua <b>de forma controlada</b> (lenta) hasta dejar como mucho un 5 %. Si se seca deprisa, la superficie encoge antes que el interior y la pieza se agrieta o se rompe.</div></div>
+  <div class="step"><b class="n">4</b><div><b>Proceso térmico o cocción</b>: se calienta para eliminar el agua que queda y para que los componentes <b>reaccionen</b> y formen la estructura final. Lo primero que funde es el <b>feldespato</b>; ese fundido moja y rodea los granos y, al enfriar, queda como un vidrio que actúa de <b>pegamento</b>.</div></div>
+  <div class="step"><b class="n">5</b><div><b>Acabado</b>: p. ej., el <b>esmalte</b>: feldespato + un óxido fundente se aplican y se cuecen para dar una capa vítrea <b>no porosa</b> (vajilla, inodoros).</div></div>
+
+  <h3>El triángulo feldespato–arcilla–cuarzo</h3>
+  <p>Las composiciones de la pasta se representan en un diagrama ternario. Lo que más cambia el producto es la proporción de <b>feldespato</b> (el fundente). Siguiendo los puntos 1 → 4 del dibujo de los apuntes (cada vez más feldespato):</p>
+  <table>
+    <tr><th>Zona</th><th>Feldespato</th><th>Qué pasa al cocer</th><th>Producto</th></tr>
+    <tr><td><b>1</b></td><td>Muy poco (≈ 0, pero ≠ 0)</td><td>El poco fundido solo pega los granos por los puntos de contacto</td><td>Cerámica <b>porosa</b> (ladrillo, barro cocido)</td></tr>
+    <tr><td><b>2</b></td><td>Algo más</td><td>Hay fundido suficiente para <b>tapar los poros</b></td><td>Cerámica <b>impermeable</b> (gres)</td></tr>
+    <tr><td><b>3</b></td><td>Intermedio</td><td>El feldespato fundido <b>disuelve parte</b> de la arcilla y del cuarzo</td><td>Cerámica <b>translúcida</b>: <b>porcelana</b> (máxima calidad)</td></tr>
+    <tr><td><b>4</b></td><td>Mucho</td><td>Disuelve todos los componentes o los funde</td><td>La pieza pierde la forma (se acerca a un vidrio)</td></tr>
+  </table>
+  <p>Composición típica de una porcelana: <b>50 % arcilla, 25 % cuarzo, 25 % feldespato</b> (Callister, cap. 13).</p>
+
+  <div class="lab">
+    <h3>Simulación · arrastra el punto por el triángulo</h3>
+    <canvas id="cvTri" height="380"></canvas>
+    <div class="ctrl">
+      <label>% feldespato <input id="trF" type="range" min="0" max="100" step="0.5" value="25"></label>
+      <label>% arcilla <input id="trA" type="range" min="0" max="100" step="0.5" value="50"></label>
+      <button id="trP">Porcelana (50/25/25)</button>
+    </div>
+    <div class="read" id="trR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">El % de cuarzo es lo que falta hasta 100. Los apuntes no dan límites numéricos entre las zonas 1–4: las franjas siguen la altura de los puntos de su dibujo y son <b>orientativas</b>.</p>
+  </div>
+
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «4. → lo primero que se funde es el feldespato…» junto al punto 1 del triángulo. Ese «4» es el <b>paso 4 (cocción)</b> de la síntesis, no la zona 4 del diagrama: lo que describe (un poco de fundido que pega granos y deja una arcilla porosa) es la <b>zona 1</b>.</div>
+  <div class="key"><b>Idea clave.</b> Mezcla → moldeado → <b>secado lento</b> (crítico, ≤ 5 % de agua) → cocción (el feldespato funde y pega) → acabado. Más feldespato = más fase vítrea: porosa → impermeable → translúcida (porcelana) → se deforma.</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Por qué el yeso:</b> es poroso y absorbe el agua de la pasta; al perderla, la pieza contrae y se separa del molde.</li>
+      <li><b>Por qué el secado es crítico:</b> al salir el agua las partículas se acercan y la pieza contrae; si el gradiente de humedad es grande, la contracción no es uniforme y aparecen tensiones y grietas.</li>
+      <li><b>En la cocción</b> se elimina el agua restante (también la de los OH de la arcilla) y se forman nuevas fases; el fundido de feldespato se convierte en vidrio al enfriar.</li>
+      <li><b>Esmalte:</b> feldespato + óxido fundente → capa vítrea no porosa, impermeable y fácil de limpiar.</li>
+      <li><b>Lectura del ternario:</b> cada vértice es el 100 % de un componente; el % de un componente se lee en paralelo al lado opuesto a su vértice.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>5 pasos: mezcla, moldeado (extrusión, yeso, torno), secado, cocción, acabado.</li><li>Secado lento y controlado: ≤ 5 % de agua o se rompe.</li><li>El feldespato funde primero y pega los granos.</li><li>1 porosa · 2 impermeable · 3 translúcida (porcelana) · 4 se funde todo.</li><li><mark class="ojo">⚠️ Trampa: la porcelana no es la de más feldespato; la zona 4 se deforma.</mark></li></ul></div>
+</section>
+
+<!-- 3 -->
+<section id="h3">
+  <h2><span class="num">3</span>Óxidos y sinterización</h2>
+  <p class="lead">Polvos sin plasticidad que se convierten en piezas densas sin llegar a fundirse.</p>
+  <p>Los <b>óxidos</b> (de un solo metal: Al₂O₃, ZrO₂, BeO, UO₂…) <b>no tienen estructura en capas</b> donde pueda entrar el agua: <b>no son plásticos</b> y hay que dárselo. El polvo del óxido se mezcla con <b>materiales orgánicos plastificantes</b> (aglutinantes) para poder moldearlo, y después:</p>
+  <div class="step"><b class="n">1</b><div><b>Primer calentamiento:</b> se quema y elimina el material orgánico plastificante.</div></div>
+  <div class="step"><b class="n">2</b><div><b>Sinterización:</b> se calienta a <b>T alta pero menor que la de fusión</b>. Se favorece la <b>difusión</b> de los átomos de los granos de óxido, que forman «cuellos» y se <b>sueldan</b> unos con otros: la estructura se hace <b>más compacta</b>, baja la porosidad y la pieza contrae.</div></div>
+  <svg viewBox="0 0 640 140" role="img" aria-label="Etapas de la sinterización: granos sueltos, cuellos y pieza densa" style="width:100%;max-width:640px;display:block;margin:8px auto">
+    <g style="fill:var(--accent);opacity:.85"><circle cx="60" cy="50" r="26"/><circle cx="114" cy="50" r="26"/><circle cx="60" cy="104" r="26"/><circle cx="114" cy="104" r="26"/></g>
+    <g style="fill:var(--accent);opacity:.85"><circle cx="280" cy="54" r="28"/><circle cx="330" cy="54" r="28"/><circle cx="280" cy="102" r="28"/><circle cx="330" cy="102" r="28"/><rect x="290" y="64" width="30" height="28"/></g>
+    <g style="fill:var(--accent);opacity:.85"><rect x="480" y="34" width="88" height="88" rx="14"/></g>
+    <g style="fill:#fff"><circle cx="524" cy="78" r="3"/><circle cx="505" cy="56" r="2"/></g>
+    <g font-family="Segoe UI,sans-serif" font-size="13" style="fill:var(--ink)" text-anchor="middle"><text x="87" y="136">polvo compactado</text><text x="305" y="136">cuellos (difusión)</text><text x="524" y="136">pieza densa, poros residuales</text></g>
+    <g style="stroke:var(--accent2);fill:none" stroke-width="2"><path d="M160 78 h70"/><path d="M380 78 h70"/></g>
+    <g style="fill:var(--accent2)"><path d="M230 72 l10 6 l-10 6z"/><path d="M450 72 l10 6 l-10 6z"/></g>
+  </svg>
+  <p>La <b>fuerza motriz</b> es la disminución de la energía superficial: al soldarse los granos desaparece superficie (Callister, cap. 13). Como depende de la difusión en el sólido, hace falta T alta; una regla práctica es la de <b>Tammann</b>: la movilidad en un sólido se vuelve apreciable hacia los <b>2/3 de su temperatura de fusión en kelvin</b> (West).</p>
+
+  <h3>Óxidos de los apuntes y para qué sirven</h3>
+  <table>
+    <tr><th>Óxido</th><th>Propiedad que lo hace útil</th><th>Uso</th></tr>
+    <tr><td><b>Al₂O₃</b></td><td>Aislante eléctrico y refractario</td><td>Recubrir electrodos para protegerlos de T muy altas (aislante de las bujías)</td></tr>
+    <tr><td><b>ZrO₂</b></td><td>Aislante electrónico pero <b>buen conductor iónico</b> (O²⁻) a T alta; T<sub>f</sub> ≈ 2700 °C; resiste el <b>choque térmico</b></td><td>Hornos, cuchillos cerámicos; electrolitos sólidos (circona estabilizada, Tema 7)</td></tr>
+    <tr><td><b>BeO</b></td><td>Aislante eléctrico y, a la vez, <b>buen conductor del calor</b></td><td>Soportes y disipadores en electrónica</td></tr>
+    <tr><td><b>UO₂</b></td><td>Óxido de uranio, refractario</td><td>Combustible de las <b>centrales nucleares</b></td></tr>
+  </table>
+
+  <div class="key"><b>Recuadro de aplicaciones (seminario de biomateriales).</b> En los implantes (cadera, dentales) se ha pasado del <b>titanio</b> a los implantes <b>cerámicos</b> y, por último, a la <b>hidroxiapatita</b>, el fosfato cálcico del hueso. Su estructura porosa es muy parecida a la del hueso esponjoso real: <b>favorece que crezca tejido óseo</b> a su alrededor y se <b>revasculariza</b> de forma natural (los vasos sanguíneos entran en sus poros). Por eso se usa en <b>implantes oculares</b>: los músculos del ojo se insertan en el implante y el ojo artificial se puede mover.</div>
+
+  <div class="lab">
+    <h3>Simulación · ventana de sinterización</h3>
+    <canvas id="cvSin" height="300"></canvas>
+    <div class="ctrl">
+      <label>Óxido <select id="siO"><option value="2072">Al₂O₃ (T<sub>f</sub> 2072 °C)</option><option value="2715">ZrO₂ (T<sub>f</sub> 2715 °C)</option><option value="2530">BeO (T<sub>f</sub> 2530 °C)</option><option value="2865">UO₂ (T<sub>f</sub> 2865 °C)</option></select></label>
+      <label>T de sinterización (°C) <input id="siT" type="range" min="800" max="2800" step="5" value="1500"></label>
+      <label>Tiempo (h) <input id="sit" type="range" min="0.5" max="20" step="0.1" value="4"></label>
+      <label>Q de difusión (kJ/mol) <input id="siQ" type="range" min="200" max="700" step="5" value="400"></label>
+    </div>
+    <div class="read" id="siR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo de juguete, solo para ver tendencias: densidad relativa ρ<sub>r</sub> = 1 − (1 − 0,6)·e<sup>−kt</sup>, con k = 0,5 h⁻¹·e<sup>−(Q/R)(1/T − 1/T<sub>T</sub>)</sup> y T<sub>T</sub> = ⅔T<sub>f</sub> (K). Los valores no son de ningún óxido real; lo que vale es la forma: más T y más tiempo densifican, y nunca hay que pasar de T<sub>f</sub>.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Óxido = sin capas = sin plasticidad → se añade un plastificante orgánico, se quema y se <b>sinteriza</b>: T alta (&lt; T<sub>f</sub>), difusión, los granos se sueldan, la pieza se densifica y contrae. Al₂O₃ aislante de electrodos; ZrO₂ conductor iónico refractario; BeO aislante que conduce el calor; UO₂ combustible nuclear.</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Por qué no se funden y se cuelan como un metal:</b> sus T<sub>f</sub> son altísimas (Al₂O₃ 2072 °C, ZrO₂ ≈ 2700 °C) y caras de alcanzar; la sinterización consigue una pieza densa muy por debajo.</li>
+      <li><b>Densidad relativa</b> = ρ<sub>medida</sub>/ρ<sub>teórica</sub>; <b>porosidad</b> = 1 − ρ<sub>r</sub>. La alúmina densa tiene ρ<sub>teórica</sub> = 3,98 g/cm³ (Callister).</li>
+      <li><b>Contracción:</b> la masa no cambia, así que V<sub>2</sub>/V<sub>1</sub> = ρ<sub>1</sub>/ρ<sub>2</sub>; la contracción lineal es 1 − (V<sub>2</sub>/V<sub>1</sub>)<sup>1/3</sup>.</li>
+      <li><b>Difusión:</b> D = D<sub>0</sub>·e<sup>−Q/RT</sup>; un aumento moderado de T multiplica la velocidad de sinterización.</li>
+      <li><b>BeO y AlN</b> son los dos ejemplos de «aislante eléctrico que conduce bien el calor»: uno óxido y otro no óxido.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Óxidos sin capas → sin plasticidad → plastificante orgánico.</li><li>1) Quemar el orgánico; 2) sinterizar a T &lt; T<sub>f</sub>: difusión y granos soldados.</li><li>Fuerza motriz: menos superficie. Tammann ≈ ⅔T<sub>f</sub> (K).</li><li>Al₂O₃ electrodos · ZrO₂ hornos y cuchillos · BeO conduce calor · UO₂ nuclear.</li><li><mark class="ojo">⚠️ Trampa: sinterizar NO es fundir; se trabaja por debajo de T<sub>f</sub>.</mark></li></ul></div>
+</section>
+
+<!-- 4 -->
+<section id="h4">
+  <h2><span class="num">4</span>Cerámicos no óxidos: carburos, nitruros y boruros</h2>
+  <p class="lead">Los materiales más duros que se fabrican después del diamante, con un problema común: hay que sintetizarlos a temperaturas enormes.</p>
+  <p>Son compuestos con enlace muy <b>covalente</b>: muy duros, refractarios y, varios, ligeros. Su <b>problema</b> es que la síntesis exige <b>T muy altas</b> (1200–2400 °C), y eso los hace <b>caros</b>. Reacciones de síntesis (hoja «Síntesis de cerámicos no óxidos»):</p>
+  <span class="rx">SiC:    SiO₂ + 3 C  —(2400 °C, 18 h)→  SiC + 2 CO</span>
+  <span class="rx">Si₃N₄:  3 Si + 2 N₂  —(1400 °C)→  Si₃N₄        ·   3 SiO₂ + 6 C + 2 N₂  —(1500 °C)→  Si₃N₄ + 6 CO</span>
+  <span class="rx">B₄C:    2 B₂O₃ + 7 C  —(2400 °C)→  B₄C + 6 CO   ·   4 H₃BO₃ + 7 C  —(2400 °C)→  B₄C + 6 CO + 6 H₂O</span>
+  <span class="rx">BN:     B₂O₃ + 2 NH₃  —(1200 °C)→  2 BN + 3 H₂O   ·   BN hexagonal  —(2200 °C, 90 kbar)→  BN cúbico</span>
+  <span class="rx">AlN:    2 Al + N₂  →  2 AlN   ·   Al₂O₃ + 3 C + N₂  →  2 AlN + 3 CO</span>
+  <div class="warn">⚠️ <b>Ojo, en la hoja de síntesis pone</b> «SiO₂ + C → SiC + 2 CO». No está ajustada: a la derecha hay 3 C (uno en el SiC y dos en el CO). La correcta es <b>SiO₂ + 3 C → SiC + 2 CO</b> (reducción carbotérmica, proceso Acheson).</div>
+
+  <h3>Propiedades y aplicaciones</h3>
+  <table>
+    <tr><th>Material</th><th>Propiedades</th><th>Aplicaciones (apuntes y seminarios)</th></tr>
+    <tr><td><b>SiC</b></td><td>Muy duro, resistente aun a T muy altas, ligero (y caro)</td><td>Discos de freno carbono-cerámicos (C/SiC) de deportivos de calle, abrasivos. <mark class="ojo">Los apuntes dicen «coches Fórmula 1»: los frenos de F1 son de carbono-carbono.</mark></td></tr>
+    <tr><td><b>Si₃N₄</b></td><td>Extremadamente duro, resistente a T altas</td><td>Herramientas de corte para mecanizar metales; rodamientos de bolas (bicicletas y patines de competición: las bolas no se deforman y ruedan más tiempo); toberas pequeñas de la lanzadera espacial; frenos cerámicos</td></tr>
+    <tr><td><b>B₄C</b></td><td>Durísimo y ligero</td><td>Chalecos y <b>blindajes</b> (asientos de helicópteros militares, puertas de vehículos)</td></tr>
+    <tr><td><b>BN</b></td><td><b>h-BN</b> laminar, como el grafito; <b>c-BN</b> muy duro, como el diamante</td><td>h-BN: <b>lubricante sólido</b>; c-BN: herramientas de corte</td></tr>
+    <tr><td><b>AlN</b></td><td>Aislante eléctrico y buen conductor térmico (evacua muy bien el calor)</td><td><b>Disipadores de calor</b> en electrónica</td></tr>
+  </table>
+  <div class="key"><b>Recuadro de aplicaciones (seminarios).</b> <b>Herramientas de corte:</b> el diamante es el más duro, pero con el calor se transforma en grafito blando y reacciona con los metales (hierro) dando carburos; por eso para mecanizar acero se usan c-BN y Si₃N₄. En la gráfica de durezas del seminario el orden es diamante &gt; c-BN &gt; … &gt; SiC &gt; Al₂O₃ &gt; acero. <b>Lanzadera espacial:</b> las losetas de protección térmica son un 10 % de fibras de sílice y un 90 % de aire, con un recubrimiento negro de borosilicato; las toberas pequeñas, de Si₃N₄. <b>Blindajes de B₄C</b> (artículo «Harder than a speeding bullet», 2003): variando el tamaño de grano y las condiciones de fabricación, y añadiendo capas de composite delante y detrás de la placa cerámica, se paraban proyectiles más rápidos con el mismo peso por área.</div>
+
+  <h3>Boruros metálicos</h3>
+  <p>En los boruros la red de boro se va conectando más a medida que aumenta la proporción de B (tabla del seminario):</p>
+  <table>
+    <tr><th>Estequiometría</th><th>Red de boro</th><th>Ejemplos</th></tr>
+    <tr><td>M₄B, M₃B, M₂B…</td><td>Átomos de B aislados</td><td>Metales de transición tardíos (M₃B)</td></tr>
+    <tr><td>M₃B₂</td><td>Pares B–B</td><td>V, Nb, Ta</td></tr>
+    <tr><td>MB</td><td>Cadenas sencillas en zigzag</td><td>Metales de transición</td></tr>
+    <tr><td>M₁₁B₈</td><td>Cadenas ramificadas</td><td>Ru</td></tr>
+    <tr><td>M₃B₄</td><td>Cadenas dobles (hexágonos unidos por una arista)</td><td>V, Nb, Ta, Cr, Mn</td></tr>
+    <tr><td>MB₂</td><td>Planos hexagonales de B (con M entre ellos)</td><td>Metales de transición</td></tr>
+    <tr><td>MB₆</td><td>Octaedros B₆ unidos (red cúbica, M en el centro)</td><td>Alcalinotérreos, lantánidos (CaB₆, LaB₆)</td></tr>
+    <tr><td>MB₁₂</td><td>Cubooctaedros de B</td><td>Sc, Y, Zr…</td></tr>
+  </table>
+
+  <div class="lab">
+    <h3>Simulación · calculadora de síntesis</h3>
+    <canvas id="cvNox" height="260"></canvas>
+    <div class="ctrl">
+      <label>Reacción <select id="nxR"></select></label>
+      <label>Producto que quieres (kg) <input id="nxM" type="range" min="0.1" max="10" step="0.05" value="1"></label>
+    </div>
+    <div class="read" id="nxO"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Masas molares de la IUPAC (g/mol): Si 28,086; C 12,011; O 15,999; N 14,007; B 10,811; Al 26,982; H 1,008. Gases en condiciones normales (0 °C, 1 atm): 22,414 L/mol. Rendimiento del 100 %.</p>
+  </div>
+
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «B₂C → chalecos, blindajes». El carburo de boro de los blindajes es el <b>B₄C</b> (así aparece en la hoja de síntesis y en el artículo del seminario).</div>
+  <div class="key"><b>Idea clave.</b> No óxidos = covalentes, durísimos y refractarios, pero <b>caros</b> por la T de síntesis. SiC y Si₃N₄ (corte, rodamientos, frenos, toberas), B₄C (blindajes), h-BN (lubricante) y c-BN (corte), AlN (disipador aislante). Boruros: más B → red de B más conectada.</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Por qué son caros:</b> las reacciones carbotérmicas y de nitruración solo van a 1200–2400 °C; hornos, energía y atmósferas controladas.</li>
+      <li><b>h-BN frente a c-BN:</b> isoelectrónico con el carbono: h-BN como el grafito (láminas, se deslizan → lubricante, también a T alta en aire); c-BN como el diamante (blenda, durísimo). La transformación exige 2200 °C y 90 kbar, como la síntesis de diamante.</li>
+      <li><b>Diamante para cortar acero:</b> no, porque se grafitiza en caliente y reacciona con el Fe (forma carburos); el c-BN no.</li>
+      <li><b>AlN y BeO:</b> aislantes eléctricos (gap grande) que conducen bien el calor por fonones (red ligera y rígida).</li>
+      <li><b>Boruros:</b> MB₂ tipo AlB₂ (planos de B como en el grafito, M en los huecos prismáticos); MB₆ tipo CaB₆ (octaedros B₆ en los vértices de un cubo).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Problema común: T de síntesis muy alta → caros.</li><li>SiC: SiO₂ + 3 C, 2400 °C. Si₃N₄: Si + N₂, 1400 °C. B₄C: B₂O₃ + C, 2400 °C. BN: B₂O₃ + NH₃, 1200 °C.</li><li>B₄C blindajes · h-BN lubricante · c-BN y Si₃N₄ corte · AlN disipador.</li><li>Boruros: aislados → pares → cadenas → planos (MB₂) → octaedros (MB₆).</li><li><mark class="ojo">⚠️ Trampa: el diamante no sirve para mecanizar acero.</mark></li></ul></div>
+</section>
+
+<!-- 5 -->
+<section id="h5">
+  <h2><span class="num">5</span>Vidrios: vitrificación, viscosidad y nucleación</h2>
+  <p class="lead">Para hacer un vidrio hay que conseguir que el líquido NO cristalice: o es muy viscoso, o se enfría muy deprisa.</p>
+  <p>Un <b>vidrio</b> es un sólido <b>amorfo</b> (sin orden de largo alcance) que se obtiene al enfriar un líquido sin que llegue a cristalizar; por debajo de la temperatura de transición vítrea, T<sub>g</sub>, el líquido subenfriado queda «congelado» (IUPAC; Callister). Así que aquí, al revés que en un metal, <b>nos interesa que la cristalización sea lenta</b>. Dos factores compiten:</p>
+  <div class="grid2">
+    <div class="step"><b class="n">1</b><div><b>ΔG (fuerza motriz).</b> Por debajo de T<sub>f</sub> el sólido es más estable que el líquido; al bajar T crece |ΔG| y la cristalización querría ir más rápida.</div></div>
+    <div class="step"><b class="n">2</b><div><b>Viscosidad.</b> Al bajar T sube la viscosidad, baja la difusión y la cristalización va más lenta. Al subir T, menos viscosidad, más difusión.</div></div>
+  </div>
+  <svg viewBox="0 0 700 220" role="img" aria-label="G del sólido y del líquido frente a T y curva de velocidad de cristalización en forma de nariz" style="width:100%;max-width:700px;display:block;margin:8px auto">
+    <g font-family="Segoe UI,sans-serif" font-size="13">
+      <line x1="40" y1="190" x2="300" y2="190" style="stroke:var(--ink)"/><line x1="40" y1="190" x2="40" y2="20" style="stroke:var(--ink)"/>
+      <text x="300" y="208" style="fill:var(--ink)">T</text><text x="22" y="26" style="fill:var(--ink)">G</text>
+      <line x1="55" y1="80" x2="290" y2="140" style="stroke:var(--accent)" stroke-width="2.5"/><text x="240" y="118" style="fill:var(--accent)">sólido</text>
+      <line x1="55" y1="40" x2="290" y2="170" style="stroke:var(--third)" stroke-width="2.5"/><text x="244" y="172" style="fill:var(--third)">líquido</text>
+      <line x1="190" y1="114" x2="190" y2="190" style="stroke:var(--soft)" stroke-dasharray="4 4"/><text x="184" y="206" style="fill:var(--soft)">T<tspan font-size="10" dy="3">f</tspan></text>
+      <line x1="90" y1="59" x2="90" y2="89" style="stroke:var(--accent2)" stroke-width="2"/><text x="96" y="80" style="fill:var(--accent2)">ΔG</text>
+      <line x1="390" y1="190" x2="680" y2="190" style="stroke:var(--ink)"/><line x1="390" y1="190" x2="390" y2="20" style="stroke:var(--ink)"/>
+      <text x="560" y="210" style="fill:var(--ink)">velocidad de cristalización</text><text x="372" y="26" style="fill:var(--ink)">T</text>
+      <line x1="385" y1="34" x2="395" y2="34" style="stroke:var(--ink)"/><text x="350" y="38" style="fill:var(--ink)">T<tspan font-size="10" dy="3">f</tspan></text>
+      <path d="M395 34 C 520 50, 600 95, 560 110 C 520 128, 430 160, 398 186" style="stroke:var(--accent);fill:none" stroke-width="3"/>
+      <rect x="392" y="90" width="270" height="40" style="fill:var(--accent2);opacity:.12"/>
+      <text x="580" y="70" style="fill:var(--soft)" font-size="12">T alta: limita ΔG</text><text x="470" y="176" style="fill:var(--soft)" font-size="12">T baja: limita la viscosidad</text>
+      <text x="600" y="114" style="fill:var(--accent2)" font-size="12">zona de peligro</text>
+    </g>
+  </svg>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes</b> las rectas G del sólido y del líquido están dibujadas <b>subiendo</b> con T. Como (∂G/∂T)<sub>P</sub> = −S, las dos <b>bajan</b> al subir T, y la del líquido baja más deprisa porque su entropía es mayor. Se cortan en T<sub>f</sub>: por debajo es más estable el sólido (menos G) y por encima, el líquido. Lo que sí es correcto es la idea: al bajar T por debajo de T<sub>f</sub>, ΔG crece.</div>
+  <p>El resultado es una curva en forma de <b>nariz</b>: cerca de T<sub>f</sub> la velocidad es pequeña porque ΔG es pequeño (prevalece el efecto de ΔG); a T baja es pequeña porque el líquido es muy viscoso (prevalece la viscosidad). En medio está la <b>zona de peligro</b>: si el líquido pasa mucho tiempo ahí, cristaliza. Para obtener un vidrio hay que pasar de T alta a T baja <b>en muy poco tiempo</b>.</p>
+
+  <h3>Nucleación homogénea y heterogénea</h3>
+  <p>Un cristal empieza por un núcleo. Un núcleo esférico de radio r cambia la energía libre en</p>
+  <span class="f">ΔG(r) = 4πr²σ − <span class="frac"><span>4</span><span>3</span></span>πr³ ΔG<sub>v</sub> &nbsp;&nbsp; con &nbsp; ΔG<sub>v</sub> = <span class="frac"><span>ΔH<sub>f</sub> ΔT</span><span>T<sub>f</sub></span></span></span>
+  <p>(σ, energía superficial; ΔH<sub>f</sub>, entalpía de fusión <b>por unidad de volumen</b>; ΔT = T<sub>f</sub> − T, el <b>subenfriamiento</b>). El máximo de la curva da el <b>radio crítico</b> y la barrera:</p>
+  <span class="f">r<sub>c</sub> = <span class="frac"><span>2σT<sub>f</sub></span><span>ΔH<sub>f</sub> ΔT</span></span> &nbsp;&nbsp;&nbsp; ΔG* = <span class="frac"><span>16πσ³T<sub>f</sub>²</span><span>3ΔH<sub>f</sub>² ΔT²</span></span></span>
+  <p>Factores de la nucleación homogénea: <b>viscosidad</b> (↓T → ↑viscosidad → ↓difusión → ↓velocidad) y <b>subenfriamiento</b> (↑ΔT → ↓r<sub>c</sub> → más fácil alcanzar r<sub>c</sub> → ↑nucleación). Los núcleos con r &gt; r<sub>c</sub> crecen; los menores se redisuelven. En la <b>nucleación heterogénea</b> el núcleo se forma sobre una superficie (pared, impureza), la barrera es menor y ocurre con menos subenfriamiento, es decir, a T más alta: su nariz está por encima de la de la homogénea.</p>
+  <p><b>Viscosidad y velocidad de enfriamiento.</b> Un líquido muy viscoso (sílice) cristaliza con dificultad: no hace falta enfriarlo deprisa. Los <b>vidrios metálicos</b> sí necesitan un enfriamiento rapidísimo (del orden de 10⁶ K/s, Askeland): <b>melt-spinning</b>, un chorro de metal fundido sobre una rueda de cobre fría que gira y lo solidifica en cinta.</p>
+
+  <div class="lab">
+    <h3>Simulación · barrera de nucleación ΔG(r)</h3>
+    <canvas id="cvNuc" height="300"></canvas>
+    <div class="ctrl">
+      <label>σ (J/m²) <input id="nuS" type="range" min="0.05" max="0.5" step="0.005" value="0.15"></label>
+      <label>ΔH<sub>f</sub> (10⁹ J/m³) <input id="nuH" type="range" min="0.3" max="3" step="0.01" value="1"></label>
+      <label>T<sub>f</sub> (K) <input id="nuT" type="range" min="600" max="2200" step="5" value="1500"></label>
+      <label>Subenfriamiento ΔT (K) <input id="nuD" type="range" min="20" max="500" step="1" value="200"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>ΔG total</span><span><i style="background:var(--ideal)"></i>+4πr²σ (superficie)</span><span><i style="background:var(--third)"></i>−⁴⁄₃πr³ΔG<sub>v</sub> (volumen)</span></div>
+    <div class="read" id="nuR"></div>
+  </div>
+  <div class="lab">
+    <h3>Simulación · curva en nariz y velocidad de enfriamiento</h3>
+    <canvas id="cvNar" height="300"></canvas>
+    <div class="ctrl">
+      <label>Viscosidad (energía de activación, kJ/mol) <input id="naQ" type="range" min="50" max="400" step="5" value="150"></label>
+      <label>log₁₀ de la velocidad de enfriamiento (K/s) <input id="naV" type="range" min="0" max="6" step="0.05" value="2"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>velocidad de cristalización (homogénea)</span><span><i style="background:var(--third)"></i>heterogénea</span><span><i style="background:var(--accent2)"></i>tiempo en la zona de peligro</span></div>
+    <div class="read" id="naR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo cualitativo: v(T) ∝ (ΔT/T<sub>f</sub>)·e<sup>−Q/RT</sup>·e<sup>−B/(T·ΔT²)</sup>, con T<sub>f</sub> = 1000 K y B elegida para que la nariz quede a media altura; la heterogénea, con B diez veces menor. El deslizador de enfriamiento está en log<sub>10</sub>(K/s): 0 → 1 K/s; 6 → 10⁶ K/s.</p>
+  </div>
+
+  <div class="warn">⚠️ <b>Ojo, en los apuntes</b> el apartado «Nucleación heterogénea» explica en realidad la competencia ΔG–viscosidad, que vale para cualquier cristalización; y la fórmula r<sub>c</sub> = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT) solo da metros si ΔH<sub>f</sub> va <b>por unidad de volumen</b> (J/m³), no en J/mol.</div>
+  <div class="key"><b>Idea clave.</b> Vidrio = líquido que no ha cristalizado. La velocidad de cristalización tiene forma de nariz: arriba la frena el ΔG pequeño, abajo la viscosidad. r<sub>c</sub> = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT): más subenfriamiento → núcleos críticos más pequeños → más nucleación. Heterogénea: menos barrera, a T más alta.</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Deducción de r<sub>c</sub>:</b> d(ΔG)/dr = 8πrσ − 4πr²ΔG<sub>v</sub> = 0 → r<sub>c</sub> = 2σ/ΔG<sub>v</sub> = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT).</li>
+      <li><b>ΔG* ∝ 1/ΔT²:</b> si el subenfriamiento se duplica, r<sub>c</sub> se reduce a la mitad y la barrera a la cuarta parte.</li>
+      <li><b>Diagrama G–T:</b> las rectas del sólido y del líquido se cortan en T<sub>f</sub>; por debajo el sólido tiene menos G y la diferencia (ΔG) crece al bajar T.</li>
+      <li><b>Zona de peligro:</b> la de máxima velocidad de cristalización; hay que atravesarla deprisa.</li>
+      <li><b>Sílice frente a metal:</b> la sílice fundida es viscosísima (red de tetraedros) y vitrifica con enfriamientos normales; un metal fundido es muy fluido y cristaliza en microsegundos si no se enfría a ~10⁶ K/s.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Para un vidrio interesa cristalización lenta.</li><li>ΔG crece al bajar T; la viscosidad también: curva en nariz.</li><li>r<sub>c</sub> = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT); ΔG* ∝ 1/ΔT².</li><li>Heterogénea: barrera menor, nariz más arriba.</li><li><mark class="ojo">⚠️ Trampa: sílice no necesita enfriamiento rápido; los metales sí (melt-spinning).</mark></li></ul></div>
+</section>
+
+<!-- 6 -->
+<section id="h6">
+  <h2><span class="num">6</span>Separación de fases en vidrios y textura</h2>
+  <p class="lead">Dos líquidos que no se mezclan dan, al vitrificar, dos vidrios; el tamaño de las gotas decide si el vidrio es opaco, opalescente o transparente.</p>
+  <p>En algunos sistemas hay <b>inmiscibilidad líquida</b>: una zona «2L» bajo una cúpula del diagrama de fases. Si el líquido se enfría lo bastante deprisa, entra en la <b>zona metaestable</b> de inmiscibilidad (que se extiende por debajo del líquidus y abarca un intervalo de composiciones mayor) y, <b>al solidificarse, tiene dos fases vítreas</b>:</p>
+  <svg viewBox="0 0 640 200" role="img" aria-label="Diagrama A-B con eutéctico y cúpula de inmiscibilidad 2L; morfologías interconectada y de gotas" style="width:100%;max-width:640px;display:block;margin:8px auto">
+    <g font-family="Segoe UI,sans-serif" font-size="13">
+      <rect x="40" y="20" width="240" height="150" style="fill:none;stroke:var(--ink)"/>
+      <path d="M40 60 Q 100 80 130 120 Q 170 80 205 62 Q 245 40 280 30" style="fill:none;stroke:var(--ink)" stroke-width="2"/>
+      <line x1="40" y1="120" x2="280" y2="120" style="stroke:var(--ink)"/>
+      <path d="M190 72 Q 225 20 262 60" style="fill:var(--accent);opacity:.25;stroke:var(--accent)" stroke-width="2"/>
+      <text x="215" y="58" style="fill:var(--accent)">2L</text><text x="150" y="45" style="fill:var(--ink)">L</text>
+      <text x="70" y="105" style="fill:var(--ink)">A+L</text><text x="165" y="105" style="fill:var(--ink)">B+L</text><text x="140" y="150" style="fill:var(--ink)">A+B</text>
+      <text x="36" y="188" style="fill:var(--ink)">A</text><text x="276" y="188" style="fill:var(--ink)">B</text>
+      <rect x="330" y="40" width="120" height="120" rx="8" style="fill:var(--hl);stroke:var(--line)"/>
+      <path d="M335 70 C 360 50, 380 100, 410 80 S 440 60, 445 95 M335 120 C 360 100, 380 150, 410 130 S 440 110, 445 140 M370 45 C 360 80, 400 100, 380 155" style="fill:none;stroke:var(--accent)" stroke-width="9" stroke-linecap="round"/>
+      <text x="390" y="180" text-anchor="middle" style="fill:var(--ink)">fracciones parecidas</text><text x="390" y="196" text-anchor="middle" style="fill:var(--soft)" font-size="12">dos redes interconectadas</text>
+      <rect x="490" y="40" width="120" height="120" rx="8" style="fill:var(--hl);stroke:var(--line)"/>
+      <g style="fill:var(--accent)"><circle cx="515" cy="65" r="8"/><circle cx="560" cy="58" r="6"/><circle cx="590" cy="80" r="9"/><circle cx="530" cy="105" r="7"/><circle cx="575" cy="118" r="8"/><circle cx="510" cy="140" r="6"/><circle cx="595" cy="142" r="6"/><circle cx="553" cy="88" r="5"/></g>
+      <text x="550" y="180" text-anchor="middle" style="fill:var(--ink)">fracciones distintas</text><text x="550" y="196" text-anchor="middle" style="fill:var(--soft)" font-size="12">gotas de la minoritaria</text>
+    </g>
+  </svg>
+  <ul>
+    <li>Si las dos fases tienen <b>más o menos la misma proporción</b>: dos <b>redes interconectadas</b>, un vidrio hecho de dos vidrios distintos.</li>
+    <li>Si las proporciones son <b>distintas</b>: el vidrio de la fase <b>mayoritaria envuelve</b> a la minoritaria, que queda como <b>gotas</b> (burbujas).</li>
+  </ul>
+
+  <h3>Textura: qué se ve a través del vidrio</h3>
+  <table>
+    <tr><th></th><th>Tamaño de gota (textura)</th><th>Índices de refracción</th><th>Resultado</th></tr>
+    <tr><td><b>A</b></td><td>&gt; λ del visible</td><td>n₁ ≠ n₂</td><td><b>Vidrio opaco</b> (la luz se dispersa en todas direcciones). Ejemplo: ventanas «inteligentes» de cristal líquido disperso en polímero (PDLC), que pasan de opacas a transparentes con la tensión. <mark class="ojo">Los apuntes dicen «electroquímicas»; las electrocrómicas oscurecen por absorción, no por dispersión.</mark></td></tr>
+    <tr><td><b>B</b></td><td>≈ λ</td><td>n₁ ≈ n₂</td><td><b>Vidrio opalescente</b>: según desde dónde lo mires ves un color u otro (se dispersan más las λ cortas: azulado por reflexión, anaranjado por transmisión)</td></tr>
+    <tr><td><b>C</b></td><td>&lt; λ («gotas enanas»)</td><td>n₁ ≈ n₂</td><td><b>Vidrio transparente</b></td></tr>
+  </table>
+
+  <h3>Termodinámica de la mezcla</h3>
+  <p>¿Por qué se separan? Para el proceso <b>A + B (dos fases) → A+B (una fase)</b>, que es espontáneo si ΔG &lt; 0:</p>
+  <span class="f">ΔG = ΔH − TΔS</span>
+  <p>El término <b>entrópico</b> siempre favorece mezclar: al mezclar aumenta el desorden, ΔS &gt; 0 (para una mezcla ideal, ΔS<sub>mez</sub> = −R[x ln x + (1−x) ln(1−x)], máximo R ln 2 = 5,76 J·mol⁻¹·K⁻¹ en x = 0,5). El término <b>entálpico</b> depende de las interacciones: en A hay A–A, en B hay B–B y en la mezcla A–B, A–A y B–B.</p>
+  <ul>
+    <li>Interacciones A–B <b>favorables</b>: ΔH &lt; 0 → <b>siempre</b> ΔG &lt; 0: se mezclan a cualquier T.</li>
+    <li>Interacciones A–B <b>desfavorables</b>: ΔH &gt; 0 → ΔG depende de T: a <b>T baja</b>, ΔG &gt; 0 (<b>dos fases</b>); a <b>T alta</b>, el término −TΔS gana y ΔG &lt; 0: mezclar A y B puros pasa a ser <b>espontáneo</b>.</li>
+  </ul>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «↑T ΔG &lt; 0, la reacción va a la derecha (1 fase)». ΔG<sub>mez</sub> &lt; 0 solo dice que la mezcla es más estable que A y B puros por separado; <b>no garantiza una sola fase</b>. La mezcla aún puede bajar su G separándose en dos disoluciones de distinta composición. Lo que decide si queda una fase es la <b>curvatura</b> de G(x) (∂²G/∂x² &gt; 0 en toda la composición; apartado 7). Ejemplo: con ΔH(x = 0,5) = 5 kJ/mol (Ω = 20 kJ/mol), ΔG<sub>mez</sub> &lt; 0 por encima de 868 K, pero hay dos fases hasta T<sub>c</sub> = Ω/2R ≈ 1203 K.</div>
+
+  <div class="lab">
+    <h3>Simulación · textura del vidrio</h3>
+    <canvas id="cvTex" height="250"></canvas>
+    <div class="ctrl">
+      <label>Diámetro de gota (nm) <input id="txD" type="range" min="5" max="3000" step="5" value="40"></label>
+      <label>n₁ <input id="txN1" type="range" min="1.40" max="1.70" step="0.001" value="1.50"></label>
+      <label>n₂ <input id="txN2" type="range" min="1.40" max="1.70" step="0.001" value="1.51"></label>
+      <label>λ (nm) <input id="txL" type="range" min="400" max="700" step="1" value="550"></label>
+    </div>
+    <div class="read" id="txR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Criterio de los apuntes: «&lt; λ», «≈ λ», «&gt; λ». Para dibujarlo se toma «≈ λ» entre λ/4 y λ, y «n₁ ≈ n₂» si |n₁ − n₂| &lt; 0,02; son cortes orientativos, no datos.</p>
+  </div>
+  <div class="lab">
+    <h3>Simulación · ¿una fase o dos? ΔG = ΔH − TΔS para la mezcla equimolar</h3>
+    <canvas id="cvMix" height="270"></canvas>
+    <div class="ctrl">
+      <label>ΔH de mezcla (kJ/mol) <input id="mxH" type="range" min="-5" max="10" step="0.1" value="5"></label>
+      <label>T (K) <input id="mxT" type="range" min="100" max="2000" step="5" value="600"></label>
+    </div>
+    <div class="read" id="mxR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Estimación sencilla: ΔS = R ln 2 (mezcla ideal, x = 0,5) y ΔH constante. T* solo indica cuándo es espontáneo mezclar A y B puros. Si existe una sola fase lo dice T<sub>c</sub> de la solución regular con Ω = 4ΔH(0,5), es decir, T<sub>c</sub> = 2ΔH/R (apartado 7).</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Inmiscibilidad + enfriamiento rápido → dos vidrios. Proporciones parecidas → redes interconectadas; distintas → gotas. Textura: &gt; λ y n distintos = opaco; ≈ λ = opalescente; &lt; λ y n parecidos = transparente. ΔH &gt; 0: dos fases a T baja; ΔG<sub>mez</sub> &lt; 0 por encima de T*, pero solo queda una fase si ∂²G/∂x² &gt; 0 (por encima de T<sub>c</sub>, apartado 7).</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Zona metaestable:</b> la cúpula de inmiscibilidad continúa por debajo del líquidus; normalmente cristalizaría antes, pero si se enfría rápido el líquido entra en ella y se separa en dos líquidos que luego vitrifican.</li>
+      <li><b>Regla de la palanca:</b> las proporciones de las dos fases se calculan con la palanca sobre la línea de reparto de la cúpula (apartado 8).</li>
+      <li><b>Por qué hace falta n₁ ≈ n₂ para la transparencia:</b> la luz se dispersa en cada interfase con distinto índice; si los índices casi coinciden y las gotas son pequeñas, apenas se dispersa.</li>
+      <li><b>Opalescencia:</b> partículas del orden de λ dispersan más el azul que el rojo; el color depende del ángulo de observación.</li>
+      <li><b>T a partir de la cual mezclar A y B puros es espontáneo</b> (ideal, x = 0,5): T* = ΔH/(R ln 2). Con ΔH = 5 kJ/mol, T* = 868 K. No es la temperatura de una sola fase: en solución regular esa es T<sub>c</sub> = Ω/2R = 2ΔH(0,5)/R = 1203 K.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>2L + enfriamiento rápido → dos vidrios.</li><li>Parecidas: interconectadas; distintas: gotas de la minoritaria.</li><li>Opaco (&gt; λ, n₁ ≠ n₂) · opalescente (≈ λ) · transparente (&lt; λ, n₁ ≈ n₂).</li><li>ΔG = ΔH − TΔS; ΔS &gt; 0 siempre; ΔH &gt; 0 → separa a T baja.</li><li><mark class="ojo">⚠️ Trampa: gotas pequeñas no bastan; también hace falta n₁ ≈ n₂.</mark></li></ul></div>
+</section>
+
+<!-- 7 -->
+<section id="h7">
+  <h2><span class="num">7</span>Descomposición espinodal frente a nucleación y crecimiento</h2>
+  <p class="lead">La forma de la curva G–composición decide si la separación necesita superar una barrera o va sola.</p>
+  <p>Cuando las interacciones A–B son desfavorables, la curva de G de la mezcla frente a la composición cambia con T:</p>
+  <ul>
+    <li><b>A T₁ (alta):</b> un único mínimo; la curva es convexa en todo el intervalo (∂²G/∂x² &gt; 0). Habrá fluctuaciones de composición, pero cualquier fluctuación sube la G media: el sistema vuelve siempre al promedio, <b>una fase</b>.</li>
+    <li><b>A T₂ (baja):</b> dos <b>mínimos</b> (A y B) y entre ellos dos <b>puntos de inflexión</b> (C y D). Al subir de T₂ a T₁ los mínimos se van juntando hasta quedar uno solo.</li>
+  </ul>
+  <svg viewBox="0 0 700 250" role="img" aria-label="Curvas G frente a x a T1 y T2 con mínimos e inflexiones, y diagrama T-x con binodal y espinodal" style="width:100%;max-width:700px;display:block;margin:8px auto">
+    <g font-family="Segoe UI,sans-serif" font-size="13">
+      <rect x="40" y="20" width="260" height="190" style="fill:none;stroke:var(--ink)"/>
+      <path d="M40 70 Q 170 115 300 70" style="fill:none;stroke:var(--ideal)" stroke-width="2.5"/><text x="305" y="72" style="fill:var(--ideal)">T₁</text>
+      <path d="M40 150 C 70 190, 100 185, 120 182 C 150 178, 160 150, 170 150 C 180 150, 190 178, 220 182 C 240 185, 270 190, 300 150" style="fill:none;stroke:var(--accent)" stroke-width="2.5"/><text x="305" y="152" style="fill:var(--accent)">T₂</text>
+      <g style="fill:var(--accent2)"><circle cx="112" cy="183" r="4"/><circle cx="228" cy="183" r="4"/></g>
+      <g style="fill:var(--ink)"><circle cx="146" cy="168" r="3.5"/><circle cx="194" cy="168" r="3.5"/></g>
+      <text x="104" y="203" style="fill:var(--accent2)">A</text><text x="223" y="203" style="fill:var(--accent2)">B</text><text x="130" y="160" style="fill:var(--ink)">C</text><text x="199" y="160" style="fill:var(--ink)">D</text>
+      <text x="20" y="30" style="fill:var(--ink)">G</text><text x="165" y="228" style="fill:var(--ink)">x<tspan font-size="10" dy="3">B</tspan></text>
+      <rect x="390" y="20" width="260" height="190" style="fill:none;stroke:var(--ink)"/>
+      <path d="M420 205 Q 520 -40 620 205" style="fill:var(--accent2);opacity:.15;stroke:var(--accent2)" stroke-width="2.5"/>
+      <path d="M465 205 Q 520 30 575 205" style="fill:var(--accent);opacity:.25;stroke:var(--accent)" stroke-width="2.5"/>
+      <text x="410" y="40" style="fill:var(--accent2)" font-size="12">binodal (mínimos)</text><text x="540" y="40" style="fill:var(--accent)" font-size="12">espinodal (inflexiones)</text>
+      <text x="505" y="180" style="fill:var(--ink)" font-size="12">espinodal</text><text x="425" y="196" style="fill:var(--ink)" font-size="11">N y C</text><text x="583" y="196" style="fill:var(--ink)" font-size="11">N y C</text>
+      <text x="372" y="30" style="fill:var(--ink)">T</text><text x="515" y="228" style="fill:var(--ink)">x<tspan font-size="10" dy="3">B</tspan></text>
+    </g>
+  </svg>
+  <table>
+    <tr><th>Tramo</th><th>Curvatura</th><th>Qué hacen las fluctuaciones</th><th>Mecanismo</th></tr>
+    <tr><td>Fuera de los mínimos</td><td>∂²G/∂x² &gt; 0</td><td>Una fase es lo más estable</td><td>Una fase (estable)</td></tr>
+    <tr><td><b>A–C y D–B</b> (entre mínimo e inflexión)</td><td>∂²G/∂x² &gt; 0</td><td>Las pequeñas suben G y se deshacen; solo una fluctuación grande, que supere la barrera (núcleo con r &gt; r<sub>c</sub>), da dos fases</td><td><b>Nucleación y crecimiento</b>: hay barrera; no siempre se separa, depende del grado de fluctuación (metaestable)</td></tr>
+    <tr><td><b>C–D</b> (entre inflexiones)</td><td>∂²G/∂x² &lt; 0</td><td>Cualquier fluctuación, por pequeña que sea, baja G y crece</td><td><b>Descomposición espinodal</b>: sin barrera; siempre se llega a dos fases, interconectadas</td></tr>
+  </table>
+  <p>Llevando a un diagrama T–x las composiciones de los mínimos a cada T se obtiene la <b>binodal</b> (la cúpula de inmiscibilidad); con las de los puntos de inflexión, la <b>espinodal</b>, dentro de la anterior. Ambas se tocan en el <b>punto crítico</b>, en lo alto. Con el modelo de <b>solución regular</b> (termodinámica de mezclas estándar):</p>
+  <span class="f">ΔG<sub>mez</sub> = Ω x(1−x) + RT[x ln x + (1−x) ln(1−x)]</span>
+  <span class="f">T<sub>c</sub> = <span class="frac"><span>Ω</span><span>2R</span></span> &nbsp;&nbsp; espinodal: x(1−x) = <span class="frac"><span>RT</span><span>2Ω</span></span> &nbsp;&nbsp; binodal: ln<span class="frac"><span>x</span><span>1−x</span></span> = <span class="frac"><span>Ω(2x−1)</span><span>RT</span></span></span>
+
+  <div class="lab">
+    <h3>Simulación · curva G–x y cúpula de inmiscibilidad (solución regular)</h3>
+    <canvas id="cvGx" height="280"></canvas>
+    <canvas id="cvTx" height="280" style="margin-top:10px"></canvas>
+    <div class="ctrl">
+      <label>Ω (kJ/mol) <input id="spO" type="range" min="5" max="40" step="0.5" value="20"></label>
+      <label>T (K) <input id="spT" type="range" min="200" max="2500" step="5" value="1000"></label>
+      <label>Composición x<sub>B</sub> <input id="spX" type="range" min="0.01" max="0.99" step="0.005" value="0.5"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>ΔG<sub>mez</sub>(x)</span><span><i style="background:var(--accent2)"></i>mínimos / binodal</span><span><i style="background:var(--ideal)"></i>inflexiones / espinodal</span></div>
+    <div class="read" id="spR"></div>
+  </div>
+
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que la curva a T₁ «es cóncava» y que en los tramos AC y DB «la curvatura va a ser cóncava», mientras que entre C y D sería «convexa». Las palabras cóncava/convexa cambian según el libro (en muchos textos de matemáticas españoles «cóncava» es ∪ y en otros es ∩). Para no fallar, usa el criterio sin ambigüedad: <b>∂²G/∂x² &gt; 0</b> (forma ∪: estable o metaestable frente a fluctuaciones pequeñas) y <b>∂²G/∂x² &lt; 0</b> (forma ∩, entre las inflexiones: inestable, espinodal).</div>
+  <div class="key"><b>Idea clave.</b> Mínimos → binodal (composiciones de las dos fases). Inflexiones → espinodal. Entre mínimo e inflexión: metaestable, <b>nucleación y crecimiento</b> (barrera, r<sub>c</sub>). Entre inflexiones: inestable, <b>descomposición espinodal</b> (sin barrera, siempre dos fases interconectadas). T<sub>c</sub> = Ω/2R.</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Por qué una fluctuación baja G entre las inflexiones:</b> si la curva es ∩, la media de G de dos composiciones vecinas (la cuerda) queda por debajo de la curva: separarse un poco ya es favorable.</li>
+      <li><b>Segunda derivada (solución regular):</b> ∂²ΔG/∂x² = −2Ω + RT/[x(1−x)]; se anula en la espinodal.</li>
+      <li><b>Crecimiento en la espinodal:</b> la difusión va «cuesta arriba» (hacia donde ya hay más B), y la estructura que resulta es interconectada y de tamaño uniforme.</li>
+      <li><b>Nucleación y crecimiento:</b> da gotas aisladas de la fase nueva; si la fluctuación no supera la barrera, no hay separación aunque estemos dentro de la binodal.</li>
+      <li><b>Punto crítico:</b> x = 0,5 y T = T<sub>c</sub> en la solución regular; por encima, una sola fase a cualquier composición.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>T₁: un mínimo, una fase. T₂: dos mínimos (A, B) y dos inflexiones (C, D).</li><li>A–C y D–B: metaestable → nucleación y crecimiento (barrera).</li><li>C–D: ∂²G/∂x² &lt; 0 → espinodal, sin barrera, interconectado.</li><li>Binodal = mínimos; espinodal = inflexiones; T<sub>c</sub> = Ω/2R.</li><li><mark class="ojo">⚠️ Trampa: dentro de la binodal no siempre hay separación; dentro de la espinodal, siempre.</mark></li></ul></div>
+</section>
+
+<!-- 8 -->
+<section id="h8">
+  <h2><span class="num">8</span>Vidrios comerciales y vitrocerámicos</h2>
+  <p class="lead">Sílice, vidrio de ventanas, VYCOR y PYREX: cómo cada uno resuelve el problema del anterior. Y el vitrocerámico, un vidrio cristalizado a propósito.</p>
+  <h3>1) Vidrio de sílice</h3>
+  <p>SiO₂ casi puro. Es <b>muy viscoso</b>: no hace falta enfriarlo rápido. Ventajas: aguanta <b>T muy altas</b> (se puede usar sin que se ablande hasta unos 1000–1200 °C), gran <b>resistencia al choque térmico</b>, <b>poco reactivo</b> (buena estabilidad química), <b>resiste la desvitrificación</b> (un vidrio es amorfo y «quiere» volverse cristalino, el estado de equilibrio; la sílice resiste bien esa tendencia) y es <b>transparente al UV y al visible</b>. Problema: es <b>muy caro</b>, porque hace falta una T altísima para elaborarlo.</p>
+  <h3>2) Vidrio de ventanas (sodocálcico)</h3>
+  <p>Se añaden óxidos a la sílice. Con <b>SiO₂ + Na₂O</b> (≈ 25 %) se baja la temperatura de fusión a ≈ 800 °C (el punto de trabajo, según Callister, queda en torno a 1000 °C), pero el vidrio es <b>soluble en agua</b>. Con <b>SiO₂ + Na₂O + CaO + MgO…</b> sigue fundiendo hacia 800 °C y además es <b>insoluble</b>. A cambio, <b>corta parte del UV</b>. (Composición típica sodocálcica: 70 % SiO₂, 15 % Na₂O, 10 % CaO y otros; Callister, tabla 13.1.)</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «no transp. en el UV-Vis». El vidrio de ventana <b>es transparente en el visible</b> (para eso está); lo que hace es <b>cortar parte del UV</b>, a diferencia de la sílice, que deja pasar el UV y el visible.</div>
+  <h3>3) VYCOR</h3>
+  <p>Composición de los apuntes: <b>60 % SiO₂ + 30 % B₂O₃ + 10 % Na₂O</b>. El borato y el sodio forman <span class="fi">4 B₂O₃ + Na₂O → Na₂B₈O₁₃</span>, y el sistema se trata como un pseudobinario Na₂B₈O₁₃–SiO₂ con una cúpula de inmiscibilidad metaestable. Al <b>enfriar rápido</b> se entra en ella (zona metaestable, ZM: dos fases) y salen <b>dos vidrios</b> de composición distinta, con ≈ 40 % y ≈ 90 % de SiO₂, en cantidades dadas por la <b>regla de la palanca</b>. Como las cantidades son parecidas, los dos vidrios quedan <b>entrelazados</b> (redes interconectadas).</p>
+  <p>El vidrio rico en SiO₂ tiene propiedades muy parecidas a las de la sílice; el otro (rico en borato sódico) es <b>soluble en agua y en ácido</b>. Se ataca con agua o ácido, se disuelve el segundo y queda un vidrio <b>casi todo SiO₂ y poroso</b>: el <b>VYCOR</b>. Propiedades: <b>higroscópico</b> (por los poros) → desecante que no deja residuos ni polvo; <b>coeficiente de dilatación muy bajo</b> → instrumentos de precisión; gran resistencia al <b>choque térmico</b>. (El VYCOR comercial, tras consolidarlo, tiene ≈ 96 % de SiO₂; Callister, tabla 13.1.)</p>
+  <h3>4) PYREX (borosilicato)</h3>
+  <p>Composición de los apuntes: <b>80 % SiO₂ + 16 % B₂O₃ + 4 % Na₂O</b> (Callister da 81 % SiO₂, 13 % B₂O₃, 3,5 % Na₂O y 2,5 % Al₂O₃). Al bajar la T pasa lo mismo, pero las cantidades son distintas (los brazos de la palanca no son iguales): uno predomina. Ya no se forma una estructura entrelazada: el vidrio con ≈ 40 % SiO₂ queda en forma de <b>gotas</b> dentro del vidrio con ≈ 90 % SiO₂. Consecuencias: el <b>precio baja</b> (no hay que lixiviar); las gotas son <b>más pequeñas que λ</b> y n₁ ≈ n₂ → vidrio <b>transparente y homogéneo</b>; gran resistencia al choque térmico → <b>material de laboratorio</b>, se puede calentar a la <b>llama directa</b>.</p>
+  <p><b>Choque térmico.</b> Si una pieza no puede dilatarse libremente, la tensión térmica vale σ = E·α·ΔT (Callister, cap. 19). Con E ≈ 69–73 GPa, el vidrio sodocálcico (α ≈ 9,0·10⁻⁶ K⁻¹) sufre tensiones casi tres veces mayores que el Pyrex (3,3·10⁻⁶ K⁻¹) y más de veinte veces mayores que la sílice (0,4·10⁻⁶ K⁻¹).</p>
+
+  <div class="lab">
+    <h3>Simulación · regla de la palanca en la cúpula Na₂B₈O₁₃–SiO₂</h3>
+    <canvas id="cvLev" height="300"></canvas>
+    <div class="ctrl">
+      <label>% SiO₂ del vidrio de partida <input id="lvX" type="range" min="40" max="90" step="0.5" value="60"></label>
+      <button id="lvV">VYCOR (60 %)</button><button id="lvP">PYREX (80 %)</button>
+    </div>
+    <div class="read" id="lvR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Línea de reparto entre 40 % y 90 % de SiO₂ (los valores de los apuntes). La cúpula está dibujada de forma esquemática.</p>
+  </div>
+  <div class="lab">
+    <h3>Simulación · tensión por choque térmico σ = EαΔT</h3>
+    <canvas id="cvSh" height="260"></canvas>
+    <div class="ctrl">
+      <label>ΔT (°C) <input id="shT" type="range" min="10" max="500" step="1" value="100"></label>
+      <label>Resistencia del vidrio (MPa) <input id="shR" type="range" min="20" max="120" step="1" value="50"></label>
+    </div>
+    <div class="read" id="shO"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Datos de Callister: sodocálcico E = 69 GPa, α = 9,0·10⁻⁶ K⁻¹; Pyrex E = 70 GPa, α = 3,3·10⁻⁶ K⁻¹; sílice fundida E = 73 GPa, α = 0,4·10⁻⁶ K⁻¹. La «resistencia» es un valor de referencia que eliges tú.</p>
+  </div>
+
+  <h3>Vidrio cerámico o vitrocerámico</h3>
+  <p>Es un <b>vidrio con partes cristalinas</b> hechas a propósito. Se aprovecha que la velocidad de <b>nucleación</b> es máxima a una T más baja que la de <b>crecimiento</b>:</p>
+  <svg viewBox="0 0 640 210" role="img" aria-label="Programa térmico del vitrocerámico en cinco etapas" style="width:100%;max-width:640px;display:block;margin:8px auto">
+    <g font-family="Segoe UI,sans-serif" font-size="13">
+      <line x1="50" y1="180" x2="610" y2="180" style="stroke:var(--ink)"/><line x1="50" y1="180" x2="50" y2="15" style="stroke:var(--ink)"/>
+      <text x="580" y="200" style="fill:var(--ink)">tiempo</text><text x="30" y="22" style="fill:var(--ink)">T</text>
+      <path d="M50 180 L110 30 L170 30 L215 170 L280 170 L295 125 L360 125 L430 70 L500 70 L590 178" style="fill:none;stroke:var(--accent)" stroke-width="3"/>
+      <line x1="50" y1="125" x2="600" y2="125" style="stroke:var(--ideal)" stroke-dasharray="4 4"/><line x1="50" y1="70" x2="600" y2="70" style="stroke:var(--third)" stroke-dasharray="4 4"/>
+      <text x="525" y="120" style="fill:var(--ideal)" font-size="12">T de nucleación</text><text x="525" y="64" style="fill:var(--third)" font-size="12">T de crecimiento</text>
+      <g style="fill:var(--accent2)"><circle cx="140" cy="30" r="11"/><circle cx="247" cy="170" r="11"/><circle cx="327" cy="125" r="11"/><circle cx="465" cy="70" r="11"/><circle cx="590" cy="178" r="11"/></g>
+      <g fill="#fff" text-anchor="middle" font-weight="700"><text x="140" y="35">1</text><text x="247" y="175">2</text><text x="327" y="130">3</text><text x="465" y="75">4</text><text x="590" y="183">5</text></g>
+      <text x="175" y="22" style="fill:var(--soft)" font-size="12">fundido (T<tspan font-size="9" dy="3">m</tspan><tspan dy="-3">)</tspan></text>
+    </g>
+  </svg>
+  <div class="step"><b class="n">1</b><div>Se calienta hasta fundir y se da forma.</div></div>
+  <div class="step"><b class="n">2</b><div>Se enfría rápido, hasta pasar la zona de nucleación: se obtiene un vidrio.</div></div>
+  <div class="step"><b class="n">3</b><div>Se recalienta a la T de máxima <b>nucleación</b> y se mantiene: aparecen muchos núcleos, tantos como queramos.</div></div>
+  <div class="step"><b class="n">4</b><div>Se sube a la T de máximo <b>crecimiento</b>: los núcleos crecen y dan las zonas cristalinas deseadas.</div></div>
+  <div class="step"><b class="n">5</b><div>Se enfría. Resultado: un vidrio con muchos cristalitos finos, <b>más resistente</b> que un vidrio normal (todo amorfo) y con <b>gran resistencia al choque térmico</b> (placas de cocina, fuentes de horno).</div></div>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes</b> las dos narices del dibujo del vitrocerámico se rotulan «Heterogénea → Crecimiento» y «Homogénea → Nucleación». Lo que representa ese diagrama son dos curvas distintas: la <b>velocidad de nucleación</b> (máximo a T más baja) y la <b>velocidad de crecimiento</b> (máximo a T más alta) (Callister, cap. 13; Askeland). No confundas este par con «nucleación homogénea frente a heterogénea» del apartado 5.</div>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «cantidad (regla cadena)». Las cantidades de los dos vidrios se calculan con la <b>regla de la palanca</b>.</div>
+
+  <div class="key"><b>Idea clave.</b> Sílice: excelente pero cara. Ventana: + Na₂O (baja T, pero soluble) + CaO/MgO (insoluble); transparente en el visible, corta parte del UV. VYCOR: separación en dos vidrios entrelazados (40 % y 90 % SiO₂), se lixivia el borato → sílice porosa. PYREX: gotas del vidrio pobre en sílice, pequeñas → transparente, barato, laboratorio. Vitrocerámico: nuclear abajo, crecer arriba.</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Palanca en el VYCOR (60 %):</b> fracción del vidrio del 90 % = (60 − 40)/(90 − 40) = 0,40; del 40 % = 0,60. PYREX (80 %): 0,80 y 0,20.</li>
+      <li><b>Por qué el VYCOR se entrelaza y el PYREX no:</b> con fracciones parecidas (0,4/0,6) se forman redes interconectadas (además, una composición central cae en la espinodal); con 0,8/0,2 la minoritaria queda en gotas.</li>
+      <li><b>Por qué el VYCOR es higroscópico:</b> al disolver el vidrio borato queda una red de poros finos que adsorbe agua.</li>
+      <li><b>Choque térmico:</b> σ = EαΔT; a igual E, la tensión es proporcional a α: por eso Pyrex y sílice aguantan cambios bruscos.</li>
+      <li><b>Vitrocerámico:</b> los cristalitos frenan las grietas (más resistencia) y, con fases de dilatación casi nula, resiste el choque térmico.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Sílice: T alta, choque térmico, UV-vis, inerte, cara.</li><li>Ventana: Na₂O baja T de fusión (soluble); CaO/MgO lo hacen insoluble; corta parte del UV.</li><li>VYCOR 60/30/10: dos vidrios entrelazados, se lixivia → sílice porosa, desecante, poca dilatación.</li><li>PYREX 80/16/4: gotas &lt; λ en matriz del 90 % → transparente, barato, laboratorio.</li><li><mark class="ojo">⚠️ Trampa: vitrocerámico = nucleación a T baja, crecimiento a T alta.</mark></li></ul></div>
+</section>
+
+<!-- Ejemplo -->
+<section id="ejemplo">
+  <h2><span class="num">✎</span>Ejemplo resuelto: diseñar un vidrio de laboratorio</h2>
+  <p class="lead">Un único vidrio borosilicatado para repasar separación de fases, palanca, textura y choque térmico.</p>
+  <p><b>Enunciado:</b> se prepara un vidrio con un 80 % de SiO₂ en el pseudobinario Na₂B₈O₁₃–SiO₂ y se enfría deprisa. La línea de reparto de la cúpula metaestable va de 40 % a 90 % de SiO₂. a) ¿Por qué hay que enfriar deprisa? b) ¿Qué fracción hay de cada vidrio y qué morfología tendrá? c) ¿Saldrá transparente? d) Compara la tensión térmica con la de un vidrio sodocálcico si se le aplica un salto de 150 °C sin dejarle dilatar (datos de Callister). e) ¿Qué cambiaría si el vidrio tuviera un 60 % de SiO₂?</p>
+  <div class="step"><b class="n">1</b><div><b>a) Enfriar deprisa:</b> la cúpula de inmiscibilidad está por debajo del líquidus (es metaestable). Si se enfría despacio, cristaliza antes de llegar; enfriando rápido se entra en la zona de dos líquidos sin cristalizar (apartados 5 y 6).</div></div>
+  <div class="step"><b class="n">2</b><div><b>b) Palanca:</b> fracción del vidrio del 90 % = (80 − 40)/(90 − 40) = <b>0,80</b>; del vidrio del 40 % = <b>0,20</b>. Proporciones muy distintas → la fase mayoritaria (90 % SiO₂) envuelve a la minoritaria, que queda en <b>gotas</b>.</div></div>
+  <div class="step"><b class="n">3</b><div><b>c) Textura:</b> si las gotas son menores que λ del visible (400–700 nm) y los índices de refracción de los dos vidrios son parecidos, apenas dispersan la luz: <b>transparente</b> (caso C de la textura).</div></div>
+  <div class="step"><b class="n">4</b><div><b>d) Choque térmico:</b> σ = EαΔT. Pyrex: 70·10⁹ · 3,3·10⁻⁶ · 150 = <b>34,7 MPa</b>. Sodocálcico: 69·10⁹ · 9,0·10⁻⁶ · 150 = <b>93,2 MPa</b>, casi tres veces más: el sodocálcico se rompe mucho antes.</div></div>
+  <div class="step"><b class="n">5</b><div><b>e) Con 60 % de SiO₂:</b> fracciones 0,40 (90 %) y 0,60 (40 %), parecidas → dos vidrios <b>entrelazados</b>. Lixiviando el vidrio borato con agua o ácido queda sílice porosa: es la ruta del <b>VYCOR</b>.</div></div>
+  <div class="key"><b>Qué te enseña.</b> 1) La separación de fases necesita enfriamiento rápido; 2) la palanca da las cantidades y estas, la morfología; 3) la transparencia exige gotas &lt; λ y n₁ ≈ n₂; 4) a igual E, la tensión térmica escala con α; 5) composición central → entrelazado (VYCOR), composición extrema → gotas (PYREX).</div>
+</section>
+
+<!-- Simulacro -->
+<section id="simul">
+  <h2><span class="num">?</span>Simulacro del tema</h2>
+  <p class="lead">Diez preguntas al azar de las 80 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
+  <div id="quiz"></div>
+</section>
+
+<!-- Examen final -->
+<section id="exam">
+  <h2><span class="num">🎓</span>Examen final del Tema 12</h2>
+  <p class="lead">Como el de verdad: 24 preguntas (3 de cada apartado), 45 minutos y ninguna pista hasta que entregues. Después te doy la nota sobre 10, la explicación de cada pregunta y qué apartados repasar.</p>
+  <p style="font-size:15px;color:var(--soft)">Ten a mano papel y calculadora. En los resultados numéricos puedes usar coma decimal.</p>
+  <div class="check" id="examen"></div>
+</section>
+
+</main>
+<footer>Material de estudio · Materiales (UVa) · Tema 12 completo · 8 apartados, 80 preguntas, problemas resueltos y examen final · basado en los apuntes y seminarios del tema, con los huecos completados con Callister, West, Askeland e IUPAC</footer>
+
+<script>
+"use strict";
+function fmtR(v){if(!isFinite(v))return String(v);if(v!==0&&Math.abs(v)<1e-3){var e=Math.floor(Math.log10(Math.abs(v)));return (+(v/Math.pow(10,e)).toPrecision(3)).toLocaleString('es-ES')+'·10<sup>'+e+'</sup>';}return (+v.toPrecision(4)).toLocaleString('es-ES',{maximumFractionDigits:6});}
+const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css = (()=>{ const m={}; return v => (v in m) ? m[v] : (m[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()); })(); /*movil-v2*/
+const $ = id => document.getElementById(id);
+const sci = (x,d=2) => { if(x===0||!isFinite(x)) return String(x); const e=Math.floor(Math.log10(Math.abs(x))); if(e>=-2&&e<5) return fmt(x, Math.max(0,Math.min(4,d+1-Math.max(e,0)))); return fmt(x/Math.pow(10,e),d)+'·10<sup>'+e+'</sup>'; };
+/* ---------- gráfica genérica ---------- */
+function setup(cv){ /*movil-v2*/ const r=window.devicePixelRatio||1, w=cv.clientWidth||cv._w||600, h=+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+  if(cv._w!==w||cv._h!==h||cv._r!==r){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); cv.style.height=h+'px'; cv._w=w; cv._h=h; cv._r=r; }
+  const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h); c.setLineDash([]); c.globalAlpha=1; return {c,w,h}; }
+function nice(span){ const p=Math.pow(10,Math.floor(Math.log10(span/5))); const m=span/5/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function plot(cv,o){
+  const {c,w,h}=setup(cv), L=62,Rt=18,T=16,B=46, W=w-L-Rt, H=h-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*W, Y=y=>T+(1-(y-o.ymin)/(o.ymax-o.ymin))*H;
+  c.font='13px Segoe UI, sans-serif'; c.fillStyle=css('--soft'); c.strokeStyle=css('--line'); c.lineWidth=1;
+  const sx=nice(o.xmax-o.xmin), sy=nice(o.ymax-o.ymin);
+  if(o.xcat) o.xcat.forEach((t,i)=>{const x=i+1;c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(t,X(x),T+H+18);});
+  else for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(fmt(x,sx<1?(sx<0.1?2:1):0),X(x),T+H+18);}
+  for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax+1e-9;y+=sy){c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+W,Y(y));c.stroke();c.textAlign='right';c.fillText(fmt(y,sy<1?(sy<0.1?2:1):0),L-8,Y(y)+4);}
+  c.strokeStyle=css('--soft'); c.strokeRect(L,T,W,H);
+  if(o.ymin<0&&o.ymax>0){c.strokeStyle=css('--soft');c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+W,Y(0));c.stroke();}
+  c.fillStyle=css('--ink'); c.textAlign='center'; c.fillText(o.xlabel,L+W/2,h-8);
+  c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillText(o.ylabel,0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,W,H); c.clip();
+  for(const b of (o.bands||[])){ c.fillStyle=b.color; c.globalAlpha=b.alpha||0.15; c.fillRect(X(b.x1),T,X(b.x2)-X(b.x1),H); c.globalAlpha=1; }
+  for(const s of o.series){ c.strokeStyle=s.color; c.lineWidth=s.width||2.5; c.setLineDash(s.dash||[]); c.beginPath(); let first=true;
+    for(const [x,y] of s.pts){ if(!isFinite(y)){first=true;continue;} if(first){c.moveTo(X(x),Y(y));first=false;} else c.lineTo(X(x),Y(y)); } c.stroke(); }
+  c.setLineDash([]);
+  for(const m of (o.marks||[])){ c.fillStyle=m.color; c.beginPath(); c.arc(X(m.x),Y(m.y),m.r||6,0,7); c.fill(); if(m.label){c.fillStyle=css('--ink');c.textAlign='left';c.fillText(m.label,X(m.x)+9,Y(m.y)-8);} }
+  for(const v of (o.vlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(X(v.x),T); c.lineTo(X(v.x),T+H); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,X(v.x)+6,T+16);} }
+  for(const v of (o.hlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(L,Y(v.y)); c.lineTo(L+W,Y(v.y)); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,L+6,Y(v.y)-5);} }
+  c.restore();
+}
+
+/* ===================== 1. Arcillas ===================== */
+(function(){
+  const cv=$('cvClay'), sT=$('clT'), sH=$('clH'), rd=$('clR');
+  function draw(){ const {c,w,h}=setup(cv), t=sT.value, H=+sH.value;
+    const lay=t==='k'?['T','O']:['T','O','T'], lh=16, gap=t==='k'?6:(t==='i'?14:14+H*0.32);
+    const unitH=lay.length*(lh+2)+gap, n=3, tot=n*unitH-gap, x0=w*0.18, x1=w*0.82; let y=(h-tot)/2;
+    c.font='13px Segoe UI, sans-serif';
+    for(let u=0;u<n;u++){
+      lay.forEach(L=>{ c.fillStyle=L==='T'?css('--accent'):css('--ideal'); c.fillRect(x0,y,x1-x0,lh); c.fillStyle='#fff'; c.textAlign='center'; c.fillText(L==='T'?'SiO₄ (T)':'AlO₆ (O)',(x0+x1)/2,y+12); y+=lh+2; });
+      if(u<n-1){ const yc=y+gap/2-1;
+        if(t==='i'){ c.fillStyle=css('--accent2'); for(let x=x0+20;x<x1;x+=38){c.beginPath();c.arc(x,yc,5,0,7);c.fill();} }
+        if(t==='e'){ const nw=Math.round(2+H/6); c.strokeStyle=css('--soft'); c.fillStyle='#fff';
+          for(let i=0;i<nw;i++){ const x=x0+12+((i*97)%Math.max(1,(x1-x0-24))), yy=y+4+((i*37)%Math.max(1,gap-8)); c.beginPath(); c.arc(x,yy,4,0,7); c.fill(); c.stroke(); }
+          c.fillStyle=css('--accent2'); for(let x=x0+40;x<x1;x+=70){c.beginPath();c.arc(x,yc,4,0,7);c.fill();} }
+        if(t==='k'){ c.strokeStyle=css('--soft'); c.setLineDash([2,3]); for(let x=x0+10;x<x1;x+=18){c.beginPath();c.moveTo(x,y);c.lineTo(x,y+gap-2);c.stroke();} c.setLineDash([]); }
+        y+=gap; } }
+    c.fillStyle=css('--ink'); c.textAlign='left'; c.fillText('espacio entre capas: '+(t==='e'?'crece con el agua':'no cambia'),8,h-8);
+    rd.innerHTML=t==='k'?'<b>Caolinita (1:1, TO):</b> las capas se unen por enlaces de hidrógeno. Aunque la humedad sea del '+H+' %, el agua no entra entre las capas: no se hincha. Es la arcilla de la porcelana.':
+      t==='i'?'<b>Illita (2:1, TOT):</b> los K⁺ encajan entre las capas TOT y las unen con fuerza. Con un '+H+' % de humedad sigue igual: no se hincha.':
+      '<b>Esmectita (2:1, TOT):</b> capas unidas por enlaces débiles; con un '+H+' % de humedad entran agua y Na⁺ hidratado en los huecos y la arcilla '+(H<15?'apenas se abre todavía.':'se hincha: muy plástica.'); }
+  [sT,sH].forEach(s=>s.oninput=draw); sT.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 2. Triángulo feldespato–arcilla–cuarzo ===================== */
+(function(){
+  const cv=$('cvTri'), sF=$('trF'), sA=$('trA'), rd=$('trR'); let geo=null, drag=false;
+  const ZONAS=[[0,10,'1','porosa (el poco fundido solo pega los granos)'],[10,20,'2','impermeable (el fundido tapa los poros)'],[20,35,'3','translúcida: porcelana (el fundido disuelve algo de arcilla y cuarzo)'],[35,100.01,'4','se funde todo o casi todo: pierde la forma']];
+  function draw(){ const {c,w,h}=setup(cv); let F=+sF.value, A=+sA.value; if(F+A>100){A=100-F; sA.value=A;} const Q=100-F-A;
+    const side=Math.min(w-60,(h-50)/0.866), cx=w/2, yb=h-30, vA=[cx-side/2,yb], vQ=[cx+side/2,yb], vF=[cx,yb-side*0.866]; geo={vA,vQ,vF};
+    const P=(f,a,q)=>[(f*vF[0]+a*vA[0]+q*vQ[0])/100,(f*vF[1]+a*vA[1]+q*vQ[1])/100];
+    c.save(); c.beginPath(); c.moveTo(...vA); c.lineTo(...vQ); c.lineTo(...vF); c.closePath(); c.clip();
+    const cols=[css('--hl'),'#fff',css('--hl'),'#fff'];
+    ZONAS.forEach(([a,b,n],i)=>{ const ya=yb-side*0.866*a/100, ybb=yb-side*0.866*Math.min(b,100)/100; c.fillStyle=cols[i]; c.fillRect(0,ybb,w,ya-ybb); c.fillStyle=css('--soft'); c.font='12px Segoe UI, sans-serif'; c.textAlign='left'; c.fillText('zona '+n,vQ[0]-side*0.5*(1-(a+Math.min(b,60))/200)+6,(ya+ybb)/2+4); });
+    c.restore();
+    c.strokeStyle=css('--line'); c.lineWidth=1;
+    for(let k=10;k<100;k+=10){ const l=[[P(k,100-k,0),P(k,0,100-k)],[P(0,k,100-k),P(100-k,k,0)],[P(0,100-k,k),P(100-k,0,k)]]; l.forEach(([p,q])=>{c.beginPath();c.moveTo(...p);c.lineTo(...q);c.stroke();}); }
+    c.strokeStyle=css('--ink'); c.lineWidth=1.5; c.beginPath(); c.moveTo(...vA); c.lineTo(...vQ); c.lineTo(...vF); c.closePath(); c.stroke();
+    c.fillStyle=css('--ink'); c.font='13px Segoe UI, sans-serif'; c.textAlign='center'; c.fillText('FELDESPATO',vF[0],vF[1]-8); c.textAlign='left'; c.fillText('ARCILLA',vA[0]-10,yb+20); c.textAlign='right'; c.fillText('CUARZO',vQ[0]+10,yb+20);
+    const pp=P(25,50,25); c.fillStyle=css('--third'); c.beginPath(); c.arc(pp[0],pp[1],5,0,7); c.fill(); c.fillText('porcelana',pp[0]-8,pp[1]+4);
+    const p=P(F,A,Q); c.fillStyle=css('--accent2'); c.beginPath(); c.arc(p[0],p[1],8,0,7); c.fill();
+    const z=ZONAS.find(([a,b])=>F>=a&&F<b);
+    rd.innerHTML='Composición: <b>'+fmt(F,1)+' % feldespato</b> · <b>'+fmt(A,1)+' % arcilla</b> · <b>'+fmt(Q,1)+' % cuarzo</b>. '+(F===0?'Sin feldespato no hay fundente: los granos casi no se pegan al cocer.':'Zona orientativa <b>'+z[2]+'</b>: cerámica '+z[3]+'.')+(A<15?' Con tan poca arcilla la pasta apenas es plástica: costará moldearla.':''); }
+  function fromXY(ev){ if(!geo)return; const r=cv.getBoundingClientRect(), x=ev.clientX-r.left, y=ev.clientY-r.top, {vA,vQ,vF}=geo;
+    const det=(vQ[1]-vF[1])*(vA[0]-vF[0])+(vF[0]-vQ[0])*(vA[1]-vF[1]);
+    let a=((vQ[1]-vF[1])*(x-vF[0])+(vF[0]-vQ[0])*(y-vF[1]))/det, q=((vF[1]-vA[1])*(x-vF[0])+(vA[0]-vF[0])*(y-vF[1]))/det, f=1-a-q;
+    a=Math.max(0,a); q=Math.max(0,q); f=Math.max(0,f); const s=a+q+f; a/=s; f/=s;
+    sF.value=Math.round(f*200)/2; sA.value=Math.round(a*200)/2; sF.dispatchEvent(new Event('input')); sA.dispatchEvent(new Event('input')); draw(); }
+  cv.addEventListener('pointerdown',e=>{drag=true; fromXY(e);}); cv.addEventListener('pointermove',e=>{if(drag)fromXY(e);}); addEventListener('pointerup',()=>drag=false);
+  $('trP').onclick=()=>{ sF.value=25; sA.value=50; sF.dispatchEvent(new Event('input')); sA.dispatchEvent(new Event('input')); draw(); };
+  [sF,sA].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 3. Sinterización ===================== */
+(function(){
+  const cv=$('cvSin'), sO=$('siO'), sT=$('siT'), st=$('sit'), sQ=$('siQ'), rd=$('siR'), R=8.314;
+  function draw(){ const Tf=+sO.value, T=+sT.value, tt=+st.value, Q=+sQ.value*1000, TfK=Tf+273.15, TT=2/3*TfK, xs=[];
+    for(let i=0;i<=200;i++) xs.push(i*0.1);
+    const k=TC=>0.5*Math.exp(-(Q/R)*(1/(TC+273.15)-1/TT)), rho=(TC,t)=>1-0.4*Math.exp(-k(TC)*t);
+    const ser=[]; const funde=T>=Tf;
+    [[T-100,css('--ideal'),[6,5]],[T,css('--real'),[]],[T+100,css('--third'),[6,5]]].forEach(([TC,col,d])=>{ if(TC<Tf&&TC>0) ser.push({pts:xs.map(t=>[t,100*rho(TC,t)]),color:col,dash:d}); });
+    plot(cv,{xmin:0,xmax:20,ymin:55,ymax:102,xlabel:'tiempo (h)',ylabel:'densidad relativa (%)',series:ser,
+      marks:funde?[]:[{x:tt,y:100*rho(T,tt),color:css('--accent2'),label:fmt(100*rho(T,tt),1)+' %'}],hlines:[{y:100,color:css('--soft'),label:'densidad teórica'}]});
+    const r=T/Tf, tam=T+273.15>=TT;
+    rd.innerHTML=funde?'<b>'+T+' °C ≥ T<sub>f</sub> = '+Tf+' °C:</b> eso ya es fundir, no sinterizar. Baja la temperatura.':
+      'T = <b>'+T+' °C</b> (T/T<sub>f</sub> en K = '+fmt((T+273.15)/TfK,2)+'). Temperatura de Tammann ⅔T<sub>f</sub> = <b>'+fmt(TT-273.15,0)+' °C</b>: '+(tam?'estás por encima, la difusión es apreciable.':'estás por debajo: la difusión es lenta y casi no densifica.')+
+      ' Tras '+fmt(tt,1)+' h: densidad relativa ≈ <b>'+fmt(100*rho(T,tt),1)+' %</b> (porosidad ≈ '+fmt(100-100*rho(T,tt),1)+' %). Líneas discontinuas: 100 °C menos y 100 °C más.'; }
+  [sT,st,sQ].forEach(s=>s.oninput=draw); sO.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 4. Calculadora de síntesis de no óxidos ===================== */
+(function(){
+  const A={Si:28.086,C:12.011,O:15.999,N:14.007,B:10.811,Al:26.982,H:1.008};
+  const F={SiO2:{Si:1,O:2},C:{C:1},SiC:{Si:1,C:1},CO:{C:1,O:1},Si:{Si:1},N2:{N:2},Si3N4:{Si:3,N:4},B2O3:{B:2,O:3},B4C:{B:4,C:1},H3BO3:{H:3,B:1,O:3},H2O:{H:2,O:1},NH3:{N:1,H:3},BN:{B:1,N:1},Al:{Al:1},AlN:{Al:1,N:1},Al2O3:{Al:2,O:3}};
+  const MM=f=>Object.entries(F[f]).reduce((s,[e,n])=>s+A[e]*n,0);
+  const G={CO:1,N2:1,NH3:1};
+  const NOM={SiO2:'SiO₂',C:'C',SiC:'SiC',CO:'CO',Si:'Si',N2:'N₂',Si3N4:'Si₃N₄',B2O3:'B₂O₃',B4C:'B₄C',H3BO3:'H₃BO₃',H2O:'H₂O',NH3:'NH₃',BN:'BN',Al:'Al',AlN:'AlN',Al2O3:'Al₂O₃'};
+  const RX=[['SiC · SiO₂ + 3 C → SiC + 2 CO (2400 °C)',[['SiO2',1],['C',3]],['SiC',1],[['CO',2]]],
+    ['Si₃N₄ · 3 Si + 2 N₂ → Si₃N₄ (1400 °C)',[['Si',3],['N2',2]],['Si3N4',1],[]],
+    ['Si₃N₄ · 3 SiO₂ + 6 C + 2 N₂ → Si₃N₄ + 6 CO (1500 °C)',[['SiO2',3],['C',6],['N2',2]],['Si3N4',1],[['CO',6]]],
+    ['B₄C · 2 B₂O₃ + 7 C → B₄C + 6 CO (2400 °C)',[['B2O3',2],['C',7]],['B4C',1],[['CO',6]]],
+    ['B₄C · 4 H₃BO₃ + 7 C → B₄C + 6 CO + 6 H₂O (2400 °C)',[['H3BO3',4],['C',7]],['B4C',1],[['CO',6],['H2O',6]]],
+    ['BN · B₂O₃ + 2 NH₃ → 2 BN + 3 H₂O (1200 °C)',[['B2O3',1],['NH3',2]],['BN',2],[['H2O',3]]],
+    ['AlN · 2 Al + N₂ → 2 AlN',[['Al',2],['N2',1]],['AlN',2],[]],
+    ['AlN · Al₂O₃ + 3 C + N₂ → 2 AlN + 3 CO',[['Al2O3',1],['C',3],['N2',1]],['AlN',2],[['CO',3]]]];
+  const cv=$('cvNox'), sR=$('nxR'), sM=$('nxM'), rd=$('nxO');
+  RX.forEach((r,i)=>{const o=document.createElement('option'); o.value=i; o.textContent=r[0]; sR.appendChild(o);});
+  function draw(){ const r=RX[+sR.value], m=+sM.value, [pf,pc]=r[2], mol=m*1000/MM(pf)/pc;
+    const items=r[1].map(([f,n])=>[f,n*mol*MM(f)/1000,'R',n*mol]).concat([[pf,m,'P',pc*mol]],r[3].map(([f,n])=>[f,n*mol*MM(f)/1000,'P',n*mol]));
+    const {c,w,h}=setup(cv), L=20, B=40, T=20, mx=Math.max(...items.map(x=>x[1])), bw=Math.min(90,(w-L*2)/items.length-16);
+    c.font='13px Segoe UI, sans-serif';
+    items.forEach(([f,kg,t],i)=>{ const x=L+i*((w-2*L)/items.length)+8, bh=(h-T-B)*kg/mx; c.fillStyle=t==='R'?css('--accent'):css('--third'); c.fillRect(x,h-B-bh,bw,bh);
+      c.fillStyle=css('--ink'); c.textAlign='center'; c.fillText(NOM[f],x+bw/2,h-B+16); c.fillText(fmt(kg,3)+' kg',x+bw/2,h-B-bh-6); c.fillStyle=css('--soft'); c.fillText(t==='R'?'reactivo':'producto',x+bw/2,h-B+32); });
+    const gas=items.filter(x=>G[x[0]]).map(x=>NOM[x[0]]+' '+fmt(x[3],2)+' mol ('+fmt(x[3]*22.414,0)+' L c.n.)');
+    rd.innerHTML='Para <b>'+fmt(m,2)+' kg de '+NOM[pf]+'</b> ('+fmt(pc*mol,2)+' mol; M = '+fmt(MM(pf),3)+' g/mol) hacen falta: '+r[1].map(([f,n])=>'<b>'+fmt(n*mol*MM(f)/1000,3)+' kg de '+NOM[f]+'</b>').join(', ')+'.'+(gas.length?' Gases: '+gas.join('; ')+'.':'')+' Comprobación de masas: reactivos '+fmt(items.filter(x=>x[2]==='R').reduce((s,x)=>s+x[1],0),3)+' kg = productos '+fmt(items.filter(x=>x[2]==='P').reduce((s,x)=>s+x[1],0),3)+' kg.'; }
+  sR.onchange=draw; sM.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 5a. Barrera de nucleación ===================== */
+(function(){
+  const cv=$('cvNuc'), sS=$('nuS'), sH=$('nuH'), sT=$('nuT'), sD=$('nuD'), rd=$('nuR');
+  function draw(){ const s=+sS.value, H=+sH.value*1e9, Tf=+sT.value, dT=Math.min(+sD.value,Tf-1), Gv=H*dT/Tf, rc=2*s/Gv, Gs=16*Math.PI*s*s*s/(3*Gv*Gv), rmax=3*rc*1e9, xs=[];
+    for(let i=0;i<=300;i++) xs.push(rmax*i/300);
+    const u=1e-18, f=(r,a,b)=>(a*4*Math.PI*r*r*s-b*4/3*Math.PI*r*r*r*Gv)/u;
+    plot(cv,{xmin:0,xmax:rmax,ymin:-2.2*Gs/u,ymax:2.2*Gs/u,xlabel:'radio del núcleo r (nm)',ylabel:'ΔG (10⁻¹⁸ J)',
+      series:[{pts:xs.map(r=>[r,f(r*1e-9,1,0)]),color:css('--ideal'),dash:[6,5]},{pts:xs.map(r=>[r,f(r*1e-9,0,1)]),color:css('--third'),dash:[6,5]},{pts:xs.map(r=>[r,f(r*1e-9,1,1)]),color:css('--real')}],
+      marks:[{x:rc*1e9,y:Gs/u,color:css('--accent2'),label:'r꜀ = '+fmt(rc*1e9,2)+' nm'}],vlines:[{x:rc*1e9,color:css('--accent2')}]});
+    rd.innerHTML='ΔG<sub>v</sub> = ΔH<sub>f</sub>ΔT/T<sub>f</sub> = <b>'+sci(Gv,3)+' J/m³</b> · r<sub>c</sub> = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT) = <b>'+fmt(rc*1e9,3)+' nm</b> · ΔG* = <b>'+sci(Gs,3)+' J</b>. Los núcleos con r &gt; r<sub>c</sub> crecen; los menores se redisuelven. Sube ΔT: r<sub>c</sub> baja como 1/ΔT y ΔG* como 1/ΔT².'; }
+  [sS,sH,sT,sD].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 5b. Curva en nariz ===================== */
+(function(){
+  const cv=$('cvNar'), sQ=$('naQ'), sV=$('naV'), rd=$('naR'), R=8.314, Tf=1000, B=1.5e9;
+  const v=(T,Q,b)=>{const d=Tf-T; return d<=0?0:(d/Tf)*Math.exp(-Q/(R*T))*Math.exp(-b/(T*d*d));};
+  const Ts=[]; for(let T=300;T<Tf;T+=2) Ts.push(T);
+  const I=(Q,b)=>Ts.reduce((s,T)=>s+v(T,Q,b)*2,0);
+  const Aref=100*0.01005/I(150000,B);   /* con Q = 150 kJ/mol, velocidad crítica = 10² K/s */
+  function draw(){ const Q=+sQ.value*1000, rate=Math.pow(10,+sV.value), vh=Ts.map(T=>v(T,Q,B)), vt=Ts.map(T=>v(T,Q,B/10)), mx=Math.max(...vh,...vt);
+    const ip=vh.indexOf(Math.max(...vh)), half=Ts.filter((T,i)=>vh[i]>=0.5*vh[ip]);
+    const Rc=Aref*I(Q,B)/0.01005, Rh=Aref*I(Q,B/10)/0.01005, X=1-Math.exp(-Aref*I(Q,B)/rate), dz=half.length?(half[half.length-1]-half[0])/rate:0;
+    plot(cv,{xmin:0,xmax:1.1,ymin:300,ymax:1020,xlabel:'velocidad de cristalización (relativa al máximo)',ylabel:'T (K)',
+      series:[{pts:Ts.map((T,i)=>[vh[i]/mx,T]),color:css('--real')},{pts:Ts.map((T,i)=>[vt[i]/mx,T]),color:css('--third')}],
+      hlines:half.length?[{y:half[0],color:css('--accent2')},{y:half[half.length-1],color:css('--accent2'),label:'zona de peligro'}]:[],
+      marks:[{x:vh[ip]/mx,y:Ts[ip],color:css('--real'),label:'nariz '+Ts[ip]+' K'}]});
+    rd.innerHTML='Enfriando a <b>'+sci(rate,2)+' K/s</b> el líquido pasa <b>'+sci(dz,2)+' s</b> en la zona de peligro. Velocidad crítica (homogénea) ≈ <b>'+sci(Rc,2)+' K/s</b>'+(Rh>Rc?'; si hay núcleos heterogéneos (impurezas, paredes), ≈ <b>'+sci(Rh,2)+' K/s</b>':'')+'. '+
+      (X<0.01?'<b>Sale vidrio</b> (se cristaliza &lt; 1 %).':'<b>Cristaliza</b>: hay que enfriar más deprisa'+(Rc>1e6?' de lo que permite incluso el melt-spinning (~10⁶ K/s).':'.'))+' Sube la viscosidad (Q): como en la sílice, ya no hace falta enfriar rápido; bájala: como en un metal, hace falta melt-spinning.'; }
+  [sQ,sV].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 6a. Textura ===================== */
+(function(){
+  const cv=$('cvTex'), sD=$('txD'), s1=$('txN1'), s2=$('txN2'), sL=$('txL'), rd=$('txR');
+  function clase(d,dn,L){ const r=d/L, ig=dn<0.02;
+    if(r<0.25) return ig?['C','transparente','gotas «enanas» y n₁ ≈ n₂: la luz casi no se dispersa']:['–','algo turbio','gotas pequeñas pero con índices bastante distintos (fuera de los casos de los apuntes)'];
+    if(r<1) return ig?['B','opalescente','gotas del orden de λ: el color cambia según desde dónde mires']:['–','turbio, casi opaco','gotas del orden de λ con índices distintos (fuera de los casos de los apuntes)'];
+    return ig?['–','translúcido','gotas grandes pero con n casi igual: dispersan poco (fuera de los casos de los apuntes)']:['A','opaco','gotas mayores que λ y n₁ ≠ n₂: la luz se dispersa en todas direcciones']; }
+  function draw(){ const d=+sD.value, n1=+s1.value, n2=+s2.value, L=+sL.value, dn=Math.abs(n1-n2), [k,t,ex]=clase(d,dn,L);
+    const {c,w,h}=setup(cv), sc=Math.min(w*0.42,700)/Math.max(L,d)*0.9, x0=20, y0=30;
+    c.fillStyle=css('--hl'); c.fillRect(x0,y0,w*0.5,h-60); c.save(); c.beginPath(); c.rect(x0,y0,w*0.5,h-60); c.clip();
+    const rr=Math.max(1.5,d*sc/2), a=t==='opaco'?0.85:t==='transparente'?0.25:0.55; c.fillStyle=css('--accent'); c.globalAlpha=a;
+    for(let i=0;i<60;i++){ const x=x0+((i*137)%Math.round(w*0.5)), y=y0+((i*71)%(h-60)); c.beginPath(); c.arc(x,y,rr,0,7); c.fill(); }
+    c.globalAlpha=1; c.restore();
+    const xw=w*0.56, wl=L*sc; c.strokeStyle=css('--third'); c.lineWidth=2; c.beginPath();
+    for(let i=0;i<=200;i++){ const x=xw+i/200*Math.min(wl*2,w*0.4); const y=h/2-30*Math.sin(2*Math.PI*(x-xw)/wl); i?c.lineTo(x,y):c.moveTo(x,y);} c.stroke();
+    c.fillStyle=css('--accent'); c.beginPath(); c.arc(xw+Math.min(d*sc/2,w*0.2),h/2+60,Math.max(1.5,d*sc/2),0,7); c.fill();
+    c.fillStyle=css('--ink'); c.font='13px Segoe UI, sans-serif'; c.textAlign='left'; c.fillText('λ = '+L+' nm (a escala)',xw,h/2-42); c.fillText('gota de '+d+' nm',xw,h-12);
+    rd.innerHTML='d/λ = <b>'+fmt(d/L,2)+'</b>, |n₁ − n₂| = <b>'+fmt(dn,3)+'</b> → vidrio <b>'+t+'</b>'+(k!=='–'?' (caso '+k+')':'')+': '+ex+'.'; }
+  [sD,s1,s2,sL].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 6b. ΔG = ΔH − TΔS ===================== */
+(function(){
+  const cv=$('cvMix'), sH=$('mxH'), sT=$('mxT'), rd=$('mxR'), dS=8.314*Math.log(2);
+  function draw(){ const H=+sH.value*1000, T=+sT.value, G=T=>H-T*dS, xs=[]; for(let i=0;i<=200;i++) xs.push(i*10);
+    const lim=Math.max(Math.abs(H)+500,2000*dS-H, 4000);
+    const ts=H>0?H/dS:null;
+    plot(cv,{xmin:0,xmax:2000,ymin:-lim/1000*1.05,ymax:Math.max(H/1000,1)*1.15+0.5,xlabel:'T (K)',ylabel:'ΔG de mezcla (kJ/mol)',
+      series:[{pts:xs.map(t=>[t,G(t)/1000]),color:css('--real')}],marks:[{x:T,y:G(T)/1000,color:css('--accent2'),label:fmt(G(T)/1000,2)+' kJ/mol'}],
+      vlines:ts&&ts<2000?[{x:ts,color:css('--third'),label:'T* = '+fmt(ts,0)+' K'}]:[]});
+    rd.innerHTML='ΔS = R ln 2 = 5,763 J·mol⁻¹·K⁻¹. A '+T+' K: ΔG = '+fmt(H/1000,2)+' − '+T+'·0,005763 = <b>'+fmt(G(T)/1000,3)+' kJ/mol</b> → '+(G(T)<0?'mezclar A y B puros es <b>espontáneo</b>.':'la mezcla es <b>menos estable</b> que A y B puros: <b>dos fases</b>.')+' '+(H<=0?'Con ΔH ≤ 0 (A–B favorables) hay una sola fase a cualquier T.':'T* = ΔH/ΔS = <b>'+fmt(ts,0)+' K</b>. <mark class="ojo">ΔG &lt; 0 no basta para una sola fase:</mark> como solución regular (Ω = 4ΔH), hay dos fases mientras T &lt; T<sub>c</sub> = 2ΔH/R = <b>'+fmt(2*H/8.314,0)+' K</b> (∂²G/∂x² &lt; 0 en el centro, apartado 7). A '+T+' K: '+(T<2*H/8.314?'<b>dos fases</b>.':'<b>una fase</b>.')); }
+  [sH,sT].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 7. Solución regular: espinodal y binodal ===================== */
+(function(){
+  const cv1=$('cvGx'), cv2=$('cvTx'), sO=$('spO'), sT=$('spT'), sX=$('spX'), rd=$('spR'), R=8.314;
+  const G=(x,O,T)=>(O*x*(1-x)+R*T*(x*Math.log(x)+(1-x)*Math.log(1-x)))/1000;
+  function binod(O,T){ if(T>=O/(2*R)) return null; let a=1e-12,b=0.5-1e-7; const f=x=>Math.log(x/(1-x))-O*(2*x-1)/(R*T); let fa=f(a);
+    for(let i=0;i<200;i++){const m=(a+b)/2, fm=f(m); if(fa*fm<=0)b=m; else {a=m;fa=fm;}} return (a+b)/2; }
+  function spin(O,T){ const q=1-2*R*T/O; if(q<=0) return null; return (1-Math.sqrt(q))/2; }
+  function draw(){ const O=+sO.value*1000, T=+sT.value, x0=+sX.value, Tc=O/(2*R), xs=[]; for(let i=1;i<400;i++) xs.push(i/400);
+    const xb=binod(O,T), xsp=spin(O,T), gs=xs.map(x=>G(x,O,T)), gmin=Math.min(...gs), gmax=Math.max(...gs,0);
+    const mk=[{x:x0,y:G(x0,O,T),color:css('--accent'),r:5}];
+    if(xb!=null){ mk.push({x:xb,y:G(xb,O,T),color:css('--accent2'),label:'A'},{x:1-xb,y:G(1-xb,O,T),color:css('--accent2'),label:'B'}); mk.push({x:xsp,y:G(xsp,O,T),color:css('--ideal'),label:'C'},{x:1-xsp,y:G(1-xsp,O,T),color:css('--ideal'),label:'D'}); }
+    const pad=(gmax-gmin)*0.15+0.05;
+    plot(cv1,{xmin:0,xmax:1,ymin:gmin-pad,ymax:gmax+pad,xlabel:'x_B',ylabel:'ΔG mezcla (kJ/mol)',series:[{pts:xs.map((x,i)=>[x,gs[i]]),color:css('--real')}],marks:mk});
+    const tb=[], tsp=[]; for(let i=0;i<=120;i++){ const t=Tc*(0.25+0.75*i/120); const b=binod(O,t*0.99999), s=spin(O,t*0.99999); if(b!=null){tb.push([b,t]);} if(s!=null){tsp.push([s,t]);} }
+    const tbF=tb.concat(tb.slice().reverse().map(([x,t])=>[1-x,t])), tsF=tsp.concat(tsp.slice().reverse().map(([x,t])=>[1-x,t]));
+    plot(cv2,{xmin:0,xmax:1,ymin:0,ymax:Math.max(Tc*1.15,T*1.05),xlabel:'x_B',ylabel:'T (K)',series:[{pts:tbF,color:css('--accent2')},{pts:tsF,color:css('--ideal'),dash:[6,5]}],
+      marks:[{x:x0,y:T,color:css('--accent'),r:6,label:'('+fmt(x0,3)+'; '+T+' K)'},{x:0.5,y:Tc,color:css('--ink'),r:4,label:'punto crítico'}],hlines:[{y:T,color:css('--soft')}]});
+    let reg, txt;
+    if(xb==null){ reg='una fase'; txt='T ≥ T<sub>c</sub>: la curva tiene un solo mínimo (∂²G/∂x² &gt; 0 en todo el intervalo); cualquier fluctuación se deshace.'; }
+    else if(x0>xsp&&x0<1-xsp){ reg='descomposición espinodal'; txt='Estás entre las inflexiones C y D (∂²G/∂x² &lt; 0): cualquier fluctuación baja G; separación sin barrera en dos fases de composición '+fmt(xb,3)+' y '+fmt(1-xb,3)+', interconectadas.'; }
+    else if(x0>xb&&x0<1-xb){ reg='nucleación y crecimiento'; txt='Estás entre un mínimo y una inflexión (metaestable, ∂²G/∂x² &gt; 0): solo una fluctuación grande (núcleo con r &gt; r<sub>c</sub>) separa las fases; puede no separarse.'; }
+    else { reg='una fase (fuera de la binodal)'; txt='Fuera de los mínimos: la disolución homogénea es la estable.'; }
+    const d2=-2*O+R*T/(x0*(1-x0));
+    rd.innerHTML='T<sub>c</sub> = Ω/2R = <b>'+fmt(Tc,1)+' K</b>. '+(xb!=null?'Binodal: x = <b>'+fmt(xb,3)+'</b> y <b>'+fmt(1-xb,3)+'</b>; espinodal: x = <b>'+fmt(xsp,3)+'</b> y <b>'+fmt(1-xsp,3)+'</b>. ':'')+'∂²ΔG/∂x² en x = '+fmt(x0,3)+': <b>'+fmt(d2,0)+' J/mol</b>. → <b>'+reg+'</b>. '+txt; }
+  [sO,sT,sX].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 8a. Palanca VYCOR / PYREX ===================== */
+(function(){
+  const cv=$('cvLev'), sX=$('lvX'), rd=$('lvR'), xa=40, xb=90, yT=0.4;
+  function draw(){ const x0=+sX.value, f90=(x0-xa)/(xb-xa), f40=1-f90, xs=[]; for(let i=0;i<=200;i++) xs.push(25+i*0.35);
+    const dome=x=>{ const u=(x-25)/(97-25); return u<=0||u>=1?NaN:1.25*Math.pow(4*u*(1-u),0.8)*0.75; };
+    plot(cv,{xmin:0,xmax:100,ymin:0,ymax:1.1,xlabel:'% SiO₂ (0 = Na₂B₈O₁₃; 100 = SiO₂)',ylabel:'T (esquemática)',
+      series:[{pts:xs.map(x=>[x,dome(x)]),color:css('--accent2')},{pts:[[xa,yT],[xb,yT]],color:css('--ink'),width:1.5}],
+      marks:[{x:xa,y:yT,color:css('--third'),label:'40 %'},{x:xb,y:yT,color:css('--third'),label:'90 %'},{x:x0,y:yT,color:css('--accent'),r:7,label:fmt(x0,1)+' %'}],
+      vlines:[{x:60,color:css('--soft'),label:'VYCOR'},{x:80,color:css('--soft'),label:'PYREX'}]});
+    const mor=(f90>=0.3&&f90<=0.7)?'fracciones parecidas → <b>dos vidrios entrelazados</b> (redes interconectadas): ruta del VYCOR, se lixivia el vidrio pobre en sílice y queda sílice porosa.':
+      (f90>0.7?'domina el vidrio del 90 % → el del 40 % queda en <b>gotas</b>: tipo PYREX (transparente si las gotas son &lt; λ).':'domina el vidrio del 40 % (soluble) → el del 90 % queda en <b>gotas</b>: no sirve como vidrio resistente.');
+    rd.innerHTML='Palanca: vidrio del 90 % = ('+fmt(x0,1)+' − 40)/(90 − 40) = <b>'+fmt(f90,3)+'</b>; vidrio del 40 % = <b>'+fmt(f40,3)+'</b>. '+mor; }
+  sX.oninput=draw; $('lvV').onclick=()=>{sX.value=60;sX.dispatchEvent(new Event('input'));draw();}; $('lvP').onclick=()=>{sX.value=80;sX.dispatchEvent(new Event('input'));draw();};
+  addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 8b. Choque térmico ===================== */
+(function(){
+  const cv=$('cvSh'), sT=$('shT'), sR=$('shR'), rd=$('shO');
+  const V=[['Sodocálcico',69e9,9.0e-6],['Pyrex',70e9,3.3e-6],['Sílice fundida',73e9,0.4e-6]];
+  function draw(){ const dT=+sT.value, Rr=+sR.value, s=V.map(([n,E,a])=>E*a*dT/1e6), mx=Math.max(Rr*1.2,...s)*1.1;
+    const {c,w,h}=setup(cv), L=60, B=40, T=16, H=h-T-B, bw=(w-L-40)/3*0.55; c.font='13px Segoe UI, sans-serif';
+    c.strokeStyle=css('--line'); c.fillStyle=css('--soft'); c.textAlign='right';
+    for(let y=0;y<=mx;y+=nice(mx)){ const yy=T+H-H*y/mx; c.beginPath(); c.moveTo(L,yy); c.lineTo(w-20,yy); c.stroke(); c.fillText(fmt(y,0),L-6,yy+4); }
+    V.forEach(([n],i)=>{ const x=L+20+i*(w-L-40)/3, bh=H*s[i]/mx; c.fillStyle=s[i]>Rr?css('--accent2'):css('--accent'); c.fillRect(x,T+H-bh,bw,bh);
+      c.fillStyle=css('--ink'); c.textAlign='center'; c.fillText(n,x+bw/2,h-B+18); c.fillText(fmt(s[i],1)+' MPa',x+bw/2,T+H-bh-6); });
+    const yr=T+H-H*Rr/mx; c.strokeStyle=css('--ink'); c.setLineDash([6,4]); c.beginPath(); c.moveTo(L,yr); c.lineTo(w-20,yr); c.stroke(); c.setLineDash([]);
+    c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillStyle=css('--ink'); c.textAlign='center'; c.fillText('σ = EαΔT (MPa)',0,0); c.restore();
+    rd.innerHTML='Con ΔT = <b>'+dT+' °C</b>: sodocálcico <b>'+fmt(s[0],1)+'</b> MPa, Pyrex <b>'+fmt(s[1],1)+'</b> MPa, sílice <b>'+fmt(s[2],2)+'</b> MPa. ΔT que aguanta cada uno con '+Rr+' MPa: '+V.map(([n,E,a])=>n+' '+fmt(Rr*1e6/(E*a),0)+' °C').join(' · ')+'. En verde azulado, el que se rompería (supera la resistencia, línea discontinua).'; }
+  [sT,sR].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+
+/* ---------- contenido por apartado: pistas de examen, 10 preguntas, problemas ---------- */
+const mc=(q,o,k,e)=>({type:'mc',q,o,k,e}), num=(q,v,tol,unit,e,hint,abs)=>({type:'num',q,v,tol,unit,e,hint,abs});
+const EXTRA = {
+ h1:{
+  tips:`<li><b>Definición</b> (la piden tal cual): material inorgánico, no molecular y no metálico; duro, refractario y frágil.</li>
+   <li><b>Familias:</b> silicatos, óxidos y no óxidos (y los vidrios, amorfos).</li>
+   <li><b>Pregunta típica:</b> papel de cada materia prima: cuarzo = esqueleto; arcilla = plasticidad; feldespato = fundente.</li>
+   <li><b>Pregunta típica:</b> estructura TO/TOT y quién se hincha: caolinita 1:1 (enlaces de H), illita 2:1 (K⁺), esmectita 2:1 (agua + Na⁺ hidratado).</li>
+   <li><b>Trampa:</b> <mark class="ojo">illita y esmectita tienen la misma capa TOT; la diferencia está en lo que hay entre las capas.</mark></li>`,
+  quiz:[
+   mc('¿Qué define a un material cerámico?',['Es un sólido inorgánico, no molecular y no metálico, con enlaces iónicos y covalentes','Es un sólido orgánico de cadenas largas','Es un sólido cristalino que conduce bien la electricidad','Es un metal recubierto de óxido'],0,'Inorgánico, no molecular (red extendida) y no metálico. Por sus enlaces iónicos y covalentes es duro, refractario y frágil.'),
+   mc('¿Cuáles son las tres familias de cerámicos de los apuntes?',['Metales y polímeros','Silicatos, óxidos y no óxidos','Vidrios, esmaltes, pinturas y barnices cerámicos','Haluros, sulfuros y nitratos'],1,'Silicatos (cerámica tradicional), óxidos de un solo metal y no óxidos (carburos, nitruros, boruros).'),
+   mc('¿Qué aporta la arcilla a una pasta cerámica?',['Dureza, porque es la fase más rígida y resistente de toda la mezcla','Color, gracias a los metales de transición que contiene en su red','Plasticidad: el agua entra entre sus capas y las lubrica','La fase vítrea que pega los granos al cocer'],2,'Su estructura en capas admite agua que lubrica: la pasta se moldea. <mark class="ojo">El fundente que pega los granos es el feldespato, no la arcilla.</mark>'),
+   mc('La caolinita es una arcilla…',['2:1 (TOT), con iones K⁺ fijos entre las capas','2:1 (TOT), que se hincha mucho al mojarse con agua','sin láminas: tetraedros SiO₄ aislados unos de otros','1:1 (TO), con capas unidas por enlaces de H'],3,'Una lámina tetraédrica y una octaédrica (TO); las capas se unen por enlaces de H y el agua no entra entre ellas.'),
+   mc('¿Por qué se hincha la esmectita al mojarla?',['Sus capas TOT están unidas débilmente y en los huecos entran agua y cationes hidratados como el Na⁺','Porque el agua reacciona con el cuarzo','Porque sus capas TO se rompen y se disuelven','Porque el K⁺ interlaminar se oxida'],0,'Enlaces débiles entre capas TOT: entran agua y Na⁺ hidratado y el espacio entre capas crece.'),
+   mc('En la illita, ¿qué ocupa los huecos entre las capas TOT?',['Moléculas de agua y Na⁺ hidratado','Iones K⁺, que unen las capas con fuerza','Nada: las capas se unen solo por enlaces de hidrógeno','Iones OH⁻ libres'],1,'K⁺, que encaja y une las capas con fuerza: <mark class="ojo">la illita, aunque sea 2:1 como la esmectita, no se hincha.</mark>'),
+   mc('En la notación de las arcillas, ¿qué son las láminas T y O?',['T de titanio y O de oxígeno, los dos elementos mayoritarios','T de «tierra» y O de «óxido», según su origen geológico','T, tetraedros SiO₄; O, octaedros AlO₆ (con OH)','T, la capa de agua; O, la capa orgánica'],2,'Lámina tetraédrica de SiO₄ y lámina octaédrica de Al³⁺ coordinado por O y OH.'),
+   mc('¿Por qué los cerámicos son frágiles y no se deforman como un metal?',['Porque tienen muchos electrones libres que se mueven con facilidad por la red','Porque siempre son porosos, aunque estén muy bien sinterizados','Porque funden a temperaturas muy bajas, cerca de la ambiente','Por sus enlaces direccionales: los planos no deslizan'],3,'Los enlaces direccionales impiden el deslizamiento de planos: no hay deformación plástica y la rotura es frágil («no deformables, pueden o no resistir los golpes»).'),
+   num('Se calcinan 1,50 kg de caolinita: Al₂Si₂O₅(OH)₄ → Al₂Si₂O₇ + 2 H₂O. ¿Cuántos kg de metacaolín (Al₂Si₂O₇) quedan? (Al 26,982; Si 28,086; O 15,999; H 1,008)',1.291,0.01,'kg','M(caolinita) = 258,16 g/mol y M(Al₂Si₂O₇) = 222,13 g/mol → 1,50·222,13/258,16 = 1,291 kg (se van 0,209 kg de agua).','Por cada mol de caolinita queda 1 mol de metacaolín: multiplica por el cociente de masas molares.'),
+   num('¿Qué porcentaje en masa de SiO₂ contiene el feldespato potásico KAlSi₃O₈? (K 39,098; Al 26,982; Si 28,086; O 15,999)',64.76,0.01,'%','M(KAlSi₃O₈) = 278,33 g/mol; 3 SiO₂ = 180,25 g → 64,76 %.','Hay tres SiO₂ por fórmula: 3·60,084 g.')
+  ],
+  probs:[
+   {t:'Clasificar arcillas y predecir el hinchamiento',
+    enun:'Para la caolinita, la illita y la esmectita, indica el tipo de capa (1:1 o 2:1), qué hay entre capas y si se hinchan con el agua. ¿Cuál elegirías para una porcelana y cuál para un lodo de perforación que deba hincharse?',
+    steps:['<b>Caolinita:</b> 1:1 (TO). Entre capas, enlaces de hidrógeno OH···O. No se hincha.',
+     '<b>Illita:</b> 2:1 (TOT). Entre capas, K⁺ que las une con fuerza. No se hincha.',
+     '<b>Esmectita:</b> 2:1 (TOT). Entre capas, enlaces débiles, agua y cationes hidratados (Na⁺). Se hincha.',
+     'Porcelana: <b>caolinita</b> (caolín), estable y pura. Lodo que se hinche: <b>esmectita</b>. <mark class="ojo">Trampa: no basta con «2:1» para decir que se hincha.</mark>']},
+   {t:'Pérdida de agua de la caolinita al cocer',
+    enun:'Se cuecen 500 g de caolinita pura, Al₂Si₂O₅(OH)₄, hasta que pierde todos sus OH como agua. ¿Cuánta agua se desprende y qué masa queda? (Al 26,982; Si 28,086; O 15,999; H 1,008)',
+    steps:['Reacción: Al₂Si₂O₅(OH)₄ → Al₂Si₂O₇ + 2 H₂O.',
+     'M(caolinita) = 2·26,982 + 2·28,086 + 9·15,999 + 4·1,008 = <b>258,16 g/mol</b>; 2 H₂O = <b>36,03 g/mol</b>.',
+     'Fracción de agua = 36,03/258,16 = 0,1396 → agua = 500·0,1396 = <b>69,8 g</b>.',
+     'Queda 500 − 69,8 = <b>430,2 g</b> de metacaolín. Esta agua estructural se va en la cocción (paso 4), no en el secado.']},
+   {t:'Familias de cerámicos y plasticidad',
+    enun:'Clasifica: porcelana, Al₂O₃, SiC, ZrO₂, B₄C, ladrillo, AlN, vidrio de ventana. Explica por qué una pasta de arcilla se moldea con agua y un polvo de Al₂O₃ no.',
+    steps:['<b>Silicatos:</b> porcelana y ladrillo. <b>Óxidos:</b> Al₂O₃ y ZrO₂. <b>No óxidos:</b> SiC, B₄C y AlN. <b>Vidrio:</b> el de ventana (amorfo, silicato).',
+     'La arcilla tiene estructura en capas: el agua entra entre ellas y las hace deslizar → plasticidad.',
+     'El Al₂O₃ no tiene capas: el agua solo moja los granos y no los lubrica. Hay que añadir un <b>plastificante orgánico</b>, que luego se quema (apartado 3).']}
+  ]},
+ h2:{
+  tips:`<li><b>Los cinco pasos en orden:</b> mezcla, moldeado (extrusión, molde de yeso, torno), secado, cocción, acabado.</li>
+   <li><b>Pregunta típica:</b> por qué el secado es crítico: hay que quitar el agua de forma controlada (≤ 5 %), si no la pieza se agrieta.</li>
+   <li><b>Pregunta típica:</b> zonas 1–4 del triángulo: porosa, impermeable, translúcida (porcelana), funde todo.</li>
+   <li><b>Fórmula:</b> balance de materia en mezclas y en el secado (el sólido seco se conserva).</li>
+   <li><b>Trampa:</b> <mark class="ojo">el agua que se va en el secado es la de amasado; la de los OH de la arcilla se va en la cocción.</mark></li>`,
+  quiz:[
+   mc('¿Cuál es el orden correcto de la fabricación de una cerámica de silicato?',['Mezcla, moldeado, secado, cocción y, al final, acabado','Mezcla, cocción, moldeado, secado y acabado','Moldeado, mezcla, acabado, secado y cocción','Cocción, mezcla, moldeado, acabado y secado'],0,'Mezcla → moldeado → secado → proceso térmico (cocción) → acabado.'),
+   mc('¿Para qué sirve un molde de yeso?',['Para dar color a la pieza antes de cocerla','Para absorber el agua: la pieza encoge y se desmolda','Para cocer la pieza dentro del molde a 1200 °C sin que se deforme','Para que la pieza no pierda agua'],1,'El yeso es poroso y absorbe el agua de la pasta; la pieza contrae un poco y se separa del molde.'),
+   mc('¿En qué consiste la extrusión?',['En dar forma a la pieza girándola a mano sobre un torno de alfarero','En verter una suspensión líquida de arcilla en un molde poroso','En empujar la pasta a presión por un tubo con boquilla','En compactar polvo seco en una prensa'],2,'La mezcla se mete en un tubo y, a presión, sale por la boquilla con su forma (ladrillos, tubos).'),
+   mc('¿Por qué el secado es la etapa crítica?',['Porque es la etapa en la que funde el feldespato','Porque en ella se forma la capa de esmalte vítreo','Porque hay que llegar exactamente a un 0 % de agua','Porque, si va deprisa, la pieza se agrieta'],3,'El agua se elimina de forma controlada hasta ≤ 5 %; un secado rápido crea gradientes de contracción y grietas.'),
+   mc('Al cocer una pasta de cuarzo, arcilla y feldespato, ¿qué funde primero?',['El feldespato, que actúa de fundente y moja los granos','El cuarzo, porque es el componente más abundante','La arcilla, porque contiene agua','Los tres a la vez'],0,'Lo primero que funde es el feldespato; su fundido rodea los granos y al enfriar los pega como un vidrio.'),
+   mc('¿Por qué la porcelana es translúcida?',['Porque no contiene nada de feldespato y así los granos de cuarzo dejan pasar la luz','Porque el fundido disuelve algo de arcilla y cuarzo: mucha fase vítrea','Porque se cuece a muy baja temperatura y queda muy porosa y ligera','Porque se esmalta por las dos caras'],1,'Zona 3 del triángulo: el fundido disuelve algo de arcilla y cuarzo; abundante fase vítrea → translúcida. <mark class="ojo">No es la de más feldespato: en la zona 4 se funde todo.</mark>'),
+   mc('¿Qué es el esmalte de una vajilla o de un inodoro?',['Una capa de arcilla cruda que se deja sin cocer para que respire','Un barniz orgánico que se seca al aire en unas horas, sin horno','Una capa vítrea no porosa de feldespato y un óxido fundente','Una capa de cuarzo puro sin fundir'],2,'Feldespato + óxido fundente cocidos sobre la pieza: capa de vidrio impermeable (acabado).'),
+   mc('Con un poco más de feldespato que en la zona 1 (zona 2 del triángulo), la cerámica…',['se funde por completo y pierde la forma en el horno','queda muy porosa porque los granos apenas se tocan','se vuelve translúcida, igual que una porcelana','es impermeable: el fundido tapa los poros'],3,'Zona 2: hay fundido suficiente para tapar los poros → impermeable (gres).'),
+   num('Se mezclan 2,0 kg de una pasta con un 10 % de feldespato y 1,0 kg de feldespato puro. ¿Qué porcentaje de feldespato tiene la mezcla?',40,0.005,'%','Feldespato: 2,0·0,10 + 1,0 = 1,2 kg de 3,0 kg → 40 %.','Suma los kg de feldespato y divide por la masa total.'),
+   num('Una pieza cruda de 1,20 kg tiene un 20 % de agua y se seca hasta un 5 %. ¿Cuántos gramos de agua pierde?',189.5,0.01,'g','Sólido seco = 0,80·1,20 = 0,96 kg (se conserva). Masa final = 0,96/0,95 = 1,0105 kg → agua perdida = 1,20 − 1,0105 = 0,1895 kg = 189,5 g.','Lo que no cambia en el secado es la masa de sólido seco.')
+  ],
+  probs:[
+   {t:'Las cinco etapas y qué falla en cada una',
+    enun:'Describe las cinco etapas de la fabricación de una pieza de loza y di qué defecto aparece si: a) se seca deprisa; b) se cuece con muy poco feldespato; c) se cuece con muchísimo feldespato.',
+    steps:['1 Mezcla; 2 moldeado (extrusión, molde de yeso o torno); 3 secado controlado hasta ≤ 5 % de agua; 4 cocción (sale el agua restante, funde el feldespato y reacciona); 5 acabado (esmalte).',
+     'a) Secado rápido: la superficie contrae antes que el interior → tensiones → <b>grietas o rotura</b>.',
+     'b) Muy poco feldespato: el fundido solo pega los granos por los contactos → cerámica <b>porosa</b> (zona 1).',
+     'c) Muchísimo feldespato: disuelve o funde todos los componentes → la pieza <b>pierde la forma</b> (zona 4).']},
+   {t:'Situar pastas en el triángulo',
+    enun:'Sitúa en el triángulo feldespato–arcilla–cuarzo una porcelana típica (50 % arcilla, 25 % cuarzo, 25 % feldespato; Callister) y una pasta de ladrillo con 70 % arcilla, 25 % cuarzo y 5 % feldespato. ¿Cuál será porosa y cuál translúcida?',
+    steps:['Cada punto se lee con tres coordenadas que suman 100; el % de feldespato es la «altura» hacia su vértice.',
+     'Porcelana: 25 % de feldespato → zona intermedia (3): el fundido disuelve algo de arcilla y cuarzo → <b>translúcida</b>.',
+     'Ladrillo: 5 % de feldespato → cerca de la base (zona 1): poco fundido → <b>porosa</b>.',
+     'Lo que decide es el feldespato; la arcilla sobre todo da plasticidad para moldear.']},
+   {t:'Corregir una pasta añadiendo feldespato',
+    enun:'Se tienen 3,0 kg de pasta de porcelana (50 % arcilla, 25 % cuarzo, 25 % feldespato). ¿Cuánto feldespato hay que añadir para que tenga un 40 % de feldespato? ¿Qué composición final resulta?',
+    steps:['Feldespato inicial: 0,25·3,0 = 0,75 kg. Se añade x kg.',
+     '(0,75 + x)/(3,0 + x) = 0,40 → 0,75 + x = 1,20 + 0,40x → 0,60x = 0,45 → <b>x = 0,75 kg</b>.',
+     'Masa final 3,75 kg: arcilla 1,5/3,75 = <b>40 %</b>, cuarzo 0,75/3,75 = <b>20 %</b>, feldespato <b>40 %</b>.',
+     'En el triángulo el punto se mueve en línea recta hacia el vértice del feldespato (regla de la palanca ternaria).']},
+   {t:'Balance de agua en el secado',
+    enun:'Una pieza de 2,50 kg sale del molde con un 25 % de agua y se seca hasta un 5 %. ¿Qué masa tiene al final y cuánta agua ha perdido?',
+    steps:['Sólido seco (se conserva): 0,75·2,50 = <b>1,875 kg</b>.',
+     'Al final el sólido es el 95 %: masa final = 1,875/0,95 = <b>1,974 kg</b>.',
+     'Agua perdida = 2,50 − 1,974 = <b>0,526 kg</b>.',
+     '<mark class="ojo">Error típico: restar 25 % − 5 % = 20 % de 2,50 kg (0,50 kg); no es correcto porque el 5 % es de la masa final, no de la inicial.</mark>']}
+  ]},
+ h3:{
+  tips:`<li><b>Pregunta típica:</b> por qué los óxidos necesitan plastificante orgánico (no tienen capas donde entre el agua).</li>
+   <li><b>Definición de sinterización:</b> calentar a T alta pero menor que T<sub>f</sub>; difusión; los granos se sueldan; la estructura se compacta.</li>
+   <li><b>Fórmulas:</b> ρ<sub>r</sub> = ρ/ρ<sub>teór</sub>; porosidad = 1 − ρ<sub>r</sub>; V₂/V₁ = ρ₁/ρ₂; Tammann ≈ ⅔T<sub>f</sub> (en K).</li>
+   <li><b>Aplicaciones:</b> Al₂O₃ electrodos; ZrO₂ hornos y cuchillos (conductor iónico, choque térmico); BeO aislante que conduce el calor; UO₂ nuclear.</li>
+   <li><b>Trampa:</b> <mark class="ojo">Tammann se aplica en kelvin: ⅔ de 2072 °C no es 1381 °C sino 1290 °C.</mark></li>`,
+  quiz:[
+   mc('¿Por qué hay que mezclar el polvo de un óxido con un plastificante orgánico para moldearlo?',['Porque no tiene estructura en capas donde entre el agua y no es plástico','Porque el óxido reacciona con el agua y se disuelve','Porque así baja su temperatura de fusión','Porque el orgánico queda en la pieza final y la endurece'],0,'Sin capas no hay plasticidad; el orgánico permite moldear y luego se quema en el primer calentamiento.'),
+   mc('¿Qué es la sinterización?',['Fundir el óxido y colarlo en un molde','Calentar por debajo de T<sub>f</sub>: por difusión, los granos se sueldan y la pieza se compacta','Enfriar muy deprisa un líquido para que vitrifique','Añadir feldespato y calentar hasta que funda por completo, moje todos los granos y los pegue al enfriar'],1,'T alta pero menor que la de fusión: difusión, cuellos entre granos, estructura más compacta. <mark class="ojo">Sinterizar no es fundir.</mark>'),
+   mc('¿Cuál es la fuerza motriz de la sinterización?',['El aumento de la entropía al fundir parcialmente los granos de óxido','La presión del gas que queda atrapado dentro de los poros cerrados','La bajada de energía superficial al desaparecer superficie','La reacción química entre el óxido y el oxígeno'],2,'Al soldarse los granos desaparece superficie libre y baja la energía total.'),
+   mc('¿Qué le pasa a una pieza de alúmina durante la sinterización?',['Aumenta su porosidad y se hincha como una esponja','Pierde masa porque buena parte del óxido se evapora','Funde entera y después vuelve a cristalizar al enfriar','Se densifica y contrae: baja la porosidad'],3,'La masa se conserva, el volumen disminuye: más densidad y menos poros.'),
+   mc('¿Qué combinación de propiedades tiene el ZrO₂ según los apuntes?',['Aislante electrónico, buen conductor iónico, T<sub>f</sub> ≈ 2700 °C y resistente al choque térmico','Conductor metálico y blando','Soluble en agua y de bajo punto de fusión','Ferromagnético a temperatura ambiente'],0,'Por eso se usa en hornos y cuchillos, y como electrolito sólido de O²⁻ (circona estabilizada).'),
+   mc('¿Por qué se usa el BeO en electrónica?',['Porque es un buen conductor eléctrico y además muy barato de fabricar en grandes cantidades','Porque es aislante eléctrico y, a la vez, buen conductor del calor','Porque es transparente al UV','Porque se sinteriza a temperatura ambiente'],1,'Aísla eléctricamente y evacua el calor; como el AlN, que es su equivalente no óxido.'),
+   mc('Según el seminario de biomateriales, ¿por qué la hidroxiapatita ha ido sustituyendo al titanio y a la cerámica densa en los implantes?',['Porque es un metal muy ligero que no se corroe nunca dentro del cuerpo humano','Porque es totalmente inerte y el organismo no la reconoce ni la toca','Porque se parece al hueso: crece tejido óseo y se revasculariza','Porque es más barata que el titanio'],2,'Su estructura es muy parecida a la del hueso: promueve el crecimiento de tejido óseo a su alrededor y se revasculariza de forma natural (por eso permite implantes oculares móviles). <mark class="ojo">No es inerte: es bioactiva.</mark>'),
+   mc('Según los apuntes, ¿para qué se usa el Al₂O₃?',['Para fabricar lubricantes sólidos laminares de alta temperatura','Como combustible nuclear de alta densidad energética','Para chalecos antibalas ligeros y blindajes de vehículos','Para aislar y proteger electrodos a T muy altas'],3,'Aislante eléctrico y refractario: recubre electrodos (por ejemplo, el aislante de las bujías).'),
+   num('Una pieza de Al₂O₃ (densidad teórica 3,98 g/cm³) tiene una densidad de 3,80 g/cm³. ¿Cuál es su porosidad?',4.52,0.01,'%','ρ<sub>r</sub> = 3,80/3,98 = 0,9548 → porosidad = 1 − 0,9548 = 0,0452 = 4,52 %.','Porosidad = 1 − ρ/ρ<sub>teórica</sub>.'),
+   num('Con la regla de Tammann (⅔ de T<sub>f</sub> en K), ¿a partir de qué temperatura en °C se espera difusión apreciable en BeO (T<sub>f</sub> = 2530 °C)?',1596,0.01,'°C','T<sub>f</sub> = 2803,15 K → ⅔ = 1868,8 K = 1596 °C. <mark class="ojo">Si haces ⅔ de 2530 °C sale 1687 °C: mal, hay que pasar a K.</mark>','Pasa T<sub>f</sub> a kelvin, multiplica por 2/3 y vuelve a °C.')
+  ],
+  probs:[
+   {t:'Fabricar una pieza de alúmina',
+    enun:'Describe cómo se fabrica una pieza densa de Al₂O₃ a partir del polvo y explica qué ocurre en cada calentamiento. ¿Por qué no se funde el óxido y se cuela en un molde?',
+    steps:['El polvo no tiene capas → no es plástico. Se mezcla con un <b>plastificante orgánico</b> y se moldea (prensado, extrusión…).',
+     '<b>Primer calentamiento:</b> se quema y elimina el material orgánico.',
+     '<b>Sinterización:</b> T alta pero &lt; T<sub>f</sub>; la difusión forma cuellos y suelda los granos; la pieza se densifica y contrae. Fuerza motriz: menos energía superficial.',
+     'Fundir Al₂O₃ exige más de 2072 °C: muy caro y difícil de manejar. Se sinteriza hacia 1300–1700 °C (por encima de Tammann, ≈ 1290 °C).']},
+   {t:'Densidad, porosidad y contracción',
+    enun:'Una pieza de alúmina de 25,00 g ocupa 6,95 cm³ antes de la sinterización final (ρ<sub>teórica</sub> = 3,98 g/cm³). Después alcanza 3,90 g/cm³. Calcula la porosidad antes y después, y la contracción lineal.',
+    steps:['Antes: ρ = 25,00/6,95 = <b>3,597 g/cm³</b> → ρ<sub>r</sub> = 0,904 → porosidad = <b>9,6 %</b>.',
+     'Después: ρ<sub>r</sub> = 3,90/3,98 = 0,980 → porosidad = <b>2,0 %</b>.',
+     'Misma masa: V₂/V₁ = ρ₁/ρ₂ = 3,597/3,90 = <b>0,922</b> (el volumen baja un 7,8 %).',
+     'Contracción lineal = 1 − 0,922<sup>1/3</sup> = <b>2,7 %</b> en cada dimensión. <mark class="ojo">No confundas la contracción de volumen con la lineal.</mark>']},
+   {t:'Elegir el óxido',
+    enun:'Elige un óxido para: a) el aislante de una bujía; b) el electrolito de un sensor de oxígeno que trabaja en caliente; c) un sustrato que aísle eléctricamente pero disipe el calor de un chip; d) el combustible de un reactor; e) un cuchillo cerámico.',
+    steps:['a) <b>Al₂O₃</b>: aislante y refractario, protege el electrodo.',
+     'b) <b>ZrO₂</b> (estabilizado): conductor iónico de O²⁻ a T alta.',
+     'c) <b>BeO</b> (o el no óxido AlN): aislante eléctrico y buen conductor térmico.',
+     'd) <b>UO₂</b>. e) <b>ZrO₂</b>: duro y resistente al choque térmico.']},
+   {t:'Temperatura y velocidad de sinterización',
+    enun:'La sinterización está controlada por difusión con Q = 400 kJ/mol. ¿Cuántas veces más rápida es a 1600 °C que a 1400 °C? Estima con Tammann la temperatura mínima de sinterización del ZrO₂ (T<sub>f</sub> = 2715 °C).',
+    steps:['D ∝ e<sup>−Q/RT</sup> → D₂/D₁ = exp[−(Q/R)(1/T₂ − 1/T₁)].',
+     'T₁ = 1673,15 K, T₂ = 1873,15 K: (1/T₂ − 1/T₁) = −6,38·10⁻⁵ K⁻¹ → exponente = 400 000·6,38·10⁻⁵/8,314 = 3,07.',
+     'D₂/D₁ = e<sup>3,07</sup> ≈ <b>21,5</b>: 200 °C más multiplican la velocidad por unas 20.',
+     'ZrO₂: T<sub>f</sub> = 2988 K → ⅔ = 1992 K = <b>1719 °C</b>.']}
+  ]},
+ h4:{
+  tips:`<li><b>Problema común:</b> T de síntesis muy alta (1200–2400 °C) → caros.</li>
+   <li><b>Reacciones</b> (cae ajustar alguna): SiO₂ + 3 C → SiC + 2 CO; 3 Si + 2 N₂ → Si₃N₄; 2 B₂O₃ + 7 C → B₄C + 6 CO; B₂O₃ + 2 NH₃ → 2 BN + 3 H₂O; h-BN → c-BN (2200 °C, 90 kbar).</li>
+   <li><b>Aplicaciones:</b> SiC (frenos C/SiC de deportivos, abrasivos), Si₃N₄ (corte, rodamientos, toberas), B₄C (blindajes), h-BN (lubricante), c-BN (corte), AlN (disipador).</li>
+   <li><b>Boruros:</b> más B → red más conectada: aislados, pares, cadenas, cadenas dobles, planos (MB₂), octaedros (MB₆), cubooctaedros (MB₁₂).</li>
+   <li><b>Trampa:</b> <mark class="ojo">el diamante no sirve para mecanizar acero (se grafitiza y forma carburos con el Fe).</mark></li>`,
+  quiz:[
+   mc('¿Cuál es el principal problema de los cerámicos no óxidos?',['Que su síntesis exige temperaturas muy altas y eso los encarece','Que son blandos y se rayan con facilidad','Que se disuelven en agua','Que funden por debajo de 500 °C'],0,'SiC y B₄C a 2400 °C, Si₃N₄ a 1400–1500 °C, BN a 1200 °C: energía, hornos y atmósferas controladas → caros.'),
+   mc('¿Para qué se usa principalmente el carburo de boro?',['Como lubricante sólido en motores que trabajan a temperaturas muy altas','En chalecos y blindajes, por ser durísimo y ligero','Como combustible nuclear','Como esmalte de vajillas'],1,'B₄C: blindajes de helicópteros, vehículos y chalecos. <mark class="ojo">En los apuntes pone «B₂C»: es B₄C.</mark>'),
+   mc('¿Qué diferencia hay entre el h-BN y el c-BN?',['El h-BN es metálico y conductor, y el c-BN es un aislante blando y laminar','El h-BN es cúbico y durísimo, y el c-BN es laminar y sirve de lubricante','h-BN: laminar, como el grafito; c-BN: durísimo, como el diamante','Son idénticos; solo cambia el color'],2,'h-BN: láminas que deslizan → lubricante sólido. c-BN (2200 °C, 90 kbar): estructura tipo diamante → herramientas de corte.'),
+   mc('¿Por qué el AlN se usa como disipador de calor?',['Porque conduce muy bien la electricidad y el calor, como el cobre','Porque funde a baja T y absorbe mucho calor latente de fusión','Porque es muy poroso y deja pasar el aire que lo refrigera','Porque es aislante eléctrico y buen conductor del calor'],3,'Aísla eléctricamente el circuito y a la vez evacua el calor.'),
+   mc('¿Por qué no se usa diamante para mecanizar piezas de acero?',['Porque en caliente se transforma en grafito y reacciona con el hierro formando carburos','Porque es demasiado blando para cortar acero','Porque es conductor eléctrico','Porque se disuelve en el aceite de corte'],0,'Es el más duro, pero con el calor se grafitiza y forma carburos con los metales; se usan c-BN o Si₃N₄.'),
+   mc('En un boruro MB₂, ¿cómo es la red de boro?',['Átomos de B aislados, rodeados por prismas trigonales de metal','Planos hexagonales de B, con los metales entre los planos','Pares B–B aislados','Octaedros B₆ unidos por los vértices'],1,'Tipo AlB₂: láminas de hexágonos de B (como el grafito) con M en los huecos prismáticos.'),
+   mc('¿Qué red de boro tienen los hexaboruros MB₆ (CaB₆, LaB₆)?',['Cadenas sencillas de boro en zigzag, paralelas entre sí a lo largo de un eje','Átomos de boro aislados, sin ningún enlace B–B entre ellos','Octaedros B₆ unidos entre sí, con el metal en el centro de la celda','Planos hexagonales de boro con el metal intercalado entre los planos'],2,'Octaedros B₆ en los vértices de un cubo, enlazados entre sí; el metal ocupa el centro.'),
+   mc('¿Qué aplicación del Si₃N₄ aparece en los seminarios?',['Lubricante sólido laminar para los motores de avión y de cohete que trabajan en caliente','Combustible sólido de cohetes y propulsor de la lanzadera espacial en el despegue','Aislante de las bujías de automóvil y recubrimiento de electrodos de horno','Rodamientos de bolas, herramientas de corte y toberas de la lanzadera'],3,'Extremadamente duro: las bolas no se deforman y ruedan más tiempo; corta metales; las toberas pequeñas de la lanzadera eran de Si₃N₄.'),
+   num('¿Cuántos kilogramos de carbono hacen falta para obtener 2,50 kg de SiC por SiO₂ + 3 C → SiC + 2 CO? (Si 28,086; C 12,011)',2.247,0.01,'kg','n(SiC) = 2500/40,097 = 62,35 mol → C = 3·62,35·12,011 = 2247 g = 2,247 kg. <mark class="ojo">Con la ecuación sin ajustar (1 C) saldría 0,749 kg.</mark>','Usa la ecuación ajustada: 3 mol de C por mol de SiC.'),
+   num('¿Qué masa de Si₃N₄ se obtiene a partir de 100,0 g de silicio (3 Si + 2 N₂ → Si₃N₄)? (Si 28,086; N 14,007)',166.5,0.01,'g','n(Si) = 100/28,086 = 3,560 mol → n(Si₃N₄) = 1,187 mol · 140,29 g/mol = 166,5 g.','Por cada 3 mol de Si sale 1 mol de Si₃N₄.')
+  ],
+  probs:[
+   {t:'Ajustar la síntesis del SiC y hacer cuentas',
+    enun:'La hoja de síntesis da «SiO₂ + C → SiC + 2 CO» (2400 °C, 18 h). Ajústala y calcula, para 1,000 kg de SiC, la masa de SiO₂ y de C y el volumen de CO en condiciones normales.',
+    steps:['Balance de C: a la derecha hay 1 (SiC) + 2 (CO) = 3 → <b>SiO₂ + 3 C → SiC + 2 CO</b>. O: 2 = 2 ✓.',
+     'n(SiC) = 1000/40,097 = <b>24,94 mol</b>.',
+     'SiO₂ = 24,94·60,084 = <b>1498 g</b>; C = 3·24,94·12,011 = <b>898,6 g</b>.',
+     'CO = 2·24,94 = 49,88 mol → 49,88·22,414 = <b>1118 L</b> (c.n.). <mark class="ojo">Con la ecuación de la hoja (sin ajustar) el carbono saldría la tercera parte.</mark>']},
+   {t:'Carburo de boro a partir de B₂O₃ o de H₃BO₃',
+    enun:'Comprueba que están ajustadas 2 B₂O₃ + 7 C → B₄C + 6 CO y 4 H₃BO₃ + 7 C → B₄C + 6 CO + 6 H₂O, y calcula qué masa de B₂O₃, de H₃BO₃ y de C se necesita por kilogramo de B₄C.',
+    steps:['Primera: B 4 = 4; O 6 = 6; C 7 = 1 + 6 ✓. Segunda: B 4 = 4; H 12 = 12; O 12 = 6 + 6; C 7 = 1 + 6 ✓.',
+     'n(B₄C) = 1000/55,255 = <b>18,10 mol</b>.',
+     'B₂O₃ = 2·18,10·69,619 = <b>2520 g</b>; H₃BO₃ = 4·18,10·61,832 = <b>4476 g</b>.',
+     'C = 7·18,10·12,011 = <b>1522 g</b> en los dos casos. Se forman 6·18,10 = 108,6 mol de CO.']},
+   {t:'Leer la red de los boruros',
+    enun:'Describe la red de boro de M₃B, M₃B₂, MB, M₃B₄, MB₂ y CaB₆, y enuncia la tendencia.',
+    steps:['M₃B: átomos de B <b>aislados</b>. M₃B₂: <b>pares</b> B–B.',
+     'MB: <b>cadenas</b> sencillas en zigzag. M₃B₄: <b>cadenas dobles</b> (hexágonos unidos por aristas).',
+     'MB₂: <b>planos hexagonales</b> de B con el metal entre ellos. CaB₆: <b>octaedros B₆</b> unidos en red cúbica, Ca en el centro.',
+     'Tendencia: cuanto mayor es la proporción de B, más enlaces B–B y más dimensiones tiene la red de boro (0D → 1D → 2D → 3D).']},
+   {t:'Elegir el no óxido',
+    enun:'Elige material para: a) un chaleco antibalas ligero; b) un lubricante que trabaje en caliente; c) el sustrato aislante de un chip que se calienta; d) una herramienta para tornear acero; e) rodamientos de una bicicleta de competición.',
+    steps:['a) <b>B₄C</b>: durísimo y ligero (blindajes).',
+     'b) <b>h-BN</b>: laminar como el grafito, lubricante sólido.',
+     'c) <b>AlN</b>: aislante eléctrico y buen conductor térmico.',
+     'd) <b>c-BN</b> o <b>Si₃N₄</b>, no diamante. e) <b>Si₃N₄</b>: las bolas no se deforman.']},
+   {t:'Rendimientos de AlN y BN',
+    enun:'a) ¿Cuánto AlN se obtiene con 50,0 g de Al₂O₃ por Al₂O₃ + 3 C + N₂ → 2 AlN + 3 CO? b) ¿Cuánto BN se obtiene con 10,0 g de B₂O₃ por B₂O₃ + 2 NH₃ → 2 BN + 3 H₂O, y cuántos moles de NH₃ se gastan?',
+    steps:['a) n(Al₂O₃) = 50,0/101,96 = 0,4904 mol → AlN = 2·0,4904·40,989 = <b>40,2 g</b>; CO = 3·0,4904 = 1,47 mol.',
+     'b) n(B₂O₃) = 10,0/69,619 = 0,1436 mol → BN = 2·0,1436·24,818 = <b>7,13 g</b>.',
+     'NH₃ = 2·0,1436 = <b>0,287 mol</b>.',
+     'Si después se quiere c-BN, el h-BN obtenido se lleva a 2200 °C y 90 kbar.']}
+  ]},
+ h5:{
+  tips:`<li><b>Definición de vidrio:</b> sólido amorfo obtenido al enfriar un líquido sin que cristalice.</li>
+   <li><b>Pregunta típica:</b> explica la curva en nariz: arriba limita ΔG (pequeño), abajo limita la viscosidad; zona de peligro.</li>
+   <li><b>Fórmulas:</b> ΔG(r) = 4πr²σ − ⁴⁄₃πr³ΔG<sub>v</sub>; ΔG<sub>v</sub> = ΔH<sub>f</sub>ΔT/T<sub>f</sub>; r<sub>c</sub> = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT); ΔG* = 16πσ³T<sub>f</sub>²/(3ΔH<sub>f</sub>²ΔT²).</li>
+   <li><b>Heterogénea:</b> barrera menor, a menor ΔT (T más alta).</li>
+   <li><b>Trampa:</b> <mark class="ojo">ΔH<sub>f</sub> en J/m³ (por volumen); con J/mol el radio no sale en metros.</mark></li>`,
+  quiz:[
+   mc('¿Qué es un vidrio?',['Un sólido amorfo que se obtiene al enfriar un líquido sin que llegue a cristalizar','Un sólido cristalino transparente con celda unidad cúbica','Un líquido que fluye a temperatura ambiente','Una mezcla de cristales de cuarzo pegados con arcilla'],0,'Sin orden de largo alcance; por debajo de T<sub>g</sub> el líquido subenfriado queda congelado.'),
+   mc('Para fabricar un vidrio, ¿cómo nos interesa que sea la cristalización?',['Muy rápida, para que la pieza final sea mucho más resistente','Lenta, para que el líquido no llegue a cristalizar','Igual de rápida que en un metal','Es indiferente: el vidrio siempre es cristalino'],1,'El objetivo es evitar que cristalice; por eso nos interesa una cristalización lenta.'),
+   mc('Justo por debajo de T<sub>f</sub>, ¿qué limita la velocidad de cristalización?',['La viscosidad del líquido, que es enorme a esa temperatura','La falta de espacio libre para que se formen los núcleos','La fuerza motriz ΔG, que todavía es muy pequeña','La presión atmosférica'],2,'Cerca de T<sub>f</sub> el sólido apenas es más estable que el líquido: ΔG pequeño. <mark class="ojo">A T baja, en cambio, limita la viscosidad.</mark>'),
+   mc('A temperaturas bajas, muy por debajo de T<sub>f</sub>, la cristalización es lenta porque…',['ΔG se hace positivo y el líquido pasa a ser lo más estable','el radio crítico se hace infinitamente grande a esa T','los núcleos se redisuelven por exceso de energía térmica','la viscosidad es altísima: apenas hay difusión'],3,'↓T → ↑viscosidad → ↓difusión → ↓velocidad de cristalización.'),
+   mc('Al aumentar el subenfriamiento ΔT, el radio crítico…',['disminuye, y es más fácil formar núcleos estables','aumenta, porque el líquido se vuelve más estable','no cambia, porque solo depende de σ','se hace negativo'],0,'r<sub>c</sub> = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT): más ΔT, núcleos críticos más pequeños, más nucleación.'),
+   mc('Comparada con la homogénea, la nucleación heterogénea…',['necesita mucho más subenfriamiento, porque el núcleo tiene que crear toda su superficie desde cero sin ayuda','tiene una barrera menor y ocurre con menos subenfriamiento (a T más alta)','solo ocurre en los vidrios metálicos','no tiene radio crítico'],1,'Sobre paredes o impurezas parte de la superficie ya existe: barrera menor; su nariz queda por encima de la homogénea.'),
+   mc('¿Por qué la sílice vitrifica sin enfriamiento rápido y un metal necesita melt-spinning?',['Porque el metal funde a una temperatura mucho más alta que la sílice y por eso cristaliza en cuanto se enfría','Porque la sílice no tiene temperatura de fusión definida, así que nunca puede cristalizar al enfriarse','Porque la sílice fundida es muy viscosa y cristaliza con dificultad; el metal fundido es muy fluido','Porque la sílice contiene feldespato que lo impide'],2,'Alta viscosidad → cristalización lenta. Un metal fundido cristaliza en microsegundos: necesita ~10⁶ K/s (melt-spinning).'),
+   mc('¿Qué es la «zona de peligro» al enfriar un vidrio?',['La temperatura de transición vítrea, donde el vidrio se rompe','La temperatura de fusión, donde el líquido empieza a hervir','La zona por debajo de la cual el vidrio se vuelve opaco','El intervalo de máxima velocidad de cristalización'],3,'La nariz de la curva: si el líquido pasa mucho tiempo ahí, cristaliza.'),
+   num('Calcula el radio crítico (en nm) con σ = 0,20 J/m², T<sub>f</sub> = 1400 K, ΔH<sub>f</sub> = 1,2·10⁹ J/m³ y ΔT = 250 K.',1.867,0.01,'nm','r<sub>c</sub> = 2·0,20·1400/(1,2·10⁹·250) = 1,867·10⁻⁹ m = 1,867 nm.','r<sub>c</sub> = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT); pasa de metros a nanómetros.'),
+   num('Si se duplica el subenfriamiento ΔT, ¿por qué factor se divide la barrera de nucleación ΔG*?',4,0.001,'','ΔG* ∝ 1/ΔT²: con el doble de ΔT, la barrera es la cuarta parte (y r<sub>c</sub>, la mitad).','Mira cómo depende ΔG* de ΔT.')
+  ],
+  probs:[
+   {t:'Radio crítico y barrera a distintos subenfriamientos',
+    enun:'Un fundido tiene σ = 0,15 J/m², T<sub>f</sub> = 1500 K y ΔH<sub>f</sub> = 1,0·10⁹ J/m³. Calcula r<sub>c</sub> y ΔG* para ΔT = 100, 200 y 300 K y comenta la tendencia.',
+    steps:['r<sub>c</sub> = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT) = 450/(10⁹ΔT) m.',
+     'ΔT = 100 K: r<sub>c</sub> = <b>4,50 nm</b>; 200 K: <b>2,25 nm</b>; 300 K: <b>1,50 nm</b>.',
+     'ΔG* = 16πσ³T<sub>f</sub>²/(3ΔH<sub>f</sub>²ΔT²): 100 K → <b>1,27·10⁻¹⁷ J</b>; 200 K → <b>3,18·10⁻¹⁸ J</b>; 300 K → <b>1,41·10⁻¹⁸ J</b>.',
+     'Más subenfriamiento → núcleos críticos menores y barrera mucho menor (∝ 1/ΔT²) → más nucleación. Pero a T muy baja la viscosidad lo frena todo.']},
+   {t:'Deducir el radio crítico',
+    enun:'A partir de ΔG(r) = 4πr²σ − ⁴⁄₃πr³ΔG<sub>v</sub>, deduce r<sub>c</sub> y ΔG*, y escríbelos en función de ΔT sabiendo que ΔG<sub>v</sub> = ΔH<sub>f</sub>ΔT/T<sub>f</sub>.',
+    steps:['El máximo cumple d(ΔG)/dr = 8πrσ − 4πr²ΔG<sub>v</sub> = 0 → <b>r<sub>c</sub> = 2σ/ΔG<sub>v</sub></b>.',
+     'Sustituyendo: ΔG* = 4π(2σ/ΔG<sub>v</sub>)²σ − ⁴⁄₃π(2σ/ΔG<sub>v</sub>)³ΔG<sub>v</sub> = <b>16πσ³/(3ΔG<sub>v</sub>²)</b>.',
+     'Con ΔG<sub>v</sub> = ΔH<sub>f</sub>ΔT/T<sub>f</sub>: <b>r<sub>c</sub> = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT)</b>, la fórmula de los apuntes.',
+     '<b>ΔG* = 16πσ³T<sub>f</sub>²/(3ΔH<sub>f</sub>²ΔT²)</b>. <mark class="ojo">ΔH<sub>f</sub> es por unidad de volumen.</mark>']},
+   {t:'La curva en nariz y cómo obtener un vidrio',
+    enun:'Explica con la curva T–velocidad de cristalización por qué hay que enfriar deprisa para obtener un vidrio, por qué la sílice no lo necesita y cómo se fabrica un vidrio metálico.',
+    steps:['Cerca de T<sub>f</sub> la velocidad es baja porque ΔG es pequeño (prevalece ΔG); a T baja es baja porque la viscosidad es enorme (prevalece la viscosidad). Hay un máximo en medio: la <b>zona de peligro</b>.',
+     'Si el líquido pasa poco tiempo por la zona de peligro no le da tiempo a cristalizar: hay que pasar de T alta a T baja <b>en muy poco tiempo</b>.',
+     'La sílice fundida es viscosísima: la nariz queda «a la izquierda» (velocidades bajísimas) y vitrifica con un enfriamiento normal.',
+     'Un metal fundido es muy fluido: necesita ~10⁶ K/s → <b>melt-spinning</b> (chorro sobre una rueda fría que gira).']}
+  ]},
+ h6:{
+  tips:`<li><b>Morfología:</b> fracciones parecidas → dos redes interconectadas; distintas → gotas de la minoritaria en la mayoritaria.</li>
+   <li><b>Textura (cae seguro):</b> &gt; λ y n₁ ≠ n₂ → opaco; ≈ λ y n₁ ≈ n₂ → opalescente; &lt; λ y n₁ ≈ n₂ → transparente.</li>
+   <li><b>Termodinámica:</b> ΔG = ΔH − TΔS; ΔS &gt; 0 siempre; ΔH &lt; 0 → se mezclan siempre; ΔH &gt; 0 → dos fases a T baja.</li>
+   <li><b>Fórmula:</b> ΔS<sub>mez</sub> = −R[x ln x + (1−x) ln(1−x)]; en x = 0,5, R ln 2.</li>
+   <li><b>Trampa:</b> <mark class="ojo">para ser transparente no basta con gotas pequeñas: también n₁ ≈ n₂.</mark></li>`,
+  quiz:[
+   mc('Un líquido con inmiscibilidad se enfría deprisa y salen dos fases vítreas en proporciones parecidas. ¿Qué morfología tendrá?',['Dos redes vítreas interconectadas (entrelazadas)','Gotas de una fase dentro de la otra','Una sola fase homogénea','Cristales de una fase dentro de un vidrio'],0,'Fracciones parecidas → dos vidrios entrelazados (como en el VYCOR).'),
+   mc('Si una de las dos fases vítreas es claramente mayoritaria, ¿qué ocurre?',['Se forman dos redes interconectadas, como cuando las proporciones son iguales','La mayoritaria envuelve a la minoritaria, que queda en forma de gotas','Las dos fases cristalizan','La minoritaria se evapora'],1,'La fase mayoritaria actúa de matriz y la minoritaria queda como gotas (como en el PYREX).'),
+   mc('¿Qué condiciones dan un vidrio opaco?',['Gotas mucho menores que λ e índices de refracción iguales','Gotas del orden de λ e índices de refracción parecidos','Gotas mayores que λ e índices de refracción distintos','Una sola fase sin gotas'],2,'Gotas grandes y n₁ ≠ n₂: la luz se dispersa en todas direcciones. Ejemplo: ventanas de cristal líquido disperso (PDLC). <mark class="ojo">Las electrocrómicas oscurecen por absorción, no por dispersión.</mark>'),
+   mc('¿Qué condiciones dan un vidrio transparente aunque tenga dos fases?',['Gotas mayores que λ e índices muy distintos','Gotas del orden de λ con índices distintos','Una fase mayoritaria cristalina','Gotas menores que λ y n₁ ≈ n₂'],3,'Gotas &lt; λ y n₁ ≈ n₂: casi no hay dispersión. <mark class="ojo">Si los índices fueran muy distintos, aun con gotas pequeñas habría turbidez.</mark>'),
+   mc('¿Qué caracteriza a un vidrio opalescente?',['Su color cambia según desde dónde se mire, con gotas del tamaño de λ','Es totalmente negro','Es transparente al UV pero no al visible','No tiene ninguna fase dispersa'],0,'Gotas ≈ λ: dispersan más el azul que el rojo; azulado por reflexión, anaranjado por transmisión.'),
+   mc('Si las interacciones A–B son más favorables que las A–A y B–B (ΔH &lt; 0), ¿qué ocurre?',['Se separan en dos fases a cualquier temperatura, porque ΔH domina sobre la entropía','Se mezclan a cualquier temperatura, porque ΔG &lt; 0 siempre','Solo se mezclan a temperaturas muy bajas','Solo se mezclan por encima de T<sub>f</sub>'],1,'ΔH &lt; 0 y −TΔS &lt; 0: ΔG &lt; 0 siempre → una fase.'),
+   mc('Con interacciones A–B desfavorables (ΔH &gt; 0), al bajar la temperatura…',['se mezclan mejor, porque el desorden aumenta','no cambia nada, porque ΔH no depende de la temperatura','ΔG pasa a ser positivo y aparecen dos fases','el vidrio se vuelve transparente'],2,'A T baja el término −TΔS ya no compensa ΔH &gt; 0: ΔG &gt; 0, dos fases. <mark class="ojo">Al subir T, ΔG &lt; 0 no basta para una sola fase: hace falta además ∂²G/∂x² &gt; 0 (apartado 7).</mark>'),
+   mc('¿Cómo se llega a la zona metaestable de inmiscibilidad de un vidrio?',['Calentando el vidrio por encima de T<sub>f</sub> durante horas','Añadiendo agua al fundido para separar las fases','Moliendo el vidrio hasta polvo fino','Enfriando el fundido muy deprisa'],3,'La cúpula metaestable está bajo el líquidus; con enfriamiento rápido se entra en ella sin cristalizar.'),
+   num('¿Cuánto vale la entropía ideal de mezcla de una mezcla equimolar (x = 0,5), en J·mol⁻¹·K⁻¹?',5.763,0.005,'J/(mol·K)','ΔS = −R(0,5 ln 0,5 + 0,5 ln 0,5) = R ln 2 = 8,314·0,6931 = 5,763 J·mol⁻¹·K⁻¹.','ΔS<sub>mez</sub> = −R[x ln x + (1−x) ln(1−x)].'),
+   num('Con ΔH<sub>mez</sub> = 4,0 kJ/mol y ΔS = R ln 2, ¿por encima de qué temperatura (K) es espontáneo mezclar A y B puros para dar la mezcla equimolar?',694.1,0.01,'K','ΔG = 0 → T* = ΔH/ΔS = 4000/5,763 = 694,1 K. Por encima, mezclar A y B puros es espontáneo. <mark class="ojo">Eso no asegura una sola fase: en solución regular (Ω = 16 kJ/mol) hay dos fases hasta T<sub>c</sub> = 2ΔH/R ≈ 962 K; lo decide ∂²G/∂x² (apartado 7).</mark>','Iguala ΔH − TΔS a cero.')
+  ],
+  probs:[
+   {t:'Predecir la textura',
+    enun:'Predice el aspecto de tres vidrios con dos fases: a) gotas de 50 nm, n₁ = 1,50 y n₂ = 1,51; b) gotas de 2 µm, n₁ = 1,46 y n₂ = 1,55; c) gotas de unos 500 nm con índices casi iguales.',
+    steps:['Visible: λ ≈ 400–700 nm.',
+     'a) 50 nm ≪ λ y n₁ ≈ n₂ → <b>transparente</b> (caso C).',
+     'b) 2000 nm &gt; λ y n₁ ≠ n₂ → <b>opaco</b> (caso A).',
+     'c) ≈ λ y n₁ ≈ n₂ → <b>opalescente</b> (caso B): color distinto según el ángulo.']},
+   {t:'¿Una fase o dos? ΔG = ΔH − TΔS',
+    enun:'Para una mezcla equimolar con ΔH<sub>mez</sub> = 5,0 kJ/mol y entropía ideal, calcula ΔG<sub>mez</sub> a 600 K y a 1000 K y la temperatura T* a partir de la cual es espontáneo mezclar A y B puros. ¿Hay una sola fase a 1000 K? (Trátalo como solución regular: ΔH(0,5) = Ω/4.)',
+    steps:['ΔS = R ln 2 = <b>5,763 J·mol⁻¹·K⁻¹</b>.',
+     '600 K: ΔG = 5000 − 600·5,763 = <b>+1542 J/mol</b> → la mezcla es menos estable que A y B puros: dos fases.',
+     '1000 K: ΔG = 5000 − 1000·5,763 = <b>−763 J/mol</b> → mezclar A y B puros ya es espontáneo. T* = 5000/5,763 = <b>868 K</b>.',
+     'Pero ¿una fase? Ω = 4·5000 = 20 kJ/mol → T<sub>c</sub> = Ω/2R = <b>1203 K</b>. A 1000 K, ∂²ΔG/∂x² en x = 0,5 vale −2Ω + RT/0,25 = −6744 J/mol &lt; 0 → <b>descomposición espinodal: dos fases</b> (es el problema 1 del apartado 7).',
+     '<mark class="ojo">Trampa: ΔG<sub>mez</sub> &lt; 0 no implica una sola fase; hace falta además ∂²G/∂x² &gt; 0 en todas las composiciones. Aquí solo hay una fase por encima de 1203 K.</mark>']},
+   {t:'Entropía de mezcla y morfología',
+    enun:'a) Calcula ΔS<sub>mez</sub> ideal para x = 0,2. b) ¿Por qué el término entrópico siempre favorece la mezcla? c) Si un vidrio se separa en dos fases con fracciones 0,5/0,5 o 0,85/0,15, ¿qué morfología tendrá cada uno?',
+    steps:['a) ΔS = −8,314(0,2 ln 0,2 + 0,8 ln 0,8) = <b>4,16 J·mol⁻¹·K⁻¹</b> (menor que en x = 0,5).',
+     'b) x ln x &lt; 0 para 0 &lt; x &lt; 1: ΔS &gt; 0 siempre (al mezclar aumenta el desorden) y −TΔS &lt; 0.',
+     'c) 0,5/0,5: <b>redes interconectadas</b>. 0,85/0,15: <b>gotas</b> de la minoritaria dentro de la mayoritaria.',
+     'Las fracciones se obtienen con la regla de la palanca sobre la cúpula (apartado 8).']}
+  ]},
+ h7:{
+  tips:`<li><b>Pregunta típica:</b> dibuja G–x a T₁ y T₂ y señala mínimos (A, B) e inflexiones (C, D); explica qué pasa en cada tramo.</li>
+   <li><b>Clave:</b> A–C y D–B → nucleación y crecimiento (barrera, metaestable); C–D → espinodal (sin barrera, siempre dos fases, interconectadas).</li>
+   <li><b>T–x:</b> mínimos → binodal; inflexiones → espinodal; se tocan en el punto crítico.</li>
+   <li><b>Fórmulas (solución regular):</b> T<sub>c</sub> = Ω/2R; espinodal x(1−x) = RT/2Ω; ∂²ΔG/∂x² = −2Ω + RT/[x(1−x)].</li>
+   <li><b>Trampa:</b> <mark class="ojo">«cóncavo/convexo» cambia según el libro: usa el signo de ∂²G/∂x².</mark></li>`,
+  quiz:[
+   mc('A una temperatura alta T₁ la curva G–x tiene un solo mínimo. ¿Qué ocurre con las fluctuaciones de composición?',['Suben la G media y se deshacen: queda una sola fase','Bajan la G y separan el sistema en dos fases','Forman núcleos que crecen sin barrera','Hacen que el sistema cristalice'],0,'Con ∂²G/∂x² &gt; 0 en todo el intervalo el promedio es lo más estable: una fase.'),
+   mc('En la curva G–x a T₂, ¿qué marcan los puntos de inflexión C y D?',['Las composiciones de las dos fases en equilibrio','Los límites de la región espinodal','La temperatura crítica','Los puntos de fusión de A y B'],1,'Las inflexiones (∂²G/∂x² = 0) delimitan la espinodal. <mark class="ojo">Las composiciones de equilibrio las dan los mínimos (binodal).</mark>'),
+   mc('¿Qué representa la binodal en el diagrama T–x?',['El lugar de los puntos de inflexión de G a cada temperatura','La línea de líquidus del diagrama de fases binario','El lugar de los mínimos de G a cada T: la cúpula','La temperatura de transición vítrea'],2,'Uniendo los mínimos A y B a cada T se obtiene la cúpula de inmiscibilidad.'),
+   mc('Una composición entre un mínimo y una inflexión (tramo A–C), ¿cómo se separa?',['Por descomposición espinodal, sin ninguna barrera','No se separa nunca, por grande que sea la fluctuación','Siempre forma dos redes interconectadas y uniformes','Por nucleación y crecimiento (con barrera)'],3,'Metaestable: las fluctuaciones pequeñas se deshacen; solo una grande (núcleo con r &gt; r<sub>c</sub>) separa las fases. No siempre ocurre.'),
+   mc('Una composición entre los dos puntos de inflexión (C–D), ¿cómo se separa?',['Por descomposición espinodal: cualquier fluctuación baja G, sin barrera','Por nucleación y crecimiento, con radio crítico','Queda siempre como una sola fase','Cristaliza en lugar de separarse'],0,'∂²G/∂x² &lt; 0: no hay barrera; siempre se llega a dos fases.'),
+   mc('¿Qué criterio indica que una disolución es inestable frente a fluctuaciones pequeñas?',['Que ∂G/∂x valga cero en esa composición','Que ∂²G/∂x² sea negativa','Que G sea mínima','Que G sea negativa'],1,'Curvatura negativa (forma ∩): la cuerda queda por debajo de la curva y separarse un poco ya baja G.'),
+   mc('¿Qué morfología suele dar la descomposición espinodal?',['Gotas aisladas, dispersas y de tamaños muy distintos entre sí','Cristales grandes, alargados y con forma de aguja fina','Dos fases interconectadas de tamaño bastante uniforme','Una sola fase homogénea'],2,'La separación crece a la vez en todo el volumen («difusión cuesta arriba»): estructura interconectada.'),
+   mc('¿Qué ocurre con los dos mínimos de G al subir la temperatura de T₂ a T₁?',['Se separan cada vez más el uno del otro','Desaparecen las inflexiones pero no los mínimos','Se convierten en dos máximos de G','Se juntan hasta quedar uno solo'],3,'Al subir T los mínimos se acercan; en T<sub>c</sub> se funden con las inflexiones en un único punto.'),
+   num('En el modelo de solución regular con Ω = 18 kJ/mol, ¿cuál es la temperatura crítica (K)?',1082.5,0.005,'K','T<sub>c</sub> = Ω/2R = 18 000/(2·8,314) = 1082,5 K.','T<sub>c</sub> = Ω/(2R), con Ω en J/mol.'),
+   num('En una solución regular, ¿cuál es la composición x (la menor) de la espinodal a T = 0,75·T<sub>c</sub>?',0.25,0,'','x(1−x) = RT/2Ω = (1/4)(T/T<sub>c</sub>) = 0,1875 → x = [1 − √(1 − 0,75)]/2 = 0,25.','Usa x(1−x) = RT/2Ω y que T<sub>c</sub> = Ω/2R.',0.005)
+  ],
+  probs:[
+   {t:'Binodal, espinodal y mecanismo con la solución regular',
+    enun:'Un sistema sigue el modelo de solución regular con Ω = 20 kJ/mol. a) Calcula T<sub>c</sub>. b) A 1000 K, calcula las composiciones de la espinodal y de la binodal. c) Di qué mecanismo de separación sigue un líquido con x = 0,15, 0,25 y 0,50.',
+    steps:['a) T<sub>c</sub> = 20 000/(2·8,314) = <b>1202,8 K</b>.',
+     'b) Espinodal: x(1−x) = RT/2Ω = 8,314·1000/40 000 = 0,2079 → x = <b>0,295 y 0,705</b>. Binodal (resolviendo ln[x/(1−x)] = Ω(2x−1)/RT): x = <b>0,169 y 0,831</b>.',
+     'c) x = 0,15 &lt; 0,169: fuera de la cúpula → <b>una fase</b>.',
+     'x = 0,25 (entre 0,169 y 0,295): metaestable → <b>nucleación y crecimiento</b>. x = 0,50 (entre 0,295 y 0,705): <b>descomposición espinodal</b>.']},
+   {t:'El signo de la segunda derivada',
+    enun:'Con ΔG<sub>mez</sub> = Ωx(1−x) + RT[x ln x + (1−x) ln(1−x)], Ω = 20 kJ/mol y T = 1000 K, calcula ∂²ΔG/∂x² en x = 0,50 y en x = 0,25 e interpreta.',
+    steps:['∂²ΔG/∂x² = −2Ω + RT/[x(1−x)].',
+     'x = 0,50: −40 000 + 8314/0,25 = <b>−6744 J/mol</b> &lt; 0 → inestable: espinodal.',
+     'x = 0,25: −40 000 + 8314/0,1875 = <b>+4341 J/mol</b> &gt; 0 → estable frente a fluctuaciones pequeñas (metaestable si está dentro de la binodal).',
+     '<mark class="ojo">El criterio es el signo de la curvatura, no «cóncavo/convexo», que depende del convenio.</mark>']},
+   {t:'Enfriar dos composiciones dentro de la cúpula',
+    enun:'Se enfrían rápidamente dos vidrios del mismo sistema hasta una T por debajo del punto crítico: uno de composición central (dentro de la espinodal) y otro cerca del borde de la cúpula. Describe cómo se separa cada uno y qué microestructura se espera.',
+    steps:['Central: ∂²G/∂x² &lt; 0 → cualquier fluctuación crece → <b>descomposición espinodal</b>, sin barrera, siempre dos fases.',
+     'Microestructura: dos fases <b>interconectadas</b> de tamaño uniforme (como en el VYCOR).',
+     'Cerca del borde: entre binodal y espinodal → hace falta formar núcleos con r &gt; r<sub>c</sub>: <b>nucleación y crecimiento</b>; puede que no se separe si las fluctuaciones son pequeñas.',
+     'Microestructura: <b>gotas</b> aisladas de la fase nueva en la matriz (como en el PYREX).']}
+  ]},
+ h8:{
+  tips:`<li><b>Sílice:</b> viscosa, T alta, choque térmico, inerte, resiste la desvitrificación, transparente UV-vis; cara.</li>
+   <li><b>Ventana:</b> + Na₂O (≈ 25 %) baja la fusión a ≈ 800 °C pero soluble; + CaO, MgO → insoluble; transparente en el visible, corta parte del UV.</li>
+   <li><b>VYCOR y PYREX (cae seguro):</b> composición, palanca 40 %–90 %, entrelazado frente a gotas, lixiviado del VYCOR, propiedades y usos.</li>
+   <li><b>Vitrocerámico:</b> fundir → enfriar rápido → nuclear (T baja) → crecer (T alta) → enfriar; más resistente y resistente al choque térmico.</li>
+   <li><b>Trampa:</b> <mark class="ojo">las narices del vitrocerámico son nucleación (abajo) y crecimiento (arriba), no «homogénea y heterogénea».</mark></li>`,
+  quiz:[
+   mc('¿Cuál es el gran inconveniente del vidrio de sílice?',['Es muy caro, porque hace falta una temperatura altísima para elaborarlo','Se disuelve en agua','No resiste el choque térmico','Es opaco a la luz visible'],0,'Tiene propiedades excelentes, pero su elaboración exige T muy altas.'),
+   mc('¿Qué efecto tiene añadir solo Na₂O (≈ 25 %) a la sílice?',['Sube mucho la temperatura de trabajo, por encima de la de la sílice pura, y lo hace insoluble','Baja la temperatura de fusión (≈ 800 °C), pero el vidrio queda soluble en agua','Hace el vidrio transparente al UV','Lo convierte en un vidrio metálico'],1,'SiO₂ + Na₂O: funde hacia 800 °C (más fácil de trabajar), pero es soluble (vidrio soluble). Por eso se añaden CaO y MgO.'),
+   mc('¿Para qué se añaden CaO y MgO al vidrio de ventanas?',['Para colorearlo de verde y así filtrar la luz ultravioleta que entra por las ventanas','Para hacerlo poroso y que pueda usarse como desecante, igual que el VYCOR comercial','Para que sea insoluble en agua manteniendo baja la temperatura de fusión','Para que sea transparente al UV'],2,'SiO₂ + Na₂O + CaO + MgO: insoluble y con fusión hacia 800 °C (punto de trabajo ≈ 1000 °C); transparente en el visible, corta parte del UV.'),
+   mc('¿Cómo se obtiene el VYCOR?',['Fundiendo cuarzo puro a muy alta temperatura y enfriándolo lentamente','Sinterizando polvo de sílice con un poco de feldespato como fundente','Enfriando lentamente un vidrio sodocálcico con mucho CaO','Separando dos vidrios y disolviendo el pobre en sílice'],3,'Queda un vidrio casi todo SiO₂ y poroso.'),
+   mc('¿Qué propiedades del VYCOR citan los apuntes?',['Es higroscópico (desecante sin residuos) y tiene un coeficiente de dilatación muy bajo','Es soluble en agua y muy barato','Es opaco y conductor eléctrico','Es cristalino y blando'],0,'Poroso → higroscópico, desecante; poca dilatación → instrumentos de precisión; resiste el choque térmico.'),
+   mc('¿Cómo es la microestructura del PYREX (80 % SiO₂)?',['Dos vidrios entrelazados, en proporciones parecidas, como en el VYCOR','Gotas del vidrio con ≈ 40 % de SiO₂ dentro del vidrio con ≈ 90 %','Cristales de cuarzo en una matriz vítrea','Una única fase sin separación'],1,'Palanca: 80 % del vidrio del 90 % y 20 % del 40 %. <mark class="ojo">Al no ser parecidas, no se entrelazan: gotas.</mark>'),
+   mc('¿Por qué un vitrocerámico se nuclea a una T y se hace crecer a otra más alta?',['Porque a T alta el vidrio se vuelve a fundir por completo y se pierden todos los núcleos','Porque así se ahorra mucha energía de calentamiento en los grandes hornos industriales','Porque la velocidad de nucleación es máxima a T más baja que la de crecimiento','Porque el crecimiento solo es posible por debajo de T<sub>g</sub>'],2,'Primero muchos núcleos a la T de máxima nucleación; luego crecen a la T de máximo crecimiento.'),
+   mc('Frente a un vidrio normal (todo amorfo), un vitrocerámico…',['es más blando y bastante más barato de fabricar','es mucho más transparente a la luz ultravioleta','se disuelve lentamente en agua caliente y en ácidos','es más resistente, también al choque térmico'],3,'Los cristalitos frenan las grietas y le dan resistencia al choque térmico (placas de cocina).'),
+   num('En el pseudobinario Na₂B₈O₁₃–SiO₂, un vidrio con un 70 % de SiO₂ se separa en vidrios del 40 % y del 90 %. ¿Qué porcentaje del total es el vidrio del 90 %?',60,0.005,'%','Palanca: (70 − 40)/(90 − 40) = 0,60 → 60 %.','Brazo opuesto entre longitud total de la línea de reparto.'),
+   num('¿Qué tensión térmica (MPa) sufre un vidrio sodocálcico (E = 69 GPa, α = 9,0·10⁻⁶ K⁻¹) con un salto de 50 °C sin poder dilatar?',31.05,0.01,'MPa','σ = EαΔT = 69·10⁹·9,0·10⁻⁶·50 = 3,105·10⁷ Pa = 31,05 MPa.','σ = E·α·ΔT; pasa de Pa a MPa.')
+  ],
+  probs:[
+   {t:'El VYCOR paso a paso',
+    enun:'Un vidrio con 60 % SiO₂, 30 % B₂O₃ y 10 % Na₂O se enfría rápido y se separa en vidrios con 40 % y 90 % de SiO₂ (pseudobinario Na₂B₈O₁₃–SiO₂). a) ¿Qué cantidad hay de cada uno? b) ¿Qué morfología tiene? c) ¿Cómo se obtiene el VYCOR y qué propiedades tiene?',
+    steps:['4 B₂O₃ + Na₂O → Na₂B₈O₁₃: el sistema se trata como pseudobinario con una cúpula metaestable.',
+     'a) Palanca: vidrio del 90 % = (60 − 40)/(90 − 40) = <b>0,40</b>; vidrio del 40 % = <b>0,60</b>.',
+     'b) Fracciones parecidas → dos vidrios <b>entrelazados</b> (redes interconectadas).',
+     'c) Se ataca con agua o ácido: se disuelve el vidrio rico en borato sódico y queda sílice <b>porosa</b> (≈ 96 % SiO₂ tras consolidar; Callister). Higroscópico (desecante), dilatación muy baja (precisión), resiste el choque térmico. <mark class="ojo">En los apuntes pone «regla cadena»: es la regla de la palanca.</mark>']},
+   {t:'El PYREX: por qué es transparente y barato',
+    enun:'Repite el análisis para el PYREX (80 % SiO₂, 16 % B₂O₃, 4 % Na₂O) y explica por qué es transparente, más barato que el VYCOR y apto para el laboratorio.',
+    steps:['Palanca: vidrio del 90 % = (80 − 40)/50 = <b>0,80</b>; del 40 % = <b>0,20</b>.',
+     'Proporciones muy distintas → la minoritaria (40 %) queda en <b>gotas</b> dentro de la matriz del 90 %.',
+     'Gotas &lt; λ del visible y n₁ ≈ n₂ → <b>transparente y homogéneo</b> (caso C de la textura).',
+     'No hay que lixiviar → <b>más barato</b>; dilatación baja → resiste el choque térmico, se calienta a la llama directa.']},
+   {t:'Choque térmico en tres vidrios',
+    enun:'Calcula la tensión σ = EαΔT para un salto de 100 °C en vidrio sodocálcico (69 GPa; 9,0·10⁻⁶ K⁻¹), Pyrex (70 GPa; 3,3·10⁻⁶ K⁻¹) y sílice fundida (73 GPa; 0,4·10⁻⁶ K⁻¹). ¿Qué salto de T aguantaría cada uno si rompe a 50 MPa?',
+    steps:['Sodocálcico: 69·10⁹·9,0·10⁻⁶·100 = <b>62,1 MPa</b>.',
+     'Pyrex: 70·10⁹·3,3·10⁻⁶·100 = <b>23,1 MPa</b>. Sílice: 73·10⁹·0,4·10⁻⁶·100 = <b>2,9 MPa</b>.',
+     'ΔT<sub>máx</sub> = 50·10⁶/(Eα): sodocálcico <b>81 °C</b>; Pyrex <b>216 °C</b>; sílice <b>≈ 1700 °C</b>.',
+     'Por eso el material de laboratorio es de borosilicato y la sílice aguanta cualquier choque térmico.']},
+   {t:'Programa térmico de un vitrocerámico',
+    enun:'Describe las cinco etapas del tratamiento térmico de un vitrocerámico y explica qué se busca en cada una y qué propiedades tiene el producto.',
+    steps:['1) Calentar hasta fundir (por encima de T<sub>m</sub>) y dar forma.',
+     '2) Enfriar rápido hasta pasar la zona de nucleación: se obtiene un vidrio sin cristalizar.',
+     '3) Recalentar a la T de máxima <b>nucleación</b> y mantener: se forman tantos núcleos como se quiera.',
+     '4) Subir a la T de máximo <b>crecimiento</b>: los núcleos crecen hasta las zonas cristalinas deseadas. 5) Enfriar. Producto: vidrio con partes cristalinas, <b>más resistente</b> que un vidrio normal y con <b>gran resistencia al choque térmico</b>.']}
+  ]}
+};
+
+/* ---------- baraja las opciones de cada pregunta de test (la correcta cambia de letra) ---------- */
+/* reparto equilibrado: en cada apartado la correcta cae el mismo número de veces en cada letra (2/2/2/2 con 8 de test) */
+for(const id in EXTRA){ const mcs=EXTRA[id].quiz.filter(c=>c.type==='mc');
+  const slots=mcs.map((_,i)=>i%4).map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  mcs.forEach((c,i)=>{ const t=Math.min(slots[i],c.o.length-1);
+    const rest=c.o.map((_,j)=>j).filter(j=>j!==c.k).map(j=>[Math.random(),j]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    rest.splice(t,0,c.k); c.o=rest.map(j=>c.o[j]); c.k=t; }); }
+
+/* ---------- componentes ---------- */
+/* ---------- componentes ---------- */
+function mkQ(c,onRes){
+  const d=document.createElement('div'); d.className='qitem';
+  d.innerHTML='<p class="qq">'+c.q+'</p>'; const fb=document.createElement('div'); fb.className='cfb';
+  if(c.type==='mc'){
+    c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1; const ok=j===c.k;
+      if(ok){b.classList.add('ok');fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e;}
+      else{b.classList.add('no');d.querySelectorAll('.opt')[c.k].classList.add('ok');fb.className='cfb no';fb.innerHTML='✘ No es esa. '+c.e;}
+      onRes&&onRes(ok); };
+      d.appendChild(b); });
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+c.unit+'</span> <button class="go">Comprobar</button> <button class="go">Ver solución</button>';
+    const inp=row.children[0], bOk=row.children[2], bSol=row.children[3]; let tries=0;
+    const check=()=>{ const x=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
+      tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
+      if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa las unidades y vuelve a probar.');} };
+    bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
+    d.appendChild(row);
+  }
+  d.appendChild(fb); return d;
+}
+function mkQuiz(list,title){
+  const box=document.createElement('div'); box.className='check';
+  box.innerHTML='<div class="qhead"><h4>'+title+'</h4><span class="qscore"></span></div><div class="dots"></div><div class="qbody"></div><div class="pbar"><button>◂ Anterior</button><button>Siguiente ▸</button><button>Empezar de nuevo</button></div>';
+  const dots=box.querySelector('.dots'), body=box.querySelector('.qbody'), sc=box.querySelector('.qscore'), [bP,bN,bR]=box.querySelectorAll('.pbar button');
+  let items=[], res=[], cur=0;
+  function build(){ body.innerHTML=''; dots.innerHTML=''; res=list.map(()=>null);
+    items=list.map((c,i)=>{ const it=mkQ(c,ok=>{res[i]=ok;paint();}); body.appendChild(it);
+      const dt=document.createElement('button'); dt.className='dot'; dt.textContent=i+1; dt.onclick=()=>go(i); dots.appendChild(dt); return it; });
+    go(0); }
+  function paint(){ const a=res.filter(x=>x!==null).length, o=res.filter(x=>x===true).length;
+    sc.textContent='Aciertos: '+o+' / '+a+' respondidas de '+list.length;
+    [...dots.children].forEach((d,i)=>{d.className='dot'+(i===cur?' cur':'')+(res[i]===true?' ok':res[i]===false?' no':'');});
+    if(a===list.length) sc.textContent+=o===list.length?' · ¡Perfecto!':o>=list.length*0.7?' · ¡Bien!':' · Repasa este apartado'; }
+  function go(i){ cur=Math.max(0,Math.min(list.length-1,i)); items.forEach((it,j)=>it.style.display=j===cur?'block':'none'); bP.disabled=cur===0; bN.disabled=cur===list.length-1; paint(); }
+  bP.onclick=()=>go(cur-1); bN.onclick=()=>go(cur+1); bR.onclick=build; build(); return box;
+}
+function mkProbs(sec,probs){
+  const h2=sec.querySelector('h2'), head=document.createElement('div'); head.className='shead';
+  h2.parentNode.insertBefore(head,h2); head.appendChild(h2);
+  const btn=document.createElement('button'); btn.className='pbtn'; btn.textContent='📘 Problemas tipo examen ('+probs.length+')'; head.appendChild(btn);
+  const box=document.createElement('div'); box.className='prob'; head.after(box);
+  const tabs=document.createElement('div'); tabs.className='ptabs'; box.appendChild(tabs); const panes=[];
+  probs.forEach((p,k)=>{ const tb=document.createElement('button'); tb.textContent='Problema '+(k+1); tabs.appendChild(tb);
+    const pane=document.createElement('div'); pane.innerHTML='<h4>'+p.t+'</h4><p class="enun">'+p.enun+'</p><p style="font-size:15px;color:var(--soft);margin:0">Inténtalo primero en papel. Luego ve abriendo la solución paso a paso.</p>'+
+      p.steps.map((s,i)=>'<div class="pstep"><b class="n">'+(i+1)+'</b><div>'+s+'</div></div>').join('')+'<div class="pbar"><button>Siguiente paso ▸</button><button>Ver todo</button><button>Ocultar solución</button></div>';
+    box.appendChild(pane); panes.push([tb,pane]);
+    const st=[...pane.querySelectorAll('.pstep')], [bN,bA,bH]=pane.querySelectorAll('.pbar button'); let n=0;
+    const upd=()=>{st.forEach((x,i)=>x.classList.toggle('show',i<n)); bN.disabled=n>=st.length; bN.textContent=n>=st.length?'Solución completa ✓':'Siguiente paso ▸';};
+    bN.onclick=()=>{n=Math.min(n+1,st.length);upd();}; bA.onclick=()=>{n=st.length;upd();}; bH.onclick=()=>{n=0;upd();}; upd();
+    tb.onclick=()=>panes.forEach(([t,pn],j)=>{t.classList.toggle('on',j===k); pn.style.display=j===k?'block':'none';}); });
+  panes[0][0].onclick(); btn.onclick=()=>{box.classList.toggle('open'); btn.classList.toggle('on');};
+}
+for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
+  mkProbs(sec,e.probs);
+  const t=document.createElement('div'); t.className='exam'; t.innerHTML='<h4>🎯 Para el examen</h4><ul>'+e.tips+'</ul>'; sec.appendChild(t);
+  sec.appendChild(mkQuiz(e.quiz,'✓ Comprueba que lo has entendido · '+e.quiz.length+' preguntas')); }
+
+/* ---------- simulacro: 10 preguntas al azar de todo el tema ---------- */
+(function(){
+  const all=[].concat(...Object.values(EXTRA).map(e=>e.quiz)), host=document.getElementById('quiz');
+  function nuevo(){ const pick=all.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    host.innerHTML=''; host.appendChild(mkQuiz(pick,'Simulacro · 10 preguntas al azar')); }
+  document.getElementById('nuevoSim').onclick=nuevo; nuevo();
+})();
+
+/* ---------- examen final del tema ---------- */
+(function(){
+  const host=document.getElementById('examen'), MIN=45;
+  const NOMBRE={}; document.querySelectorAll('nav a').forEach(a=>NOMBRE[a.getAttribute('href').slice(1)]=a.textContent);
+  let timer=null;
+  function ok(c,a){ if(a==null||a==='') return false; if(c.type==='mc') return a===c.k;
+    const x=parseFloat(String(a).replace(/\s/g,'').replace(',','.')); return isFinite(x)&&Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol); }
+  function nuevo(){
+    clearInterval(timer);
+    let pick=[]; for(const id in EXTRA){ pick.push(...EXTRA[id].quiz.map(c=>[Math.random(),{id,c}]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])); }
+    pick=pick.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    host.innerHTML='<div class="exhead"><span class="extime" id="exTime"></span><button class="pbtn" id="exNew">🔀 Nuevo examen</button></div><div class="nota" id="exNota" style="display:none"></div>';
+    const items=pick.map((p,i)=>{
+      const d=document.createElement('div'); d.className='exq'; d.innerHTML='<p class="qq"><b>'+(i+1)+'.</b> '+p.c.q+'</p>'; let ans=null;
+      if(p.c.type==='mc') p.c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t;
+        b.onclick=()=>{ if(d.dataset.done)return; ans=j; d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; d.appendChild(b); });
+      else { const row=document.createElement('div'); row.className='numrow'; row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+p.c.unit+'</span>';
+        row.firstChild.oninput=e=>{ans=e.target.value;}; d.appendChild(row); }
+      host.appendChild(d); return {p,d,get:()=>ans};
+    });
+    const bar=document.createElement('div'); bar.className='pbar'; bar.innerHTML='<button class="go entregar">✅ Entregar examen</button>'; host.appendChild(bar);
+    let left=MIN*60; const tEl=document.getElementById('exTime');
+    const tick=()=>{ tEl.textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' · '+pick.length+' preguntas · sin pistas hasta entregar'; if(left--<=0) entregar(); };
+    tick(); timer=setInterval(tick,1000);
+    function entregar(){
+      clearInterval(timer); let n=0; const mal={};
+      items.forEach(({p,d,get})=>{ d.dataset.done=1; const a=get(), good=ok(p.c,a); if(good) n++; else mal[p.id]=(mal[p.id]||0)+1;
+        d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
+        if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
+        const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmtR(p.c.v)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        d.appendChild(fb); });
+      const nota=n/items.length*10, nb=document.getElementById('exNota');
+      const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');
+      nb.innerHTML='Nota: '+fmt(nota,1)+' / 10 <small>('+n+' de '+items.length+' correctas)</small><br><small>'+(nota>=9?'¡Sobresaliente! ':nota>=7?'¡Notable! ':nota>=5?'Aprobado, pero hay que afinar. ':'Suspenso: repasa antes de volver a intentarlo. ')+(rep.length?'Repasa: '+rep.join(' · ')+'.':'Sin fallos.')+'</small>';
+      nb.style.display='block'; bar.innerHTML=''; tEl.textContent='Examen corregido · abajo tienes la explicación de cada pregunta'; nb.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    bar.querySelector('button').onclick=()=>{ const sin=items.filter(x=>x.get()==null||x.get()==='').length; if(!sin||confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?')) entregar(); };
+    document.getElementById('exNew').onclick=nuevo;
+  }
+  nuevo();
+})();
+
+/* ---------- casillas para escribir un valor exacto en cada deslizador ---------- */
+document.querySelectorAll('.ctrl input[type=range]').forEach(r=>{
+  const n=document.createElement('input'); n.className='exact'; n.inputMode='decimal'; n.value=String(+r.value).replace('.',','); n.title='Escribe un valor exacto y pulsa Intro';
+  r.after(n);
+  const aplica=()=>{ let v=parseFloat(n.value.replace(/\s/g,'').replace(',','.')); if(!isFinite(v)){n.value=String(+r.value).replace('.',',');return;}
+    v=Math.min(+r.max,Math.max(+r.min,v)); r.value=v; r.oninput&&r.oninput(); n.value=String(+r.value).replace('.',','); };
+  n.onchange=aplica; n.onkeydown=e=>{if(e.key==='Enter')aplica();};
+  r.addEventListener('input',()=>{n.value=String(+r.value).replace('.',',');});
+  const sel=r.closest('.ctrl').querySelector('select'); if(sel) sel.addEventListener('change',()=>{n.value=String(+r.value).replace('.',',');});
+});
+</script>
+</body>
+</html>

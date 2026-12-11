@@ -1,0 +1,1234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materiales · Tema 5 · Teoría de bandas</title>
+<style>
+:root{
+  --bg:#f8f2fb; --card:#ffffff; --ink:#2b1636; --soft:#6b5876; --line:#ead9f2;
+  --accent:#8e24aa; --accent2:#0f766e; --ok:#15803d; --bad:#b91c1c; --hl:#f3e5f8;
+  --ideal:#64748b; --real:#8e24aa; --third:#0f766e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#3b0a4f 0%,#8e24aa 100%);color:#fff;padding:42px 20px 34px}
+header .wrap{max-width:980px;margin:0 auto}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.75}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.2}
+header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;z-index:5;background:rgba(248,242,251,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+section h2{margin:0 0 4px;font-size:25px}
+section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.lead{color:var(--soft);margin:2px 0 14px}
+.key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{background:#faff3c;border-left:5px solid #d6c600;color:#1f2600;box-shadow:0 0 0 1px #e8de00 inset;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn *,mark.ojo *{color:#1f2600 !important}
+mark.ojo{background:#faff3c;color:#1f2600;padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:#faf5fc;border-radius:12px;border:1px dashed var(--line)}
+.fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr} header h1{font-size:27px} section{padding:20px 16px}}
+.lab{background:#faf5fc;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.lab h3{margin:0 0 8px;font-size:16px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;display:block;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+.ctrl select,.ctrl button{font:inherit;font-size:15px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.out{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.read{font-size:15.5px;color:var(--soft);margin-top:8px;min-height:24px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;background:#fcf8fd}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.step{display:flex;gap:12px;margin:10px 0}
+.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.score{font-weight:700;font-size:18px;margin-top:10px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent2);color:var(--accent2);background:#fff;cursor:pointer;white-space:nowrap}
+.pbtn:hover,.pbtn.on{background:var(--accent2);color:#fff}
+.prob{display:none;border:2px solid var(--accent2);border-radius:14px;padding:16px 18px;margin:14px 0;background:#effaf8}
+.prob.open{display:block}
+.prob h4{margin:0 0 6px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.prob .enun{font-weight:600;margin:0 0 10px}
+.prob .pstep{display:none;gap:12px;margin:10px 0}
+.prob .pstep.show{display:flex}
+.prob .pstep b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.prob .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prob .pbar button,.check button.go{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check{border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:18px 0 4px;background:#faf5fc}
+.check h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.check p.qq{margin:0 0 8px;font-weight:600}
+.check .opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check .opt.ok{background:#e9f7ee;border-color:var(--ok)} .check .opt.no{background:#fdecec;border-color:var(--bad)}
+.check .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check input.num{font:inherit;width:140px;padding:6px 10px;border-radius:8px;border:1px solid #dcc4e8;background:#fff;color:var(--ink)}
+.check .cfb{margin-top:8px;font-size:15px}
+.check .cfb.ok{color:var(--ok)} .check .cfb.no{color:var(--bad)}
+.check .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.check .qscore{font-size:14px;font-weight:700;color:var(--soft)}
+.check .dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.check .dot{font:inherit;font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.check .dot.cur{outline:2px solid var(--accent)} .check .dot.ok{background:#e9f7ee;border-color:var(--ok)} .check .dot.no{background:#fdecec;border-color:var(--bad)}
+.check .pbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.check .pbar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check button:disabled,.prob button:disabled{opacity:.45;cursor:default}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ptabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent2);background:#fff;color:var(--accent2);cursor:pointer}
+.ptabs button.on{background:var(--accent2);color:#fff}
+.exam{border-left:5px solid var(--accent);background:#f6ecfa;border-radius:10px;padding:12px 16px;margin:18px 0 4px}
+.exam h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.exam ul{margin:0;padding-left:20px} .exam li{margin:5px 0;font-size:15.5px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.extime{font-weight:700;color:var(--accent2)}
+.exq{border-top:1px solid var(--line);padding:12px 0}
+.check .opt.sel{border-color:var(--accent2);background:#f3e5f8;font-weight:600}
+.exq.ok{background:#f3fbf6} .exq.no{background:#fef6f6}
+.nota{font-size:24px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.nota small{font-size:15px;font-weight:500}
+.check button.entregar{font-weight:700;border-color:var(--accent);color:var(--accent)}
+input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px solid #dcc4e8;border-radius:6px;background:#fff;color:var(--ink);margin-left:6px}
+
+.rx{display:block;font-family:Consolas,"Cambria Math",monospace;font-size:15px;background:#faf5fc;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.selout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15.5px;min-height:44px}
+.seg{flex-wrap:wrap} .seg button{margin:2px 0}
+h3{color:var(--accent2)}
+.res1{background:#edf8f6;border:1px solid #bfe3dd;border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0} .res1 h4{margin:0 0 4px;color:var(--accent2);font-size:14px;text-transform:uppercase;letter-spacing:.06em} .res1 ul{margin:0;padding-left:20px} .res1 li{margin:3px 0;font-size:15.5px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+
+.sv text{font-family:"Segoe UI",system-ui,sans-serif;font-size:13px;fill:var(--ink)}
+.sv .ax{stroke:var(--ink);stroke-width:1.4;fill:none}
+.sv .ln{stroke:var(--accent);stroke-width:2.2;fill:none}
+.sv .ln2{stroke:var(--accent2);stroke-width:2.2;fill:none}
+.sv .lv{stroke:var(--ink);stroke-width:2.4}
+.sv .dash{stroke:var(--soft);stroke-width:1.2;stroke-dasharray:5 4;fill:none}
+.sv .fa{fill:var(--accent)} .sv .fa2{fill:var(--accent2)} .sv .fw{fill:#fff;stroke:var(--ink);stroke-width:1.3}
+.sv .fh{fill:var(--hl);stroke:var(--accent);stroke-width:1.2}
+.sv .soft{fill:var(--soft)} .sv .ok{fill:var(--ok)} .sv .bad{fill:var(--bad)}
+.figcap{font-size:14px;color:var(--soft);text-align:center;margin:4px 0 12px}
+.apl{background:#faf5fc;border:1px solid var(--line);border-left:4px solid var(--ok);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0;font-size:15.5px}
+
+/* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.lab,.card,.box,.exam,.key,.tip,.warn,details{min-width:0;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+svg{height:auto}
+.ctrl label{flex-wrap:wrap;max-width:100%;min-width:0}
+.ctrl input[type=range]{flex:1 1 120px;min-width:100px;max-width:100%}
+.ctrl select{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f,.rx,.fi,code,pre{white-space:normal;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+canvas{touch-action:pan-y}
+@media (max-width:640px){
+  html{scroll-behavior:auto}
+  body{font-size:16px}
+  .lab{padding:10px}
+  .ctrl{gap:10px 14px}
+  input.exact{width:64px}
+}
+</style>
+<script>/*movil-resize*/(function(){var add=window.addEventListener.bind(window),w=innerWidth;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var g=f;f=function(e){if(innerWidth!==w)g(e);};}return add(t,f,o);};add('resize',function(){setTimeout(function(){w=innerWidth;},0);});})();</script>
+
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">3.º de Química · Universidad de Valladolid · Material interactivo</div>
+  <h1>Materiales · Tema 5 · Teoría de bandas</h1>
+  <p>De la TOM a los sólidos extendidos: función de Bloch, zona de Brillouin y anchura de banda; el protocolo aplicado a la cadena de complejos de platino; sistemas bidimensionales; densidad de estados (DOS) y COOP; bandas dobladas, Jahn-Teller y distorsión de Peierls. Con simulaciones, todos los ejemplos de los apuntes resueltos y examen final.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#h1">1 · De la TOM a las bandas</a>
+  <a href="#h2">2 · Anchura de banda</a>
+  <a href="#h3">3 · Protocolo: cadena de Pt</a>
+  <a href="#h4">4 · Sistemas 2D</a>
+  <a href="#h5">5 · DOS</a>
+  <a href="#h6">6 · Solapamiento y COOP</a>
+  <a href="#h7">7 · Bandas dobladas y Peierls</a>
+  <a href="#ejemplo">Ejemplo</a>
+  <a href="#simul">Simulacro</a>
+  <a href="#exam">🎓 Examen final</a>
+</div></nav>
+
+<main>
+
+<!-- 1 -->
+<section id="h1">
+  <h2><span class="num">1</span>De la TOM a las bandas: la cadena de H y la función de Bloch</h2>
+  <p class="lead">Un sólido es una «molécula» de 10<sup>23</sup> átomos. La teoría de bandas es la TOM llevada a ese límite, aprovechando que el sólido se repite.</p>
+  <p>Estudiamos la teoría de bandas para explicar las propiedades de los <b>sólidos extendidos</b> (conductividad, color, enlace, estabilidad de una estructura). Es un modelo de la <b>estructura electrónica</b> de los sólidos y una <b>generalización de la TOM</b> (CLOA): si se combinan N orbitales atómicos salen N orbitales moleculares; en 1 mol de átomos, unos 6·10<sup>23</sup>. El libro de referencia del curso es el de <b>Hoffmann</b> (<i>Solids and Surfaces</i>).</p>
+
+  <h3>De la molécula al sólido</h3>
+  <p>Imagina átomos de H que forman <b>ciclos</b> cada vez mayores: H₂, H₃ (triángulo), H₄ (cuadrado), H₅, H₆… Cada ciclo nuevo añade un nivel. El más bajo es siempre el <b>totalmente enlazante</b> (todos los orbitales en fase, E<sub>mín</sub>) y el más alto el <b>totalmente antienlazante</b> (E<sub>máx</sub>); entre ellos aparecen <b>situaciones intermedias</b>. Con 10<sup>23</sup> átomos, los niveles están tan juntos que los tratamos como un continuo: una <b>banda</b>.</p>
+  <svg class="sv" viewBox="0 0 720 250" role="img" aria-label="Niveles de ciclos de H de 2 a N átomos que forman una banda">
+    <line class="ax" x1="40" y1="230" x2="40" y2="20"/><polygon class="fa" points="40,12 35,24 45,24"/><text x="14" y="30">E</text>
+    <text x="85" y="245">H₂</text><text x="165" y="245">H₃</text><text x="245" y="245">H₄</text><text x="325" y="245">H₆</text><text x="420" y="245">H₁₂</text><text x="560" y="245">N ≈ 10²³</text>
+    <line class="lv" x1="75" y1="170" x2="105" y2="170"/><line class="lv" x1="75" y1="80" x2="105" y2="80"/>
+    <line class="lv" x1="155" y1="190" x2="185" y2="190"/><line class="lv" x1="150" y1="100" x2="170" y2="100"/><line class="lv" x1="172" y1="100" x2="192" y2="100"/>
+    <line class="lv" x1="235" y1="200" x2="265" y2="200"/><line class="lv" x1="228" y1="135" x2="248" y2="135"/><line class="lv" x1="252" y1="135" x2="272" y2="135"/><line class="lv" x1="235" y1="70" x2="265" y2="70"/>
+    <line class="lv" x1="315" y1="205" x2="345" y2="205"/><line class="lv" x1="308" y1="170" x2="328" y2="170"/><line class="lv" x1="332" y1="170" x2="352" y2="170"/><line class="lv" x1="308" y1="100" x2="328" y2="100"/><line class="lv" x1="332" y1="100" x2="352" y2="100"/><line class="lv" x1="315" y1="65" x2="345" y2="65"/>
+    <g class="lv"><line x1="410" y1="208" x2="450" y2="208"/><line x1="410" y1="200" x2="450" y2="200"/><line x1="410" y1="180" x2="450" y2="180"/><line x1="410" y1="150" x2="450" y2="150"/><line x1="410" y1="118" x2="450" y2="118"/><line x1="410" y1="88" x2="450" y2="88"/><line x1="410" y1="68" x2="450" y2="68"/><line x1="410" y1="60" x2="450" y2="60"/></g>
+    <rect x="545" y="58" width="70" height="152" class="fh"/>
+    <g style="stroke:var(--accent);stroke-width:1"><line x1="545" y1="62" x2="615" y2="62"/><line x1="545" y1="66" x2="615" y2="66"/><line x1="545" y1="72" x2="615" y2="72"/><line x1="545" y1="200" x2="615" y2="200"/><line x1="545" y1="204" x2="615" y2="204"/><line x1="545" y1="207" x2="615" y2="207"/></g>
+    <text x="625" y="64">totalmente antienlazante</text><text x="625" y="210">totalmente enlazante</text><text x="625" y="138">intermedios</text>
+  </svg>
+  <p class="figcap">Cada ciclo añade un nivel entre el más enlazante y el más antienlazante. En el sólido, los 10<sup>23</sup> niveles se apiñan más en los extremos (flechas de la DOS, apartado 5).</p>
+
+  <h3>Requisitos y función de Bloch</h3>
+  <p>Para aplicar la teoría de bandas hacen falta dos cosas: <b>1)</b> una estructura <b>periódica</b> (átomos equidistantes, a = constante) y <b>2)</b> combinaciones lineales <b>adaptadas a la simetría</b> de esa red. La operación de simetría de un sólido es la <b>traslación</b>. Las combinaciones adaptadas a la traslación son las <b>funciones de Bloch</b>:</p>
+  <span class="f">ψ<sub>k</sub> = Σ<sub>n</sub> e<sup>ikna</sup> · χ<sub>n</sub></span>
+  <p>χ<sub>n</sub> es el orbital atómico del átomo n (un 1s de H en la cadena), <b>a</b> la distancia entre átomos, <b>i</b> la unidad imaginaria y <b>k</b> el <b>vector de onda de Bloch</b>: el número que dice cómo cambia la fase de un átomo al siguiente. Dos casos clave (con e<sup>ix</sup> = cos x + i sen x):</p>
+  <div class="grid2">
+    <div class="step"><b class="n">0</b><div><b>k = 0:</b> e<sup>0</sup> = 1 → ψ<sub>0</sub> = χ₀ + χ₁ + χ₂ + χ₃ + … Todos en fase: <b>totalmente enlazante</b> (fondo de la banda de un orbital s).</div></div>
+    <div class="step"><b class="n">π</b><div><b>k = π/a:</b> e<sup>iπn</sup> = (−1)<sup>n</sup> → ψ<sub>π/a</sub> = χ₀ − χ₁ + χ₂ − χ₃ + … Fase alterna: <b>totalmente antienlazante</b> (techo de la banda).</div></div>
+  </div>
+  <p><b>Zona de Brillouin.</b> Valores de k fuera de <span class="fi">−π/a ≤ k ≤ π/a</span> repiten funciones ya contadas, así que basta con ese intervalo (la <b>primera zona de Brillouin</b>). Como E(k) = E(−k), se suele dibujar solo de 0 a π/a. En el modelo de Hückel (solo vecinos, sin solapamiento), la cadena da:</p>
+  <span class="f">E(k) = α + 2β cos(ka)      (β &lt; 0)   →   anchura W = 4|β|</span>
+  <p>La <b>anchura de banda</b> es la diferencia de energía entre el estado totalmente enlazante y el totalmente antienlazante. La <b>pendiente</b> de E(k) es <b>inversamente proporcional al número de estados por unidad de energía</b>: donde la curva es plana (extremos) hay muchos estados; donde es empinada (centro), pocos. Por eso lo que llamamos «banda» son 10<sup>23</sup> orbitales <b>no distribuidos uniformemente</b> en energía.</p>
+  <p><b>Ejemplo de Hoffmann:</b> una cadena de H con a = 3, 2 y 1 Å (el H aislado está a −13,6 eV). A 3 Å la banda es casi plana; a 1 Å abarca decenas de eV. Al acercar los átomos crece el solapamiento, crece la anchura y los electrones están más <b>deslocalizados</b>.</p>
+
+  <div class="lab">
+    <h3>Simulación · banda de la cadena, niveles de un anillo de N átomos y fase de Bloch</h3>
+    <canvas id="cvBloch" height="300"></canvas>
+    <canvas id="cvPhase" height="110" style="margin-top:8px"></canvas>
+    <div class="ctrl">
+      <label>β (eV) <input id="blB" type="range" min="-4" max="-0.2" step="0.05" value="-2"></label>
+      <label>N átomos del anillo <input id="blN" type="range" min="2" max="40" step="1" value="6"></label>
+      <label>k (en unidades de π/a) <input id="blK" type="range" min="0" max="1" step="0.01" value="0"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>E(k) de la cadena infinita</span><span><i style="background:var(--third)"></i>niveles del anillo de N átomos</span><span><i style="background:var(--ideal)"></i>k elegido</span></div>
+    <div class="read" id="blR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo de Hückel: α = −13,6 eV (1s del H), E(k) = α + 2β cos(ka). El anillo de N átomos solo admite k = 2πj/(Na): sus niveles caen sobre la curva. Abajo, el coeficiente cos(kna) de cada átomo (morado, +; verde azulado, −; tamaño = módulo).</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Sólido periódico → simetría de traslación → funciones de Bloch ψ<sub>k</sub> = Σ e<sup>ikna</sup>χ<sub>n</sub>. k numera los estados: k = 0, todo en fase; k = π/a, fase alterna. Basta con −π/a ≤ k ≤ π/a (zona de Brillouin). Más solapamiento → banda más ancha → electrones más deslocalizados.</div>
+  <details><summary>Completa la teoría: lo examinable del apartado</summary>
+    <ul>
+      <li><b>N orbitales atómicos → N orbitales cristalinos.</b> Cada orbital atómico de la celdilla da una banda con tantos estados como celdillas (≈ N<sub>A</sub> por mol); cada estado admite 2 electrones.</li>
+      <li><b>k es un índice de simetría</b> (como las etiquetas de simetría de la TOM), y además da la longitud de onda de la combinación: λ = 2π/k (apartado 4).</li>
+      <li><b>Por qué solo hasta π/a:</b> k y k + 2π/a dan el mismo ψ (e<sup>i2πn</sup> = 1). Fuera de la primera zona no hay estados nuevos.</li>
+      <li><b>Estado k = π/2a:</b> coeficientes 1, 0, −1, 0, 1… Cada átomo con coeficiente distinto de cero tiene vecinos con coeficiente cero: no interacciona con ellos (no enlazante), E = α.</li>
+      <li><b>Pendiente y DOS:</b> en la notación de los apuntes, m ∝ 1/n.º de estados. Extremos planos → muchos estados; centro empinado → pocos.</li>
+      <li><b>Anillo de N átomos (Hückel):</b> E<sub>j</sub> = α + 2β cos(2πj/N). Para N = 6 (como el benceno) salen 4 niveles distintos: uno, dos dobles y uno.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Bandas = TOM de un sólido periódico; requisitos: periodicidad y combinaciones adaptadas a la traslación.</li><li>ψ<sub>k</sub> = Σ e<sup>ikna</sup>χ<sub>n</sub>; k = 0 todo en fase, k = π/a alternando.</li><li>Zona de Brillouin: −π/a ≤ k ≤ π/a.</li><li>E(k) = α + 2β cos(ka); W = 4|β|.</li><li><mark class="ojo">⚠️ Trampa: «k = 0 enlazante» vale para orbitales s; para un p<sub>σ</sub> es al revés (apartado 2).</mark></li></ul></div>
+</section>
+
+<!-- 2 -->
+<section id="h2">
+  <h2><span class="num">2</span>Anchura de banda: tipo de orbital, distancia y forma de la banda</h2>
+  <p class="lead">Qué hace que una banda sea ancha o estrecha, y por qué unas «suben» y otras «bajan» desde k = 0.</p>
+  <h3>El antienlazante desestabiliza más de lo que estabiliza el enlazante</h3>
+  <p>En la TOM con solapamiento (S ≠ 0), un dímero homonuclear da</p>
+  <span class="f">E<sub>enl</sub> = <span class="frac"><span>α + β</span><span>1 + S</span></span>     E<sub>antienl</sub> = <span class="frac"><span>α − β</span><span>1 − S</span></span></span>
+  <p>El denominador 1 − S hace que el nivel antienlazante suba <b>más</b> (ΔE₂) de lo que baja el enlazante (ΔE₁): <b>ΔE₂ &gt; ΔE₁</b>. Por eso H₂ (2 e⁻, solo el enlazante) es estable y He₂ (4 e⁻, enlazante y antienlazante llenos) no existe. Al aumentar el solapamiento aumenta la diferencia de energía, aumenta la anchura de banda y se acentúa el efecto (ΔE₂ ≫ ΔE₁). La anchura de banda depende, pues, de la diferencia de energía entre enlazante y antienlazante, y esta de la <b>integral de solapamiento</b>.</p>
+
+  <h3>De qué depende la anchura</h3>
+  <div class="grid2">
+    <div class="step"><b class="n">a</b><div><b>Tipo de orbital: σ &gt; π &gt; δ.</b> σ = solapamiento frontal (s-s, p-p, p-s), el mayor; π = lateral 2 a 2; δ = lateral 4 a 4, el menor. Más solapamiento → banda más ancha.</div></div>
+    <div class="step"><b class="n">b</b><div><b>Distancia de enlace:</b> ↓ distancia → ↑ solapamiento → ↑ anchura de banda. Si se comprime el sólido, las bandas se ensanchan.</div></div>
+  </div>
+  <p>Una banda ancha tiene sus estados repartidos en mucha energía: <b>menor densidad de estados</b> y electrones más <b>deslocalizados</b>. Una estrecha, al revés (electrones casi localizados, como en los niveles d o f poco solapados). Con más vecinos también se ensancha: en el modelo de Hückel, W = 2z|β| (z = n.º de vecinos): 4|β| en una cadena, 8|β| en una red cuadrada y 12|β| en una cúbica simple.</p>
+
+  <h3>Bandas que suben y bandas que bajan</h3>
+  <p>La forma de E(k) depende de cómo solapan los orbitales <b>vecinos con la misma fase</b> (k = 0):</p>
+  <div class="grid2">
+    <div class="step"><b class="n">s</b><div><b>Orbitales s:</b> ψ<sub>0</sub> = χ₀ + χ₁ + … es <b>enlazante</b>; ψ<sub>π/a</sub> = χ₀ − χ₁ + … <b>antienlazante</b>. La banda <b>sube</b> de 0 a π/a.</div></div>
+    <div class="step"><b class="n">p</b><div><b>Orbitales p<sub>z</sub> (σ, a lo largo de la cadena):</b> con todos en fase, el lóbulo + de un átomo mira al lóbulo − del siguiente: ψ<sub>0</sub> es <b>antienlazante</b> y ψ<sub>π/a</sub> <b>enlazante</b>. <b>Se invierte la forma de la gráfica:</b> la banda <b>baja</b>.</div></div>
+  </div>
+  <svg class="sv" viewBox="0 0 720 200" role="img" aria-label="Bandas s y p en una cadena">
+    <line class="ax" x1="60" y1="170" x2="300" y2="170"/><line class="ax" x1="60" y1="170" x2="60" y2="20"/><text x="40" y="28">E</text><text x="56" y="188">0</text><text x="285" y="188">π/a</text>
+    <path class="ln" d="M60,150 C150,150 210,40 300,40"/><text x="150" y="70">banda s: sube</text>
+    <line class="ax" x1="420" y1="170" x2="660" y2="170"/><line class="ax" x1="420" y1="170" x2="420" y2="20"/><text x="400" y="28">E</text><text x="416" y="188">0</text><text x="645" y="188">π/a</text>
+    <path class="ln2" d="M420,40 C510,40 570,150 660,150"/><text x="520" y="70">banda p<tspan baseline-shift="sub" font-size="10">σ</tspan>: baja</text>
+  </svg>
+  <p class="figcap">Misma función de Bloch, distinta simetría del orbital: la curva se invierte.</p>
+  <div class="lab">
+    <h3>Simulación · anchura de banda según el tipo de solapamiento y la distancia</h3>
+    <canvas id="cvWidth" height="300"></canvas>
+    <div class="ctrl">
+      <label>Orbital <select id="wdO"><option value="s">s (σ)</option><option value="pz">pz (σ)</option><option value="pi">dxz, dyz (π)</option><option value="d">dxy (δ)</option></select></label>
+      <label>distancia a (Å) <input id="wdA" type="range" min="1.8" max="4" step="0.01" value="2.5"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>banda elegida</span><span><i style="background:var(--ideal)"></i>las otras tres, como referencia</span></div>
+    <div class="read" id="wdR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo ilustrativo (no son datos de un compuesto): |β| = β₀·e<sup>−(a−2,5)/0,6</sup> con β₀ = 1,5 (σ s), 1,8 (σ p<sub>z</sub>), 0,6 (π) y 0,12 eV (δ); E(k) = α ± 2|β| cos(ka), con el signo según la banda suba o baje. Fíjate en el orden σ &gt; π &gt; δ y en cómo todas se ensanchan al acercar los átomos.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Anchura ∝ solapamiento: σ &gt; π &gt; δ, y más ancha cuanto menor es la distancia (y cuantos más vecinos). El antienlazante sube más de lo que baja el enlazante (ΔE₂ &gt; ΔE₁). Banda s: sube desde k = 0; banda p<sub>σ</sub>: baja.</div>
+  <details><summary>Completa la teoría: reglas para dibujar una banda</summary>
+    <ul>
+      <li><b>Regla práctica:</b> dibuja el orbital en dos átomos vecinos con la misma fase (k = 0). Si los lóbulos que se tocan tienen igual signo, ψ<sub>0</sub> es enlazante y la banda sube; si tienen signo contrario, ψ<sub>0</sub> es antienlazante y la banda baja.</li>
+      <li><b>Cadena a lo largo de z:</b> s y d<sub>z²</sub> (σ) suben; p<sub>z</sub> (σ) baja; p<sub>x</sub>, p<sub>y</sub> (π) suben; d<sub>xz</sub>, d<sub>yz</sub> (π) bajan; d<sub>xy</sub>, d<sub>x²−y²</sub> (δ) suben, casi planas.</li>
+      <li><b>Banda ancha</b> → baja DOS, electrones deslocalizados, buena movilidad. <b>Banda estrecha</b> → alta DOS, electrones localizados.</li>
+      <li><b>He₂:</b> con 4 electrones, 2ΔE₁ − 2ΔE₂ &lt; 0: el sistema se desestabiliza; por eso los gases nobles no forman dímeros.</li>
+      <li><b>Por qué ΔE₂ &gt; ΔE₁:</b> por la normalización con solapamiento (1 ± S en el denominador). Sin solapamiento (Hückel) serían iguales.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>σ (frontal) &gt; π (lateral 2 a 2) &gt; δ (lateral 4 a 4).</li><li>↓ distancia → ↑ S → ↑ anchura; ↑ vecinos → ↑ anchura (W = 2z|β|).</li><li>Ancha = baja DOS y deslocalización.</li><li>ΔE₂ (antienlazante) &gt; ΔE₁ (enlazante): He₂ no existe.</li><li><mark class="ojo">⚠️ Trampa: la banda p<sub>σ</sub> baja de k = 0 a π/a (forma invertida).</mark></li></ul></div>
+</section>
+
+<!-- 3 -->
+<section id="h3">
+  <h2><span class="num">3</span>Protocolo de aplicación: la cadena de complejos de platino</h2>
+  <p class="lead">Cuatro pasos para pasar de un complejo plano-cuadrado a la estructura de bandas de una cadena infinita de complejos apilados.</p>
+  <p><b>El sistema.</b> En K₂[Pt(CN)₄] (→ 2 K⁺ + [Pt(CN)₄]²⁻) los aniones plano-cuadrados se <b>apilan</b> a lo largo de z, con los ligandos en el plano xy y los Pt equidistantes (distancia a). Cumple los requisitos de la teoría de bandas (periodicidad en una dirección). Para simplificar se estudia <b>[PtH₄]²⁻</b>: cada ligando H⁻ aporta 2 e⁻ y solo da enlace σ.</p>
+  <div class="step"><b class="n">1</b><div><b>Encontrar la celdilla unidad:</b> un [PtH₄]²⁻, de longitud a (apilamiento eclipsado).</div></div>
+  <div class="step"><b class="n">2</b><div><b>Qué orbitales hay y cómo se mezclan.</b> Pt²⁺ es <b>d⁸</b>; sus orbitales de valencia son 5d, 6s y 6p. Para mezclarse, los orbitales deben tener <b>energía parecida</b> (lo son, porque son de valencia) y la <b>simetría</b> adecuada, que depende de dónde estén los ligandos (plano xy, sobre los ejes). Con los H⁻ interaccionan d<sub>x²−y²</sub>, 6s, 6p<sub>x</sub> y 6p<sub>y</sub>: forman los OM σ Pt–H (llenos con los electrones de los ligandos) y sus antienlazantes. Quedan <b>no enlazantes</b> d<sub>xy</sub>, d<sub>xz</sub>, d<sub>yz</sub>, d<sub>z²</sub> y p<sub>z</sub>. Los niveles se llenan así porque el Pt²⁺ no es un ion libre: en el complejo plano-cuadrado los d se <b>desdoblan</b>: d<sub>x²−y²</sub> (muy arriba) &gt; d<sub>z²</sub> &gt; d<sub>xy</sub> &gt; d<sub>xz</sub> = d<sub>yz</sub> (orden de los apuntes; con ligandos solo σ como el H⁻, d<sub>xy</sub>, d<sub>xz</sub> y d<sub>yz</sub> serían casi degenerados, porque ninguno apunta a los ligandos). Los 8 e⁻ d ocupan xz, yz, xy y z²; el último lleno (z²) es el nivel de Fermi (≈ HOMO) y el d<sub>x²−y²</sub> vacío marca la «banda de conducción».</div></div>
+  <svg class="sv" viewBox="0 0 720 230" role="img" aria-label="Desdoblamiento plano-cuadrado de los orbitales d">
+    <line class="lv" x1="60" y1="140" x2="140" y2="140"/><text x="60" y="160">5 d (ion libre)</text>
+    <line class="dash" x1="140" y1="140" x2="300" y2="40"/><line class="dash" x1="140" y1="140" x2="300" y2="110"/><line class="dash" x1="140" y1="140" x2="300" y2="150"/><line class="dash" x1="140" y1="140" x2="300" y2="185"/>
+    <line class="lv" x1="300" y1="40" x2="380" y2="40"/><text x="390" y="45">d<tspan baseline-shift="sub" font-size="10">x²−y²</tspan> (vacío, σ* con los H⁻)</text>
+    <line class="lv" x1="300" y1="110" x2="380" y2="110"/><text x="390" y="115">d<tspan baseline-shift="sub" font-size="10">z²</tspan> ↑↓  ← nivel de Fermi</text>
+    <line class="lv" x1="300" y1="150" x2="380" y2="150"/><text x="390" y="155">d<tspan baseline-shift="sub" font-size="10">xy</tspan> ↑↓</text>
+    <line class="lv" x1="300" y1="185" x2="336" y2="185"/><line class="lv" x1="344" y1="185" x2="380" y2="185"/><text x="390" y="190">d<tspan baseline-shift="sub" font-size="10">xz</tspan>, d<tspan baseline-shift="sub" font-size="10">yz</tspan> ↑↓ ↑↓</text>
+    <text x="300" y="220">Plano-cuadrado con ligandos solo σ (H⁻): d⁸</text>
+  </svg>
+  <div class="step"><b class="n">3</b><div><b>Convertir el diagrama de OM en bandas.</b> Para cada orbital se dibuja la combinación con k = 0 y con k = π/a a lo largo de z:</div></div>
+  <table>
+    <tr><th>Orbital</th><th>Solapamiento entre Pt vecinos</th><th>k = 0</th><th>k = π/a</th><th>Banda</th></tr>
+    <tr><td>d<sub>z²</sub></td><td>σ (fuerte)</td><td>enlazante</td><td>antienlazante</td><td><b>ancha</b>, sube</td></tr>
+    <tr><td>d<sub>xz</sub>, d<sub>yz</sub></td><td>π (medio)</td><td>antienlazante</td><td>enlazante</td><td><b>media</b>, baja (doble)</td></tr>
+    <tr><td>d<sub>xy</sub></td><td>δ (malo)</td><td>enlazante</td><td>antienlazante</td><td><b>estrecha</b>, sube</td></tr>
+    <tr><td>d<sub>x²−y²</sub></td><td>δ (malo)</td><td>enlazante</td><td>antienlazante</td><td><b>estrecha</b>, sube (muy arriba)</td></tr>
+    <tr><td>p<sub>z</sub></td><td>σ (fuerte)</td><td>antienlazante</td><td>enlazante</td><td><b>ancha</b>, baja</td></tr>
+  </table>
+  <div class="step"><b class="n">4</b><div><b>Colocar los electrones en las bandas.</b> Cada banda admite 2 e⁻ por celdilla. Los 8 e⁻ d llenan las bandas xz, yz, xy y z². El <b>nivel de Fermi</b> queda en el techo de la banda z² (k = π/a). Todas las bandas ocupadas están llenas y la siguiente (x²−y²) vacía: el compuesto no conduce (aislante o semiconductor).</div></div>
+  <p><b>¿Hay enlace Pt–Pt?</b> La banda z² está llena: su mitad inferior es enlazante Pt–Pt y su mitad superior antienlazante; se compensan y no hay enlace neto (apartado 6). El d<sub>z²</sub> es el orbital que más contribuye al enlace Pt–Pt, sobre todo si <b>se oxida</b> el compuesto: al quitar electrones del techo (antienlazante) de la banda z², la distancia Pt–Pt <b>disminuye</b>.</p>
+  <div class="apl"><b>Aplicación · KCP, un «cable» molecular.</b> En K₂[Pt(CN)₄]Br<sub>0,3</sub>·3,2H₂O (KCP) el Pt pasa a +2,3: se quitan 0,3 e⁻ por Pt del techo de la banda z². La banda queda parcialmente llena (conductor metálico en una dirección) y la distancia Pt–Pt baja de unos 3,48 Å en K₂[Pt(CN)₄]·3H₂O a unos 2,88 Å, cerca de la del Pt metálico (≈ 2,77 Å). Fuente: Hoffmann, <i>Solids and Surfaces</i>; West, <i>Solid State Chemistry</i>.</div>
+
+  <div class="lab">
+    <h3>Simulación · bandas de la cadena [PtH₄]²⁻ y oxidación parcial</h3>
+    <canvas id="cvPt" height="320"></canvas>
+    <div class="ctrl">
+      <label>e⁻ quitados por Pt (x) <input id="ptX" type="range" min="0" max="1" step="0.01" value="0"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>d<sub>z²</sub></span><span><i style="background:var(--third)"></i>d<sub>xz</sub>, d<sub>yz</sub></span><span><i style="background:var(--ideal)"></i>d<sub>xy</sub> y d<sub>x²−y²</sub></span><span><i style="background:var(--ok)"></i>p<sub>z</sub></span><span><i style="background:var(--bad)"></i>nivel de Fermi</span></div>
+    <div class="read" id="ptR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo de Hückel inspirado en la figura de Hoffmann (a ≈ 3 Å): parámetros ilustrativos. Se llenan los estados de menor energía con 8 − x electrones por celdilla. Orden de enlace Pt–Pt de la banda z²: suma de cos(ka) de los estados ocupados (es la integral de la COOP hasta E<sub>F</sub>).</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Protocolo: 1) celdilla; 2) orbitales y su mezcla (energía + simetría); 3) del diagrama de OM a bandas (k = 0 y k = π/a de cada orbital); 4) electrones en las bandas → nivel de Fermi. En [PtH₄]²⁻, d⁸: banda z² llena, sin enlace Pt–Pt neto. Oxidar = vaciar el techo antienlazante → enlace Pt–Pt y conducción.</div>
+  <details><summary>Completa la teoría: detalles del ejemplo del Pt</summary>
+    <ul>
+      <li><b>Condiciones de mezcla:</b> energía parecida y misma simetría. Con ligandos en el plano xy y sobre los ejes, solo d<sub>x²−y²</sub>, s, p<sub>x</sub>, p<sub>y</sub> apuntan a ellos.</li>
+      <li><b>Por qué el H⁻:</b> simplifica: solo σ, 2 e⁻ por ligando. El CN⁻ añade orbitales π, pero no cambia lo esencial.</li>
+      <li><b>Bandas estrechas (xy, x²−y²):</b> solapamiento δ entre Pt vecinos, casi planas → picos altos en la DOS.</li>
+      <li><b>Banda p<sub>z</sub>:</b> ancha y vacía; se mezcla un poco con la z² (misma simetría a lo largo de z).</li>
+      <li><b>Conducción:</b> banda llena + hueco hasta la siguiente vacía → aislante/semiconductor; banda parcialmente llena → conductor.</li>
+      <li><b>Oxidación parcial:</b> x e⁻ menos por Pt; la banda z² pasa a tener 2 − x electrones por celdilla; k<sub>F</sub> = (1 − x/2)·π/a.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>K₂[Pt(CN)₄] → estudio [PtH₄]²⁻ apilados (eclipsados) a lo largo de z.</li><li>d<sub>z²</sub> σ ancha (sube); d<sub>xz</sub>,d<sub>yz</sub> π media (baja); d<sub>xy</sub>, d<sub>x²−y²</sub> δ estrechas; p<sub>z</sub> σ ancha (baja).</li><li>d⁸ → z² llena → E<sub>F</sub> en su techo → no conduce, no hay enlace Pt–Pt neto.</li><li>Oxidar (KCP) → Pt–Pt más corto y conductor 1D.</li><li><mark class="ojo">⚠️ Trampa: d<sub>xz</sub>/d<sub>yz</sub> son antienlazantes en k = 0 (la banda baja), al contrario que d<sub>z²</sub>.</mark></li></ul></div>
+</section>
+
+<!-- 4 -->
+<section id="h4">
+  <h2><span class="num">4</span>Sistemas bidimensionales y zona de Brillouin</h2>
+  <p class="lead">Una red cuadrada de átomos: ahora k es un vector (k<sub>x</sub>, k<sub>y</sub>) que indica hacia dónde se propaga la «onda» de fases.</p>
+  <p>Partimos de una red rectangular de orbitales s con distancias a₁ (en x) y a₂ (en y). La función de Bloch se construye con un vector de onda <b>k = (k<sub>x</sub>, k<sub>y</sub>)</b>, suma vectorial de sus componentes:</p>
+  <span class="f">ψ<sub>k</sub> = Σ<sub>n,m</sub> e<sup>i(k<sub>x</sub>·na₁ + k<sub>y</sub>·ma₂)</sup> χ<sub>nm</sub>      k = k<sub>x</sub> + k<sub>y</sub> (vectores)</span>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «Ψ<sub>T</sub> = Ψ<sub>x</sub> + Ψ<sub>y</sub>». Lo que se suma son los <b>vectores</b> de onda (k<sub>T</sub> = k<sub>x</sub> + k<sub>y</sub>); los <b>factores de fase se multiplican</b>: e<sup>ik·r</sup> = e<sup>ik<sub>x</sub>·na₁</sup>·e<sup>ik<sub>y</sub>·ma₂</sup>. La función de Bloch 2D no es la suma de dos funciones 1D.</div>
+  <h3>Los patrones de fase (los 7 casos de los apuntes)</h3>
+  <table>
+    <tr><th>Caso</th><th>(k<sub>x</sub>, k<sub>y</sub>)</th><th>Patrón</th><th>λ = 2π/|k|</th></tr>
+    <tr><td>1 · Γ</td><td>(0, 0)</td><td>todos en fase; ninguna dirección de propagación</td><td>∞ (no hay cambio)</td></tr>
+    <tr><td>2 · Y</td><td>(0, π/a)</td><td>filas alternas; se propaga en y</td><td>2a</td></tr>
+    <tr><td>3 · X</td><td>(π/a, 0)</td><td>columnas alternas; se propaga en x</td><td>2a</td></tr>
+    <tr><td>4 · M</td><td>(π/a, π/a)</td><td>tablero de ajedrez; se propaga en diagonal</td><td>√2·a ≈ 1,41a</td></tr>
+    <tr><td>5</td><td>(0, π/2a)</td><td>filas +, nodo, −, nodo…</td><td>4a</td></tr>
+    <tr><td>6</td><td>(π/2a, 0)</td><td>columnas +, nodo, −, nodo…</td><td>4a</td></tr>
+    <tr><td>7</td><td>(π/2a, π/2a)</td><td>diagonal con nodos</td><td>2√2·a ≈ 2,83a</td></tr>
+  </table>
+  <p>Estos sistemas tienen <b>comportamiento ondulatorio</b>: la onda de una celdilla está en fase con la de las celdillas vecinas según k. Se cumple <b>k = 2π/λ</b>: ↑k, ↓λ. Por la dualidad onda-corpúsculo (λ = h/p), <b>k = 2πp/h</b>: k es, salvo constantes, un momento lineal; el vector k marca la dirección de propagación. Los puntos con la misma fase están separados por λ en esa dirección; la onda «pasa» por las posiciones de la red, que son las únicas donde hay átomos.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «k = π/2 → λ = 2a»: es <b>k = π/a → λ = 2a</b> (falta la a). Y en los casos diagonales (4 y 7) los apuntes marcan λ = 2a y 4a midiendo a lo largo de una fila: esa es la periodicidad en x o en y. Medida en la <b>dirección de propagación</b> (la diagonal), λ = 2π/|k| = <b>√2·a</b> y <b>2√2·a</b>.</div>
+
+  <h3>Zona de Brillouin y puntos especiales</h3>
+  <div class="grid2">
+  <svg class="sv" viewBox="0 0 300 260" role="img" aria-label="Zona de Brillouin cuadrada con Gamma, X, M e Y">
+    <rect x="50" y="30" width="200" height="200" class="fh"/>
+    <line class="dash" x1="40" y1="130" x2="265" y2="130"/><line class="dash" x1="150" y1="20" x2="150" y2="245"/>
+    <text x="268" y="134">k<tspan baseline-shift="sub" font-size="10">x</tspan></text><text x="140" y="16">k<tspan baseline-shift="sub" font-size="10">y</tspan></text>
+    <path class="ln2" d="M150,130 L250,130 L250,30 L150,30 L150,130" style="stroke-width:3"/>
+    <path class="ln" d="M150,130 L250,30" style="stroke-width:2.5"/>
+    <circle cx="150" cy="130" r="5" class="fa"/><circle cx="250" cy="130" r="5" class="fa"/><circle cx="250" cy="30" r="5" class="fa"/><circle cx="150" cy="30" r="5" class="fa"/>
+    <text x="128" y="148">Γ</text><text x="255" y="148">X</text><text x="255" y="26">M</text><text x="132" y="26">Y</text>
+    <text x="236" y="250">π/a</text><text x="40" y="250">−π/a</text>
+  </svg>
+  <div>
+    <ul>
+      <li><b>Zona de Brillouin 2D:</b> −π/a &lt; k<sub>x</sub> &lt; π/a y −π/a &lt; k<sub>y</sub> &lt; π/a.</li>
+      <li><b>Γ</b> (0, 0): <b>totalmente enlazante</b> (fondo, orbitales s).</li>
+      <li><b>M</b> (π/a, π/a): <b>totalmente antienlazante</b> (techo).</li>
+      <li><b>X</b> (π/a, 0) e <b>Y</b> (0, π/a): situaciones intermedias, enlazantes en una dirección y antienlazantes en la otra.</li>
+      <li>Si <b>a₁ = a₂</b>, X e Y son equivalentes: recorrido <b>Γ → X → M → Γ</b>.</li>
+      <li>Si <b>a₁ ≠ a₂</b>, no lo son: <b>Γ → X → M → Y → Γ</b>.</li>
+    </ul>
+  </div>
+  </div>
+  <p>En el modelo de Hückel con vecinos en x (β₁) y en y (β₂):</p>
+  <span class="f">E(k<sub>x</sub>, k<sub>y</sub>) = α + 2β₁ cos(k<sub>x</sub>a₁) + 2β₂ cos(k<sub>y</sub>a₂)</span>
+  <p>De ahí: E(Γ) = α + 2β₁ + 2β₂ (mínimo), E(M) = α − 2β₁ − 2β₂ (máximo), E(X) = α − 2β₁ + 2β₂ y E(Y) = α + 2β₁ − 2β₂. Anchura W = 4(|β₁| + |β₂|); con a₁ = a₂, W = 8|β|.</p>
+
+  <div class="lab">
+    <h3>Simulación · estructura de bandas 2D a lo largo de Γ–X–M–Y–Γ y patrón de fases</h3>
+    <canvas id="cv2D" height="300"></canvas>
+    <canvas id="cvGrid" height="190" style="margin-top:8px"></canvas>
+    <div class="ctrl">
+      <label>β₁ (x, eV) <input id="tdB1" type="range" min="-2" max="-0.1" step="0.05" value="-1"></label>
+      <label>β₂ (y, eV) <input id="tdB2" type="range" min="-2" max="-0.1" step="0.05" value="-1"></label>
+      <label>k<sub>x</sub> (π/a) <input id="tdKx" type="range" min="0" max="1" step="0.05" value="0"></label>
+      <label>k<sub>y</sub> (π/a) <input id="tdKy" type="range" min="0" max="1" step="0.05" value="0"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>E(k) a lo largo del recorrido</span><span><i style="background:var(--third)"></i>energía del (k<sub>x</sub>, k<sub>y</sub>) elegido</span></div>
+    <div class="read" id="tdR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">α = 0. Si β₁ = β₂ (a₁ = a₂), los tramos Γ–X y Γ–Y coinciden. Abajo, cos(k<sub>x</sub>na + k<sub>y</sub>ma) en una red de 8 × 6: morado, +; verde azulado, −; punto pequeño, nodo.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> En 2D, k = (k<sub>x</sub>, k<sub>y</sub>) da la dirección de propagación y λ = 2π/|k|. Γ: todo enlazante; M: todo antienlazante; X e Y: intermedios. a₁ = a₂ → X ≡ Y → Γ–X–M–Γ; a₁ ≠ a₂ → Γ–X–M–Y–Γ.</div>
+  <details><summary>Completa la teoría: lo que suelen preguntar</summary>
+    <ul>
+      <li><b>Dibuja el patrón</b> de un punto k: multiplica cos(k<sub>x</sub>·x) por la fase en y; los nodos aparecen con k = π/2a (cos 90° = 0).</li>
+      <li><b>λ = ∞ en Γ:</b> no hay cambio de fase en ninguna dirección.</li>
+      <li><b>De Broglie:</b> λ = h/p → k = 2πp/h = p/ħ. Con a = 3 Å, k = π/a = 1,047 Å⁻¹.</li>
+      <li><b>Relacionar con la diapositiva 4:</b> en la gráfica Γ–X–M–Γ el mínimo está en Γ y el máximo en M; si a₁ ≠ a₂ aparecen «situaciones intermedias» distintas en X e Y.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>k vector; λ = 2π/|k|; k = 2πp/h.</li><li>Γ(0,0) enlazante; M(π/a,π/a) antienlazante; X, Y intermedios.</li><li>E = α + 2β₁cos(k<sub>x</sub>a₁) + 2β₂cos(k<sub>y</sub>a₂).</li><li>a₁ = a₂: Γ–X–M–Γ; a₁ ≠ a₂: Γ–X–M–Y–Γ.</li><li><mark class="ojo">⚠️ Trampa: en el punto M, λ = √2·a (no 2a).</mark></li></ul></div>
+</section>
+
+<!-- 5 -->
+<section id="h5">
+  <h2><span class="num">5</span>Densidad de estados (DOS)</h2>
+  <p class="lead">Pasar del espacio recíproco (E frente a k) al espacio real de energías: cuántos estados hay en cada intervalo de energía.</p>
+  <p>La <b>densidad de estados</b> es el <b>número de estados entre E y E + dE</b>. Los estados están repartidos uniformemente en k, pero no en energía. Si tomamos dos intervalos de energía iguales (ΔE₁ = ΔE₂), el que cae en la zona plana de E(k) abarca más k que el que cae en la zona empinada: contiene <b>más estados</b>. Por eso:</p>
+  <span class="f">DOS(E) ∝ <span class="frac"><span>1</span><span>|dE/dk|</span></span>      (cadena: DOS = <span class="frac"><span>1</span><span>π√(4β² − (E − α)²)</span></span> por átomo y espín)</span>
+  <svg class="sv" viewBox="0 0 720 220" role="img" aria-label="De E frente a k a la DOS">
+    <line class="ax" x1="60" y1="190" x2="300" y2="190"/><line class="ax" x1="60" y1="190" x2="60" y2="20"/><text x="40" y="26">E</text><text x="56" y="208">0</text><text x="285" y="208">π/a</text>
+    <path class="ln" d="M60,170 C150,170 210,40 300,40"/>
+    <rect x="61" y="150" width="90" height="16" style="fill:var(--accent);opacity:.15"/><rect x="61" y="96" width="140" height="16" style="fill:var(--accent2);opacity:.15"/>
+    <text x="8" y="163">ΔE₂</text><text x="8" y="109">ΔE₁</text><text x="200" y="183">Δk₂ &gt; Δk₁</text>
+    <line class="ax" x1="440" y1="190" x2="680" y2="190"/><line class="ax" x1="440" y1="190" x2="440" y2="20"/><text x="420" y="26">E</text><text x="660" y="208">DOS</text>
+    <path class="ln" d="M440,40 L640,40 C520,60 500,90 500,105 C500,120 520,150 640,170 L440,170"/>
+    <text x="590" y="34">↑ DOS</text><text x="510" y="110">↓ DOS</text><text x="590" y="186">↑ DOS</text>
+  </svg>
+  <p class="figcap">Izquierda: espacio recíproco. Derecha: la misma banda en el espacio real de energías. Muchos estados en los extremos, pocos en el centro.</p>
+  <div class="warn">⚠️ <b>Ojo, en el cuaderno pone</b> «ΔE₁ = ΔE₂, Δk₁ = Δk₂». Si los Δk fueran iguales no habría diferencia de densidad. Lo correcto (como en la diapositiva) es <b>ΔE₁ = ΔE₂ y Δk₁ &lt; Δk₂</b>: el intervalo de la zona plana abarca más k y, por tanto, más estados.</div>
+  <ul>
+    <li><b>Mayor anchura de banda, menor densidad de estados</b>: para un mismo número de estados (el área bajo la DOS es siempre la misma), cuanto más ancha es la banda, más baja es la curva. ↑ solapamiento → ↑ anchura → ↓ DOS.</li>
+    <li><b>Diagrama de bandas «DOS» del [PtH₄]²⁻:</b> las bandas estrechas (xy, x²−y², σ Pt–H) dan <b>picos</b> altos y finos; las anchas (z², p<sub>z</sub>) dan contribuciones bajas y extendidas.</li>
+    <li><b>Contribución de un orbital (DOS proyectada):</b> la zona negra es la parte de la DOS total que procede de un orbital concreto (p. ej., d<sub>z²</sub>); la <b>línea de puntos</b> es su <b>integral</b> (de 0 a 100 %): a cada energía, qué fracción de ese orbital está ya ocupada. En la cadena de Pt, el p<sub>z</sub> se mezcla mínimamente con los orbitales d (su integral apenas sube en la zona d).</li>
+    <li><b>Metal o aislante:</b> se llenan los estados hasta el nivel de Fermi. Si E<sub>F</sub> cae dentro de una banda (DOS(E<sub>F</sub>) ≠ 0) hay estados vacíos justo encima: <b>conductor</b>. Si cae en un hueco: <b>aislante o semiconductor</b>.</li>
+  </ul>
+  <div class="lab">
+    <h3>Simulación · de E(k) a la DOS: anchura, dimensión y llenado</h3>
+    <canvas id="cvDOS" height="320"></canvas>
+    <div class="ctrl">
+      <label>Red <select id="dsD"><option value="1">cadena (1D)</option><option value="2">red cuadrada (2D)</option></select></label>
+      <label>|β| (eV) <input id="dsB" type="range" min="0.3" max="3" step="0.05" value="1"></label>
+      <label>e⁻ por átomo <input id="dsN" type="range" min="0" max="2" step="0.02" value="1"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>DOS (histograma de estados)</span><span><i style="background:var(--third)"></i>nivel de Fermi</span><span><i style="background:var(--ok)"></i>estados ocupados</span></div>
+    <div class="read" id="dsR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Se muestrean 40 000 estados (k repartidos uniformemente) y se cuentan en intervalos de energía. Eje horizontal: estados por eV y por átomo (un espín). Con el mismo número de estados, al doblar |β| la DOS baja a la mitad.</p>
+  </div>
+  <div class="key"><b>Idea clave.</b> DOS = estados entre E y E + dE ∝ 1/pendiente de E(k). Extremos planos → picos; centro empinado → mínimo. Banda ancha → DOS baja. La DOS proyectada dice qué orbital hay a cada energía; su integral, cuánto de ese orbital está ocupado.</div>
+  <details><summary>Completa la teoría: leer una DOS</summary>
+    <ul>
+      <li><b>Área bajo la DOS</b> de una banda = n.º de estados (1 por celdilla y orbital; ×2 con el espín).</li>
+      <li><b>Integral hasta E<sub>F</sub></b> = número de electrones (dividido entre 2 si la DOS es por espín).</li>
+      <li><b>1D:</b> picos infinitos en los bordes (singularidades de Van Hove), mínimo en el centro. <b>2D cuadrada:</b> pico en el centro de la banda (puntos X e Y).</li>
+      <li><b>DOS(E<sub>F</sub>)</b> grande en un metal → muchos portadores disponibles.</li>
+      <li><b>Bandas estrechas = picos:</b> por eso los orbitales δ (xy, x²−y²) del Pt aparecen como líneas finas.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>DOS = n.º de estados por intervalo de energía.</li><li>DOS ∝ 1/|dE/dk|: ↑ en los extremos de una banda 1D.</li><li>↑ anchura ↔ ↓ DOS (misma área).</li><li>Zona negra = contribución de un orbital; línea de puntos = su integral.</li><li><mark class="ojo">⚠️ Trampa: con ΔE iguales, Δk es distinto (Δk₁ &lt; Δk₂); si no, la DOS sería constante.</mark></li></ul></div>
+</section>
+
+<!-- 6 -->
+<section id="h6">
+  <h2><span class="num">6</span>Población de solapamiento y COOP</h2>
+  <p class="lead">La DOS dice dónde están los estados; la COOP dice si esos estados enlazan o antienlazan un par de átomos concreto.</p>
+  <h3>1) En la TOM: población de solapamiento</h3>
+  <p>Para un OM de dos centros, ψ = c₁χ₁ + c₂χ₂, la condición de normalización ∫|ψ|²dτ = 1 da</p>
+  <span class="f">1 = c₁² ∫χ₁²dτ + 2c₁c₂ ∫χ₁χ₂dτ + c₂² ∫χ₂²dτ   ⟹   1 = c₁² + c₂² + 2c₁c₂S₁₂</span>
+  <p>con S₁₂ = ∫χ₁χ₂dτ, la <b>integral de solapamiento</b>. c₁² y c₂² son la población localizada en cada átomo; <b>2c₁c₂S₁₂</b> es la <b>población de solapamiento</b>: la que queda entre el átomo 1 y el 2. Positiva → enlazante; negativa → antienlazante. Es la que <b>justifica que se forme un enlace</b>.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> la integral con valores absolutos, «∫|χ₁||χ₂|dτ». La integral de solapamiento es <b>∫χ₁χ₂dτ</b> (con funciones reales), sin valores absolutos: puede ser positiva, cero (simetría distinta) o negativa. Con valores absolutos nunca saldría cero ni negativa.</div>
+  <p><b>Método de Mulliken:</b> reparte la población de solapamiento <b>a partes iguales</b> entre los dos átomos para obtener la población total de cada uno. No es correcto salvo que los dos átomos tengan electronegatividades muy parecidas.</p>
+  <p>Para un dímero homonuclear: OM enlazante c₁ = c₂ = 1/√(2(1 + S)) → población de solapamiento <b>S/(1 + S)</b> por electrón; antienlazante c₁ = −c₂ = 1/√(2(1 − S)) → <b>−S/(1 − S)</b> por electrón. H₂: 2S/(1 + S) &gt; 0; He₂: negativa.</p>
+  <div class="lab">
+    <h3>Simulación · dímero A–A: niveles y población de solapamiento</h3>
+    <canvas id="cvDim" height="280"></canvas>
+    <div class="ctrl">
+      <label>S <input id="dmS" type="range" min="0" max="0.6" step="0.01" value="0.25"></label>
+      <label>n.º de electrones <input id="dmN" type="range" min="0" max="4" step="1" value="2"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>OM enlazante</span><span><i style="background:var(--third)"></i>OM antienlazante</span><span><i style="background:var(--ideal)"></i>α (orbital atómico)</span></div>
+    <div class="read" id="dmR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Hückel extendido (el método de Hoffmann): α = −13,6 eV y β = 1,75·S·α. Entonces E<sub>±</sub> = α(1 ± 1,75S)/(1 ± S), ΔE₁ = 0,75S|α|/(1 + S) y ΔE₂ = 0,75S|α|/(1 − S).</p>
+  </div>
+
+  <h3>2) En las bandas: la COOP</h3>
+  <p>La <b>COOP</b> (<i>Crystal Orbital Overlap Population</i>) es una gráfica que sirve para ver si se formará un enlace: es la DOS ponderada por la población de solapamiento de un <b>enlace concreto</b> (hay que tener localizado el enlace que se estudia, p. ej. 1–2). A la derecha, contribución <b>positiva</b> (enlazante); a la izquierda, <b>negativa</b> (antienlazante). Se hace la <b>integral hasta el nivel de Fermi</b>: si sale positiva, hay enlace.</p>
+  <ul>
+    <li><b>Cadena de H, enlace 1–2:</b> el fondo de la banda (k ≈ 0) es enlazante y, como allí la DOS es alta, la cooperación positiva es grande; el techo (k ≈ π/a), antienlazante con cooperación negativa grande. En el centro (k = π/2a, patrón 1, 0, −1, 0) no hay interacción: cada H con coeficiente tiene un nodo en la posición contigua. Con la banda semillena (1 e⁻ por H), E<sub>F</sub> está justo ahí y la integral es positiva: <b>se forma el enlace</b>.</li>
+    <li><b>Enlace 1–3 (dos átomos no vecinos, como en el alilo):</b> la contribución es + abajo, − en medio y + arriba. La COOP depende del par de átomos que elijas.</li>
+    <li><b>Pt–Pt en la cadena de Pt:</b> la COOP de d<sub>z²</sub> (σ, banda ancha) es grande; la de d<sub>xz</sub>/d<sub>yz</sub> (π), media, y la de d<sub>xy</sub> (δ, banda estrecha), pequeña. Con las bandas llenas, la integral da ≈ 0 (en Hückel; con solapamiento sale ligeramente antienlazante, como en el He₂): <b>no hay enlace</b>. Si se oxida (se quita un electrón del techo), contribución negativa &lt; positiva: <b>sí hay enlace</b>.</li>
+    <li><b>Pt–H:</b> COOP positiva en la banda σ Pt–H (llena) y negativa en la σ* (vacía): enlace Pt–H fuerte.</li>
+  </ul>
+  <div class="lab">
+    <h3>Simulación · COOP del enlace entre vecinos de una cadena</h3>
+    <canvas id="cvCOOP" height="320"></canvas>
+    <div class="ctrl">
+      <label>e⁻ por átomo <input id="coN" type="range" min="0" max="2" step="0.01" value="1"></label>
+      <label>Enlace <select id="coP"><option value="1">1–2 (vecinos)</option><option value="2">1–3 (segundos vecinos)</option></select></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--ideal)"></i>DOS</span><span><i style="background:var(--real)"></i>COOP</span><span><i style="background:var(--ok)"></i>parte ocupada</span><span><i style="background:var(--third)"></i>nivel de Fermi</span></div>
+    <div class="read" id="coR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Cadena de Hückel (β = −1 eV). La contribución de cada estado k al enlace 1–2 es proporcional a cos(ka); al 1–3, a cos(2ka). La integral hasta E<sub>F</sub> es el orden de enlace: (2/π)·sen(nπ/2) para el enlace 1–2 con n e⁻ por átomo.</p>
+  </div>
+  <div class="key"><b>Idea clave.</b> 1 = c₁² + c₂² + 2c₁c₂S: el término 2c₁c₂S (población de solapamiento) es el enlace. La COOP reparte esa población por energías para un enlace concreto: + enlazante, − antienlazante. Integral hasta E<sub>F</sub> &gt; 0 → enlace. Banda llena → la integral se anula.</div>
+  <details><summary>Completa la teoría: COOP paso a paso</summary>
+    <ul>
+      <li><b>Elegir el enlace</b> (1–2, 1–3, Pt–Pt, Pt–H…): la COOP cambia con el par.</li>
+      <li><b>Signo de cada estado:</b> mismo signo de los coeficientes en los dos átomos → +; signos opuestos → −; uno de ellos con coeficiente 0 → sin contribución.</li>
+      <li><b>Tamaño:</b> proporcional a la DOS y al solapamiento: σ grande, π media, δ pequeña.</li>
+      <li><b>Integral hasta E<sub>F</sub>:</b> semillena → máximo enlace en una cadena s; llena → 0.</li>
+      <li><b>Oxidar o reducir</b> mueve E<sub>F</sub>: vaciar estados antienlazantes refuerza el enlace (Pt–Pt en KCP); llenarlos lo debilita.</li>
+      <li><b>Mulliken</b> reparte la población de solapamiento a medias: aproximación pobre si las EN son muy distintas.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>1 = c₁² + c₂² + 2c₁c₂S₁₂; 2c₁c₂S₁₂ = población de solapamiento.</li><li>Enlazante: +S/(1+S) por e⁻; antienlazante: −S/(1−S).</li><li>COOP = DOS × población de solapamiento de un enlace; + derecha, − izquierda.</li><li>Integral hasta E<sub>F</sub> &gt; 0 → enlace; banda llena → 0.</li><li><mark class="ojo">⚠️ Trampa: S = ∫χ₁χ₂dτ sin valores absolutos.</mark></li></ul></div>
+</section>
+
+<!-- 7 -->
+<section id="h7">
+  <h2><span class="num">7</span>Bandas dobladas, Jahn-Teller y distorsión de Peierls</h2>
+  <p class="lead">Doblar la celdilla no cambia nada… hasta que los átomos se mueven: entonces se abre un hueco y un metal se vuelve aislante.</p>
+  <h3>Bandas dobladas</h3>
+  <p>Si describimos la cadena de H con una celdilla <b>doble</b> (2a, dos átomos), la zona de Brillouin se reduce a la mitad (0 → π/2a) y la banda se <b>dobla</b> por k = π/2a: la mitad superior se pliega sobre la inferior. No cambia ningún estado, solo su etiqueta. Al doblar la gráfica sale la otra:</p>
+  <div class="grid2">
+    <div><b>A) Combinación enlazante de la celdilla</b><ul><li>① k = 0: todo en fase, <b>totalmente enlazante</b> (E mínima).</li><li>② k = π/2a: enlazante–antienlazante alternando, <b>E intermedia</b>.</li></ul></div>
+    <div><b>B) Combinación antienlazante de la celdilla</b><ul><li>④ k = 0: <b>totalmente antienlazante</b> (E máxima).</li><li>③ k = π/2a: <b>E intermedia</b>, igual que ②.</li></ul></div>
+  </div>
+  <p>② y ③ están <b>degenerados</b> en k = π/2a, que es justo donde cae el nivel de Fermi de una banda semillena. En la cadena de [PtH₄]²⁻ alternada, la celdilla real contiene dos complejos y las bandas z², xy y xz/yz aparecen dobladas. Según los apuntes, en la realidad no aparece la banda xy doble porque hay un eje de simetría impropio (helicoidal): cada PtH₄ pasa al siguiente con un giro más una traslación, y eso permite seguir describiendo las bandas como si la celdilla fuera a.</p>
+  <svg class="sv" viewBox="0 0 720 210" role="img" aria-label="Banda doblada y apertura del hueco de Peierls">
+    <line class="ax" x1="60" y1="185" x2="300" y2="185"/><line class="ax" x1="60" y1="185" x2="60" y2="15"/><text x="40" y="22">E</text><text x="56" y="202">0</text><text x="280" y="202">π/2a</text>
+    <path class="ln" d="M60,165 C160,165 240,120 300,100"/><path class="ln" d="M60,35 C160,35 240,80 300,100"/>
+    <circle cx="60" cy="165" r="5" class="ok"/><text x="68" y="160">①</text><circle cx="60" cy="35" r="5" class="fa"/><text x="68" y="30">④</text><circle cx="300" cy="100" r="5" class="fa2"/><text x="248" y="96">②③</text>
+    <line class="dash" x1="60" y1="100" x2="300" y2="100"/><text x="306" y="104">E<tspan baseline-shift="sub" font-size="10">F</tspan></text>
+    <text x="110" y="120">celdilla 2a, sin distorsión</text>
+    <line class="ax" x1="420" y1="185" x2="660" y2="185"/><line class="ax" x1="420" y1="185" x2="420" y2="15"/><text x="400" y="22">E</text><text x="416" y="202">0</text><text x="640" y="202">π/2a</text>
+    <path class="ln" d="M420,165 C520,165 600,135 660,125"/><path class="ln" d="M420,35 C520,35 600,65 660,75"/>
+    <line class="dash" x1="420" y1="100" x2="660" y2="100"/><text x="666" y="104">E<tspan baseline-shift="sub" font-size="10">F</tspan></text>
+    <line style="stroke:var(--accent2);stroke-width:2" x1="650" y1="78" x2="650" y2="122"/><text x="560" y="104" class="fa2">hueco</text>
+    <text x="470" y="150">tras la distorsión de Peierls</text>
+  </svg>
+  <h3>Efecto Jahn-Teller: el modelo molecular (ciclobutadieno)</h3>
+  <p>Orbitales π (de los p<sub>z</sub>) del ciclobutadieno cuadrado: ψ₁ (α + 2β, enlazante), ψ₂ y ψ₃ <b>degenerados</b> (α, no enlazantes) y ψ₄ (α − 2β). Con 4 e⁻ π, dos van a ψ₁ y los otros dos se reparten en ψ₂ y ψ₃. Se produce una <b>distorsión</b> a rectángulo que <b>rompe la degeneración</b>: uno de los dos se estabiliza (en él, los átomos que enlazan se juntan y los que antienlazan se separan) y el otro se desestabiliza. Los 4 e⁻ se emparejan en ψ₁ y en el que baja: la molécula es <b>más estable</b> que con la configuración ↑ ↑ del cuadrado. Con β₁ = β(1 + δ) y β₂ = β(1 − δ), los no enlazantes pasan a α ± 2βδ: la ganancia electrónica es 4|β|δ (lineal en δ) y siempre supera al coste elástico (cuadrático) para δ pequeño.</p>
+  <ul>
+    <li>Hay <b>dos rectángulos</b> equivalentes (① y ②) que se intercambian continuamente pasando por el <b>cuadrado</b> (estado de transición, ΔE por encima).</li>
+    <li>Si ΔE es <b>grande</b>, cualquier técnica ve el rectángulo. Si ΔE es <b>pequeño</b>, una técnica <b>rápida</b> (infrarrojo) ve el rectángulo, y una <b>lenta</b> ve el promedio: un cuadrado.</li>
+  </ul>
+  <h3>Distorsión de Peierls: el Jahn-Teller de los sólidos</h3>
+  <p>Una cadena con la <b>banda semillena</b> (1 e⁻ por átomo, como la de H) sería conductora: los electrones se pueden mover. Pero si los átomos se <b>aparean</b> (corto–largo–corto…), la celdilla pasa a ser 2a y en k = π/2a, justo en E<sub>F</sub>, se rompe la degeneración de ② y ③: ② (enlazante dentro del par) <b>baja</b> y ③ <b>sube</b>. Los estados ocupados bajan de energía (más cuanto más cerca están de π/2a; el de k = 0 no cambia); se abre un <b>hueco (gap)</b> en el nivel de Fermi y la cadena pasa a ser <b>aislante o semiconductora</b>. En el límite, la cadena de H se convierte en moléculas de H₂ (más estable). Con β₁ = β(1 + δ) y β₂ = β(1 − δ):</p>
+  <span class="f">E<sub>±</sub>(k) = α ± √(β₁² + β₂² + 2β₁β₂cos 2ka)      gap en π/2a = 2|β₁ − β₂| = 4|β|δ</span>
+  <div class="apl"><b>Aplicación · poliacetileno y conductores 1D.</b> El poliacetileno trans es la versión química de la cadena semillena: un electrón π por C. La alternancia de enlaces simples y dobles es una distorsión de Peierls que abre un hueco de ≈ 1,4–1,5 eV; dopado (oxidado o reducido) se vuelve conductor (Nobel de Química 2000). El KCP también sufre una distorsión de Peierls a baja temperatura. Ningún metal estrictamente unidimensional es estable a 0 K. Fuente: Smart y Moore, <i>Solid State Chemistry</i>; Hoffmann.</div>
+  <div class="lab">
+    <h3>Simulación · distorsión de Peierls en una cadena semillena</h3>
+    <canvas id="cvPei" height="300"></canvas>
+    <canvas id="cvPeiE" height="200" style="margin-top:8px"></canvas>
+    <div class="ctrl">
+      <label>δ (alternancia) <input id="peD" type="range" min="0" max="0.4" step="0.005" value="0"></label>
+      <label>|β| (eV) <input id="peB" type="range" min="0.5" max="3" step="0.05" value="2.5"></label>
+      <label>K elástica (eV) <input id="peK" type="range" min="0.2" max="8" step="0.1" value="4"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>banda ocupada</span><span><i style="background:var(--third)"></i>banda vacía</span><span><i style="background:var(--ideal)"></i>sin distorsión (doblada)</span></div>
+    <div class="read" id="peR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Arriba: bandas en la zona reducida (0 → π/2a) con α = 0. Abajo: energía por átomo frente a δ: ganancia electrónica (llenando la banda inferior) + coste elástico Kδ². El mínimo nunca está en δ = 0: la cadena semillena siempre se distorsiona.</p>
+  </div>
+  <div class="key"><b>Idea clave.</b> Doblar la celdilla solo pliega la banda (② y ③ degenerados en π/2a). Si además los átomos se aparean, se rompe esa degeneración en E<sub>F</sub>: gap = 4|β|δ y metal → aislante (Peierls), igual que el ciclobutadieno pasa de cuadrado a rectángulo (Jahn-Teller).</div>
+  <details><summary>Completa la teoría: Peierls y Jahn-Teller frente a frente</summary>
+    <ul>
+      <li><b>Jahn-Teller:</b> molécula con un nivel degenerado parcialmente ocupado → distorsión que rompe la degeneración y baja la energía.</li>
+      <li><b>Peierls:</b> sólido 1D con banda parcialmente llena → distorsión con la periodicidad adecuada (2a si está semillena; en general, la que corresponde a 2k<sub>F</sub>) → gap en E<sub>F</sub>.</li>
+      <li><b>Banda llena o vacía:</b> no gana nada distorsionándose (los estados que bajan y suben están igual de ocupados).</li>
+      <li><b>Estados en la distorsión:</b> ② baja y ③ sube (se abre el hueco en π/2a); ① y ④ (k = 0) no cambian, E = α ± 2|β|; los demás estados ocupados bajan más cuanto más cerca están de π/2a. Igual en el ciclobutadieno: ψ₁ y ψ₄ no cambian. Los electrones ocupan ① → ②.</li>
+      <li><b>Técnicas rápidas y lentas:</b> si la interconversión es más rápida que la escala de tiempo de la técnica, se ve la estructura promedio.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Celdilla 2a → banda doblada; ② y ③ degenerados en π/2a.</li><li>Ciclobutadieno: cuadrado → rectángulo (Jahn-Teller), ganancia 4|β|δ.</li><li>Cadena semillena → apareamiento → gap 4|β|δ en E<sub>F</sub> (Peierls): conductor → aislante.</li><li>H en cadena → H₂; poliacetileno → enlaces alternos.</li><li><mark class="ojo">⚠️ Trampa: doblar la celdilla sin mover los átomos NO abre ningún hueco.</mark></li></ul></div>
+</section>
+
+<!-- Ejemplo -->
+<section id="ejemplo">
+  <h2><span class="num">✎</span>Ejemplo resuelto: de K₂[Pt(CN)₄] a un conductor unidimensional</h2>
+  <p class="lead">Todo el tema en un compuesto: protocolo, bandas, DOS, COOP y Peierls.</p>
+  <p><b>Enunciado:</b> los aniones [Pt(CN)₄]²⁻ se apilan eclipsados a lo largo de z a una distancia a. a) Construye la estructura de bandas d y sitúa el nivel de Fermi. b) ¿Conduce? ¿Hay enlace Pt–Pt? c) Se oxida parcialmente a K₂[Pt(CN)₄]Br<sub>0,3</sub>·3,2H₂O. ¿Dónde queda E<sub>F</sub> (en k) y cuánto vale el orden de enlace Pt–Pt de la banda z² en el modelo de Hückel? d) ¿Qué le pasa a baja temperatura?</p>
+  <div class="step"><b class="n">1</b><div><b>Celdilla y orbitales:</b> un [Pt(CN)₄]²⁻ (longitud a). Pt²⁺ d⁸ plano-cuadrado: d<sub>x²−y²</sub> vacío y muy arriba; d<sub>z²</sub>, d<sub>xy</sub>, d<sub>xz</sub>, d<sub>yz</sub> llenos (8 e⁻).</div></div>
+  <div class="step"><b class="n">2</b><div><b>Bandas:</b> d<sub>z²</sub> σ → ancha, sube; d<sub>xz</sub>, d<sub>yz</sub> π → media, baja; d<sub>xy</sub> δ → estrecha; p<sub>z</sub> σ → ancha, baja y vacía. 8 e⁻ = 4 bandas llenas: E<sub>F</sub> en el techo de la z² (k = π/a).</div></div>
+  <div class="step"><b class="n">3</b><div><b>b)</b> Todas las bandas ocupadas están llenas → <b>no conduce</b>. La banda z² llena tiene tanta parte enlazante como antienlazante: integral de la COOP Pt–Pt = 0 → <b>no hay enlace</b> Pt–Pt neto (Pt–Pt ≈ 3,48 Å en la sal hidratada).</div></div>
+  <div class="step"><b class="n">4</b><div><b>c)</b> Br<sub>0,3</sub> → Pt<sup>+2,3</sup>: se quitan <b>0,3 e⁻ por Pt</b> del techo de la z². Quedan n = 1,7 e⁻ por celdilla en esa banda → k<sub>F</sub> = (n/2)·π/a = <b>0,85 π/a</b>. Orden de enlace = (2/π)·sen(nπ/2) = (2/π)·sen(0,85π) = <b>0,289</b> (antes, 0). Se han vaciado estados antienlazantes: la distancia Pt–Pt baja a ≈ 2,88 Å y la banda parcialmente llena conduce a lo largo de la cadena.</div></div>
+  <div class="step"><b class="n">5</b><div><b>d)</b> Un conductor 1D con banda parcialmente llena es inestable frente a una distorsión de Peierls: a baja temperatura la cadena se modula con vector de onda 2k<sub>F</sub> = 1,7π/a, que en una red discreta equivale a 2π/a − 1,7π/a = 0,3π/a: periodo 2π/(0,3π/a) = a/0,15 ≈ <b>6,7a</b> (inconmensurado con la red). Se abre un hueco en E<sub>F</sub> y la conductividad cae.</div></div>
+  <div class="key"><b>Qué te enseña.</b> 1) El protocolo de 4 pasos; 2) la simetría de cada orbital decide si la banda sube o baja y su anchura; 3) banda llena → ni conducción ni enlace neto; 4) oxidar vacía estados antienlazantes → enlace y conducción; 5) un metal 1D acaba sufriendo una distorsión de Peierls.</div>
+</section>
+
+<!-- Simulacro -->
+<section id="simul">
+  <h2><span class="num">?</span>Simulacro del tema</h2>
+  <p class="lead">Diez preguntas al azar de las 70 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
+  <div id="quiz"></div>
+</section>
+
+<!-- Examen final -->
+<section id="exam">
+  <h2><span class="num">🎓</span>Examen final del Tema 5</h2>
+  <p class="lead">Como el de verdad: 21 preguntas (3 de cada apartado), 45 minutos y ninguna pista hasta que entregues. Después te doy la nota sobre 10, la explicación de cada pregunta y qué apartados repasar.</p>
+  <p style="font-size:15px;color:var(--soft)">Ten a mano papel y calculadora. Convenio: β &lt; 0 para el solapamiento de orbitales s; energías en eV. En los resultados numéricos puedes usar coma decimal.</p>
+  <div class="check" id="examen"></div>
+</section>
+
+</main>
+<footer>Material de estudio · Materiales (3.º de Química, UVa) · Tema 5 · Teoría de bandas · 7 apartados, 70 preguntas, problemas resueltos (con todos los ejemplos de los apuntes) y examen final · basado en los apuntes y diapositivas del tema, con los huecos completados con Hoffmann (<i>Solids and Surfaces</i>, libro recomendado en clase), Smart y Moore y West</footer>
+<script>
+"use strict";
+function fmtR(v){if(!isFinite(v))return String(v);if(v!==0&&Math.abs(v)<1e-3){var e=Math.floor(Math.log10(Math.abs(v)));return (+(v/Math.pow(10,e)).toPrecision(3)).toLocaleString('es-ES')+'·10<sup>'+e+'</sup>';}return (+v.toPrecision(4)).toLocaleString('es-ES',{maximumFractionDigits:6});}
+const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css = (()=>{ const m={}; return v => (v in m) ? m[v] : (m[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()); })(); /*movil-v2*/
+const $ = id => document.getElementById(id);
+const sci = (x,d=2) => { if(x===0||!isFinite(x)) return String(x); const e=Math.floor(Math.log10(Math.abs(x))); if(e>=-2&&e<5) return fmt(x, Math.max(0,Math.min(4,d+1-Math.max(e,0)))); return fmt(x/Math.pow(10,e),d)+'·10<sup>'+e+'</sup>'; };
+/* ---------- gráfica genérica ---------- */
+function setup(cv){ /*movil-v2*/ const r=window.devicePixelRatio||1, w=cv.clientWidth||cv._w||600, h=+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+  if(cv._w!==w||cv._h!==h||cv._r!==r){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); cv.style.height=h+'px'; cv._w=w; cv._h=h; cv._r=r; }
+  const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h); c.setLineDash([]); c.globalAlpha=1; return {c,w,h}; }
+function nice(span){ const p=Math.pow(10,Math.floor(Math.log10(span/5))); const m=span/5/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function plot(cv,o){
+  const {c,w,h}=setup(cv), L=62,Rt=18,T=16,B=46, W=w-L-Rt, H=h-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*W, Y=y=>T+(1-(y-o.ymin)/(o.ymax-o.ymin))*H;
+  c.font='13px Segoe UI, sans-serif'; c.fillStyle='#6b5876'; c.strokeStyle='#efe3f5'; c.lineWidth=1;
+  const sx=nice(o.xmax-o.xmin), sy=nice(o.ymax-o.ymin);
+  if(o.xcat) o.xcat.forEach((t,i)=>{const x=i+1;c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(t,X(x),T+H+18);});
+  else for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(fmt(x,sx<1?(sx<0.1?2:1):0),X(x),T+H+18);}
+  for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax+1e-9;y+=sy){c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+W,Y(y));c.stroke();c.textAlign='right';c.fillText(fmt(y,sy<1?(sy<0.1?2:1):0),L-8,Y(y)+4);}
+  c.strokeStyle='#9aa0ab'; c.strokeRect(L,T,W,H);
+  if(o.ymin<0&&o.ymax>0){c.strokeStyle='#9aa0ab';c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+W,Y(0));c.stroke();}
+  c.fillStyle='#2b1636'; c.textAlign='center'; c.fillText(o.xlabel,L+W/2,h-8);
+  c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillText(o.ylabel,0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,W,H); c.clip();
+  for(const b of (o.bands||[])){ c.fillStyle=b.color; c.globalAlpha=b.alpha||0.15; c.fillRect(X(b.x1),T,X(b.x2)-X(b.x1),H); c.globalAlpha=1; }
+  for(const s of o.series){ c.strokeStyle=s.color; c.lineWidth=s.width||2.5; c.setLineDash(s.dash||[]); c.beginPath(); let first=true;
+    for(const [x,y] of s.pts){ if(!isFinite(y)){first=true;continue;} if(first){c.moveTo(X(x),Y(y));first=false;} else c.lineTo(X(x),Y(y)); } c.stroke(); }
+  c.setLineDash([]);
+  for(const m of (o.marks||[])){ c.fillStyle=m.color; c.beginPath(); c.arc(X(m.x),Y(m.y),m.r||6,0,7); c.fill(); if(m.label){c.fillStyle='#2b1636';c.textAlign='left';c.fillText(m.label,X(m.x)+9,Y(m.y)-8);} }
+  for(const v of (o.vlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(X(v.x),T); c.lineTo(X(v.x),T+H); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,X(v.x)+6,T+16);} }
+  for(const v of (o.hlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(L,Y(v.y)); c.lineTo(L+W,Y(v.y)); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,L+6,Y(v.y)-5);} }
+  c.restore();
+}
+
+/* ===================== 1. Cadena de H: E(k), anillo y fases ===================== */
+(function(){
+  const cv=$('cvBloch'), cp=$('cvPhase'), sB=$('blB'), sN=$('blN'), sK=$('blK'), rd=$('blR'), A=-13.6;
+  function draw(){ const b=+sB.value, N=+sN.value, kk=+sK.value, xs=[]; for(let i=0;i<=200;i++) xs.push(i/200);
+    const E=x=>A+2*b*Math.cos(Math.PI*x);
+    const ring=[], lev=new Set(); for(let j=0;j<N;j++){ let x=2*j/N; if(x>1) x=2-x; ring.push({x,y:E(x),color:css('--third'),r:5}); lev.add(E(x).toFixed(4)); }
+    plot(cv,{xmin:0,xmax:1,ymin:-22,ymax:-5,xlabel:'k (en unidades de π/a)',ylabel:'E (eV)',series:[{pts:xs.map(x=>[x,E(x)]),color:css('--real')}],
+      marks:ring.concat([{x:kk,y:E(kk),color:css('--ideal'),r:7}]),vlines:[{x:kk,color:css('--ideal')}],hlines:[{y:A,color:css('--soft'),label:'α = −13,6 eV'}]});
+    const {c,w,h}=setup(cp), n=12, dx=(w-40)/(n-1), y=h/2;
+    c.strokeStyle=css('--soft'); c.lineWidth=1; c.beginPath(); c.moveTo(10,y); c.lineTo(w-10,y); c.stroke();
+    c.font='12px Segoe UI, sans-serif'; c.textAlign='center';
+    for(let i=0;i<n;i++){ const co=Math.cos(Math.PI*kk*i), x=20+i*dx;
+      if(Math.abs(co)<0.02){ c.fillStyle=css('--soft'); c.beginPath(); c.arc(x,y,2.5,0,7); c.fill(); }
+      else { c.fillStyle=co>0?css('--accent'):css('--accent2'); c.beginPath(); c.arc(x,y,4+14*Math.abs(co),0,7); c.fill(); }
+      c.fillStyle=css('--ink'); c.fillText('χ'+i,x,h-8); }
+    const tipo=kk<0.2?'casi totalmente <b>enlazante</b>':kk>0.8?'casi totalmente <b>antienlazante</b>':Math.abs(kk-0.5)<0.03?'<b>no enlazante</b> (k = π/2a: cada átomo con coeficiente tiene nodos al lado)':kk<0.5?'más enlazante que antienlazante':'más antienlazante que enlazante';
+    rd.innerHTML='k = '+fmt(kk,2)+'·π/a → E = <b>'+fmt(E(kk),2)+' eV</b>, estado '+tipo+'. Anchura de banda W = 4|β| = <b>'+fmt(4*Math.abs(b),2)+' eV</b> (de '+fmt(A+2*b,2)+' a '+fmt(A-2*b,2)+' eV). El anillo de '+N+' átomos tiene '+N+' niveles, '+lev.size+' de ellos distintos (los demás, degenerados por parejas).'; }
+  [sB,sN,sK].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 2. Anchura de banda ===================== */
+(function(){
+  const cv=$('cvWidth'), sO=$('wdO'), sA=$('wdA'), rd=$('wdR');
+  const P={s:{b0:1.5,up:1,n:'s (σ)'},pz:{b0:1.8,up:-1,n:'p<sub>z</sub> (σ)'},pi:{b0:0.6,up:-1,n:'d<sub>xz</sub>, d<sub>yz</sub> (π)'},d:{b0:0.12,up:1,n:'d<sub>xy</sub> (δ)'}};
+  const bet=(o,a)=>P[o].b0*Math.exp(-(a-2.5)/0.6);
+  function draw(){ const o=sO.value, a=+sA.value, xs=[]; for(let i=0;i<=150;i++) xs.push(i/150);
+    const ser=Object.keys(P).map(q=>({pts:xs.map(x=>[x,-P[q].up*2*bet(q,a)*Math.cos(Math.PI*x)]),color:q===o?css('--real'):css('--ideal'),width:q===o?3.5:1.3,dash:q===o?[]:[5,4]}));
+    plot(cv,{xmin:0,xmax:1,ymin:-12,ymax:12,xlabel:'k (en unidades de π/a)',ylabel:'E − α (eV)',series:ser});
+    const b=bet(o,a), W=4*b;
+    rd.innerHTML='Banda '+P[o].n+' a '+fmt(a,2)+' Å: |β| = '+fmt(b,3)+' eV → anchura <b>W = '+fmt(W,W<1?3:2)+' eV</b>; '+(P[o].up>0?'<b>sube</b> de k = 0 a π/a (enlazante en k = 0)':'<b>baja</b> de k = 0 a π/a (antienlazante en k = 0)')+'. DOS en el centro de la banda: '+fmt(1/(2*Math.PI*b),b>1?3:2)+' estados/(eV·átomo). Anchuras a esta distancia: σ(p<sub>z</sub>) '+fmt(4*bet('pz',a),2)+' &gt; σ(s) '+fmt(4*bet('s',a),2)+' &gt; π '+fmt(4*bet('pi',a),2)+' &gt; δ '+fmt(4*bet('d',a),3)+' eV.'; }
+  sO.onchange=draw; sA.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 3. Cadena de [PtH4]2- ===================== */
+(function(){
+  const cv=$('cvPt'), sX=$('ptX'), rd=$('ptR'), M=400;
+  const B=[{n:'z2',al:-12.2,b:-0.95,g:1,c:'--real'},{n:'xz',al:-12.5,b:0.3,g:2,c:'--third'},{n:'xy',al:-12.7,b:-0.05,g:1,c:'--ideal'},{n:'x2y2',al:-5.9,b:-0.08,g:1,c:'--ideal'},{n:'pz',al:-2,b:1.8,g:1,c:'--ok'}];
+  function draw(){ const x=+sX.value, xs=[]; for(let i=0;i<=200;i++) xs.push(i/200);
+    const st=[]; B.forEach((bd,j)=>{ for(let i=0;i<M;i++){ const k=(i+0.5)/M; st.push({j,k,E:bd.al+2*bd.b*Math.cos(Math.PI*k),q:2*bd.g/M}); } });
+    st.sort((p,q)=>p.E-q.E); let left=8-x, EF=st[0].E, bo=0, nz=0, kF=0;
+    for(const s of st){ if(left<=1e-9) break; const f=Math.min(1,left/s.q); left-=s.q*f; EF=s.E;
+      if(s.j===0){ bo+=f*(2/M)*Math.cos(Math.PI*s.k); nz+=f*s.q; kF=Math.max(kF,s.k); } }
+    plot(cv,{xmin:0,xmax:1,ymin:-16,ymax:2,xlabel:'k (en unidades de π/a)',ylabel:'E (eV)',
+      series:B.map(bd=>({pts:xs.map(k=>[k,bd.al+2*bd.b*Math.cos(Math.PI*k)]),color:css(bd.c),width:bd.n==='z2'?3.2:2.2})),
+      hlines:[{y:EF,color:css('--bad'),label:'E_F = '+fmt(EF,2)+' eV'}],marks:[{x:Math.min(kF,1),y:B[0].al+2*B[0].b*Math.cos(Math.PI*Math.min(kF,1)),color:css('--bad'),r:5}]});
+    const parcial=nz>1e-6&&nz<1.999;
+    rd.innerHTML='Pt<sup>+'+fmt(2+x,2)+'</sup>: '+fmt(8-x,2)+' e⁻ d por celdilla. Banda z² con <b>'+fmt(nz,2)+' e⁻</b> (k<sub>F</sub> ≈ '+fmt(Math.min(kF,1),2)+'·π/a). Orden de enlace Pt–Pt (banda z²): <b>'+fmt(Math.abs(bo)<5e-4?0:bo,3)+'</b>. '+
+      (parcial?'Banda parcialmente llena: <b>conductor</b> a lo largo de la cadena; se han vaciado estados antienlazantes y la distancia Pt–Pt se acorta.':'Bandas ocupadas llenas: <b>no conduce</b> y la banda z² no da enlace Pt–Pt neto.')+
+      (x>0.85?' Con tanta oxidación el hueco llega a la banda d<sub>xz</sub>/d<sub>yz</sub>.':''); }
+  sX.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 4. Red cuadrada 2D ===================== */
+(function(){
+  const cv=$('cv2D'), cg=$('cvGrid'), s1=$('tdB1'), s2=$('tdB2'), sx=$('tdKx'), sy=$('tdKy'), rd=$('tdR');
+  function kpath(t){ if(t<=1) return [t,0]; if(t<=2) return [1,t-1]; if(t<=3) return [3-t,1]; return [0,4-t]; }
+  function draw(){ const b1=+s1.value, b2=+s2.value, kx=+sx.value, ky=+sy.value, ts=[]; for(let i=0;i<=400;i++) ts.push(i/100);
+    const E=(a,b)=>2*b1*Math.cos(Math.PI*a)+2*b2*Math.cos(Math.PI*b), e0=E(kx,ky);
+    plot(cv,{xmin:0,xmax:4,ymin:-8.5,ymax:8.5,xlabel:'recorrido Γ → X → M → Y → Γ',ylabel:'E − α (eV)',series:[{pts:ts.map(t=>{const [a,b]=kpath(t);return [t,E(a,b)];}),color:css('--real')}],
+      vlines:[{x:0.001,color:css('--soft'),label:'Γ'},{x:1,color:css('--soft'),label:'X'},{x:2,color:css('--soft'),label:'M'},{x:3,color:css('--soft'),label:'Y'},{x:3.999,color:css('--soft')}],
+      hlines:[{y:e0,color:css('--third'),label:'(k_x, k_y) elegido'}]});
+    const {c,w,h}=setup(cg), nx=8, ny=6, dx=(w-60)/(nx-1), dy=(h-40)/(ny-1);
+    for(let m=0;m<ny;m++) for(let n=0;n<nx;n++){ const v=Math.cos(Math.PI*(kx*n+ky*m)), X=30+n*dx, Y=20+m*dy;
+      if(Math.abs(v)<0.02){ c.fillStyle=css('--soft'); c.beginPath(); c.arc(X,Y,2.5,0,7); c.fill(); }
+      else { c.fillStyle=v>0?css('--accent'):css('--accent2'); c.beginPath(); c.arc(X,Y,3+9*Math.abs(v),0,7); c.fill(); } }
+    const kk=Math.hypot(kx,ky), lam=kk>0?2/kk:Infinity;
+    rd.innerHTML='Γ: <b>'+fmt(E(0,0),2)+'</b> · X: <b>'+fmt(E(1,0),2)+'</b> · M: <b>'+fmt(E(1,1),2)+'</b> · Y: <b>'+fmt(E(0,1),2)+'</b> eV; anchura '+fmt(4*(Math.abs(b1)+Math.abs(b2)),2)+' eV. '+(Math.abs(b1-b2)<1e-9?'β₁ = β₂: X e Y equivalentes.':'β₁ ≠ β₂ (a₁ ≠ a₂): X e Y distintos.')+
+      ' Punto elegido ('+fmt(kx,2)+', '+fmt(ky,2)+')·π/a: E = '+fmt(Math.abs(e0)<5e-3?0:e0,2)+' eV; λ = 2π/|k| = '+(isFinite(lam)?'<b>'+fmt(lam,3)+'·a</b>':'<b>∞</b> (todo en fase)')+'.'; }
+  [s1,s2,sx,sy].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 5. DOS ===================== */
+(function(){
+  const cv=$('cvDOS'), sD=$('dsD'), sB=$('dsB'), sN=$('dsN'), rd=$('dsR');
+  function draw(){ const d=+sD.value, B=+sB.value, n=+sN.value, Es=[];
+    if(d===1){ const M=40000; for(let i=0;i<M;i++) Es.push(-2*B*Math.cos(Math.PI*(i+0.5)/M)); }
+    else { const G=200; for(let i=0;i<G;i++) for(let j=0;j<G;j++) Es.push(-2*B*(Math.cos(Math.PI*(i+0.5)/G)+Math.cos(Math.PI*(j+0.5)/G))); }
+    const M=Es.length, W=4*B*d, nb=80, dE=W/nb, Emin=-W/2, cnt=new Array(nb).fill(0);
+    Es.forEach(E=>{ cnt[Math.min(nb-1,Math.max(0,Math.floor((E-Emin)/dE)))]++; });
+    Es.sort((a,b)=>a-b); const m=Math.round(n/2*M), EF=m<=0?Emin:Es[Math.min(M-1,m-1)];
+    const g=cnt.map(x=>x/(M*dE)), gc=1/(2*Math.PI*B), xmax=d===1?5*gc:1.15*Math.max(...g);
+    const pts=[], occ=[]; g.forEach((v,i)=>{ const e1=Emin+i*dE, e2=e1+dE; pts.push([v,e1],[v,e2]); if(n>0&&e1<EF) occ.push([v,e1],[v,Math.min(e2,EF)]); });
+    plot(cv,{xmin:0,xmax:xmax,ymin:-W/2*1.15,ymax:W/2*1.15,xlabel:'DOS (estados/eV·átomo, un espín)',ylabel:'E − α (eV)',series:[{pts:occ,color:css('--ok'),width:5},{pts,color:css('--real'),width:2}],hlines:n>0?[{y:EF,color:css('--third'),label:'E_F'}]:[]});
+    const iF=Math.min(nb-1,Math.max(0,Math.floor((EF-Emin)/dE)));
+    rd.innerHTML=(d===1?'Cadena':'Red cuadrada')+': anchura W = '+(d===1?'4':'8')+'|β| = <b>'+fmt(W,2)+' eV</b>. '+(d===1?'DOS en el centro: 1/(2π|β|) = <b>'+fmt(gc,3)+'</b> estados/(eV·átomo); picos en los bordes. ':'Pico de la DOS en el centro de la banda (puntos X e Y). ')+
+      (n<=0?'Banda vacía.':n>=2?'Banda llena: no hay estados vacíos cerca de E<sub>F</sub> → aislante (si hay hueco hasta la siguiente).':'E<sub>F</sub> = '+fmt(Math.abs(EF)<5e-3?0:EF,2)+' eV, dentro de la banda; DOS(E<sub>F</sub>) ≈ '+fmt(g[iF],3)+' → <b>conductor</b>.'); }
+  sD.onchange=draw; [sB,sN].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 6a. Dímero con solapamiento ===================== */
+(function(){
+  const cv=$('cvDim'), sS=$('dmS'), sN=$('dmN'), rd=$('dmR'), A=-13.6;
+  const Ep=S=>A*(1+1.75*S)/(1+S), Em=S=>A*(1-1.75*S)/(1-S);
+  function draw(){ const S=+sS.value, n=+sN.value, xs=[]; for(let i=0;i<=120;i++) xs.push(i*0.005);
+    plot(cv,{xmin:0,xmax:0.6,ymin:-20,ymax:3,xlabel:'integral de solapamiento S',ylabel:'E (eV)',series:[{pts:xs.map(s=>[s,Ep(s)]),color:css('--real')},{pts:xs.map(s=>[s,Em(s)]),color:css('--third')},{pts:xs.map(s=>[s,A]),color:css('--ideal'),dash:[6,5]}],
+      marks:[{x:S,y:Ep(S),color:css('--real')},{x:S,y:Em(S),color:css('--third')}],vlines:[{x:S,color:css('--soft')}]});
+    const d1=A-Ep(S), d2=Em(S)-A, nb=Math.min(2,n), na=Math.max(0,n-2);
+    const op=S>0?nb*S/(1+S)-na*S/(1-S):0, en=-nb*d1+na*d2;
+    rd.innerHTML='S = '+fmt(S,2)+': ΔE₁ (baja el enlazante) = <b>'+fmt(d1,2)+' eV</b>; ΔE₂ (sube el antienlazante) = <b>'+fmt(d2,2)+' eV</b>'+(S>0?'; ΔE₂/ΔE₁ = (1+S)/(1−S) = '+fmt(d2/d1,3):'')+'. Con '+n+' e⁻: población de solapamiento = <b>'+fmt(op,3)+'</b>, energía respecto a los átomos = <b>'+fmt(en,2)+' eV</b> → '+(op>1e-9?'<b>hay enlace</b>.':op<-1e-9?'<b>repulsión</b> (como He₂).':'sin enlace.'); }
+  [sS,sN].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 6b. COOP de una cadena ===================== */
+(function(){
+  const cv=$('cvCOOP'), sN=$('coN'), sP=$('coP'), rd=$('coR'), M=40000, nb=60, Emin=-2.05, dE=4.1/nb;
+  const ks=[]; for(let i=0;i<M;i++) ks.push((i+0.5)/M);
+  function draw(){ const n=+sN.value, p=+sP.value, kF=n/2, EF=-2*Math.cos(Math.PI*Math.min(kF,1));
+    const dos=new Array(nb).fill(0), co=new Array(nb).fill(0); let op=0;
+    ks.forEach(k=>{ const E=-2*Math.cos(Math.PI*k), w=Math.cos(p*Math.PI*k), i=Math.min(nb-1,Math.floor((E-Emin)/dE)); dos[i]++; co[i]+=w; if(k<kF) op+=2*w/M; });
+    const P1=[],P2=[],P3=[]; for(let i=0;i<nb;i++){ const e1=Emin+i*dE, e2=e1+dE, g=dos[i]/(M*dE), c=co[i]/(M*dE); P1.push([g,e1],[g,e2]); P2.push([c,e1],[c,e2]); if(n>0&&e1<EF) P3.push([c,e1],[c,Math.min(e2,EF)]); }
+    plot(cv,{xmin:-0.8,xmax:0.8,ymin:-2.3,ymax:2.3,xlabel:'←  antienlazante (−)        COOP / DOS        enlazante (+)  →',ylabel:'E − α (eV)',series:[{pts:P1,color:css('--ideal'),width:1.4,dash:[5,4]},{pts:P3,color:css('--ok'),width:5},{pts:P2,color:css('--real'),width:2.2}],
+      vlines:[{x:0,color:css('--soft')}],hlines:n>0?[{y:EF,color:css('--third'),label:'E_F'}]:[]});
+    const teo=p===1?2/Math.PI*Math.sin(n*Math.PI/2):Math.sin(n*Math.PI)/Math.PI;
+    rd.innerHTML='Enlace '+(p===1?'1–2':'1–3')+' con '+fmt(n,2)+' e⁻ por átomo: integral de la COOP hasta E<sub>F</sub> = <b>'+fmt(Math.abs(op)<5e-4?0:op,3)+'</b> (fórmula: '+(p===1?'(2/π)·sen(nπ/2)':'sen(nπ)/π')+' = '+fmt(Math.abs(teo)<5e-4?0:teo,3)+'). '+
+      (op>5e-4?'Positiva: <b>enlace</b>.':op<-5e-4?'Negativa: <b>antienlace</b>.':'Cero: sin enlace neto'+(n>=1.99?' (banda llena: lo enlazante y lo antienlazante se compensan).':'.')); }
+  [sN].forEach(s=>s.oninput=draw); sP.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 7. Peierls ===================== */
+(function(){
+  const cv=$('cvPei'), ce=$('cvPeiE'), sD=$('peD'), sB=$('peB'), sK=$('peK'), rd=$('peR');
+  const band=(B,d,x)=>B*Math.sqrt(Math.max(0,2*(1+d*d)+2*(1-d*d)*Math.cos(Math.PI*x)));
+  function eel(B,d){ let s=0; const N=400; for(let i=0;i<N;i++) s-=band(B,d,(i+0.5)/N); return s/N; }
+  function draw(){ const d=+sD.value, B=+sB.value, K=+sK.value, xs=[]; for(let i=0;i<=200;i++) xs.push(i/200);
+    const lim=2*B+0.3;
+    plot(cv,{xmin:0,xmax:1,ymin:-lim,ymax:lim,xlabel:'k (en unidades de π/2a, zona reducida)',ylabel:'E − α (eV)',series:[
+      {pts:xs.map(x=>[x,-2*B*Math.cos(Math.PI*x/2)]),color:css('--ideal'),dash:[5,4],width:1.4},{pts:xs.map(x=>[x,2*B*Math.cos(Math.PI*x/2)]),color:css('--ideal'),dash:[5,4],width:1.4},
+      {pts:xs.map(x=>[x,-band(B,d,x)]),color:css('--real'),width:3},{pts:xs.map(x=>[x,band(B,d,x)]),color:css('--third'),width:3}],hlines:[{y:0,color:css('--soft'),label:'E_F'}]});
+    const e0=eel(B,0), ds=[], vs=[]; for(let i=0;i<=80;i++){ const dd=i*0.005; ds.push(dd); vs.push(eel(B,dd)-e0+K*dd*dd); }
+    let im=0; vs.forEach((v,i)=>{ if(v<vs[im]) im=i; }); const cur=eel(B,d)-e0+K*d*d;
+    const lo=Math.min(...vs), hi=Math.max(...vs, 0.001);
+    plot(ce,{xmin:0,xmax:0.4,ymin:lo-0.1*(hi-lo+1e-3),ymax:hi+0.1*(hi-lo+1e-3),xlabel:'δ',ylabel:'ΔE por átomo (eV)',series:[{pts:ds.map((x,i)=>[x,vs[i]]),color:css('--real')}],
+      marks:[{x:d,y:cur,color:css('--third')},{x:ds[im],y:vs[im],color:css('--ok'),r:5,label:'mínimo'}],hlines:[{y:0,color:css('--soft')}]});
+    rd.innerHTML='δ = '+fmt(d,3)+': gap en π/2a = 4|β|δ = <b>'+fmt(4*B*d,3)+' eV</b> '+(d>0?'→ la cadena deja de ser conductora.':'→ sin hueco: conductor (banda semillena).')+' Ganancia electrónica '+fmt(eel(B,d)-e0,4)+' eV/átomo; coste elástico '+fmt(K*d*d,4)+' eV/átomo; total <b>'+fmt(cur,4)+'</b>. Mínimo en δ ≈ <b>'+fmt(ds[im],3)+'</b>'+(im===80?' (o más allá del rango)':'')+'.'; }
+  [sD,sB,sK].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ---------- contenido por apartado: pistas de examen, 10 preguntas, problemas ---------- */
+const mc=(q,o,k,e)=>({type:'mc',q,o,k,e}), num=(q,v,tol,unit,e,hint,abs)=>({type:'num',q,v,tol,unit,e,hint,abs});
+const EXTRA = {
+ h1:{
+  tips:`<li><b>Fórmulas:</b> ψ<sub>k</sub> = Σ e<sup>ikna</sup>χ<sub>n</sub>; E(k) = α + 2β cos(ka); W = 4|β|; zona de Brillouin −π/a ≤ k ≤ π/a.</li>
+   <li><b>Pregunta típica:</b> escribe ψ para k = 0 y k = π/a en una cadena de H y di cuál es enlazante (e<sup>iπn</sup> = (−1)<sup>n</sup>).</li>
+   <li><b>Pregunta típica:</b> ¿por qué se habla de «banda» si son niveles discretos? (10<sup>23</sup> niveles muy juntos, no uniformes).</li>
+   <li><b>Error típico:</b> pensar que los estados están repartidos uniformemente en energía: lo están en k.</li>
+   <li><mark class="ojo"><b>Trampa:</b> k = 0 es enlazante para orbitales s, pero antienlazante para p<sub>σ</sub>.</mark></li>`,
+  quiz:[
+   mc('¿Qué condición estructural exige la teoría de bandas tal como se plantea en el tema?',['Que la red sea periódica','Que todos los átomos sean del mismo elemento','Que el sólido sea metálico a temperatura ambiente','Que los orbitales sean solo de tipo s'],0,'Requisitos: periodicidad (a constante) y combinaciones adaptadas a la simetría de traslación. Puede haber varios elementos y cualquier orbital.'),
+   mc('En la función de Bloch ψ<sub>k</sub> = Σ e<sup>ikna</sup>χ<sub>n</sub>, ¿qué representa a?',['El número de átomos de la cadena','La distancia entre átomos','La amplitud de la onda','La anchura de la banda'],1,'a es la distancia de repetición; n numera los átomos y k es el vector de onda.'),
+   mc('Para una cadena de orbitales 1s, la combinación con k = π/a es…',['χ₀ + χ₁ + χ₂ + χ₃ + …, totalmente enlazante','χ₀ + 0·χ₁ − χ₂ + 0·χ₃ + …, no enlazante, con un nodo en cada átomo impar de la cadena','χ₀ − χ₁ + χ₂ − χ₃ + …, totalmente antienlazante','una combinación sin cambios de fase entre átomos'],2,'e<sup>iπn</sup> = (−1)<sup>n</sup>: los signos alternan y todos los vecinos están en antifase.'),
+   mc('¿Por qué basta con estudiar k entre −π/a y π/a?',['Porque fuera de él la energía diverge','Por el principio de Pauli','Porque fuera de ahí los orbitales no solapan','Porque k y k + 2π/a dan la misma función de Bloch'],3,'e<sup>i(k+2π/a)na</sup> = e<sup>ikna</sup>·e<sup>i2πn</sup> = e<sup>ikna</sup>. Es la primera zona de Brillouin.'),
+   mc('Según Hoffmann, al acercar los átomos de una cadena de H de 3 Å a 1 Å, la banda…',['se estrecha hasta convertirse en un nivel','se ensancha mucho y los electrones se deslocalizan más','baja entera sin cambiar de anchura','conserva exactamente la misma forma'],1,'Menos distancia → más solapamiento → |β| mayor → banda más ancha y electrones más deslocalizados.'),
+   mc('¿Qué indica la pendiente de la curva E(k)?',['Es inversamente proporcional al número de estados por unidad de energía','Es proporcional al número de estados por unidad de energía','Es la masa del electrón libre, la misma en cualquier sólido y en cualquier banda','Es igual a la anchura de la banda dividida por el número total de estados de la cadena'],0,'Donde la curva es plana, muchos estados caben en poca energía; donde es empinada, pocos. DOS ∝ 1/|dE/dk|.'),
+   mc('Lo que llamamos «banda» en un sólido de 1 mol de átomos es…',['un nivel único muy degenerado','un continuo real de energía sin niveles','dos niveles: uno enlazante y otro antienlazante','unos 10<sup>23</sup> niveles muy juntos'],3,'Son N<sub>A</sub> niveles discretos tan juntos que se tratan como un continuo; se apiñan más en los extremos.'),
+   mc('En un anillo de 6 átomos de H (modelo de Hückel), ¿cuántos niveles de energía distintos hay?',['6, todos distintos','3, todos dobles','4: dos sencillos y dos dobles','2, uno enlazante y otro antienlazante'],2,'E<sub>j</sub> = α + 2β cos(2πj/6): j = 0 (α + 2β), j = ±1 (α + β, doble), j = ±2 (α − β, doble), j = 3 (α − 2β).'),
+   num('Calcula la anchura de banda (eV) de una cadena de H con β = −2,2 eV en el modelo de Hückel.',8.8,0.01,'eV','W = E(π/a) − E(0) = (α − 2β) − (α + 2β) = 4|β| = 8,8 eV.','La anchura es 4|β|.'),
+   num('¿Cuántos orbitales cristalinos (en unidades de 10<sup>23</sup>) forman la banda 1s de 0,50 mol de átomos de H?',3.01,0.01,'×10²³','Un OM por orbital atómico: 0,50 × 6,022·10<sup>23</sup> = 3,01·10<sup>23</sup> estados (caben 6,02·10<sup>23</sup> electrones).','N orbitales atómicos dan N orbitales cristalinos; multiplica por N<sub>A</sub>.')
+  ],
+  probs:[
+   {t:'Ejemplo de los apuntes: funciones de Bloch de la cadena de H',
+    enun:'Para una cadena de átomos de H separados una distancia a, escribe la función de Bloch para k = 0 y para k = π/a, indica su carácter y dibuja E(k) en la zona de Brillouin.',
+    steps:['ψ<sub>k</sub> = Σ<sub>n</sub> e<sup>ikna</sup>χ<sub>n</sub>, con e<sup>ix</sup> = cos x + i sen x.',
+     '<b>k = 0:</b> e<sup>0</sup> = 1 → ψ<sub>0</sub> = χ₀ + χ₁ + χ₂ + χ₃ + … (todos los χ<sub>n</sub> positivos): <b>totalmente enlazante</b>, E = α + 2β (mínima).',
+     '<b>k = π/a:</b> e<sup>iπn</sup> = (e<sup>iπ</sup>)<sup>n</sup> = (−1 + 0i)<sup>n</sup> = (−1)<sup>n</sup> → ψ = χ₀ − χ₁ + χ₂ − χ₃ + …: <b>totalmente antienlazante</b>, E = α − 2β (máxima).',
+     'Zona de Brillouin −π/a ≤ k ≤ π/a; E(k) = α + 2β cos(ka) es simétrica: mínimo en k = 0 y máximos en ±π/a. Pendiente pequeña en los extremos (muchos estados) y grande en el centro (pocos).']},
+   {t:'El estado del centro de la banda',
+    enun:'Para la misma cadena, escribe los coeficientes de los cinco primeros átomos para k = π/2a y calcula su energía en el modelo de Hückel.',
+    steps:['e<sup>i(π/2)n</sup> = i<sup>n</sup>: 1, i, −1, −i, 1… Tomando la parte real (o combinando k y −k): coeficientes cos(nπ/2) = <b>1, 0, −1, 0, 1</b>.',
+     'Cada átomo con coeficiente distinto de cero tiene a sus dos vecinos con coeficiente cero: no hay interacción entre vecinos.',
+     'E(π/2a) = α + 2β cos(π/2) = <b>α</b>: estado <b>no enlazante</b>, en el centro de la banda.',
+     'Con 1 e⁻ por H (banda semillena) el nivel de Fermi cae justo aquí (apartados 6 y 7).']},
+   {t:'De los ciclos de H a la banda',
+    enun:'Con α = −13,6 eV y β = −2,5 eV, calcula los niveles de H₂, del ciclo H₃ y del ciclo H₆, y compara con los límites de la banda de la cadena infinita.',
+    steps:['Anillo de N átomos: E<sub>j</sub> = α + 2β cos(2πj/N), j = 0…N−1. (H₂ lineal: α ± β.)',
+     '<b>H₂:</b> α + β = −16,1 eV y α − β = −11,1 eV.',
+     '<b>H₃:</b> j = 0 → α + 2β = <b>−18,6 eV</b>; j = 1, 2 → α − β = <b>−11,1 eV</b> (doble).',
+     '<b>H₆:</b> −18,6; −16,1 (doble); −11,1 (doble); −8,6 eV.',
+     'Cadena infinita: banda de α + 2β = <b>−18,6</b> a α − 2β = <b>−8,6 eV</b> (W = 10 eV). Al crecer N, los niveles llenan ese intervalo sin salirse de él.']},
+   {t:'Contar estados y electrones',
+    enun:'Una cadena de 1,00 mol de átomos de H forma una banda 1s. a) ¿Cuántos estados tiene? b) ¿Cuántos electrones caben y cuántos hay? c) ¿Hasta qué k se llenan los estados?',
+    steps:['a) Un estado por orbital atómico: <b>6,022·10<sup>23</sup></b> estados.',
+     'b) Caben 2 e⁻ por estado: 1,204·10<sup>24</sup>. Hay 1 e⁻ por H: 6,022·10<sup>23</sup> → banda <b>semillena</b>.',
+     'c) Los estados están repartidos uniformemente en k: la mitad de ellos va de −π/2a a π/2a. Se llenan hasta <b>k<sub>F</sub> = π/2a</b>, donde E = α.',
+     'Banda parcialmente llena → habría conducción… si no fuera por la distorsión de Peierls (apartado 7).']}
+  ]},
+ h2:{
+  tips:`<li><b>Orden de anchura:</b> σ (frontal) &gt; π (lateral 2 a 2) &gt; δ (lateral 4 a 4).</li>
+   <li><b>Distancia:</b> ↓d → ↑S → ↑W → ↓DOS. Más vecinos → más anchura (W = 2z|β|).</li>
+   <li><b>Fórmulas:</b> E<sub>±</sub> = (α ± β)/(1 ± S): ΔE₂ &gt; ΔE₁.</li>
+   <li><b>Pregunta típica:</b> ¿qué banda sube y cuál baja? Dibuja dos vecinos con la misma fase y mira el signo de los lóbulos que se tocan.</li>
+   <li><mark class="ojo"><b>Trampa:</b> p<sub>σ</sub> y d<sub>xz</sub>/d<sub>yz</sub> en una cadena a lo largo de z bajan de k = 0 a π/a; s, d<sub>z²</sub> y δ suben.</mark></li>`,
+  quiz:[
+   mc('¿Qué tipo de solapamiento da la banda más ancha, a igual distancia?',['σ, solapamiento frontal','δ, porque solapan cuatro lóbulos a la vez','π, solapamiento lateral 2 a 2','Los tres dan la misma anchura'],0,'σ &gt; π &gt; δ. <mark class="ojo">Que en δ se toquen cuatro lóbulos no significa más solapamiento: es lateral y pequeño.</mark>'),
+   mc('Si se comprime un sólido (menor distancia entre átomos), sus bandas…',['se estrechan y la DOS aumenta','se ensanchan y la DOS disminuye','no cambian de anchura, solo se desplazan en energía','se convierten en niveles atómicos aislados'],1,'↓ distancia → ↑ solapamiento → ↑ anchura → ↓ densidad de estados.'),
+   mc('En un dímero con solapamiento S &gt; 0, ¿cómo se comparan ΔE₁ (lo que baja el enlazante) y ΔE₂ (lo que sube el antienlazante)?',['ΔE₁ &gt; ΔE₂','ΔE₁ = ΔE₂ siempre','ΔE₂ &gt; ΔE₁, por el denominador 1 − S','Depende solo del número de electrones que ocupen el dímero'],2,'E<sub>±</sub> = (α ± β)/(1 ± S): el antienlazante se desestabiliza más. Por eso He₂ no es estable.'),
+   mc('En una cadena de orbitales p<sub>z</sub> a lo largo de z, la combinación con k = 0 es…',['enlazante, porque todos los orbitales están en fase','no enlazante, porque los p<sub>z</sub> quedan perpendiculares al eje de la cadena y no solapan con sus vecinos','enlazante solo si la cadena es infinita','antienlazante: el lóbulo + de un átomo mira al lóbulo − del vecino'],3,'Con la misma fase, los lóbulos enfrentados tienen signos opuestos: antienlazante. <mark class="ojo">La banda p<sub>σ</sub> baja: forma invertida respecto a la s.</mark>'),
+   mc('¿Qué relación hay entre anchura de banda y localización de los electrones?',['Banda ancha → electrones más localizados','Banda ancha → electrones más deslocalizados','No hay relación','Banda estrecha → electrones libres'],1,'Más solapamiento, banda más ancha y electrones más repartidos por el sólido; bandas estrechas (d, f) → electrones casi localizados.'),
+   mc('En el modelo de Hückel, ¿qué anchura tiene la banda s de una red cúbica simple (6 vecinos)?',['12|β|','4|β|, como en la cadena','6|β|, uno por vecino','8|β|, como en la red cuadrada'],0,'W = 2z|β|: cadena (z = 2) 4|β|, cuadrada (z = 4) 8|β|, cúbica simple (z = 6) 12|β|.'),
+   mc('¿Por qué no existe la molécula He₂ en la TOM con solapamiento?',['Porque el He no tiene orbitales de valencia capaces de solapar con otro átomo','Porque el solapamiento entre dos 1s es siempre nulo por simetría, a cualquier distancia','Porque el He₂ sería paramagnético','Porque el antienlazante, también lleno, desestabiliza más'],3,'2ΔE₁ − 2ΔE₂ &lt; 0: la energía neta sube respecto a dos átomos separados.'),
+   mc('Para una cadena a lo largo de z, ¿qué banda d sube de k = 0 a k = π/a y es estrecha?',['d<sub>xz</sub>, de tipo π','d<sub>yz</sub>, de tipo π','d<sub>xy</sub>, de tipo δ y estrecha','d<sub>z²</sub>, de tipo σ'],2,'d<sub>xy</sub>: solapamiento δ (estrecha), enlazante en k = 0 (sube). d<sub>z²</sub> también sube pero es ancha (σ); d<sub>xz</sub>, d<sub>yz</sub> bajan.'),
+   num('Hückel extendido con α = −13,6 eV y β = 1,75·S·α: calcula cuánto sube el antienlazante, ΔE₂ (eV), si S = 0,20.',2.55,0.01,'eV','E<sub>−</sub> = α(1 − 1,75S)/(1 − S) = −13,6·0,65/0,80 = −11,05 eV → ΔE₂ = −11,05 − (−13,6) = 2,55 eV (frente a ΔE₁ = 1,70 eV).','Usa E<sub>−</sub> = α(1 − 1,75S)/(1 − S) y resta α.'),
+   num('¿Qué anchura (eV) tiene la banda s de una red cuadrada con β = −1,5 eV (modelo de Hückel)?',12,0.01,'eV','W = 2z|β| con z = 4: W = 8 × 1,5 = 12 eV. Es E(M) − E(Γ) = (α + 4|β|) − (α − 4|β|).','En la red cuadrada, W = 8|β|.')
+  ],
+  probs:[
+   {t:'Ejemplo de los apuntes: H₂ frente a He₂',
+    enun:'Con Hückel extendido (α = −13,6 eV, β = 1,75·S·α, S = 0,25), calcula los niveles enlazante y antienlazante de un dímero de orbitales 1s, ΔE₁ y ΔE₂, y la energía neta de H₂ (2 e⁻) y de He₂ (4 e⁻; mismos parámetros, solo para comparar).',
+    steps:['E<sub>enl</sub> = α(1 + 1,75S)/(1 + S) = −13,6·1,4375/1,25 = <b>−15,64 eV</b>.',
+     'E<sub>antienl</sub> = α(1 − 1,75S)/(1 − S) = −13,6·0,5625/0,75 = <b>−10,20 eV</b>.',
+     'ΔE₁ = 15,64 − 13,6 = <b>2,04 eV</b>; ΔE₂ = 13,6 − 10,20 = <b>3,40 eV</b>; ΔE₂/ΔE₁ = (1 + S)/(1 − S) = 1,67.',
+     'H₂: 2·(−2,04) = <b>−4,08 eV</b> (estable). He₂: −4,08 + 2·3,40 = <b>+2,72 eV</b> (inestable). El antienlazante desfavorece más de lo que favorece el enlazante.']},
+   {t:'¿Sube o baja? Bandas de una cadena a lo largo de z',
+    enun:'Clasifica, para una cadena de átomos a lo largo de z, las bandas formadas por s, p<sub>z</sub>, p<sub>x</sub>, d<sub>z²</sub>, d<sub>xz</sub> y d<sub>xy</sub>: tipo de solapamiento, carácter en k = 0, si suben o bajan y su anchura relativa.',
+    steps:['<b>s:</b> σ; k = 0 enlazante → <b>sube</b>, ancha.',
+     '<b>p<sub>z</sub>:</b> σ; k = 0 antienlazante (lóbulo + frente a −) → <b>baja</b>, ancha.',
+     '<b>p<sub>x</sub>:</b> π; k = 0 enlazante (lóbulos laterales del mismo signo) → <b>sube</b>, media.',
+     '<b>d<sub>z²</sub>:</b> σ; k = 0 enlazante → <b>sube</b>, ancha. <b>d<sub>xz</sub>:</b> π; k = 0 antienlazante → <b>baja</b>, media. <b>d<sub>xy</sub>:</b> δ; k = 0 enlazante → <b>sube</b>, muy estrecha.',
+     'Orden de anchura: σ (s, p<sub>z</sub>, d<sub>z²</sub>) &gt; π (p<sub>x</sub>, d<sub>xz</sub>) &gt; δ (d<sub>xy</sub>).']},
+   {t:'Anchura y número de vecinos',
+    enun:'Con β = −1,0 eV, calcula la anchura de la banda s de una cadena, una red cuadrada y una red cúbica simple, y la energía de sus estados extremos (α = 0).',
+    steps:['W = 2z|β|.',
+     'Cadena (z = 2): de −2 a +2 eV → <b>W = 4 eV</b>.',
+     'Cuadrada (z = 4): de −4 (Γ) a +4 eV (M) → <b>W = 8 eV</b>.',
+     'Cúbica simple (z = 6): de −6 a +6 eV → <b>W = 12 eV</b>. Con el mismo número de estados, la DOS media baja al aumentar W.']},
+   {t:'Distancia, solapamiento y anchura',
+    enun:'Explica qué le pasa a la banda d<sub>z²</sub> de la cadena de Pt si la distancia Pt–Pt baja de 3,5 Å a 2,9 Å, y por qué la banda d<sub>xy</sub> apenas cambia.',
+    steps:['Al bajar la distancia aumenta mucho el solapamiento σ entre d<sub>z²</sub> vecinos → |β| mayor → banda z² <b>más ancha</b> y con menor DOS.',
+     'Los estados del fondo (enlazantes) bajan y los del techo (antienlazantes) suben.',
+     'd<sub>xy</sub> solapa en δ (lateral 4 a 4): su |β| es pequeño a cualquier distancia; la banda sigue casi plana.',
+     'Por eso la z² domina el enlace Pt–Pt y la conducción a lo largo de la cadena.']}
+  ]},
+ h3:{
+  tips:`<li><b>Protocolo:</b> 1) celdilla; 2) orbitales y mezcla (energía parecida + simetría); 3) OM → bandas (k = 0 y π/a); 4) electrones → E<sub>F</sub>.</li>
+   <li><b>Pregunta típica:</b> bandas de la cadena de [PtH₄]²⁻: z² ancha (sube), xz/yz media (baja), xy y x²−y² estrechas (suben), p<sub>z</sub> ancha (baja).</li>
+   <li><b>Pregunta típica:</b> ¿por qué se acorta la distancia Pt–Pt al oxidar? Se vacían estados antienlazantes del techo de z².</li>
+   <li><b>Error típico:</b> poner el d<sub>x²−y²</sub> ocupado: con ligandos en los ejes del plano xy es el más desestabilizado y queda vacío.</li>
+   <li><mark class="ojo"><b>Trampa:</b> banda z² llena → la COOP Pt–Pt integrada da ≈ 0 (en Hückel; con solapamiento, ligeramente antienlazante), aunque el orbital sea σ.</mark></li>`,
+  quiz:[
+   mc('¿Cuál es el primer paso del protocolo de aplicación de la teoría de bandas?',['Encontrar la celdilla unidad','Colocar los electrones en las bandas','Calcular la DOS','Dibujar la COOP'],0,'1) celdilla; 2) orbitales y cómo se mezclan; 3) convertir el diagrama de OM en bandas; 4) colocar los electrones.'),
+   mc('¿Qué dos condiciones deben cumplir dos orbitales para mezclarse?',['Misma carga y mismo n','Energía parecida y simetría adecuada','Estar en átomos del mismo elemento','Ser ambos orbitales d'],1,'Energía parecida (los de valencia lo son) y simetría compatible, que depende de dónde estén los ligandos.'),
+   mc('En [PtH₄]²⁻ (plano xy, H⁻ sobre los ejes), ¿qué orbital d queda más alto y vacío?',['d<sub>z²</sub>, con su anillo en el plano xy','d<sub>xy</sub>, entre los ejes','d<sub>x²−y²</sub>','d<sub>xz</sub>, fuera del plano'],2,'d<sub>x²−y²</sub> apunta directamente a los ligandos: forma el σ* Pt–H y queda vacío en el d⁸.'),
+   mc('En la cadena de [PtH₄]²⁻ apilados a lo largo de z, la banda d<sub>xz</sub>/d<sub>yz</sub>…',['es ancha y sube de k = 0 a π/a','es estrecha y no depende de k','no existe porque esos orbitales son no enlazantes','es de anchura media y baja de k = 0 a π/a'],3,'Solapamiento π (medio), antienlazante en k = 0: banda media que baja. <mark class="ojo">Ser no enlazante con los H⁻ no impide solapar con el Pt vecino.</mark>'),
+   mc('Con Pt²⁺ d⁸, ¿dónde queda el nivel de Fermi de la cadena de [PtH₄]²⁻?',['En el centro de la banda d<sub>x²−y²</sub>','En el techo de la banda d<sub>z²</sub>','En el fondo de la banda p<sub>z</sub>','En el centro de la banda d<sub>z²</sub>'],1,'8 e⁻ llenan las bandas xz, yz, xy y z²; la más alta de ellas en su techo es la z² (k = π/a).'),
+   mc('¿Por qué se acorta la distancia Pt–Pt al oxidar parcialmente la cadena (KCP)?',['Se vacía el techo antienlazante de la banda d<sub>z²</sub>','Porque el Pt oxidado es un ion más pequeño y nada más','Porque se llenan estados enlazantes de la banda p<sub>z</sub>, que está vacía','Porque desaparece la banda d<sub>xy</sub>'],0,'El techo de la banda z² es antienlazante Pt–Pt: vaciarlo deja un enlace neto Pt–Pt y la cadena se contrae (≈ 3,48 → 2,88 Å).'),
+   mc('¿Por qué se estudia [PtH₄]²⁻ en lugar de [Pt(CN)₄]²⁻?',['Porque el CN⁻ no forma complejos plano-cuadrados','Porque [PtH₄]²⁻ es el compuesto real del experimento','Porque el H⁻ aporta 1 e⁻ y el CN⁻ ninguno','Porque el H⁻ solo da enlace σ'],3,'Cada H⁻ aporta 2 e⁻ y solo tiene un orbital σ; el CN⁻ añade orbitales π que complican el diagrama sin cambiar lo esencial.'),
+   mc('Una banda llena separada por un hueco de la siguiente banda vacía da un material…',['conductor metálico','superconductor','aislante o semiconductor','ferromagnético'],2,'Sin estados vacíos justo encima de E<sub>F</sub> los electrones no pueden acelerarse: aislante o semiconductor, según el tamaño del hueco.'),
+   num('En K<sub>1,75</sub>[Pt(CN)₄] la banda d<sub>z²</sub> tiene 1,75 e⁻ por Pt. ¿Hasta qué k se llena? Da k<sub>F</sub> en unidades de π/a.',0.875,0.01,'π/a','k<sub>F</sub> = (n/2)·π/a = (1,75/2)·π/a = 0,875 π/a. Se han quitado 0,25 e⁻ por Pt (Pt<sup>+2,25</sup>).','La banda guarda 2 e⁻ por celdilla repartidos uniformemente entre k = 0 y π/a.'),
+   num('Modelo de Hückel: orden de enlace Pt–Pt de una banda d<sub>z²</sub> con 1,6 e⁻ por Pt, (2/π)·sen(nπ/2).',0.374,0.01,'','(2/π)·sen(0,8π) = 0,6366 × 0,5878 = 0,374. Con la banda llena (n = 2) sería 0.','Sustituye n = 1,6 en (2/π)·sen(nπ/2), con el ángulo en radianes.')
+  ],
+  probs:[
+   {t:'Ejemplo de los apuntes: protocolo para la cadena de [PtH₄]²⁻',
+    enun:'Aplica los cuatro pasos del protocolo a una cadena de [PtH₄]²⁻ apilados (eclipsados) a lo largo de z, con distancia Pt–Pt = a.',
+    steps:['<b>1) Celdilla:</b> un [PtH₄]²⁻, longitud a.',
+     '<b>2) Orbitales:</b> Pt²⁺ d⁸ (5d, 6s, 6p); 4 H⁻ con 2 e⁻ cada uno. Interaccionan con los H (energía y simetría): d<sub>x²−y²</sub>, s, p<sub>x</sub>, p<sub>y</sub> → OM σ Pt–H (llenos) y σ*. No enlazantes: d<sub>xy</sub>, d<sub>xz</sub>, d<sub>yz</sub>, d<sub>z²</sub>, p<sub>z</sub>. Orden plano-cuadrado: x²−y² &gt; z² &gt; xy &gt; xz = yz.',
+     '<b>3) Bandas:</b> z² (σ, enlazante en k = 0) ancha, sube; xz/yz (π, antienlazante en k = 0) media, baja; xy (δ) estrecha, sube; x²−y² (δ) estrecha y muy alta; p<sub>z</sub> (σ, antienlazante en k = 0) ancha, baja.',
+     '<b>4) Electrones:</b> 8 e⁻ d → bandas xz, yz, xy y z² llenas; E<sub>F</sub> en el techo de la z². La siguiente (x²−y² o p<sub>z</sub>) vacía: aislante/semiconductor; sin enlace Pt–Pt neto.']},
+   {t:'De K₂[Pt(CN)₄] a KCP',
+    enun:'Al oxidar con bromo se obtiene K₂[Pt(CN)₄]Br<sub>0,3</sub>·3,2H₂O. Calcula el estado de oxidación del Pt, los electrones de la banda z², k<sub>F</sub> y el orden de enlace Pt–Pt (Hückel). ¿Conduce?',
+    steps:['Br⁻: −0,3; 2 K⁺: +2; 4 CN⁻: −4 → Pt = +2,3.',
+     'Se quitan 0,3 e⁻ por Pt del techo de la z²: n = 1,7 e⁻ por celdilla.',
+     'k<sub>F</sub> = (1,7/2)·π/a = <b>0,85 π/a</b>.',
+     'Orden de enlace = (2/π)·sen(0,85π) = <b>0,289</b> (antes, 0). La banda queda parcialmente llena → <b>conductor 1D</b>, Pt–Pt ≈ 2,88 Å.']},
+   {t:'Requisitos y ligandos',
+    enun:'Justifica por qué la cadena de K₂[Pt(CN)₄] cumple los requisitos de la teoría de bandas y qué orbitales del Pt pueden mezclarse con los ligandos si estos están en el plano xy sobre los ejes.',
+    steps:['Los aniones plano-cuadrados se apilan a lo largo de z con los Pt equidistantes: estructura periódica en una dirección, con simetría de traslación.',
+     'Mezcla: energía parecida (orbitales de valencia) y simetría. Los ligandos están sobre los ejes x e y.',
+     'Apuntan a ellos d<sub>x²−y²</sub> (lóbulos sobre los ejes), s (esférico), p<sub>x</sub> y p<sub>y</sub>.',
+     'd<sub>xy</sub> (lóbulos entre los ejes), d<sub>xz</sub>, d<sub>yz</sub> y p<sub>z</sub> (fuera del plano) no solapan con orbitales σ de los ligandos; d<sub>z²</sub> solo lo hace débilmente con su anillo: quedan prácticamente no enlazantes y son los que forman las bandas a lo largo de la cadena.']},
+   {t:'¿Qué pasa si se reduce?',
+    enun:'Imagina que la cadena de [PtH₄]²⁻ se reduce, añadiendo 0,5 e⁻ por Pt. ¿Dónde entran los electrones y qué ocurre con el enlace Pt–Pt y la conducción?',
+    steps:['Las bandas z², xy, xz y yz ya están llenas: los electrones entran en la siguiente banda vacía. En la cadena de Pt hay dos candidatas cercanas en energía: la estrecha d<sub>x²−y²</sub> y el fondo de la ancha p<sub>z</sub> (en k = π/a); cuál queda más baja depende de la distancia Pt–Pt.',
+     'Si entran en d<sub>x²−y²</sub> (δ, casi plana): apenas cambia el enlace Pt–Pt y los portadores son poco móviles. Si entran en el fondo de p<sub>z</sub>: ese estado es <b>enlazante</b> Pt–Pt (para p<sub>σ</sub>, k = π/a es enlazante) y la banda es ancha.',
+     'En ambos casos una banda queda parcialmente llena → conductor; en el segundo, además, se refuerza el enlace Pt–Pt.',
+     'Moraleja: el efecto sobre el enlace depende del carácter (COOP) de los estados que se llenan o vacían.']}
+  ]},
+ h4:{
+  tips:`<li><b>Fórmulas:</b> k = 2π/λ; λ = h/p → k = 2πp/h; E = α + 2β₁cos(k<sub>x</sub>a₁) + 2β₂cos(k<sub>y</sub>a₂).</li>
+   <li><b>Puntos:</b> Γ(0,0) enlazante, X(π/a,0) e Y(0,π/a) intermedios, M(π/a,π/a) antienlazante.</li>
+   <li><b>Pregunta típica:</b> dibujar el patrón de fases de un punto k y dar su λ.</li>
+   <li><b>Pregunta típica:</b> recorrido Γ–X–M–Γ (a₁ = a₂) frente a Γ–X–M–Y–Γ (a₁ ≠ a₂).</li>
+   <li><mark class="ojo"><b>Trampa:</b> en M, λ medida en la dirección de propagación es √2·a, no 2a.</mark></li>`,
+  quiz:[
+   mc('En una red cuadrada de orbitales s, ¿qué punto de la zona de Brillouin es totalmente antienlazante?',['M (π/a, π/a)','Γ (0, 0)','X (π/a, 0)','Y (0, π/a)'],0,'En M la fase alterna en x y en y (tablero de ajedrez): todos los vecinos en antifase.'),
+   mc('¿Qué recorrido se usa para dibujar las bandas de una red rectangular con a₁ ≠ a₂?',['Γ → X → M → Γ','Γ → X → M → Y → Γ','Γ → M solamente, por la diagonal','X → Y → X, sin pasar por Γ'],1,'Si a₁ ≠ a₂, X e Y no son equivalentes y hay que recorrer los dos. Con a₁ = a₂ basta Γ → X → M → Γ.'),
+   mc('¿Qué patrón de fases corresponde a k = (π/a, 0)?',['Todos los orbitales en fase','Filas alternas: el signo cambia al avanzar en y','Columnas alternas: el signo cambia al avanzar en x','Tablero de ajedrez: el signo cambia en x y también en y'],2,'k<sub>x</sub> = π/a: cambio de signo de una columna a la siguiente; k<sub>y</sub> = 0: sin cambio en y. Es el punto X.'),
+   mc('¿Cuánto vale la longitud de onda asociada a Γ (k = 0)?',['λ = 2a, como en X','λ = a, la distancia entre átomos','λ = 0, porque k = 0','λ = ∞'],3,'λ = 2π/k → ∞: todos en fase, ninguna dirección de propagación.'),
+   mc('Según la dualidad onda-corpúsculo, k se relaciona con el momento lineal p como…',['k = h/(2πp)','k = 2πp/h = p/ħ','k = p·h','k = λ/2π'],1,'λ = h/p y k = 2π/λ → k = 2πp/h = p/ħ.'),
+   mc('En la red cuadrada con β₁ = β₂ = β (&lt; 0), ¿cuál es la energía del punto X?',['α, el centro de la banda','α + 4β, el fondo de la banda','α − 4β, el techo de la banda','α + 2β'],0,'E(X) = α + 2β cos π + 2β cos 0 = α − 2β + 2β = α: enlazante en una dirección y antienlazante en la otra.'),
+   mc('¿Qué patrón tiene k = (0, π/2a)?',['Tablero de ajedrez con nodos en las diagonales','Columnas alternas a lo largo de x, sin nodos','Todos los orbitales en fase, con amplitud mitad','Filas +, nodo, −, nodo… a lo largo de y'],3,'cos(nπ/2) = 1, 0, −1, 0 al avanzar en y: filas con nodos alternos; λ = 4a.'),
+   mc('¿Por qué con a₁ = a₂ los puntos X e Y son equivalentes?',['Porque en los dos la energía es la mínima de la banda','Porque los dos están en el centro de la zona de Brillouin','Porque la red tiene simetría de giro de 90° que lleva una dirección a la otra','Porque la red rectangular no tiene puntos especiales en el borde de la zona de Brillouin, salvo Γ y M'],2,'Una red cuadrada es igual al girarla 90°: k<sub>x</sub> y k<sub>y</sub> son intercambiables y E(X) = E(Y).'),
+   num('Calcula λ (en Å) para k = (π/2a, 0) en una red cuadrada con a = 3,0 Å.',12,0.01,'Å','λ = 2π/k = 2π/(π/2a) = 4a = 12 Å.','λ = 2π/|k|; aquí |k| = π/2a.'),
+   num('Red cuadrada, α = 0 y β₁ = β₂ = −0,8 eV: ¿energía del punto M (eV)?',3.2,0.01,'eV','E(M) = 2β cos π + 2β cos π = −4β = +3,2 eV (techo de la banda; Γ está en −3,2 eV).','Sustituye k<sub>x</sub> = k<sub>y</sub> = π/a: cos π = −1.')
+  ],
+  probs:[
+   {t:'Ejemplo de los apuntes: los siete patrones de fase',
+    enun:'Para una red cuadrada de orbitales s, dibuja (o describe) el patrón de fases y da λ en la dirección de propagación para: 1) (0,0); 2) (0,π/a); 3) (π/a,0); 4) (π/a,π/a); 5) (0,π/2a); 6) (π/2a,0); 7) (π/2a,π/2a).',
+    steps:['Coeficiente de cada átomo: cos(k<sub>x</sub>·na + k<sub>y</sub>·ma); λ = 2π/|k|.',
+     '1) Todos +: λ = ∞. 2) Filas alternas (propaga en y): λ = 2a. 3) Columnas alternas (propaga en x): λ = 2a.',
+     '4) Tablero de ajedrez, propaga en diagonal: |k| = √2·π/a → λ = <b>√2·a ≈ 1,41a</b> (la periodicidad a lo largo de una fila es 2a).',
+     '5) Filas +, 0, −, 0 (nodos): λ = 4a. 6) Lo mismo en columnas: λ = 4a.',
+     '7) Diagonal con nodos: |k| = √2·π/2a → λ = <b>2√2·a ≈ 2,83a</b> (a lo largo de una fila, 4a).']},
+   {t:'Energías en los puntos especiales (a₁ ≠ a₂)',
+    enun:'Red rectangular de orbitales s con α = 0, β₁ = −1,0 eV (en x) y β₂ = −0,5 eV (en y). Calcula E en Γ, X, M e Y, la anchura y el recorrido adecuado.',
+    steps:['E = 2β₁cos(k<sub>x</sub>a₁) + 2β₂cos(k<sub>y</sub>a₂).',
+     'Γ: −2 − 1 = <b>−3,0 eV</b> (fondo). M: +2 + 1 = <b>+3,0 eV</b> (techo).',
+     'X (π/a₁, 0): +2 − 1 = <b>+1,0 eV</b>. Y (0, π/a₂): −2 + 1 = <b>−1,0 eV</b>.',
+     'W = 6,0 eV = 4(|β₁| + |β₂|). Como E(X) ≠ E(Y), recorrido <b>Γ → X → M → Y → Γ</b>.']},
+   {t:'k, λ y momento',
+    enun:'En una red con a = 3,0 Å, calcula k para λ = 2a en Å⁻¹ y el momento p = ħk asociado (ħ = 1,0546·10⁻³⁴ J·s).',
+    steps:['λ = 2a = 6,0 Å → k = 2π/λ = π/a = 1,047 Å⁻¹ = 1,047·10<sup>10</sup> m⁻¹.',
+     'p = ħk = 1,0546·10⁻³⁴ × 1,047·10<sup>10</sup> = <b>1,10·10⁻²⁴ kg·m/s</b>.',
+     'Es el borde de la zona de Brillouin (k = π/a): el máximo «momento cristalino» en esa dirección.',
+     'A mayor k, menor λ: los estados de mayor k cambian de fase más rápido de un átomo a otro.']},
+   {t:'Relacionar el recorrido con la gráfica de bandas',
+    enun:'Para una red cuadrada (a₁ = a₂) de orbitales s, describe la forma de E(k) a lo largo de Γ → X → M → Γ y justifica cada tramo.',
+    steps:['Γ → X: sube de α + 4β a α (se va volviendo antienlazante en x).',
+     'X → M: sube de α a α − 4β (ahora también antienlazante en y): máximo en M.',
+     'M → Γ (diagonal): baja de α − 4β a α + 4β pasando por α en (π/2a, π/2a).',
+     'Mínimo en Γ (totalmente enlazante), máximo en M (totalmente antienlazante). Si a₁ ≠ a₂, X e Y quedan a energías distintas («situaciones intermedias»).']}
+  ]},
+ h5:{
+  tips:`<li><b>Definición literal:</b> DOS = n.º de estados entre E y E + dE.</li>
+   <li><b>Fórmulas:</b> DOS ∝ 1/|dE/dk|; cadena: 1/(π√(4β² − (E − α)²)) por átomo y espín; en el centro, 1/(2π|β|).</li>
+   <li><b>Pregunta típica:</b> pasar de E(k) a la DOS a mano: zonas planas → picos; zonas empinadas → mínimos.</li>
+   <li><b>Pregunta típica:</b> en una DOS proyectada, qué es la zona negra (contribución del orbital) y la línea de puntos (su integral).</li>
+   <li><mark class="ojo"><b>Trampa:</b> con ΔE₁ = ΔE₂, los Δk son distintos (Δk₁ &lt; Δk₂); si fueran iguales la DOS sería constante.</mark></li>`,
+  quiz:[
+   mc('¿Qué es la densidad de estados (DOS)?',['El número de estados entre E y E + dE','El número de electrones por átomo','La anchura de banda por átomo','La pendiente de E(k)'],0,'Es una función de la energía: cuántos estados hay en cada intervalo dE.'),
+   mc('En una banda 1D de tipo s, ¿dónde es máxima la DOS?',['En el centro de la banda','En los extremos (fondo y techo), donde E(k) es plana','Justo en el nivel de Fermi, sea cual sea el llenado de la banda','Es igual en toda la banda'],1,'DOS ∝ 1/|dE/dk|: la pendiente se anula en k = 0 y k = π/a, y la DOS se dispara (singularidades de Van Hove).'),
+   mc('Dos bandas tienen el mismo número de estados, pero una es el doble de ancha. Su DOS es…',['el doble de alta','igual de alta','la mitad','cuatro veces más alta'],2,'El área (número de estados) es la misma: si se reparte en el doble de energía, la altura media es la mitad.'),
+   mc('En la DOS proyectada del d<sub>z²</sub> de la cadena de Pt, ¿qué representa la línea de puntos?',['La DOS total del compuesto, sumando todos los orbitales de la celdilla','La COOP del enlace Pt–Pt de la cadena','El nivel de Fermi a distintas temperaturas, de 0 K a la ambiente','La integral de la contribución del orbital, de 0 a 100 %'],3,'La zona negra es la contribución del orbital; la línea de puntos, su integral: qué fracción de ese orbital hay por debajo de cada energía.'),
+   mc('¿Por qué las bandas d<sub>xy</sub> y d<sub>x²−y²</sub> de la cadena de Pt aparecen como picos altos y finos en la DOS?',['Porque contienen más estados que las otras','Porque son bandas estrechas','Porque están vacías en el compuesto d⁸','Porque son bandas de tipo σ, las de mayor solapamiento'],1,'Todas las bandas tienen el mismo número de estados por orbital; las estrechas los concentran en poca energía: picos.'),
+   mc('Si el nivel de Fermi cae dentro de una banda (DOS(E<sub>F</sub>) ≠ 0), el material es…',['conductor, porque hay estados vacíos justo encima','aislante','semiconductor intrínseco','dieléctrico perfecto'],0,'Hay estados vacíos inmediatamente por encima de E<sub>F</sub>: los electrones pueden moverse con un campo pequeño.'),
+   mc('En la DOS de la cadena de [PtH₄]²⁻, la contribución del p<sub>z</sub> en la zona de energías de los d…',['es la mayor de todas, porque la banda p<sub>z</sub> es la más ancha','es exactamente cero, porque p<sub>z</sub> y d<sub>z²</sub> nunca pueden mezclarse por simetría','es igual a la del d<sub>z²</sub>','es muy pequeña: el p<sub>z</sub> se mezcla mínimamente con los d'],3,'Los apuntes lo anotan: el orbital p<sub>z</sub> se mezcla mínimamente con los d (su integral apenas sube en esa zona).'),
+   mc('¿Qué se obtiene al integrar la DOS (por espín) desde el fondo hasta E<sub>F</sub>?',['La anchura de la banda','La energía total del sólido sin más','La mitad del número de electrones','El orden de enlace'],2,'Cada estado (por espín) admite 1 e⁻; con los dos espines, 2. La integral de la DOS de un espín es la mitad de los electrones.'),
+   num('Cadena de Hückel con β = −1,0 eV: DOS (estados/eV·átomo, un espín) a E = α + 1,0 eV.',0.184,0.01,'estados/eV','DOS = 1/(π√(4β² − (E − α)²)) = 1/(π√(4 − 1)) = 1/(π·1,732) = 0,184.','Usa DOS = 1/(π√(4β² − (E − α)²)).'),
+   num('Cadena con β = −2,5 eV: DOS en el centro de la banda (estados/eV·átomo, un espín).',0.0637,0.01,'estados/eV','En el centro, E = α: DOS = 1/(π·2|β|) = 1/(5π) = 0,0637. Con β = −1 eV sería 0,159: banda más ancha, DOS más baja.','En el centro, 1/(2π|β|).')
+  ],
+  probs:[
+   {t:'Ejemplo de los apuntes: de E(k) a la DOS',
+    enun:'A partir de la curva E(k) de una banda s (de 0 a π/a), justifica gráficamente por qué la DOS es alta en los extremos y baja en el centro. Toma dos intervalos iguales de energía, ΔE₁ (en el centro) y ΔE₂ (cerca del fondo).',
+    steps:['Los estados están repartidos uniformemente en k: el número de estados de un intervalo es proporcional a su Δk.',
+     'Cerca del fondo la curva es plana: un ΔE₂ dado abarca un Δk₂ grande.',
+     'En el centro la curva es empinada: el mismo ΔE₁ = ΔE₂ abarca un Δk₁ pequeño. Por tanto <b>Δk₁ &lt; Δk₂</b> (no iguales, como pone el cuaderno).',
+     'DOS ∝ Δk/ΔE ∝ 1/|dE/dk| → alta en los extremos (flechas «↑DOS»), mínima en el centro («↓DOS»).']},
+   {t:'Valores de la DOS de una cadena',
+    enun:'Para una cadena con β = −1,0 eV, calcula la DOS (un espín) en E = α, α + 1,0 eV y α + 1,9 eV. ¿Qué pasa en α + 2,0 eV?',
+    steps:['DOS(E) = 1/(π√(4β² − (E − α)²)) con 4β² = 4.',
+     'E = α: 1/(π·2) = <b>0,159</b> estados/(eV·átomo).',
+     'E = α + 1,0: 1/(π√3) = <b>0,184</b>. E = α + 1,9: 1/(π√0,39) = <b>0,510</b>.',
+     'En E = α + 2,0 eV (techo, k = π/a) el radicando se anula: la DOS diverge (singularidad de Van Hove de una banda 1D).']},
+   {t:'Leer el diagrama «DOS» de la cadena de Pt',
+    enun:'En el diagrama de bandas + DOS de la cadena de [PtH₄]²⁻ (Hoffmann): a) ¿qué bandas dan picos estrechos y cuáles contribuciones extendidas? b) ¿qué indica la zona negra del panel z²? c) ¿dónde está E<sub>F</sub>?',
+    steps:['a) Picos estrechos: xy, x²−y² (δ) y la σ Pt–H (poco dispersa a lo largo de la cadena). Extendidas: z² (σ entre Pt) y p<sub>z</sub>.',
+     'b) La zona negra es la parte de la DOS total que procede del d<sub>z²</sub>: se extiende a lo largo de toda la banda z². La línea de puntos es su integral.',
+     'c) Con d⁸, en el techo de la banda z² (k = π/a), donde la DOS de esa banda tiene su pico superior.',
+     'Si se oxida, E<sub>F</sub> baja dentro de la banda z² y DOS(E<sub>F</sub>) ≠ 0: conductor.']},
+   {t:'Metal, semiconductor o aislante desde la DOS',
+    enun:'Indica qué tipo de material corresponde a cada caso: a) E<sub>F</sub> en mitad de una banda; b) última banda ocupada llena y hueco de 5 eV hasta la siguiente; c) igual que b) con un hueco de 1 eV; d) dos bandas que se solapan, con E<sub>F</sub> en la zona de solape.',
+    steps:['a) DOS(E<sub>F</sub>) ≠ 0 → <b>metal</b>.',
+     'b) Hueco grande: casi ningún electrón se excita térmicamente → <b>aislante</b>.',
+     'c) Hueco pequeño: algunos electrones pasan a la banda vacía con la temperatura → <b>semiconductor</b>.',
+     'd) Hay estados vacíos justo por encima de E<sub>F</sub> → <b>metal</b> (es el caso de los alcalinotérreos: banda s llena solapada con la p vacía).']}
+  ]},
+ h6:{
+  tips:`<li><b>Fórmulas:</b> 1 = c₁² + c₂² + 2c₁c₂S₁₂; S₁₂ = ∫χ₁χ₂dτ; enlazante: S/(1 + S) por e⁻; antienlazante: −S/(1 − S).</li>
+   <li><b>Pregunta típica:</b> deducir la condición de normalización y decir qué término justifica el enlace.</li>
+   <li><b>Pregunta típica:</b> interpretar una COOP: + a la derecha enlazante, − a la izquierda antienlazante; integrar hasta E<sub>F</sub>.</li>
+   <li><b>Error típico:</b> integrar la COOP entera (hasta arriba) en vez de solo hasta E<sub>F</sub>.</li>
+   <li><mark class="ojo"><b>Trampa:</b> Mulliken reparte la población de solapamiento a partes iguales: mala aproximación si las EN son muy distintas.</mark></li>`,
+  quiz:[
+   mc('En 1 = c₁² + c₂² + 2c₁c₂S₁₂, ¿qué término justifica que se forme un enlace?',['2c₁c₂S₁₂, la población de solapamiento','c₁²','c₂²','El 1 del primer miembro'],0,'c₁² y c₂² son la población localizada en cada átomo; 2c₁c₂S₁₂ es la que queda entre ellos.'),
+   mc('¿Qué significa COOP?',['Covalent Orbital Occupation Parameter','Crystal Orbital Overlap Population','Crystal Occupied Orbital Potential','Conduction Orbital Overlap Probability'],1,'Crystal Orbital Overlap Population: DOS ponderada por la población de solapamiento de un enlace concreto.'),
+   mc('En una COOP, una contribución a la derecha del eje (positiva) indica estados…',['antienlazantes para ese enlace','no enlazantes','enlazantes: refuerzan ese enlace concreto','vacíos'],2,'+ (derecha) enlazante; − (izquierda) antienlazante.'),
+   mc('Para la cadena de H con la banda semillena, la integral de la COOP 1–2 hasta E<sub>F</sub> es…',['cero, porque hay tantos estados enlazantes como antienlazantes en la banda','negativa, porque el techo es antienlazante','imposible de calcular sin conocer la DOS de los átomos libres','positiva: solo se ocupan los estados enlazantes del fondo'],3,'E<sub>F</sub> está en el centro (k = π/2a, interacción 0): todo lo ocupado es enlazante → se forma el enlace. <mark class="ojo">Daría cero solo con la banda llena.</mark>'),
+   mc('¿Por qué la COOP del enlace 1–2 de la cadena de H vale cero en el centro de la banda?',['Porque allí la DOS es cero','Porque en k = π/2a uno de cada dos átomos tiene coeficiente 0','Porque allí está siempre el nivel de Fermi, con independencia del número de electrones','Porque los estados del centro están vacíos'],1,'Patrón 1, 0, −1, 0: cada H con coeficiente tiene un nodo en la posición contigua.'),
+   mc('¿Cuándo es razonable el método de Mulliken de repartir la población de solapamiento a partes iguales?',['Con EN muy parecidas','Siempre, sea cual sea la pareja de átomos','Solo en sólidos iónicos como el NaCl','Cuando S₁₂ es negativa (antienlace)'],0,'Si un átomo es mucho más electronegativo, la densidad de solapamiento está desplazada hacia él y repartirla a medias es incorrecto.'),
+   mc('En la cadena de [PtH₄]²⁻ (d⁸), la COOP Pt–Pt integrada hasta E<sub>F</sub> da aproximadamente 0. ¿Qué cambia al quitar electrones?',['Nada, porque la banda z² sigue siendo σ y la integral sigue siendo nula','Se vacían estados enlazantes: la integral se hace negativa y la cadena se alarga','Aparece un enlace Pt–H nuevo y desaparece la contribución de la banda xy','Se vacían estados antienlazantes: aparece enlace Pt–Pt'],3,'El techo de la z² es antienlazante Pt–Pt; al vaciarlo, contribución negativa &lt; positiva: sí hay enlace.'),
+   mc('Para un dímero homonuclear con solapamiento S, ¿cuánto aporta cada electrón del OM antienlazante a la población de solapamiento?',['+S/(1 + S), como el enlazante','−S/(1 + S), simétrica a la enlazante','−S/(1 − S)','+S/(1 − S)'],2,'Antienlazante: c₁ = −c₂ = 1/√(2(1 − S)) → 2c₁c₂S = −S/(1 − S), mayor en valor absoluto que la contribución enlazante.'),
+   num('Calcula la población de solapamiento de H₂ (2 e⁻ en el OM enlazante) si S = 0,30.',0.4615,0.01,'','OP = 2·S/(1 + S) = 0,60/1,30 = 0,462 (c = 1/√(2·1,30) = 0,620; 2·2c²S = 0,462).','Cada electrón enlazante aporta S/(1 + S).'),
+   num('Orden de enlace (integral de la COOP 1–2) de una cadena s de Hückel con 1,5 e⁻ por átomo: (2/π)·sen(nπ/2).',0.450,0.01,'','(2/π)·sen(0,75π) = 0,6366 × 0,7071 = 0,450. Es menor que con la banda semillena (0,637) porque ya se ocupan estados antienlazantes.','Sustituye n = 1,5 (ángulo en radianes).')
+  ],
+  probs:[
+   {t:'Ejemplo de los apuntes: normalización y población de solapamiento',
+    enun:'Para ψ = c₁χ₁ + c₂χ₂ (χ normalizados y reales), deduce la condición de normalización e identifica la población de solapamiento. Aplícalo a H₂ con S = 0,25.',
+    steps:['∫ψ²dτ = c₁²∫χ₁²dτ + 2c₁c₂∫χ₁χ₂dτ + c₂²∫χ₂²dτ = 1.',
+     'Como ∫χ₁²dτ = ∫χ₂²dτ = 1 y ∫χ₁χ₂dτ = S₁₂: <b>1 = c₁² + c₂² + 2c₁c₂S₁₂</b> (S sin valores absolutos).',
+     'OM enlazante de H₂: c₁ = c₂ = c → 1 = 2c²(1 + S) → c = 1/√(2·1,25) = <b>0,632</b>.',
+     'Población de solapamiento con 2 e⁻: 2·(2c²S) = 2S/(1 + S) = 0,50/1,25 = <b>0,40</b> (&gt; 0: enlace). Población neta de cada átomo: 2c² = 0,80; Mulliken le suma la mitad del solapamiento: 0,80 + 0,20 = 1,00 e⁻ por H.']},
+   {t:'Ejemplo de los apuntes: COOP de la cadena de H',
+    enun:'Dibuja la COOP del enlace 1–2 de una cadena de H y explica qué ocurre al integrar hasta el nivel de Fermi con 1 e⁻ por H.',
+    steps:['Fondo de la banda (k ≈ 0): estados enlazantes 1–2 y DOS alta → contribución <b>positiva grande</b> (derecha).',
+     'Techo (k ≈ π/a): antienlazantes con DOS alta → <b>negativa grande</b> (izquierda).',
+     'Centro (k = π/2a): patrón 1, 0, −1, 0 → interacción 0 (no hay H contiguo con coeficiente).',
+     'Con 1 e⁻ por H, E<sub>F</sub> está en el centro: solo se ocupa la parte positiva → integral &gt; 0 = <b>se forma el enlace</b>. En Hückel: (2/π)·sen(π/2) = 0,637.']},
+   {t:'Ejemplo de los apuntes: un enlace no vecino (1–3)',
+    enun:'Para un sistema de tres átomos tipo alilo (orbitales de Hückel ψ₁ = ½χ₁ + (1/√2)χ₂ + ½χ₃; ψ₂ = (1/√2)(χ₁ − χ₃); ψ₃ = ½χ₁ − (1/√2)χ₂ + ½χ₃), da el signo de la contribución de cada OM al enlace 1–3 y al 1–2, y los órdenes de enlace con 2 y con 4 electrones.',
+    steps:['Enlace 1–3 (c₁c₃): ψ₁ +¼ (int. +), ψ₂ −½ (int. −), ψ₃ +¼ (int. +): COOP + abajo, − en medio, + arriba.',
+     'Enlace 1–2 (c₁c₂): ψ₁ +0,354, ψ₂ 0 (nodo en el átomo 2), ψ₃ −0,354.',
+     '2 e⁻ (en ψ₁): p₁₂ = 2·0,354 = <b>0,707</b>; p₁₃ = 2·0,25 = <b>+0,50</b>.',
+     '4 e⁻ (ψ₁ y ψ₂): p₁₂ = <b>0,707</b> (ψ₂ no aporta); p₁₃ = 0,50 − 1,00 = <b>−0,50</b> (antienlazante 1–3). La COOP depende del par de átomos que se elija.']},
+   {t:'Ejemplo de los apuntes: COOP Pt–Pt por orbitales',
+    enun:'Describe la COOP Pt–Pt de las bandas d<sub>z²</sub>, d<sub>xz</sub>/d<sub>yz</sub> y d<sub>xy</sub> de la cadena de [PtH₄]²⁻ y explica la «aproximación gráfica» de los apuntes: con d⁸ no hay enlace, pero al oxidar sí.',
+    steps:['d<sub>z²</sub> (σ, banda ancha): enlazante en k = 0 (abajo, +) y antienlazante en π/a (arriba, −); contribuciones grandes.',
+     'd<sub>xz</sub>/d<sub>yz</sub> (π): al revés (antienlazante en k = 0, arriba; enlazante en π/a, abajo); contribuciones medias. d<sub>xy</sub> (δ, estrecha): pequeña.',
+     'Con las cuatro bandas llenas, las áreas + y − se compensan: la integral hasta E<sub>F</sub> da ≈ 0 (en Hückel; con solapamiento sale ligeramente antienlazante, como en el He₂) → <b>no hay enlace</b> Pt–Pt.',
+     'Al oxidar (quitar e⁻ del techo de z²), E<sub>F</sub> baja y se deja fuera parte del área negativa: integral &gt; 0 → <b>sí hay enlace</b> (KCP: Pt–Pt 2,88 Å).']}
+  ]},
+ h7:{
+  tips:`<li><b>Bandas dobladas:</b> celdilla 2a → zona 0…π/2a; ① k = 0 enlazante, ④ k = 0 antienlazante, ② y ③ degenerados en π/2a.</li>
+   <li><b>Fórmulas:</b> gap de Peierls = 2|β₁ − β₂| = 4|β|δ; ciclobutadieno: ganancia 4|β|δ.</li>
+   <li><b>Pregunta típica:</b> explica por qué una cadena semillena no es metálica a 0 K (Peierls) y relaciónalo con Jahn-Teller.</li>
+   <li><b>Pregunta típica:</b> técnica rápida (IR) frente a lenta en el ciclobutadieno.</li>
+   <li><mark class="ojo"><b>Trampa:</b> doblar la celdilla sin mover los átomos no abre ningún hueco; una banda llena no sufre distorsión de Peierls.</mark></li>`,
+  quiz:[
+   mc('Al describir la cadena de H con una celdilla doble (2a) sin mover los átomos…',['solo se pliega la banda','se abre un hueco en k = π/2a','la anchura de banda se reduce a la mitad','aparecen el doble de electrones'],0,'Solo se cambia la etiqueta k de los estados. <mark class="ojo">El hueco aparece solo si los átomos se aparean (Peierls).</mark>'),
+   mc('En la banda doblada de la cadena de H, ¿qué estado es el ④ (k = 0 de la combinación antienlazante de la celdilla)?',['El totalmente enlazante','El totalmente antienlazante (E máxima)','Uno intermedio, como el ②','Un estado no enlazante'],1,'④ corresponde al antiguo k = π/a: todos los vecinos en antifase.'),
+   mc('¿Qué condición electrónica conduce a la distorsión de Peierls en una cadena?',['Una banda completamente llena, sin estados vacíos en la cadena','Una banda completamente vacía','Una banda parcialmente llena (p. ej., semillena)','Cualquier banda formada por orbitales d, aunque esté llena'],2,'Con la banda semillena, E<sub>F</sub> cae en π/2a; al aparearse los átomos se abre allí un hueco y bajan los estados ocupados (salvo k = 0, que no cambia).'),
+   mc('El efecto Jahn-Teller del ciclobutadieno cuadrado se debe a…',['la repulsión entre los H del anillo','que el ciclobutadieno tiene 6 electrones π, como el benceno, y es aromático','un exceso de electrones en ψ₄','un nivel degenerado (ψ₂, ψ₃) ocupado solo en parte'],3,'Con 4 e⁻ π, dos quedan en el par degenerado ψ₂/ψ₃: la distorsión a rectángulo rompe la degeneración y baja la energía.'),
+   mc('Si la barrera entre los dos rectángulos del ciclobutadieno es pequeña, ¿qué se observa?',['Todas las técnicas ven un cuadrado','Una técnica rápida (IR) ve el rectángulo y una lenta ve un cuadrado promedio','Todas las técnicas ven un rectángulo','Ninguna técnica detecta la molécula'],1,'La interconversión es más rápida que la escala de tiempo de la técnica lenta, que promedia los dos rectángulos.'),
+   mc('Tras la distorsión de Peierls, una cadena de H semillena pasa a ser…',['un aislante o semiconductor','un metal mejor que antes, con más electrones libres','un superconductor a cualquier temperatura','un ferromagnético por los espines del H'],0,'El hueco en el nivel de Fermi elimina los estados vacíos cercanos: deja de conducir. En el límite, moléculas de H₂.'),
+   mc('¿Qué material es el ejemplo químico clásico de distorsión de Peierls?',['El NaCl','El diamante, con sus enlaces C–C sencillos en una red tridimensional','El cobre metálico, con su banda 4s semillena en tres dimensiones','El poliacetileno, con enlaces simples y dobles alternos'],3,'Un electrón π por C (banda semillena) → alternancia de enlaces y hueco de ≈ 1,4–1,5 eV; dopado conduce.'),
+   mc('En la distorsión de Peierls de una cadena de H, ¿qué les pasa a los estados ② y ③ en k = π/2a?',['Siguen degenerados','② sube y ③ baja','② (enlazante dentro del par) baja y ③ sube','Los dos bajan la misma energía y siguen degenerados en π/2a'],2,'Los átomos que enlazan en ② se juntan (baja) y los que antienlazan en ③ también se juntan (sube): se abre el hueco 4|β|δ.'),
+   num('Cadena semillena con β = −2,0 eV y alternancia δ = 0,05 (β₁ = β(1 + δ), β₂ = β(1 − δ)): ¿hueco de Peierls en eV?',0.40,0.01,'eV','Gap = 2|β₁ − β₂| = 4|β|δ = 4 × 2,0 × 0,05 = 0,40 eV.','El hueco en π/2a es 2|β₁ − β₂|.'),
+   num('Ciclobutadieno, β = −2,4 eV: al distorsionarse a rectángulo con δ = 0,05, ¿cuánto baja (eV) la energía π electrónica?',0.48,0.01,'eV','Los no enlazantes pasan a α ± 2βδ; los 2 e⁻ del par van al que baja: ganancia = 2·2|β|δ = 4|β|δ = 0,48 eV.','Dos electrones bajan cada uno 2|β|δ.')
+  ],
+  probs:[
+   {t:'Ejemplo de los apuntes: bandas dobladas de la cadena de H',
+    enun:'Describe la cadena de H con una celdilla de dos átomos (2a). Indica los estados ①, ②, ③ y ④ (k = 0 y k = π/2a de las combinaciones enlazante y antienlazante de la celdilla) y dibuja E(k).',
+    steps:['La zona de Brillouin pasa a ser −π/2a…π/2a: la banda original se pliega por π/2a.',
+     '<b>A) Combinación enlazante:</b> ① k = 0: ●●●●●● todo en fase, totalmente enlazante (E mínima). ② k = π/2a: pares enlazantes con antienlace entre pares: E intermedia.',
+     '<b>B) Combinación antienlazante:</b> ④ k = 0: todos en antifase, totalmente antienlazante (E máxima). ③ k = π/2a: pares antienlazantes con enlace entre pares: E intermedia.',
+     'E(k): rama inferior de ① a ②, rama superior de ④ a ③, que se juntan en π/2a (②③ degenerados, en E<sub>F</sub> para la banda semillena). Al desdoblar sale la banda original.']},
+   {t:'Ejemplo de los apuntes: Jahn-Teller en el ciclobutadieno',
+    enun:'Con Hückel (β = −2,5 eV), da los niveles π del ciclobutadieno cuadrado y del rectangular (β₁ = β(1 + δ), β₂ = β(1 − δ), δ = 0,10), la configuración de 4 e⁻ y la estabilización.',
+    steps:['Cuadrado: ψ₁ = α + 2β = α − 5,0 eV; ψ₂ = ψ₃ = α (degenerados); ψ₄ = α + 5,0 eV. 4 e⁻: ψ₁², ψ₂¹ψ₃¹.',
+     'Rectángulo: α ± (β₁ + β₂) = α ± 2β y α ± (β₁ − β₂) = α ± 2βδ → ψ₁ = α − 5,0; el no enlazante que baja, α − 0,5; el que sube, α + 0,5; ψ₄ = α + 5,0 eV.',
+     '4 e⁻ emparejados en ψ₁ y en el que baja (α − 0,5): más estable que ↑ ↑.',
+     'Ganancia = 2 × 0,5 = <b>1,0 eV</b> = 4|β|δ (lineal en δ), mayor que el coste elástico (∝ δ²) para δ pequeño: la distorsión siempre compensa.']},
+   {t:'Ejemplo de los apuntes: distorsión de Peierls de la cadena de H',
+    enun:'Una cadena de H (1 e⁻ por átomo) se aparea con β₁ = β(1 + δ) y β₂ = β(1 − δ), β = −2,5 eV, δ = 0,10. Calcula el hueco, di dónde aparece y qué pasa con la conductividad.',
+    steps:['Antes: banda semillena, E<sub>F</sub> en k = π/2a (en la zona doblada, donde ② y ③ se tocan): conductor.',
+     'Después: E<sub>±</sub>(k) = α ± √(β₁² + β₂² + 2β₁β₂cos 2ka). En k = π/2a: E<sub>±</sub> = α ± |β₁ − β₂|.',
+     'Gap = 2|β₁ − β₂| = 4|β|δ = 4 × 2,5 × 0,10 = <b>1,0 eV</b>, justo en E<sub>F</sub>.',
+     'La banda inferior queda llena y la superior vacía: <b>aislante/semiconductor</b>. En el límite (δ → 1) la cadena se rompe en moléculas H₂.']},
+   {t:'¿Quién sufre Peierls?',
+    enun:'Indica si cabe esperar distorsión de Peierls en: a) cadena de H; b) cadena de He; c) cadena de [PtH₄]²⁻ (d⁸); d) KCP (banda z² con 1,7 e⁻ por Pt).',
+    steps:['a) Banda semillena → <b>sí</b> (dimerización, 2a).',
+     'b) Banda llena (2 e⁻ por He) → <b>no</b>: los estados que bajarían y subirían están igual de ocupados (ni siquiera hay enlace).',
+     'c) Banda z² llena → <b>no</b>.',
+     'd) Banda parcialmente llena → <b>sí</b>, con vector de onda 2k<sub>F</sub> = 1,7π/a ≡ 0,3π/a en la red: periodo ≈ a/0,15 ≈ 6,7a (inconmensurado), a baja temperatura.']}
+  ]}
+};
+/* ---------- baraja las opciones de cada pregunta de test (la correcta cambia de letra) ---------- */
+/* reparto equilibrado: en cada apartado la correcta cae el mismo número de veces en cada letra (2/2/2/2 con 8 de test) */
+for(const id in EXTRA){ const mcs=EXTRA[id].quiz.filter(c=>c.type==='mc');
+  const slots=mcs.map((_,i)=>i%4).map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  mcs.forEach((c,i)=>{ const t=Math.min(slots[i],c.o.length-1);
+    const rest=c.o.map((_,j)=>j).filter(j=>j!==c.k).map(j=>[Math.random(),j]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    rest.splice(t,0,c.k); c.o=rest.map(j=>c.o[j]); c.k=t; }); }
+
+/* ---------- componentes ---------- */
+function mkQ(c,onRes){
+  const d=document.createElement('div'); d.className='qitem';
+  d.innerHTML='<p class="qq">'+c.q+'</p>'; const fb=document.createElement('div'); fb.className='cfb';
+  if(c.type==='mc'){
+    c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1; const ok=j===c.k;
+      if(ok){b.classList.add('ok');fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e;}
+      else{b.classList.add('no');d.querySelectorAll('.opt')[c.k].classList.add('ok');fb.className='cfb no';fb.innerHTML='✘ No es esa. '+c.e;}
+      onRes&&onRes(ok); };
+      d.appendChild(b); });
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+c.unit+'</span> <button class="go">Comprobar</button> <button class="go">Ver solución</button>';
+    const inp=row.children[0], bOk=row.children[2], bSol=row.children[3]; let tries=0;
+    const check=()=>{ const x=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
+      tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
+      if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa las unidades y vuelve a probar.');} };
+    bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
+    d.appendChild(row);
+  }
+  d.appendChild(fb); return d;
+}
+function mkQuiz(list,title){
+  const box=document.createElement('div'); box.className='check';
+  box.innerHTML='<div class="qhead"><h4>'+title+'</h4><span class="qscore"></span></div><div class="dots"></div><div class="qbody"></div><div class="pbar"><button>◂ Anterior</button><button>Siguiente ▸</button><button>Empezar de nuevo</button></div>';
+  const dots=box.querySelector('.dots'), body=box.querySelector('.qbody'), sc=box.querySelector('.qscore'), [bP,bN,bR]=box.querySelectorAll('.pbar button');
+  let items=[], res=[], cur=0;
+  function build(){ body.innerHTML=''; dots.innerHTML=''; res=list.map(()=>null);
+    items=list.map((c,i)=>{ const it=mkQ(c,ok=>{res[i]=ok;paint();}); body.appendChild(it);
+      const dt=document.createElement('button'); dt.className='dot'; dt.textContent=i+1; dt.onclick=()=>go(i); dots.appendChild(dt); return it; });
+    go(0); }
+  function paint(){ const a=res.filter(x=>x!==null).length, o=res.filter(x=>x===true).length;
+    sc.textContent='Aciertos: '+o+' / '+a+' respondidas de '+list.length;
+    [...dots.children].forEach((d,i)=>{d.className='dot'+(i===cur?' cur':'')+(res[i]===true?' ok':res[i]===false?' no':'');});
+    if(a===list.length) sc.textContent+=o===list.length?' · ¡Perfecto!':o>=list.length*0.7?' · ¡Bien!':' · Repasa este apartado'; }
+  function go(i){ cur=Math.max(0,Math.min(list.length-1,i)); items.forEach((it,j)=>it.style.display=j===cur?'block':'none'); bP.disabled=cur===0; bN.disabled=cur===list.length-1; paint(); }
+  bP.onclick=()=>go(cur-1); bN.onclick=()=>go(cur+1); bR.onclick=build; build(); return box;
+}
+function mkProbs(sec,probs){
+  const h2=sec.querySelector('h2'), head=document.createElement('div'); head.className='shead';
+  h2.parentNode.insertBefore(head,h2); head.appendChild(h2);
+  const btn=document.createElement('button'); btn.className='pbtn'; btn.textContent='📘 Problemas tipo examen ('+probs.length+')'; head.appendChild(btn);
+  const box=document.createElement('div'); box.className='prob'; head.after(box);
+  const tabs=document.createElement('div'); tabs.className='ptabs'; box.appendChild(tabs); const panes=[];
+  probs.forEach((p,k)=>{ const tb=document.createElement('button'); tb.textContent='Problema '+(k+1); tabs.appendChild(tb);
+    const pane=document.createElement('div'); pane.innerHTML='<h4>'+p.t+'</h4><p class="enun">'+p.enun+'</p><p style="font-size:15px;color:var(--soft);margin:0">Inténtalo primero en papel. Luego ve abriendo la solución paso a paso.</p>'+
+      p.steps.map((s,i)=>'<div class="pstep"><b class="n">'+(i+1)+'</b><div>'+s+'</div></div>').join('')+'<div class="pbar"><button>Siguiente paso ▸</button><button>Ver todo</button><button>Ocultar solución</button></div>';
+    box.appendChild(pane); panes.push([tb,pane]);
+    const st=[...pane.querySelectorAll('.pstep')], [bN,bA,bH]=pane.querySelectorAll('.pbar button'); let n=0;
+    const upd=()=>{st.forEach((x,i)=>x.classList.toggle('show',i<n)); bN.disabled=n>=st.length; bN.textContent=n>=st.length?'Solución completa ✓':'Siguiente paso ▸';};
+    bN.onclick=()=>{n=Math.min(n+1,st.length);upd();}; bA.onclick=()=>{n=st.length;upd();}; bH.onclick=()=>{n=0;upd();}; upd();
+    tb.onclick=()=>panes.forEach(([t,pn],j)=>{t.classList.toggle('on',j===k); pn.style.display=j===k?'block':'none';}); });
+  panes[0][0].onclick(); btn.onclick=()=>{box.classList.toggle('open'); btn.classList.toggle('on');};
+}
+for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
+  mkProbs(sec,e.probs);
+  const t=document.createElement('div'); t.className='exam'; t.innerHTML='<h4>🎯 Para el examen</h4><ul>'+e.tips+'</ul>'; sec.appendChild(t);
+  sec.appendChild(mkQuiz(e.quiz,'✓ Comprueba que lo has entendido · '+e.quiz.length+' preguntas')); }
+
+/* ---------- simulacro: 10 preguntas al azar de todo el tema ---------- */
+(function(){
+  const all=[].concat(...Object.values(EXTRA).map(e=>e.quiz)), host=document.getElementById('quiz');
+  function nuevo(){ const pick=all.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    host.innerHTML=''; host.appendChild(mkQuiz(pick,'Simulacro · 10 preguntas al azar')); }
+  document.getElementById('nuevoSim').onclick=nuevo; nuevo();
+})();
+
+/* ---------- examen final del tema ---------- */
+(function(){
+  const host=document.getElementById('examen'), MIN=45;
+  const NOMBRE={}; document.querySelectorAll('nav a').forEach(a=>NOMBRE[a.getAttribute('href').slice(1)]=a.textContent);
+  let timer=null;
+  function ok(c,a){ if(a==null||a==='') return false; if(c.type==='mc') return a===c.k;
+    const x=parseFloat(String(a).replace(/\s/g,'').replace(',','.')); return isFinite(x)&&Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol); }
+  function nuevo(){
+    clearInterval(timer);
+    let pick=[]; for(const id in EXTRA){ pick.push(...EXTRA[id].quiz.map(c=>[Math.random(),{id,c}]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])); }
+    pick=pick.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    host.innerHTML='<div class="exhead"><span class="extime" id="exTime"></span><button class="pbtn" id="exNew">🔀 Nuevo examen</button></div><div class="nota" id="exNota" style="display:none"></div>';
+    const items=pick.map((p,i)=>{
+      const d=document.createElement('div'); d.className='exq'; d.innerHTML='<p class="qq"><b>'+(i+1)+'.</b> '+p.c.q+'</p>'; let ans=null;
+      if(p.c.type==='mc') p.c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t;
+        b.onclick=()=>{ if(d.dataset.done)return; ans=j; d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; d.appendChild(b); });
+      else { const row=document.createElement('div'); row.className='numrow'; row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+p.c.unit+'</span>';
+        row.firstChild.oninput=e=>{ans=e.target.value;}; d.appendChild(row); }
+      host.appendChild(d); return {p,d,get:()=>ans};
+    });
+    const bar=document.createElement('div'); bar.className='pbar'; bar.innerHTML='<button class="go entregar">✅ Entregar examen</button>'; host.appendChild(bar);
+    let left=MIN*60; const tEl=document.getElementById('exTime');
+    const tick=()=>{ tEl.textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' · '+pick.length+' preguntas · sin pistas hasta entregar'; if(left--<=0) entregar(); };
+    tick(); timer=setInterval(tick,1000);
+    function entregar(){
+      clearInterval(timer); let n=0; const mal={};
+      items.forEach(({p,d,get})=>{ d.dataset.done=1; const a=get(), good=ok(p.c,a); if(good) n++; else mal[p.id]=(mal[p.id]||0)+1;
+        d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
+        if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
+        const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmtR(p.c.v)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        d.appendChild(fb); });
+      const nota=n/items.length*10, nb=document.getElementById('exNota');
+      const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');
+      nb.innerHTML='Nota: '+fmt(nota,1)+' / 10 <small>('+n+' de '+items.length+' correctas)</small><br><small>'+(nota>=9?'¡Sobresaliente! ':nota>=7?'¡Notable! ':nota>=5?'Aprobado, pero hay que afinar. ':'Suspenso: repasa antes de volver a intentarlo. ')+(rep.length?'Repasa: '+rep.join(' · ')+'.':'Sin fallos.')+'</small>';
+      nb.style.display='block'; bar.innerHTML=''; tEl.textContent='Examen corregido · abajo tienes la explicación de cada pregunta'; nb.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    bar.querySelector('button').onclick=()=>{ const sin=items.filter(x=>x.get()==null||x.get()==='').length; if(!sin||confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?')) entregar(); };
+    document.getElementById('exNew').onclick=nuevo;
+  }
+  nuevo();
+})();
+
+/* ---------- casillas para escribir un valor exacto en cada deslizador ---------- */
+document.querySelectorAll('.ctrl input[type=range]').forEach(r=>{
+  const n=document.createElement('input'); n.className='exact'; n.inputMode='decimal'; n.value=String(+r.value).replace('.',','); n.title='Escribe un valor exacto y pulsa Intro';
+  r.after(n);
+  const aplica=()=>{ let v=parseFloat(n.value.replace(/\s/g,'').replace(',','.')); if(!isFinite(v)){n.value=String(+r.value).replace('.',',');return;}
+    v=Math.min(+r.max,Math.max(+r.min,v)); r.value=v; r.oninput&&r.oninput(); n.value=String(+r.value).replace('.',','); };
+  n.onchange=aplica; n.onkeydown=e=>{if(e.key==='Enter')aplica();};
+  r.addEventListener('input',()=>{n.value=String(+r.value).replace('.',',');});
+  const sel=r.closest('.ctrl').querySelector('select'); if(sel) sel.addEventListener('change',()=>{n.value=String(+r.value).replace('.',',');});
+});
+</script>
+</body>
+</html>

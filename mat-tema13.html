@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materiales · Tema 13 · Polímeros</title>
+<style>
+:root{
+  --bg:#f8f2fb; --card:#ffffff; --ink:#2b1636; --soft:#6b5876; --line:#ead9f2;
+  --accent:#8e24aa; --accent2:#0f766e; --ok:#15803d; --bad:#b91c1c; --hl:#f3e5f8;
+  --ideal:#64748b; --real:#8e24aa; --third:#0f766e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#3b0a4f 0%,#8e24aa 100%);color:#fff;padding:42px 20px 34px}
+header .wrap{max-width:980px;margin:0 auto}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.75}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.2}
+header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;z-index:5;background:rgba(248,242,251,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+section h2{margin:0 0 4px;font-size:25px}
+section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.lead{color:var(--soft);margin:2px 0 14px}
+.key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{background:#faff3c;border-left:5px solid #d6c600;color:#1f2600;box-shadow:0 0 0 1px #e8de00 inset;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn *,mark.ojo *{color:#1f2600 !important}
+mark.ojo{background:#faff3c;color:#1f2600;padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:var(--bg);border-radius:12px;border:1px dashed var(--line)}
+.fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr} header h1{font-size:27px} section{padding:20px 16px}}
+.lab{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.lab h3{margin:0 0 8px;font-size:16px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;display:block;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+.ctrl select,.ctrl button{font:inherit;font-size:15px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.out{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.read{font-size:15.5px;color:var(--soft);margin-top:8px;min-height:24px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.step{display:flex;gap:12px;margin:10px 0}
+.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.score{font-weight:700;font-size:18px;margin-top:10px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent2);color:var(--accent2);background:#fff;cursor:pointer;white-space:nowrap}
+.pbtn:hover,.pbtn.on{background:var(--accent2);color:#fff}
+.prob{display:none;border:2px solid var(--accent2);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--card)}
+.prob.open{display:block}
+.prob h4{margin:0 0 6px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.prob .enun{font-weight:600;margin:0 0 10px}
+.prob .pstep{display:none;gap:12px;margin:10px 0}
+.prob .pstep.show{display:flex}
+.prob .pstep b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.prob .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prob .pbar button,.check button.go{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check{border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:18px 0 4px;background:var(--bg)}
+.check h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.check p.qq{margin:0 0 8px;font-weight:600}
+.check .opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check .opt.ok{background:#e9f7ee;border-color:var(--ok)} .check .opt.no{background:#fdecec;border-color:var(--bad)}
+.check .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check input.num{font:inherit;width:140px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.check .cfb{margin-top:8px;font-size:15px}
+.check .cfb.ok{color:var(--ok)} .check .cfb.no{color:var(--bad)}
+.check .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.check .qscore{font-size:14px;font-weight:700;color:var(--soft)}
+.check .dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.check .dot{font:inherit;font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.check .dot.cur{outline:2px solid var(--accent)} .check .dot.ok{background:#e9f7ee;border-color:var(--ok)} .check .dot.no{background:#fdecec;border-color:var(--bad)}
+.check .pbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.check .pbar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check button:disabled,.prob button:disabled{opacity:.45;cursor:default}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ptabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent2);background:#fff;color:var(--accent2);cursor:pointer}
+.ptabs button.on{background:var(--accent2);color:#fff}
+.exam{border-left:5px solid var(--accent);background:var(--hl);border-radius:10px;padding:12px 16px;margin:18px 0 4px}
+.exam h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.exam ul{margin:0;padding-left:20px} .exam li{margin:5px 0;font-size:15.5px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.extime{font-weight:700;color:var(--accent2)}
+.exq{border-top:1px solid var(--line);padding:12px 0}
+.check .opt.sel{border-color:var(--accent2);background:var(--hl);font-weight:600}
+.exq.ok{background:#f3fbf6} .exq.no{background:#fef6f6}
+.nota{font-size:24px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.nota small{font-size:15px;font-weight:500}
+.check button.entregar{font-weight:700;border-color:var(--accent);color:var(--accent)}
+input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);margin-left:6px}
+
+.rx{display:block;font-family:Consolas,"Cambria Math",monospace;font-size:15px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.selout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15.5px;min-height:44px}
+.seg{flex-wrap:wrap} .seg button{margin:2px 0}
+h3{color:var(--accent2)}
+.res1{background:var(--hl);border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0} .res1 h4{margin:0 0 4px;color:var(--accent2);font-size:14px;text-transform:uppercase;letter-spacing:.06em} .res1 ul{margin:0;padding-left:20px} .res1 li{margin:3px 0;font-size:15.5px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+
+/* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.lab,.card,.box,.exam,.key,.tip,.warn,details{min-width:0;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+svg{height:auto}
+.ctrl label{flex-wrap:wrap;max-width:100%;min-width:0}
+.ctrl input[type=range]{flex:1 1 120px;min-width:100px;max-width:100%}
+.ctrl select{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f,.rx,.fi,code,pre{white-space:normal;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+canvas{touch-action:pan-y}
+@media (max-width:640px){
+  html{scroll-behavior:auto}
+  body{font-size:16px}
+  .lab{padding:10px}
+  .ctrl{gap:10px 14px}
+  input.exact{width:64px}
+}
+</style>
+<script>/*movil-resize*/(function(){var add=window.addEventListener.bind(window),w=innerWidth;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var g=f;f=function(e){if(innerWidth!==w)g(e);};}return add(t,f,o);};add('resize',function(){setTimeout(function(){w=innerWidth;},0);});})();</script>
+
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">3.º de Química · Universidad de Valladolid · Material interactivo</div>
+  <h1>Materiales · Tema 13 · Polímeros</h1>
+  <p>Masas molares medias y polidispersidad; conformación y cristalinidad (T<sub>g</sub> y T<sub>m</sub>); fibras, plásticos y elastómeros; isomería y tacticidad; cinéticas de crecimiento escalonado (Carothers) y en cadena; polímeros de condensación y polimerización iónica, con el Kevlar y el Spandex del seminario. Con simulaciones, todos los ejemplos de los apuntes resueltos y examen final.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#h1">1 · Masas molares</a>
+  <a href="#h2">2 · Forma y cristalinidad</a>
+  <a href="#h3">3 · Tipos</a>
+  <a href="#h4">4 · Isomería</a>
+  <a href="#h5">5 · Escalonado</a>
+  <a href="#h6">6 · En cadena</a>
+  <a href="#h7">7 · Condensación</a>
+  <a href="#h8">8 · Iónica</a>
+  <a href="#ejemplo">Ejemplo</a>
+  <a href="#simul">Simulacro</a>
+  <a href="#exam">🎓 Examen final</a>
+</div></nav>
+
+<main>
+
+<!-- 1 -->
+<section id="h1">
+  <h2><span class="num">1</span>Distinto tamaño: grado de polimerización, masas molares medias y polidispersidad</h2>
+  <p class="lead">Un polímero no es una molécula: es una mezcla de cadenas de distinta longitud. Por eso hablamos de medias y de cómo de ancha es la distribución.</p>
+  <p>Un <b>polímero</b> es una macromolécula formada por la repetición de una <b>unidad repetitiva</b> (o mero) procedente de uno o varios <b>monómeros</b>. El ejemplo de los apuntes es el polietileno, <span class="fi">–(CH<sub>2</sub>–CH<sub>2</sub>)<sub>n</sub>–</span>: el subíndice n es el <b>grado de polimerización</b> (x), el número de unidades repetitivas de la cadena. Con n = 500 la cadena tiene 500 × 2 = <b>1000 átomos de C</b> en el esqueleto.</p>
+  <span class="f">x = M<sub>p</sub> / M<sub>0</sub></span>
+  <p>M<sub>p</sub> es la masa molar del polímero y M<sub>0</sub> la de la unidad repetitiva (28,05 g/mol en el PE). Como en la muestra hay cadenas de muchos tamaños, M<sub>p</sub> y x son siempre <b>valores medios</b>, y el valor depende de <b>cómo se pesa cada cadena</b> en la media. Cada técnica de medida «cuenta» las cadenas de una forma distinta y da una media distinta:</p>
+  <table>
+    <tr><th>Técnica</th><th>Qué mide</th><th>Media que da</th></tr>
+    <tr><td><b>Osmometría</b> (y otras propiedades coligativas, análisis de grupos terminales)</td><td>Solo depende del <b>número</b> de moléculas disueltas ([soluto]): todas cuentan igual</td><td><b>Masa molar media en número</b>, M<sub>n</sub></td></tr>
+    <tr><td><b>Dispersión de luz</b> (<i>light scattering</i>)</td><td>Depende de la [soluto] <b>y del tamaño</b>: las cadenas grandes dispersan más y cuentan más</td><td><b>Masa molar media en peso</b>, M<sub>w</sub></td></tr>
+    <tr><td><b>Ultracentrifugación</b> (sedimentación)</td><td>Depende <b>todavía más</b> del tamaño: las grandes cuentan aún más</td><td><b>Media z</b>, M<sub>z</sub></td></tr>
+  </table>
+  <div class="grid2">
+    <div>
+      <span class="f">M<sub>n</sub> = <span class="frac"><span>Σ n<sub>i</sub>M<sub>i</sub></span><span>Σ n<sub>i</sub></span></span></span>
+      <span class="f">M<sub>w</sub> = <span class="frac"><span>Σ n<sub>i</sub>M<sub>i</sub><sup>2</sup></span><span>Σ n<sub>i</sub>M<sub>i</sub></span></span> = Σ w<sub>i</sub>M<sub>i</sub></span>
+      <span class="f">M<sub>z</sub> = <span class="frac"><span>Σ n<sub>i</sub>M<sub>i</sub><sup>3</sup></span><span>Σ n<sub>i</sub>M<sub>i</sub><sup>2</sup></span></span></span>
+    </div>
+    <div>
+      <svg viewBox="0 0 360 230" role="img" aria-label="Distribución de masas con Mn, Mw y Mz">
+        <line x1="40" y1="195" x2="345" y2="195" stroke="var(--ink)" stroke-width="1.5"/>
+        <line x1="40" y1="195" x2="40" y2="15" stroke="var(--ink)" stroke-width="1.5"/>
+        <text x="335" y="214" font-size="13" fill="var(--soft)">M</text>
+        <text x="10" y="25" font-size="13" fill="var(--soft)">N</text>
+        <path d="M45 192 C 95 190, 120 40, 165 38 S 250 150, 340 188" fill="none" stroke="var(--accent)" stroke-width="3"/>
+        <line x1="158" y1="195" x2="158" y2="45" stroke="var(--ideal)" stroke-dasharray="5 4" stroke-width="2"/>
+        <line x1="190" y1="195" x2="190" y2="55" stroke="var(--accent)" stroke-dasharray="5 4" stroke-width="2"/>
+        <line x1="222" y1="195" x2="222" y2="85" stroke="var(--accent2)" stroke-dasharray="5 4" stroke-width="2"/>
+        <text x="146" y="212" font-size="13" fill="var(--ideal)">M<tspan font-size="10" dy="3">n</tspan></text>
+        <text x="182" y="212" font-size="13" fill="var(--accent)">M<tspan font-size="10" dy="3">w</tspan></text>
+        <text x="214" y="212" font-size="13" fill="var(--accent2)">M<tspan font-size="10" dy="3">z</tspan></text>
+        <text x="235" y="40" font-size="13" fill="var(--ink)">M<tspan font-size="10" dy="3">n</tspan><tspan dy="-3"> &lt; M</tspan><tspan font-size="10" dy="3">w</tspan><tspan dy="-3"> &lt; M</tspan><tspan font-size="10" dy="3">z</tspan></text>
+      </svg>
+    </div>
+  </div>
+  <p>n<sub>i</sub> es el número de moles (o de moléculas) de masa M<sub>i</sub> y w<sub>i</sub> = n<sub>i</sub>M<sub>i</sub>/Σn<sub>i</sub>M<sub>i</sub> su <b>fracción en peso</b>. Cada media pondera las cadenas por una potencia más de M, así que en cualquier muestra con cadenas de distinto tamaño se cumple <b>M<sub>n</sub> &lt; M<sub>w</sub> &lt; M<sub>z</sub></b>. Solo si todas las cadenas son iguales coinciden las tres.</p>
+  <h3>Índice de polidispersidad</h3>
+  <span class="f">IP = M<sub>w</sub> / M<sub>n</sub> ≥ 1</span>
+  <p>Si IP = 1 todas las moléculas tienen el mismo tamaño (polímero <b>monodisperso</b>). Cuanto mayor es el IP, <b>más ancha</b> es la curva de distribución. En síntesis se busca un IP lo más pequeño posible, porque las propiedades (mecánicas, de procesado) dependen de las cadenas que haya, no solo de la media. Orientativamente: polímero vivo aniónico, IP ≈ 1,01–1,1; policondensación llevada al final, IP ≈ 2 (apartado 5); radicales, IP del orden de 1,5–2 o más.</p>
+  <h3>Separar por tamaños: cromatografía de exclusión (GPC/SEC)</h3>
+  <p>Los apuntes añaden, tras la ultracentrifugación, un método de separación en columna en el que <b>salen antes las cadenas más largas</b>: es la <b>cromatografía de exclusión por tamaños</b> (GPC o SEC). La fase estacionaria es un sólido con <b>poros</b>: las cadenas pequeñas entran en ellos y recorren un camino más largo; las grandes no caben, no se retienen y eluyen primero. Calibrada con patrones, da la distribución completa y, de ella, M<sub>n</sub>, M<sub>w</sub> e IP.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «PET (polietileno)» junto a la fórmula –(CH<sub>2</sub>–CH<sub>2</sub>)<sub>n</sub>–. Esa fórmula es la del <b>polietileno (PE)</b>. El <b>PET</b> es el <b>poli(tereftalato de etileno)</b>, un poliéster de condensación (apartado 7) con unidad repetitiva –[O–CH<sub>2</sub>–CH<sub>2</sub>–O–CO–C<sub>6</sub>H<sub>4</sub>–CO]–.</div>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> M<sub>z</sub> = Σ M<sub>i</sub><sup>3</sup>n<sub>i</sub> / Σ M<sub>i</sub>n<sub>i</sub>. El denominador correcto es <b>Σ n<sub>i</sub>M<sub>i</sub><sup>2</sup></b>; si no, el cociente no tendría unidades de masa molar (IUPAC; Callister). La regla es: cada media sube un grado el numerador <b>y</b> el denominador.</div>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b>, justo después de la ultracentrifugación, «salen antes las cadenas más largas → f. est. son zeolitas (poros), no se retienen». Eso no describe la ultracentrifugación (allí las cadenas grandes <b>sedimentan</b> más rápido), sino la <b>cromatografía de exclusión (GPC/SEC)</b>. Y la fase estacionaria habitual no son zeolitas, sino <b>geles porosos</b> (poliestireno entrecruzado, sílice porosa); la idea de «tamiz molecular» sí es la buena.</div>
+
+  <div class="lab">
+    <h3>Simulación · distribución de masas: M<sub>n</sub>, M<sub>w</sub>, M<sub>z</sub> e IP</h3>
+    <canvas id="cvDist" height="300"></canvas>
+    <div class="ctrl">
+      <label>Distribución <select id="dTipo"><option value="f">Más probable (Flory, escalonado)</option><option value="p">Poisson (polímero vivo)</option><option value="l">Log-normal (ancha)</option></select></label>
+      <label>X<sub>n</sub> medio <input id="dXn" type="range" min="5" max="500" step="1" value="100"></label>
+      <label>σ (solo log-normal) <input id="dSig" type="range" min="0.1" max="1.5" step="0.01" value="0.6"></label>
+      <label>M<sub>0</sub> (g/mol) <input id="dM0" type="range" min="28" max="250" step="0.01" value="104.15"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>fracción en peso w(M)</span><span><i style="background:var(--ideal)"></i>M<sub>n</sub></span><span><i style="background:var(--accent)"></i>M<sub>w</sub></span><span><i style="background:var(--third)"></i>M<sub>z</sub></span></div>
+    <div class="read" id="dR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Flory: fracción en número ∝ p<sup>x−1</sup>(1−p) con p = 1 − 1/X<sub>n</sub> (IP → 1 + p ≈ 2). Poisson: todas las cadenas crecen a la vez (IP ≈ 1 + 1/X<sub>n</sub>). Log-normal: modelo de distribución ancha. M<sub>0</sub> = 104,15 es el estireno.</p>
+  </div>
+
+  <div class="lab">
+    <h3>Simulación · mezcla de dos fracciones</h3>
+    <canvas id="cvMix" height="260"></canvas>
+    <div class="ctrl">
+      <label>n<sub>1</sub> (mol) <input id="mN1" type="range" min="0" max="10" step="0.01" value="1"></label>
+      <label>M<sub>1</sub> (g/mol) <input id="mM1" type="range" min="1000" max="200000" step="100" value="20000"></label>
+      <label>n<sub>2</sub> (mol) <input id="mN2" type="range" min="0" max="10" step="0.01" value="1"></label>
+      <label>M<sub>2</sub> (g/mol) <input id="mM2" type="range" min="1000" max="200000" step="100" value="80000"></label>
+    </div>
+    <div class="read" id="mR"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> x = M<sub>p</sub>/M<sub>0</sub>. Tres medias: M<sub>n</sub> (cuenta moléculas: osmometría), M<sub>w</sub> (pesa más las grandes: dispersión de luz), M<sub>z</sub> (aún más: ultracentrifugación). Siempre M<sub>n</sub> &lt; M<sub>w</sub> &lt; M<sub>z</sub>; IP = M<sub>w</sub>/M<sub>n</sub> ≥ 1 mide la anchura.</div>
+  <details><summary>Completa la teoría: definiciones y detalles de examen</summary>
+    <ul>
+      <li><b>Monómero</b>: molécula pequeña que se une para formar el polímero. <b>Unidad repetitiva</b>: el fragmento que se repite (en el nylon 6,6 contiene dos restos de monómero). <b>Oligómero</b>: pocas unidades.</li>
+      <li><b>Grado de polimerización medio en número</b>: X<sub>n</sub> = M<sub>n</sub>/M<sub>0</sub>; en peso, X<sub>w</sub> = M<sub>w</sub>/M<sub>0</sub>.</li>
+      <li>Con <b>masas</b> (no moles) de cada fracción: M<sub>n</sub> = Σm<sub>i</sub>/Σ(m<sub>i</sub>/M<sub>i</sub>) y M<sub>w</sub> = Σm<sub>i</sub>M<sub>i</sub>/Σm<sub>i</sub>. Es el error típico: mezclar fracciones en peso con fracciones en número.</li>
+      <li>Las técnicas coligativas (osmometría de membrana o de presión de vapor) cuentan partículas: dan M<sub>n</sub>. La dispersión de luz da M<sub>w</sub> porque la intensidad dispersada por cada cadena crece con su masa. La sedimentación en ultracentrífuga da M<sub>z</sub> (y también M<sub>w</sub>, según cómo se trate).</li>
+      <li>La <b>GPC/SEC</b> no es una media: da la <b>curva entera</b>; las cadenas largas salen primero.</li>
+      <li>IP = 1: monodisperso (proteínas, polímeros vivos ideales). Un IP grande empeora la reproducibilidad de las propiedades.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>x = M<sub>p</sub>/M<sub>0</sub> (grado de polimerización); PE con n = 500: 1000 C.</li><li>M<sub>n</sub> = Σn<sub>i</sub>M<sub>i</sub>/Σn<sub>i</sub>; M<sub>w</sub> = Σn<sub>i</sub>M<sub>i</sub>²/Σn<sub>i</sub>M<sub>i</sub>; M<sub>z</sub> = Σn<sub>i</sub>M<sub>i</sub>³/Σn<sub>i</sub>M<sub>i</sub>².</li><li>Osmometría → M<sub>n</sub>; dispersión de luz → M<sub>w</sub>; ultracentrifugación → M<sub>z</sub>; GPC → curva completa.</li><li>M<sub>n</sub> &lt; M<sub>w</sub> &lt; M<sub>z</sub>; IP = M<sub>w</sub>/M<sub>n</sub> ≥ 1.</li><li><mark class="ojo">⚠️ Trampa: el denominador de M<sub>z</sub> es Σn<sub>i</sub>M<sub>i</sub>², y el PET no es el polietileno.</mark></li></ul></div>
+</section>
+
+<!-- 2 -->
+<section id="h2">
+  <h2><span class="num">2</span>Distinta forma: conformaciones y cristalinidad (T<sub>g</sub> y T<sub>m</sub>)</h2>
+  <p class="lead">La misma cadena puede estar estirada como una varilla o enrollada como un ovillo; y un sólido polimérico puede ser vítreo, cristalino o, casi siempre, una mezcla.</p>
+  <h3>Conformaciones trans y gauche</h3>
+  <p>Al girar alrededor de cada enlace C–C del esqueleto aparecen tres mínimos de energía: la conformación <b>trans</b> (la más estable, mínimo absoluto) y dos <b>gauche</b>, algo más altas, separadas de la trans por una diferencia ΔE pequeña y por barreras de pocos kJ/mol. A temperatura ambiente la energía térmica (RT ≈ 2,5 kJ/mol) basta para pasar de una a otra con facilidad.</p>
+  <div class="grid2">
+    <svg viewBox="0 0 340 210" role="img" aria-label="Energía frente al ángulo de torsión: gauche, trans, gauche">
+      <line x1="30" y1="185" x2="330" y2="185" stroke="var(--ink)" stroke-width="1.5"/>
+      <line x1="30" y1="185" x2="30" y2="12" stroke="var(--ink)" stroke-width="1.5"/>
+      <text x="10" y="22" font-size="13" fill="var(--soft)">E</text>
+      <text x="290" y="203" font-size="12" fill="var(--soft)">torsión</text>
+      <path d="M35 40 C 55 40, 60 120, 80 120 C 100 120, 105 30, 130 30 C 155 30, 160 160, 180 160 C 200 160, 205 30, 230 30 C 255 30, 260 120, 280 120 C 300 120, 305 40, 325 40" fill="none" stroke="var(--accent)" stroke-width="3"/>
+      <text x="58" y="140" font-size="13" fill="var(--ink)">gauche</text>
+      <text x="162" y="178" font-size="13" fill="var(--ink)">trans</text>
+      <text x="258" y="140" font-size="13" fill="var(--ink)">gauche</text>
+      <line x1="80" y1="120" x2="80" y2="160" stroke="var(--accent2)" stroke-width="1.5"/>
+      <line x1="72" y1="160" x2="180" y2="160" stroke="var(--accent2)" stroke-dasharray="4 3"/>
+      <text x="86" y="150" font-size="12" fill="var(--accent2)">ΔE</text>
+    </svg>
+    <div>
+      <p><b>Todo trans</b>: la cadena es un zigzag plano estirado, una <b>varilla rígida</b>, muy estrecha y larga.</p>
+      <p><b>Muchos gauche al azar</b>: la cadena se pliega sobre sí misma y forma un <b>ovillo estadístico</b> (<i>random coil</i>), la forma típica en disolución y en el fundido.</p>
+      <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «si está todo en gauche se forma un ovillo estadístico». Todos los enlaces en gauche <b>del mismo signo</b> dan una <b>hélice</b> regular; el ovillo estadístico sale de una <b>mezcla al azar</b> de t, g<sup>+</sup> y g<sup>−</sup>.</div>
+      <p>La fracción de enlaces gauche crece con T: f<sub>g</sub> = 2e<sup>−ΔE/RT</sup>/(1 + 2e<sup>−ΔE/RT</sup>) (dos gauche frente a una trans, Boltzmann).</p>
+    </div>
+  </div>
+
+  <div class="lab">
+    <h3>Simulación · población trans/gauche (Boltzmann)</h3>
+    <canvas id="cvTors" height="260"></canvas>
+    <div class="ctrl">
+      <label>ΔE gauche − trans (kJ/mol) <input id="tDE" type="range" min="0" max="8" step="0.01" value="2.5"></label>
+      <label>T (K) <input id="tT" type="range" min="50" max="600" step="1" value="298"></label>
+    </div>
+    <div class="read" id="tR"></div>
+  </div>
+
+  <h3>Cristalinidad</h3>
+  <p>Las cadenas pueden ordenarse en regiones <b>cristalinas</b> (empaquetadas en paralelo, a menudo plegadas) o quedar desordenadas en regiones <b>amorfas</b>. Un polímero <b>amorfo</b> es el que, por ser irregular, no cristaliza bien (atáctico, ramificado, con grupos voluminosos). La mayoría son <b>semicristalinos</b>: cristalitos embebidos en una matriz amorfa. El <b>grado de cristalinidad</b> depende de la estructura y de <b>cómo se ha sintetizado y procesado</b> (velocidad de enfriamiento, estirado).</p>
+  <p>Las diapositivas muestran que los polímeros <b>isotácticos</b> cristalizan en <b>hélices</b>: el polipropileno isotáctico forma una hélice 3<sub>1</sub> (tres unidades por vuelta, período 0,65 nm), y otros isotácticos con sustituyentes más voluminosos forman hélices con más unidades por vuelta.</p>
+  <div class="grid2">
+    <svg viewBox="0 0 340 220" role="img" aria-label="Volumen molar frente a temperatura: amorfo, cristalino y semicristalino">
+      <line x1="35" y1="190" x2="330" y2="190" stroke="var(--ink)" stroke-width="1.5"/>
+      <line x1="35" y1="190" x2="35" y2="12" stroke="var(--ink)" stroke-width="1.5"/>
+      <text x="6" y="22" font-size="13" fill="var(--soft)">V<tspan font-size="10" dy="3">m</tspan></text>
+      <text x="318" y="208" font-size="13" fill="var(--soft)">T</text>
+      <line x1="40" y1="120" x2="140" y2="108" stroke="var(--ideal)" stroke-width="3"/>
+      <line x1="140" y1="108" x2="320" y2="40" stroke="var(--ideal)" stroke-width="3"/>
+      <line x1="40" y1="165" x2="230" y2="150" stroke="var(--accent)" stroke-width="3"/>
+      <line x1="230" y1="150" x2="230" y2="74" stroke="var(--accent)" stroke-width="3"/>
+      <line x1="40" y1="143" x2="140" y2="130" stroke="var(--accent2)" stroke-width="3"/>
+      <path d="M140 130 L 205 108 C 215 104, 222 95, 228 76" fill="none" stroke="var(--accent2)" stroke-width="3"/>
+      <line x1="140" y1="190" x2="140" y2="105" stroke="var(--soft)" stroke-dasharray="4 3"/>
+      <line x1="230" y1="190" x2="230" y2="150" stroke="var(--soft)" stroke-dasharray="4 3"/>
+      <text x="132" y="206" font-size="13" fill="var(--ink)">T<tspan font-size="10" dy="3">g</tspan></text>
+      <text x="222" y="206" font-size="13" fill="var(--ink)">T<tspan font-size="10" dy="3">m</tspan></text>
+      <text x="45" y="112" font-size="12" fill="var(--ideal)">amorfo</text>
+      <text x="45" y="182" font-size="12" fill="var(--accent)">cristalino</text>
+      <text x="45" y="138" font-size="12" fill="var(--accent2)">semicristalino</text>
+    </svg>
+    <div>
+      <p><b>Cristalino (ideal):</b> al calentar, V<sub>m</sub> sube poco hasta la <b>temperatura de fusión T<sub>m</sub></b>, donde cambia <b>bruscamente</b> (salto de volumen): transición de <b>primer orden</b>.</p>
+      <p><b>Amorfo:</b> no hay salto; en la <b>temperatura de transición vítrea T<sub>g</sub></b> solo cambia la <b>pendiente</b> de V<sub>m</sub>(T): por encima de T<sub>g</sub> los segmentos de cadena empiezan a moverse y el volumen libre crece más deprisa. Se suele llamar transición de <b>segundo orden</b>.</p>
+      <p><b>Real (semicristalino):</b> se ven las dos: en T<sub>g</sub> la parte amorfa pasa de vítrea a gomosa; si seguimos calentando, la parte cristalina funde en T<sub>m</sub>, algo por debajo de la T<sub>m</sub>° del cristal 100 % perfecto (defectos, cristales pequeños e impurezas la rebajan).</p>
+    </div>
+  </div>
+  <p><b>Por qué importa:</b> un polímero más cristalino tiene las moléculas más juntas y mejor empaquetadas, con <b>mejores interacciones</b> entre cadenas: es <b>más denso, más rígido y más resistente</b> (mejores propiedades mecánicas) y menos permeable. Por debajo de T<sub>g</sub> un amorfo es duro y frágil (vidrio); por encima, gomoso o viscoso.</p>
+  <p><b>Medir la cristalinidad por densidad</b> (Callister): si ρ<sub>c</sub> y ρ<sub>a</sub> son las densidades del polímero totalmente cristalino y totalmente amorfo y ρ<sub>s</sub> la de la muestra,</p>
+  <span class="f">% cristalinidad = <span class="frac"><span>ρ<sub>c</sub>(ρ<sub>s</sub> − ρ<sub>a</sub>)</span><span>ρ<sub>s</sub>(ρ<sub>c</sub> − ρ<sub>a</sub>)</span></span> × 100</span>
+  <p style="font-size:15px;color:var(--soft)">Datos de Callister (g/cm³, cristalino / amorfo): PE 0,998 / 0,870; PP 0,946 / 0,855; PET 1,50 / 1,31; nylon 6,6 1,213 / 1,07.</p>
+
+  <div class="lab">
+    <h3>Simulación · volumen molar frente a T</h3>
+    <canvas id="cvVm" height="280"></canvas>
+    <div class="ctrl">
+      <label>T<sub>g</sub> (°C) <input id="vTg" type="range" min="-120" max="160" step="1" value="70"></label>
+      <label>T<sub>m</sub>° (°C) <input id="vTm" type="range" min="100" max="330" step="1" value="265"></label>
+      <label>Cristalinidad (%) <input id="vX" type="range" min="0" max="100" step="0.5" value="40"></label>
+      <label>T (°C) <input id="vT" type="range" min="-150" max="350" step="1" value="25"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--ideal)"></i>amorfo</span><span><i style="background:var(--accent)"></i>cristalino 100 %</span><span><i style="background:var(--third)"></i>tu muestra</span></div>
+    <div class="read" id="vR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo esquemático: la muestra es una combinación de la curva amorfa y la cristalina; su T<sub>m</sub> baja un poco cuanto menos cristalina es. Valores iniciales: PET (T<sub>g</sub> ≈ 70 °C, T<sub>m</sub> ≈ 265 °C).</p>
+  </div>
+
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que «la parte amorfa se funde en la T<sub>g</sub>». En T<sub>g</sub> no hay fusión (no hay cristales que fundir ni calor latente): la parte amorfa pasa de <b>vítrea a gomosa</b> porque los segmentos de cadena ganan movilidad. Solo la parte <b>cristalina funde</b>, en T<sub>m</sub> (Callister).</div>
+  <div class="key"><b>Idea clave.</b> Trans = varilla; gauche al azar = ovillo. Cristalino: salto de V<sub>m</sub> en T<sub>m</sub> (1.<sup>er</sup> orden). Amorfo: cambio de pendiente en T<sub>g</sub>. Semicristalino: las dos, con T<sub>g</sub> &lt; T<sub>m</sub> &lt; T<sub>m</sub>°. Más cristalinidad = más denso y resistente.</div>
+  <details><summary>Completa la teoría: matices de examen</summary>
+    <ul>
+      <li>Siempre <b>T<sub>g</sub> &lt; T<sub>m</sub></b>: la parte amorfa se ablanda antes de que funda la cristalina.</li>
+      <li>La T<sub>g</sub> no es una transición de equilibrio estricta: depende algo de la velocidad de calentamiento o enfriamiento (por eso se habla de «pseudo» segundo orden).</li>
+      <li>Suben la T<sub>g</sub>: cadena rígida (anillos en el esqueleto), grupos laterales voluminosos o polares, puentes de H, entrecruzamiento. La bajan: enlaces flexibles (–O–, –CH<sub>2</sub>–), plastificantes (apartado 4).</li>
+      <li>Favorecen la cristalinidad: cadenas regulares (lineales, isotácticas o sindiotácticas, sin ramificar), enfriamiento lento y estirado (fibras). La impiden: atacticidad, ramificaciones, copolímeros al azar.</li>
+      <li>Las impurezas y los cristales pequeños o imperfectos rebajan la T<sub>m</sub> respecto a T<sub>m</sub>° (cristal 100 % perfecto).</li>
+      <li>Polímero cristalino: mejores propiedades mecánicas porque las cadenas están más juntas y las fuerzas intermoleculares actúan mejor.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Trans (mínimo) y dos gauche (+ΔE); a T ambiente se interconvierten.</li><li>Todo trans: varilla rígida; gauche al azar: ovillo estadístico.</li><li>T<sub>m</sub>: salto de V<sub>m</sub> (1.<sup>er</sup> orden, parte cristalina). T<sub>g</sub>: cambio de pendiente (parte amorfa).</li><li>% cristalinidad = ρ<sub>c</sub>(ρ<sub>s</sub>−ρ<sub>a</sub>)/[ρ<sub>s</sub>(ρ<sub>c</sub>−ρ<sub>a</sub>)].</li><li><mark class="ojo">⚠️ Trampa: en T<sub>g</sub> nada funde; la parte amorfa se vuelve gomosa.</mark></li></ul></div>
+</section>
+
+<!-- 3 -->
+<section id="h3">
+  <h2><span class="num">3</span>Tipos de polímeros: fibras, plásticos y elastómeros</h2>
+  <p class="lead">La clasificación práctica depende de cómo están unidas las cadenas entre sí y de lo ordenadas que están.</p>
+  <div class="grid2">
+    <svg viewBox="0 0 340 150" role="img" aria-label="Cadenas lineales, ligeramente entrecruzadas y red tridimensional">
+      <g fill="none" stroke-width="2.5">
+        <path d="M10 30 q15 -15 30 0 t30 0 t30 0" stroke="var(--accent)"/>
+        <path d="M10 60 q15 15 30 0 t30 0 t30 0" stroke="var(--accent)"/>
+        <path d="M10 90 q15 -15 30 0 t30 0 t30 0" stroke="var(--accent)"/>
+        <path d="M120 30 q15 -15 30 0 t30 0 t30 0" stroke="var(--accent)"/>
+        <path d="M120 75 q15 15 30 0 t30 0 t30 0" stroke="var(--accent)"/>
+        <path d="M120 115 q15 -15 30 0 t30 0 t30 0" stroke="var(--accent)"/>
+        <line x1="155" y1="32" x2="155" y2="77" stroke="var(--accent2)"/>
+        <line x1="195" y1="78" x2="195" y2="112" stroke="var(--accent2)"/>
+        <path d="M235 25 h95 M235 65 h95 M235 105 h95 M245 20 v100 M275 20 v100 M305 20 v100" stroke="var(--accent)"/>
+        <path d="M245 25 L275 65 M275 25 L305 65 M245 65 L275 105 M275 65 L305 105" stroke="var(--accent2)"/>
+      </g>
+      <text x="20" y="140" font-size="12" fill="var(--ink)">termoplástico</text>
+      <text x="128" y="140" font-size="12" fill="var(--ink)">elastómero</text>
+      <text x="242" y="140" font-size="12" fill="var(--ink)">termoestable</text>
+    </svg>
+    <div>
+      <p><b>Lineales</b>, sin enlaces covalentes entre cadenas: <b>termoplásticos</b> (y fibras). <b>Pocos</b> puentes covalentes entre cadenas: <b>elastómeros</b>. <b>Red tridimensional</b> muy entrecruzada: <b>termoestables</b>.</p>
+    </div>
+  </div>
+  <h3>Fibras</h3>
+  <p>Se obtienen <b>estirando</b> el polímero (mientras se enfría, al hilarlo): las cadenas se alinean en la dirección del estirado, quedan mejor colocadas y más juntas, con mejores interacciones. Así <b>aumenta el grado de cristalinidad</b> y la <b>resistencia mecánica</b> a lo largo de la fibra. Ejemplos: nylon, PET (poliéster textil), Kevlar.</p>
+  <h3>Plásticos</h3>
+  <ul>
+    <li><b>Termoplásticos</b>: las cadenas no forman enlaces fuertes (covalentes) entre sí; solo fuerzas intermoleculares. Al calentar se ablandan y funden; al enfriar vuelven a la misma situación: proceso <b>reversible con la temperatura</b> (se pueden remoldear y reciclar). Suelen ser <b>solubles</b> en algún disolvente. PE, PP, PS, PVC, PET.</li>
+    <li><b>Termoestables</b>: se forman <b>enlaces covalentes entre las cadenas</b> (red 3D) durante el curado. Al calentar no funden: si se calienta mucho se rompen enlaces y se degrada, y al enfriar ya no es el mismo polímero: proceso <b>irreversible</b>. Son <b>insolubles</b>, rígidos y duros. Resinas epoxi, fenólicas (baquelita).</li>
+  </ul>
+  <h3>Elastómeros (cauchos)</h3>
+  <p>Las cadenas tienen un <b>entrecruzamiento intermedio</b>: pocos puentes covalentes, situación intermedia entre no tener enlaces y tener una red densa. Por encima de su T<sub>g</sub> (muy baja) las cadenas son ovillos flexibles: al estirar se desenrollan y, al soltar, los puentes las obligan a <b>volver a su estado inicial</b> (deformación elástica grande y reversible). Si a un termoplástico hecho fibra lo estiramos, <b>no vuelve</b> a su estado inicial: no hay enlaces covalentes que lo recuperen. A un termoestable <b>no se le puede estirar</b>: tiene demasiados enlaces covalentes.</p>
+  <p><b>Vulcanización</b> (Callister): el caucho natural (poliisopreno) se entrecruza calentándolo con <b>azufre</b>: cadenas cortas de átomos de S unen dobles enlaces de cadenas vecinas. Con poco S (≈ 1–5 %) se obtiene un elastómero; con mucho, un material duro (ebonita).</p>
+
+  <div class="lab">
+    <h3>Simulación · módulo frente a temperatura según el tipo</h3>
+    <canvas id="cvMod" height="290"></canvas>
+    <div class="ctrl">
+      <label>Tipo <select id="mTipo"><option value="a">Termoplástico amorfo</option><option value="s">Termoplástico semicristalino</option><option value="e">Elastómero (poco entrecruzado)</option><option value="t">Termoestable (red densa)</option></select></label>
+      <label>T<sub>g</sub> (°C) <input id="mTg" type="range" min="-100" max="200" step="1" value="100"></label>
+      <label>T (°C) <input id="mT" type="range" min="-150" max="350" step="1" value="25"></label>
+    </div>
+    <div class="read" id="modR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Curvas esquemáticas del logaritmo del módulo elástico (Pa), como las de Callister: meseta vítrea (~10⁹ Pa), caída en T<sub>g</sub>, meseta gomosa y flujo. El entrecruzamiento mantiene la meseta gomosa; la red densa casi no cae.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Termoplástico = cadenas sueltas, funde y se recicla (reversible). Termoestable = red covalente, no funde, insoluble (irreversible). Elastómero = pocos puentes: se estira y recupera. Fibra = cadenas alineadas por estirado: más cristalina y resistente.</div>
+  <details><summary>Completa la teoría: lo que suelen preguntar</summary>
+    <ul>
+      <li>Termoplásticos: solubles y fusibles; termoestables: insolubles e infusibles.</li>
+      <li>El estirado de las fibras orienta las cadenas: propiedades <b>anisótropas</b>, muy resistentes a lo largo del eje.</li>
+      <li>Un elastómero se usa <b>por encima</b> de su T<sub>g</sub>; por debajo se vuelve rígido y frágil.</li>
+      <li>La elasticidad del caucho es de origen <b>entrópico</b>: al estirar, las cadenas se ordenan (menos entropía) y tienden a volver al ovillo.</li>
+      <li>Vulcanización con S: más azufre, más puentes, más duro y menos elástico.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Fibras: estirado → cadenas alineadas → más cristalinidad y resistencia.</li><li>Termoplásticos: sin enlaces entre cadenas; funden; reversible; solubles.</li><li>Termoestables: red covalente; no funden; irreversible; insolubles.</li><li>Elastómeros: entrecruzamiento intermedio; se estiran y recuperan.</li><li><mark class="ojo">⚠️ Trampa: un termoplástico estirado no recupera su forma; un termoestable no se puede estirar.</mark></li></ul></div>
+</section>
+
+<!-- 4 -->
+<section id="h4">
+  <h2><span class="num">4</span>Isomería: arquitectura, orientación, configuración y geometría</h2>
+  <p class="lead">Misma composición, distintas propiedades: la forma en que se encadenan las unidades cambia la T<sub>g</sub>, la cristalinidad y el uso.</p>
+  <h3>Arquitectura</h3>
+  <p>Pequeños cambios en la unidad repetitiva cambian mucho la rigidez de la cadena y, con ella, la T<sub>g</sub>: <b>cuanto más rígido es el polímero, mayor es su T<sub>g</sub></b>. Los apuntes comparan tres cadenas: –(CH<sub>2</sub>–CH<sub>2</sub>–O)<sub>n</sub>– (poli(óxido de etileno), muy flexible por el –O–: <b>206 K</b>), una cadena vinílica –(CH<sub>2</sub>–CHX)<sub>n</sub>– con <b>358 K</b> y una cadena –(CHX–O)<sub>n</sub>– con <b>243 K</b>.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «CH» como sustituyente de las dos últimas cadenas, sin más. Con un –CH<sub>3</sub> la segunda sería polipropileno, cuya T<sub>g</sub> es de unos 255–265 K, no 358 K. Los valores cuadran con <b>–OH</b> en la segunda (poli(alcohol vinílico), T<sub>g</sub> ≈ 358 K, puentes de hidrógeno) y <b>–CH<sub>3</sub></b> en la tercera (poliacetaldehído, T<sub>g</sub> ≈ 243 K). Compruébalo con tus apuntes de clase; lo que no cambia es la idea: más rigidez o más interacciones entre cadenas → mayor T<sub>g</sub>.</div>
+  <h3>Orientación o posición (cabeza–cola)</h3>
+  <p>Un monómero vinílico CH<sub>2</sub>=CHX tiene dos extremos distintos: <b>cola</b> (CH<sub>2</sub>) y <b>cabeza</b> (CHX). El radical R· puede atacar por el CH<sub>2</sub> (vía A, deja el radical en el CHX, más estabilizado) o por el CHX (vía B). Puede que una vía sea preferente o no:</p>
+  <ul>
+    <li>Si domina <b>una sola vía</b>, todas las unidades se unen <b>cabeza–cola</b>: los X quedan en carbonos alternos (–CH<sub>2</sub>–CHX–CH<sub>2</sub>–CHX–). Es lo habitual.</li>
+    <li>Si <b>ninguna</b> predomina, aparecen al azar uniones <b>cabeza–cabeza</b> (–CHX–CHX–) y <b>cola–cola</b> (–CH<sub>2</sub>–CH<sub>2</sub>–): cadena irregular.</li>
+  </ul>
+  <h3>Configuración (tacticidad)</h3>
+  <p>En –(CH<sub>2</sub>–CHX)<sub>n</sub>– cada CHX es un <b>centro quiral</b> (sus dos «ramas» de cadena son distintas), así que las unidades pueden tener distinta configuración relativa. Con la cadena en zigzag plano:</p>
+  <svg viewBox="0 0 640 210" role="img" aria-label="Isotáctico, sindiotáctico y atáctico">
+    <g font-size="13" fill="var(--ink)"><text x="5" y="38">isotáctico</text><text x="5" y="108">sindiotáctico</text><text x="5" y="178">atáctico</text></g>
+    <g fill="none" stroke="var(--accent)" stroke-width="2.5">
+      <path d="M120 40 l40 -20 l40 20 l40 -20 l40 20 l40 -20 l40 20 l40 -20 l40 20 l40 -20 l40 20"/>
+      <path d="M120 110 l40 -20 l40 20 l40 -20 l40 20 l40 -20 l40 20 l40 -20 l40 20 l40 -20 l40 20"/>
+      <path d="M120 180 l40 -20 l40 20 l40 -20 l40 20 l40 -20 l40 20 l40 -20 l40 20 l40 -20 l40 20"/>
+    </g>
+    <g stroke="var(--accent2)" stroke-width="2.5">
+      <line x1="160" y1="20" x2="160" y2="5"/><line x1="240" y1="20" x2="240" y2="5"/><line x1="320" y1="20" x2="320" y2="5"/><line x1="400" y1="20" x2="400" y2="5"/><line x1="480" y1="20" x2="480" y2="5"/>
+      <line x1="160" y1="90" x2="160" y2="75"/><line x1="240" y1="90" x2="252" y2="122"/><line x1="320" y1="90" x2="320" y2="75"/><line x1="400" y1="90" x2="412" y2="122"/><line x1="480" y1="90" x2="480" y2="75"/>
+      <line x1="160" y1="160" x2="160" y2="145"/><line x1="240" y1="160" x2="252" y2="192"/><line x1="320" y1="160" x2="332" y2="192"/><line x1="400" y1="160" x2="400" y2="145"/><line x1="480" y1="160" x2="492" y2="192"/>
+    </g>
+    <g fill="var(--accent2)">
+      <circle cx="160" cy="5" r="5"/><circle cx="240" cy="5" r="5"/><circle cx="320" cy="5" r="5"/><circle cx="400" cy="5" r="5"/><circle cx="480" cy="5" r="5"/>
+      <circle cx="160" cy="75" r="5"/><circle cx="252" cy="124" r="5"/><circle cx="320" cy="75" r="5"/><circle cx="412" cy="124" r="5"/><circle cx="480" cy="75" r="5"/>
+      <circle cx="160" cy="145" r="5"/><circle cx="252" cy="194" r="5"/><circle cx="332" cy="194" r="5"/><circle cx="400" cy="145" r="5"/><circle cx="492" cy="194" r="5"/>
+    </g>
+    <text x="560" y="38" font-size="12" fill="var(--soft)">X mismo lado</text><text x="560" y="108" font-size="12" fill="var(--soft)">alternos</text><text x="560" y="178" font-size="12" fill="var(--soft)">al azar</text>
+  </svg>
+  <ul>
+    <li><b>Isotáctico</b>: todos los sustituyentes al <b>mismo lado</b> del plano (todos los centros con la misma configuración relativa). Regular: cristaliza (hélices).</li>
+    <li><b>Sindiotáctico</b>: sustituyentes <b>alternados</b> a uno y otro lado. Regular: cristaliza.</li>
+    <li><b>Atáctico</b>: <b>al azar</b>. Irregular: amorfo (el PS comercial atáctico es un vidrio transparente).</li>
+  </ul>
+  <p>Estos son <b>monotácticos</b> (un centro quiral por unidad). Si la unidad tiene <b>dos</b> centros quirales (–CHR–CHR'–, de monómeros RCH=CHR'), aparecen los <b>ditácticos</b>: con secuencia d d d d… o l d l d… en cada par se obtienen los <b>diisotácticos</b>, que pueden ser <b>eritro</b> (en los apuntes, «sin») o <b>treo</b> («anti») según la relación entre los dos centros de cada unidad; y una secuencia dd ll dd ll… da el mismo polímero <b>disindiotáctico</b> se lea por donde se lea.</p>
+  <p><b>Actividad óptica.</b> Aunque haya centros quirales, la cadena casi no es ópticamente activa: cerca de los extremos R<sub>1</sub> y R<sub>2</sub> (muy distintos) los centros sí «ven» una asimetría, pero en el medio de la cadena cada centro tiene a ambos lados ramas prácticamente iguales. Como los extremos son una fracción minúscula de una cadena larga, la actividad total es muy pequeña.</p>
+  <h3>Geometría (dienos: el isopreno)</h3>
+  <p>El isopreno, CH<sub>2</sub>=C(CH<sub>3</sub>)–CH=CH<sub>2</sub> (carbonos 1 a 4), puede polimerizar de tres formas:</p>
+  <ul>
+    <li><b>Adición 1,2</b>: –[CH<sub>2</sub>–C(CH<sub>3</sub>)(CH=CH<sub>2</sub>)]<sub>n</sub>–: el C2 es un centro quiral → iso-, sindio- o atáctico (<b>3</b>).</li>
+    <li><b>Adición 3,4</b>: –[CH(C(CH<sub>3</sub>)=CH<sub>2</sub>)–CH<sub>2</sub>]<sub>n</sub>–: el C3 es quiral → <b>3</b> más.</li>
+    <li><b>Adición 1,4</b>: –[CH<sub>2</sub>–C(CH<sub>3</sub>)=CH–CH<sub>2</sub>]<sub>n</sub>–: queda un doble enlace en la cadena → solo <b>cis</b> o <b>trans</b> (<b>2</b>). El cis-1,4 es el caucho natural (elastómero); el trans-1,4, la gutapercha (dura y cristalina).</li>
+  </ul>
+  <p>En total, <b>3 + 3 + 2 = 8 polímeros</b> distintos con el mismo monómero.</p>
+
+  <div class="lab">
+    <h3>Simulación · generador de cadenas: tacticidad y defectos cabeza–cabeza</h3>
+    <canvas id="cvTac" height="300"></canvas>
+    <div class="ctrl">
+      <label>Probabilidad de díada meso P<sub>m</sub> <input id="tPm" type="range" min="0" max="1" step="0.01" value="0.5"></label>
+      <label>Uniones cabeza–cola (%) <input id="tHT" type="range" min="50" max="100" step="0.5" value="100"></label>
+      <button id="tNew">🔀 Otra cadena</button>
+    </div>
+    <div class="read" id="tacR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Díada <b>meso (m)</b>: dos unidades vecinas con el sustituyente al mismo lado; <b>racémica (r)</b>: a lados opuestos (notación IUPAC). P<sub>m</sub> = 1: isotáctico; P<sub>m</sub> = 0: sindiotáctico; P<sub>m</sub> = 0,5: atáctico ideal. Estadística de Bernoulli: tríadas mm = P<sub>m</sub>², mr = 2P<sub>m</sub>(1−P<sub>m</sub>), rr = (1−P<sub>m</sub>)². En rojo, las uniones cabeza–cabeza.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Arquitectura: más rigidez → más T<sub>g</sub>. Orientación: cabeza–cola (lo normal) o al azar. Configuración: iso (mismo lado), sindio (alternos), atáctico (azar); los regulares cristalizan. Geometría del isopreno: 1,2 (3) + 3,4 (3) + 1,4 cis/trans (2) = 8.</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Isómeros</b>: misma composición, distintas propiedades.</li>
+      <li>El ataque por el CH<sub>2</sub> (vía A) es el favorecido porque deja el radical en el carbono que lleva X, que lo estabiliza (resonancia o efecto inductivo) y porque el CH<sub>2</sub> está menos impedido.</li>
+      <li>La tacticidad se controla con el catalizador: los catalizadores de <b>Ziegler–Natta</b> dan PP isotáctico; la polimerización radicalaria suele dar polímeros atácticos.</li>
+      <li>El PP isotáctico es cristalino (T<sub>m</sub> ≈ 165–175 °C) y útil; el atáctico es amorfo y pegajoso.</li>
+      <li>En los ditácticos, eritro y treo describen la relación entre los dos centros de la misma unidad.</li>
+      <li>Cis-1,4-poliisopreno = caucho natural; trans-1,4 = gutapercha.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Arquitectura: PEO 206 K (flexible) frente a cadenas más rígidas o con puentes de H (358 K).</li><li>Cabeza–cola: X en carbonos alternos; cabeza–cabeza: defecto.</li><li>Iso: mismo lado; sindio: alternos; atáctico: azar (amorfo).</li><li>Isopreno: 8 polímeros; doble enlace en la cadena → solo cis/trans.</li><li><mark class="ojo">⚠️ Trampa: hay centros quirales pero casi no hay actividad óptica (solo «ven» la asimetría los extremos).</mark></li></ul></div>
+</section>
+
+<!-- 5 -->
+<section id="h5">
+  <h2><span class="num">5</span>Reacciones de polimerización y cinética de crecimiento escalonado (Carothers)</h2>
+  <p class="lead">Dos maneras de hacer crecer una cadena, con cinéticas muy distintas. En la escalonada, el peso molecular alto solo llega al final.</p>
+  <table>
+    <tr><th></th><th>Crecimiento escalonado</th><th>Crecimiento en cadena</th></tr>
+    <tr><td>Quién reacciona</td><td>Cualquier par de moléculas con grupos complementarios (monómeros, oligómeros, cadenas)</td><td>Solo el monómero con el extremo activo de una cadena</td></tr>
+    <tr><td>Iniciador</td><td>No hace falta</td><td>Imprescindible (R·, catión, anión)</td></tr>
+    <tr><td>Ejemplo</td><td>Diácido + diol → poliéster + H<sub>2</sub>O</td><td>CH<sub>2</sub>=CHX + R· → …</td></tr>
+    <tr><td>Monómero</td><td>Desaparece muy pronto (se forman dímeros, trímeros…)</td><td>Queda monómero hasta el final</td></tr>
+    <tr><td>Peso molecular</td><td>Crece poco a poco; alto solo a conversiones ≈ 100 %</td><td>Cadenas largas desde el principio</td></tr>
+  </table>
+  <span class="rx">HOOC–R–COOH + HO–R'–OH → HOOC–R–CO–O–R'–OH + H<sub>2</sub>O</span>
+  <p>En el escalonado, cada reacción entre dos grupos (un «escalón») une dos moléculas y alarga la cadena. Los productos siguen teniendo grupos reactivos en los extremos, así que siguen reaccionando entre sí.</p>
+  <h3>El ejemplo de los apuntes: 10 A + 10 B</h3>
+  <p>Se parte de 10 moléculas A y 10 B (20 moléculas). La unidad repetitiva es A–B, así que hay 10 unidades repetitivas en total. Los apuntes (y la diapositiva) definen X<sub>n</sub> = (unidades repetitivas)/(moléculas presentes) y X<sub>máx</sub> = la cadena más larga, en unidades A–B:</p>
+  <table>
+    <tr><th>Instante</th><th>% monómero sin reaccionar</th><th>Moléculas</th><th>X<sub>n</sub> (A–B)</th><th>X<sub>máx</sub></th></tr>
+    <tr><td>t = 0</td><td>100</td><td>20</td><td>10/20 = 0,5</td><td>0,5</td></tr>
+    <tr><td>t<sub>1</sub></td><td>50</td><td>15</td><td>10/15 = 0,67</td><td>1</td></tr>
+    <tr><td>t<sub>2</sub></td><td>25</td><td>11</td><td>10/11 = 0,91</td><td>2</td></tr>
+    <tr><td>t<sub>3</sub></td><td>0</td><td>6</td><td>10/6 = 1,7</td><td>3</td></tr>
+    <tr><td>t<sub>4</sub></td><td>0</td><td>5</td><td>10/5 = 2,0</td><td>3</td></tr>
+    <tr><td>t<sub>5</sub></td><td>0</td><td>4</td><td>10/4 = 2,5</td><td>4</td></tr>
+  </table>
+  <p>Fíjate en t<sub>3</sub>: ya no queda <b>ningún monómero</b> (rendimiento de monómero del 100 %) y, sin embargo, la cadena media tiene menos de dos unidades. Al avanzar la reacción el medio es cada vez <b>más viscoso</b> y a los extremos les cuesta más encontrarse.</p>
+  <h3>Ecuación de Carothers</h3>
+  <p>Sea N<sub>0</sub> el número inicial de moléculas y N el que queda. Cada reacción gasta un grupo de cada tipo y quita una molécula, así que la <b>extensión de la reacción</b> (fracción de grupos que han reaccionado) es</p>
+  <span class="f">p = (N<sub>0</sub> − N)/N<sub>0</sub>  ⇒  N = N<sub>0</sub>(1 − p)  ⇒  X<sub>n</sub> = N<sub>0</sub>/N = 1/(1 − p)</span>
+  <p>Aquí X<sub>n</sub> cuenta <b>restos de monómero</b> por molécula (en el ejemplo, el doble del valor en unidades A–B). Las consecuencias son durísimas: con p = 0,95, X<sub>n</sub> = 20 (muy poco); con p = 0,99, X<sub>n</sub> = 100, que es lo mínimo útil (con cadenas cortas el material se rompe); con p = 0,9999, X<sub>n</sub> = 10 000. <b>Hay que usar reacciones que vayan muy bien, con p ≈ 100 %</b>, y monómeros muy puros en proporción estequiométrica exacta.</p>
+  <p><b>Estequiometría</b>: si los grupos no están en la misma proporción (r = N<sub>A</sub>/N<sub>B</sub> &lt; 1), la cadena acaba antes: <span class="fi">X<sub>n</sub> = (1 + r)/(1 + r − 2rp)</span>, que con p = 1 da X<sub>n</sub> = (1 + r)/(1 − r). Un 2 % de exceso de un monómero (r = 0,98) limita X<sub>n</sub> a 99. La distribución que resulta es la «más probable» (IUPAC), con <b>IP = 1 + p → 2</b>.</p>
+  <p><b>Con el tiempo</b>: en la poliesterificación catalizada, X<sub>n</sub> crece <b>linealmente con t</b>, y más deprisa a mayor temperatura (T<sub>2</sub> &gt; T<sub>1</sub>), como en la gráfica de los apuntes.</p>
+
+  <div class="lab">
+    <h3>Simulación · Carothers: X<sub>n</sub> frente a p</h3>
+    <canvas id="cvCar" height="290"></canvas>
+    <div class="ctrl">
+      <label>Extensión p <input id="cP" type="range" min="0.5" max="0.9999" step="0.0001" value="0.99"></label>
+      <label>Relación estequiométrica r <input id="cR" type="range" min="0.9" max="1" step="0.001" value="1"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--ideal)"></i>r = 1</span><span><i style="background:var(--third)"></i>tu r</span></div>
+    <div class="read" id="cRd"></div>
+  </div>
+
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> X<sub>n</sub> = 1/(1 − 99) = 100. Hay que poner p en tanto por uno: X<sub>n</sub> = 1/(1 − 0,99) = 100. Con «99» saldría −1/98.</div>
+  <div class="warn">⚠️ <b>Ojo con el convenio de X<sub>n</sub>.</b> En el ejemplo 10 A + 10 B, X<sub>n</sub> se cuenta en <b>unidades repetitivas A–B</b> (por eso vale 0,5 al principio). En la ecuación de Carothers, X<sub>n</sub> = N<sub>0</sub>/N cuenta <b>restos de monómero</b> (vale 1 al principio). Para un polímero AA + BB la masa es M<sub>n</sub> ≈ X<sub>n</sub>·M<sub>0</sub>/2 si M<sub>0</sub> es la unidad repetitiva completa.</div>
+  <div class="key"><b>Idea clave.</b> Escalonado: reacciona cualquier par; el monómero se acaba pronto pero las cadenas largas llegan al final. X<sub>n</sub> = 1/(1 − p): p = 0,95 → 20; 0,99 → 100; 0,9999 → 10 000. Un pequeño desajuste estequiométrico limita X<sub>n</sub>.</div>
+  <details><summary>Completa la teoría: deducciones de examen</summary>
+    <ul>
+      <li>Deducción: N = N<sub>0</sub>(1 − p) porque cada reacción elimina una molécula; X<sub>n</sub> = N<sub>0</sub>/N.</li>
+      <li>p es la fracción de <b>grupos funcionales</b> que han reaccionado, no la fracción de monómero gastado (en t<sub>3</sub> del ejemplo no queda monómero, pero p = 0,70).</li>
+      <li>Despejar p para un X<sub>n</sub> deseado: p = 1 − 1/X<sub>n</sub>.</li>
+      <li>Desajuste estequiométrico: X<sub>n</sub> = (1 + r)/(1 + r − 2rp). También se limita el peso molecular a propósito añadiendo un poco de reactivo <b>monofuncional</b> que «tapa» extremos.</li>
+      <li>IP = 1 + p: tiende a 2 al final de la policondensación.</li>
+      <li>X<sub>n</sub> ∝ t en la poliesterificación con catalizador externo; la pendiente sube con T.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Escalonado: sin iniciador, reacciona cualquier par, M alta solo al final.</li><li>Ejemplo 10A+10B: X<sub>n</sub> = 0,5 → 0,67 → 0,91 → 1,7 → 2,0 → 2,5 (en unidades A–B).</li><li>p = (N<sub>0</sub>−N)/N<sub>0</sub>; X<sub>n</sub> = 1/(1−p).</li><li>p = 0,95 → 20; 0,99 → 100 (mínimo útil); 0,9999 → 10 000.</li><li><mark class="ojo">⚠️ Trampa: p en tanto por uno, y X<sub>n</sub> en restos de monómero, no en unidades A–B.</mark></li></ul></div>
+</section>
+
+<!-- 6 -->
+<section id="h6">
+  <h2><span class="num">6</span>Cinética de crecimiento en cadena y polimerización por radicales libres</h2>
+  <p class="lead">Aquí unas pocas cadenas activas devoran el monómero una a una: las cadenas largas aparecen enseguida y el monómero sobrante se queda hasta el final.</p>
+  <span class="rx">CH<sub>2</sub>=CHX + R· (iniciador, necesario para la reacción) → R–CH<sub>2</sub>–ĊHX → …</span>
+  <h3>El ejemplo de los apuntes: 20 monómeros y un iniciador</h3>
+  <p>Mismo recuento que antes (20 monómeros A, 10 «unidades repetitivas» de dos restos). Solo crece <b>una</b> cadena, que va añadiendo monómeros uno a uno:</p>
+  <table>
+    <tr><th>% monómero sin reaccionar</th><th>Moléculas</th><th>X<sub>n</sub></th><th>X<sub>máx</sub></th></tr>
+    <tr><td>100</td><td>20</td><td>10/20 = 0,5</td><td>0,5</td></tr>
+    <tr><td>90 (han reaccionado 2 de 20)</td><td>19</td><td>10/19 = 0,53</td><td>1</td></tr>
+    <tr><td>80 (4 de 20)</td><td>17</td><td>10/17 = 0,59</td><td>2</td></tr>
+    <tr><td>70</td><td>15</td><td>10/15 = 0,67</td><td>3</td></tr>
+    <tr><td>55</td><td>12</td><td>10/12 = 0,83</td><td>4,5</td></tr>
+    <tr><td>25</td><td>6</td><td>10/6 = 1,7</td><td>7,5</td></tr>
+  </table>
+  <p>Comparado con el escalonado: X<sub>máx</sub> es <b>mucho mayor</b> para la misma conversión (la cadena activa ya es larga) y X<sub>n</sub> sube despacio porque sigue habiendo mucho monómero. Un rendimiento del 100 % (que no quede monómero) no se consigue tan fácilmente: muchas veces, cuando termina la reacción, <b>quedan monómeros sin reaccionar</b>. La longitud de las cadenas que se forman apenas cambia con el tiempo: la gráfica X<sub>n</sub>–t de las cadenas es prácticamente plana.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «% sin reaccionar = 90 % = 1/10» y «80 % = 4/20 = 2/10». Las fracciones 1/10 y 4/20 son lo que <b>ha reaccionado</b> (2 y 4 monómeros de 20), no lo que queda. Y en la gráfica final el eje es el <b>tiempo</b> t (no la temperatura T).</div>
+  <h3>Polimerización por radicales libres (diapositivas)</h3>
+  <ul>
+    <li><b>Iniciación</b>: el iniciador se rompe homolíticamente (calor o luz) en dos radicales, I–I → 2 R·, y R· se adiciona al monómero: R· + CH<sub>2</sub>=CHX → R–CH<sub>2</sub>–ĊHX. Iniciadores típicos: peróxidos de acilo RC(O)OO(O)CR y azocompuestos RN=NR, como el AIBN (R = Me<sub>2</sub>C(CN)).</li>
+    <li><b>Propagación</b>: el radical de la cadena añade n monómeros: R–(CH<sub>2</sub>–CHX)<sub>n</sub>–CH<sub>2</sub>–ĊHX.</li>
+    <li><b>Terminación</b>: dos radicales se destruyen entre sí, por <b>recombinación (acoplamiento)</b> (se unen en una cadena el doble de larga) o por <b>desproporción</b> (uno arranca un H al otro: una cadena saturada y otra con doble enlace terminal, de la misma longitud).</li>
+  </ul>
+  <p>La descomposición del iniciador es de primer orden: [I] = [I]<sub>0</sub>e<sup>−k<sub>d</sub>t</sup>, con t<sub>½</sub> = ln 2/k<sub>d</sub> y k<sub>d</sub> = A·e<sup>−E<sub>a</sub>/RT</sup>. Cada iniciador tiene un intervalo de temperatura útil (tabla 3.2 de las diapositivas): AIBN, k = 1,8·10<sup>15</sup> e<sup>−128,7 kJ/RT</sup> s<sup>−1</sup> (310–340 K).</p>
+  <p><b>Qué monómeros sirven</b> (tabla 3.1): por radicales polimerizan el etileno, los haluros y ésteres vinílicos, los metacrilatos, el acrilonitrilo, el estireno y el butadieno; las olefinas 1,1-dialquiladas (isobuteno) y los éteres vinílicos <b>no</b> (solo catiónica). La polimerización es <b>exotérmica</b> (tabla 3.9): −ΔH<sub>p</sub> de 35,2 kJ/mol (α-metilestireno) a 155,5 kJ/mol (tetrafluoroetileno).</p>
+
+  <div class="lab">
+    <h3>Simulación · escalonado frente a cadena: X<sub>n</sub> de las cadenas según la conversión</h3>
+    <canvas id="cvSC" height="270"></canvas>
+    <div class="ctrl">
+      <label>Conversión <input id="scC" type="range" min="0" max="0.999" step="0.001" value="0.5"></label>
+      <label>Longitud de cadena en la polimerización en cadena (X<sub>n</sub>) <input id="scN" type="range" min="50" max="5000" step="10" value="1000"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>escalonado: 1/(1−p)</span><span><i style="background:var(--third)"></i>en cadena: X<sub>n</sub> de las cadenas formadas ≈ constante</span></div>
+    <div class="read" id="scR"></div>
+  </div>
+
+  <div class="lab">
+    <h3>Simulación · vida media del iniciador (tabla 3.2)</h3>
+    <canvas id="cvHalf" height="270"></canvas>
+    <div class="ctrl">
+      <label>Iniciador <select id="hI"><option value="0">AIBN, R = Me₂C(CN)</option><option value="1">Peróxido de propionilo, R = Et</option><option value="2">Peróxido, R = Buᵗ</option><option value="3">Azo, R = PhCHMe</option><option value="4">Azo, R = Me₂CH</option></select></label>
+      <label>T (K) <input id="hT" type="range" min="300" max="480" step="0.5" value="333"></label>
+      <label>Tiempo de reacción (h) <input id="hTime" type="range" min="0" max="48" step="0.1" value="5"></label>
+    </div>
+    <div class="read" id="hR"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> En cadena: hace falta iniciador; la cadena activa crece monómero a monómero; cadenas largas desde el principio y monómero sobrante hasta el final. Radicales: iniciación (I → 2R·), propagación y terminación (recombinación o desproporción).</div>
+  <details><summary>Completa la teoría: matices de examen</summary>
+    <ul>
+      <li>Recombinación: la cadena muerta tiene la longitud de las dos activas sumadas (X<sub>n</sub> = 2ν, con ν la longitud cinética). Desproporción: X<sub>n</sub> = ν, y una de las cadenas acaba en doble enlace.</li>
+      <li>El iniciador se elige según la temperatura de trabajo: que su t<sub>½</sub> sea de horas a esa T (AIBN a 60–70 °C).</li>
+      <li>Aumentar T acelera la descomposición del iniciador (más radicales, cadenas más cortas).</li>
+      <li>La polimerización vinílica es exotérmica porque se cambia un enlace π por un σ; hay que evacuar el calor (riesgo de autoaceleración).</li>
+      <li>Grupos que estabilizan radicales (Ph, CN, COOR) favorecen la vía radicalaria; los dadores fuertes (OR, dos alquilos) solo permiten la catiónica.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>En cadena: iniciador imprescindible; X<sub>máx</sub> grande desde el principio.</li><li>Ejemplo: 90 % sin reaccionar → X<sub>n</sub> = 10/19 = 0,53, X<sub>máx</sub> = 1.</li><li>Radicales: iniciación, propagación, terminación (recombinación o desproporción).</li><li>t<sub>½</sub> = ln2/k<sub>d</sub>, k<sub>d</sub> = A e<sup>−E<sub>a</sub>/RT</sup>; AIBN útil a 310–340 K.</li><li><mark class="ojo">⚠️ Trampa: al acabar suele quedar monómero; X<sub>n</sub> de las cadenas casi no cambia con t.</mark></li></ul></div>
+</section>
+
+<!-- 7 -->
+<section id="h7">
+  <h2><span class="num">7</span>Polímeros de condensación</h2>
+  <p class="lead">Crecimiento escalonado en el que, en cada escalón, se libera una molécula pequeña (agua, metanol, HCl, NaCl…).</p>
+  <h3>Poliésteres</h3>
+  <span class="rx">tereftalato de dimetilo + etilenglicol (CH<sub>3</sub>ONa) → PET + 2 CH<sub>3</sub>OH</span>
+  <span class="rx">bisfenol A + fosgeno (COCl<sub>2</sub>) → policarbonato + 2 HCl</span>
+  <ul>
+    <li><b>PET</b>, poli(tereftalato de etileno): botellas de agua, fibras textiles.</li>
+    <li><b>Policarbonato</b>: sustituto del vidrio, <b>transparente</b> y con gran <b>resistencia al impacto</b> (gafas, pantallas de faros de coche). Su monómero, el <b>bisfenol A</b>, es un <b>disruptor endocrino</b>; también aparece en el papel térmico de los tiques.</li>
+  </ul>
+  <h3>Poliamidas</h3>
+  <span class="rx">ácido adípico HOOC–(CH<sub>2</sub>)<sub>4</sub>–COOH + 1,6-hexanodiamina H<sub>2</sub>N–(CH<sub>2</sub>)<sub>6</sub>–NH<sub>2</sub> → nylon-6,6 + 2 H<sub>2</sub>O</span>
+  <p>En el nombre <b>nylon x,y</b>, x es el número de C de la <b>diamina</b> e y el del <b>diácido</b>. Los puentes de hidrógeno N–H···O=C entre cadenas les dan resistencia (piezas mecánicas, fibras, deportes). El <b>Kevlar</b> es una <b>aramida</b> (poliamida aromática, de p-fenilendiamina y cloruro de tereftaloílo): procesado desde una fase de <b>cristal líquido</b>, sus cadenas rígidas quedan muy alineadas y es muy resistente. En los apuntes, las flechas llevan al Kevlar los <b>altavoces</b>, los <b>chalecos antibalas</b>, las <b>piezas de aviones</b> y los <b>deportes</b>.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que en «Nylon 6,6» el primer número es el de C del ácido y el segundo el de la amina. Es al revés: <b>primero la diamina, después el diácido</b> (nylon 6,10 = hexametilendiamina + ácido sebácico, de 10 C). En el 6,6 no se nota porque los dos tienen 6 C.</div>
+  <h3>Poliuretanos</h3>
+  <span class="rx">HO–(CH<sub>2</sub>)<sub>4</sub>–OH + OCN–(CH<sub>2</sub>)<sub>6</sub>–NCO → –[O–(CH<sub>2</sub>)<sub>4</sub>–O–CO–NH–(CH<sub>2</sub>)<sub>6</sub>–NH–CO]<sub>n</sub>–</span>
+  <p>Diol + diisocianato. Si se añade <b>agua</b>, una parte del isocianato da un ácido carbámico inestable, –NH–COOH → –NH<sub>2</sub> + <b>CO<sub>2</sub>↑</b>, y el gas forma la <b>espuma</b> (colchones, aislantes). Al aumentar la longitud de cadena aumenta la resistencia; repelen el agua. El <b>Spandex</b> (licra, elastano) es un copolímero <b>poliuretano–poliurea</b>.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes</b> los poliuretanos van bajo «condensación (algo se libera)». La reacción diol + diisocianato es escalonada pero <b>no libera nada</b> (es una <b>poliadición</b>): el H del OH pasa al N. Solo se desprende CO<sub>2</sub> cuando se añade agua para espumar.</div>
+  <h3>Polisulfuros y poliéteres</h3>
+  <span class="rx">1,4-diclorobenceno + Na<sub>2</sub>S → polisulfuro (poli(sulfuro de fenileno)) + 2 NaCl</span>
+  <span class="rx">2,6-dimetilfenol + ½ O<sub>2</sub> (CuCl–piridina) → poli(óxido de fenileno) + H<sub>2</sub>O</span>
+  <p><b>Resinas epoxi</b>: bisfenol A + epiclorhidrina dan un <b>prepolímero</b> con anillos epóxido en los extremos (se elimina HCl); al <b>curarlo</b> con una amina (RNH<sub>2</sub>), los epóxidos se abren y forman una red con grupos –OH. Son adhesivos excelentes: <b>pegan por los puentes de H de sus OH</b>.</p>
+  <h3>Plásticos fenólicos</h3>
+  <p>Fenol + formaldehído (HCHO): se forman metiloles (–CH<sub>2</sub>OH) en posiciones orto y para que condensan entre sí liberando agua y forman puentes –CH<sub>2</sub>– y –CH<sub>2</sub>–O–CH<sub>2</sub>– en <b>tres dimensiones</b>: red muy entrecruzada, <b>más rígida, más resistente y menos soluble</b>: un <b>termoestable</b>, la <b>baquelita</b> (en los apuntes, «vaquelita»), usada en placas de circuitos impresos.</p>
+
+  <div class="lab">
+    <h3>Simulación · ¿cuánto pesa la cadena y cuánto subproducto sale?</h3>
+    <canvas id="cvCond" height="280"></canvas>
+    <div class="ctrl">
+      <label>Polímero <select id="kSel"></select></label>
+      <label>Extensión p <input id="kP" type="range" min="0.9" max="0.9999" step="0.0001" value="0.995"></label>
+    </div>
+    <div class="read" id="kR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Carothers con estequiometría exacta: X<sub>n</sub> = 1/(1−p) restos de monómero. Para AA + BB, M<sub>n</sub> ≈ X<sub>n</sub>·M<sub>0</sub>/2 (M<sub>0</sub> = unidad repetitiva con sus dos restos); para el nylon 6 (un solo monómero) M<sub>n</sub> ≈ X<sub>n</sub>·M<sub>0</sub>. Se desprecian los grupos terminales.</p>
+  </div>
+
+  <div class="lab">
+    <h3>Seminario · Kevlar y Spandex</h3>
+    <p><b>Spandex</b> (copolímero poliuretano–poliurea): muy elástico. Mallas y <i>leggings</i>, trajes de superhéroes, ropa deportiva transpirable e impermeable (tejidos tipo Dri-Fit) y bañadores de competición con los que se han rebajado récords de natación. <b>Kevlar</b> (poliamida aromática procesada desde cristal líquido): chalecos antibalas, canoas, velas de competición, membranas de altavoces de alta gama (el <i>tweeter</i>, aún más exigente, se hace de diamante sintético por CVD) y, mezclado con nylon, airbags, que tienen que hincharse y deshincharse en milisegundos.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Condensación = escalonado + molécula pequeña liberada. Poliésteres (PET, PC), poliamidas (nylon x,y: diamina, diácido; Kevlar), poliuretanos (en realidad poliadición; CO<sub>2</sub> con agua → espuma), polisulfuros, poliéteres (PPO, epoxi) y fenólicos (red 3D, termoestables).</div>
+  <details><summary>Completa la teoría: subproductos y usos</summary>
+    <ul>
+      <li>PET: metanol (transesterificación) o agua (desde ácido tereftálico). PC: HCl. Nylon 6,6: agua. PPS: NaCl. PPO: agua. Epoxi: HCl al hacer el prepolímero; nada al curar con aminas.</li>
+      <li>Nylon 6: un solo monómero (caprolactama o ácido 6-aminohexanoico); nylon 6,6: dos monómeros bifuncionales (A–A + B–B).</li>
+      <li>Aramidas (Kevlar): anillos aromáticos en la cadena → cadenas rígidas, cristal líquido, fibras de altísima resistencia.</li>
+      <li>Fenólicos y epoxi curadas: termoestables; PET, PC y nylon: termoplásticos.</li>
+      <li>Bisfenol A: disruptor endocrino; por eso hay envases «sin BPA».</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>PET (botellas), PC (transparente y resistente al impacto; BPA disruptor endocrino).</li><li>Nylon x,y: x = C de la diamina; Kevlar = aramida.</li><li>Poliuretano: diol + diisocianato; con agua, CO<sub>2</sub> → espuma.</li><li>Epoxi: pegan por puentes de H; fenólicos: red 3D, baquelita.</li><li><mark class="ojo">⚠️ Trampa: el poliuretano es poliadición (no libera nada) y el nylon x,y empieza por la diamina.</mark></li></ul></div>
+</section>
+
+<!-- 8 -->
+<section id="h8">
+  <h2><span class="num">8</span>Reacciones de adición iónica: polimerización catiónica y aniónica</h2>
+  <p class="lead">El doble enlace se puede abrir de forma homolítica (radicales) o heterolítica (iones). Qué vía funciona depende del sustituyente.</p>
+  <span class="rx">C=C → ·C–C· (homolítica, radicales)   ·   C=C → ⁻C–C⁺ (heterolítica, iones)</span>
+  <ul>
+    <li>Si R es <b>aceptor de electrones</b> (–CN, –COOR), el C del CH<sub>2</sub> queda δ+ y lo ataca un <b>nucleófilo</b>: <b>polimerización aniónica</b> (acrilonitrilo, metacrilatos).</li>
+    <li>Si R es <b>dador de electrones</b> (–OR, alquilos), el CH<sub>2</sub> queda δ− y lo ataca un <b>electrófilo</b> E<sup>+</sup>: <b>polimerización catiónica</b> (isobuteno, éteres vinílicos).</li>
+    <li>El estireno y el butadieno admiten las tres vías (tabla 3.1).</li>
+  </ul>
+  <h3>1) Polimerización catiónica</h3>
+  <p>El extremo activo es un carbocatión con su contraión (par iónico). La reacción se controla con la <b>polaridad del disolvente</b>: más polaridad → mayor constante dieléctrica → el par iónico está más <b>separado</b> → el catión está más libre → <b>mejor y más rápida polimerización</b>. Tabla 4.1 (estireno, HClO<sub>4</sub>): k<sub>p</sub> = 0,0012 dm³ mol⁻¹ s⁻¹ en CCl<sub>4</sub> (ε = 2,3) frente a 17,0 en (CH<sub>2</sub>Cl)<sub>2</sub> (ε = 9,72): unas 14 000 veces más rápida.</p>
+  <h3>2) Polimerización aniónica (en cadena)</h3>
+  <p><b>Metal alcalino en NH<sub>3</sub> líquido.</b> El K se disuelve cediendo su electrón, que queda <b>solvatado</b> por el amoniaco igual que el K<sup>+</sup>: K + NH<sub>3</sub>(l) → [K(NH<sub>3</sub>)<sub>n</sub>]<sup>+</sup> + e<sup>−</sup>(NH<sub>3</sub>) (disolución azul; los apuntes lo llaman electruro de potasio). Esa disolución se descompone lentamente formando la amida, que es el <b>iniciador</b>:</p>
+  <span class="rx">2 K + 2 NH<sub>3</sub> → 2 KNH<sub>2</sub> + H<sub>2</sub>↑</span>
+  <span class="rx">Iniciación: H<sub>2</sub>C=CH(CN) + K⁺NH<sub>2</sub>⁻ → H<sub>2</sub>N–CH<sub>2</sub>–C⁻H(CN) K⁺</span>
+  <span class="rx">Propagación: H<sub>2</sub>N–CH<sub>2</sub>–C⁻H(CN) + n H<sub>2</sub>C=CH(CN) → H<sub>2</sub>N–(CH<sub>2</sub>–CH(CN))<sub>n</sub>–CH<sub>2</sub>–C⁻H(CN) K⁺</span>
+  <span class="rx">Terminación: … –CH<sub>2</sub>–C⁻H(CN) + NH<sub>3</sub> → … –CH<sub>2</sub>–CH<sub>2</sub>(CN) + NH<sub>2</sub>⁻ (+ K⁺)</span>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> 2[K(NH<sub>3</sub>)<sub>6</sub>]<sup>+</sup>e<sup>−</sup> → 2 KNH<sub>2</sub> + 2 H<sup>+</sup> + 2 e<sup>−</sup>, con «H<sub>2</sub>↑» debajo. Así no está ajustada (sobran protones y electrones libres). La reacción global es <b>2 K + 2 NH<sub>3</sub> → 2 KNH<sub>2</sub> + H<sub>2</sub></b>: los electrones solvatados reducen el NH<sub>3</sub> (2 NH<sub>3</sub> + 2 e<sup>−</sup> → 2 NH<sub>2</sub><sup>−</sup> + H<sub>2</sub>).</div>
+  <p>La <b>etapa terminal</b> es la más difícil, por eso la propagación está favorecida. Si al terminar se <b>baja la temperatura</b>, la terminación se hace aún más difícil: como su energía de activación es mayor que la de la propagación, al enfriar se frena más, y las cadenas salen <b>más grandes</b>.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que «si baja la T, la E<sub>a</sub> de esta etapa aumenta». La energía de activación <b>no depende de T</b>: lo que pasa al bajar T es que se frena más la etapa con <b>mayor E<sub>a</sub></b> (terminación o transferencia) que la propagación, y por eso las cadenas salen más largas.</div>
+  <p><b>n-BuLi en hexano–Et<sub>2</sub>O: polímeros vivos.</b> Sin agua, oxígeno ni ácidos, no hay terminación: el carbanión sigue activo cuando se acaba el monómero (<b>polímero vivo</b>, muy estable y se puede almacenar) y solo «muere» cuando hacemos la etapa terminal a propósito (añadiendo un protón, CO<sub>2</sub>…). Con isopreno:</p>
+  <span class="rx">CH<sub>2</sub>=C(CH<sub>3</sub>)–CH=CH<sub>2</sub> + BuLi → Bu–CH<sub>2</sub>–C(CH<sub>3</sub>)=CH–CH<sub>2</sub><sup>−</sup> Li<sup>+</sup> → (+ n isopreno) → Bu–[CH<sub>2</sub>–C(CH<sub>3</sub>)=CH–CH<sub>2</sub>]<sub>n+1</sub><sup>−</sup> Li<sup>+</sup></span>
+  <p>Como todas las cadenas empiezan a la vez y crecen igual, la distribución es estrecha (Poisson, IP ≈ 1 + 1/X<sub>n</sub>) y la longitud se fija con la relación monómero/iniciador: <b>X<sub>n</sub> = [M]<sub>0</sub>·conversión/[I]<sub>0</sub></b>. Un polímero vivo permite añadir después otro monómero y hacer <b>copolímeros de bloque</b>.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes</b>, en el primer paso con BuLi falta el doble enlace: el anión alílico formado es Bu–CH<sub>2</sub>–C(CH<sub>3</sub>)<b>=</b>CH–CH<sub>2</sub><sup>−</sup> Li<sup>+</sup> (adición 1,4), como bien aparece en el segundo paso.</div>
+  <h3>Nylon 6 por apertura aniónica de anillo</h3>
+  <span class="rx">BuLi + caprolactama → Bu–CO–(CH<sub>2</sub>)<sub>5</sub>–NH<sup>−</sup> Li<sup>+</sup> → (+ n caprolactama) → Bu–[CO–(CH<sub>2</sub>)<sub>5</sub>–NH]<sub>n</sub>–CO–(CH<sub>2</sub>)<sub>5</sub>–NH<sup>−</sup> Li<sup>+</sup></span>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes</b> la caprolactama está dibujada como un anillo de 6 eslabones. La ε-caprolactama tiene <b>7</b> (6 C + N): –NH–(CH<sub>2</sub>)<sub>5</sub>–CO– cerrado en anillo.</div>
+  <p><b>Nylon 6</b>, –[NH–(CH<sub>2</sub>)<sub>5</sub>–CO]<sub>n</sub>–: procede de <b>un solo monómero</b> que lleva los dos grupos (A~B). <b>Nylon 6,6</b>, –[NH–(CH<sub>2</sub>)<sub>6</sub>–NH–CO–(CH<sub>2</sub>)<sub>4</sub>–CO]<sub>n</sub>–: de <b>dos monómeros difuncionales</b> (A~A + B~B).</p>
+
+  <div class="lab">
+    <h3>Simulación · polímero vivo (Poisson) frente a policondensación (Flory)</h3>
+    <canvas id="cvLive" height="290"></canvas>
+    <div class="ctrl">
+      <label>Monómero <select id="lM"><option value="104.15">Estireno (104,15)</option><option value="68.12">Isopreno (68,12)</option><option value="100.12">Metacrilato de metilo (100,12)</option><option value="53.06">Acrilonitrilo (53,06)</option></select></label>
+      <label>[M]<sub>0</sub>/[I]<sub>0</sub> <input id="lR" type="range" min="10" max="2000" step="1" value="200"></label>
+      <label>Conversión <input id="lC" type="range" min="0.01" max="1" step="0.001" value="1"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>Poisson (vivo)</span><span><i style="background:var(--ideal)"></i>Flory con el mismo X<sub>n</sub></span></div>
+    <div class="read" id="lRd"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> R aceptor → aniónica; R dador → catiónica. Catiónica: más polaridad del disolvente, par iónico más separado, más rápida. Aniónica: K/NH<sub>3</sub> (amida como iniciador) o BuLi; sin terminación → polímero vivo, IP ≈ 1, X<sub>n</sub> = [M]<sub>0</sub>·conv/[I]<sub>0</sub>.</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li>Catiónica: iniciadores ácidos (HClO<sub>4</sub>, TiCl<sub>4</sub>/H<sub>2</sub>O, I<sub>2</sub>); con el mismo disolvente, el catalizador también cambia k<sub>p</sub> (17,0 con HClO<sub>4</sub>, 6,0 con TiCl<sub>4</sub>/H<sub>2</sub>O y 0,003 con I<sub>2</sub> en dicloroetano).</li>
+      <li>Aniónica: el extremo es un carbanión; lo «matan» el agua, los alcoholes, el CO<sub>2</sub> o el O<sub>2</sub>, que por eso hay que excluir.</li>
+      <li>En NH<sub>3</sub> líquido la terminación es por transferencia de protón del disolvente (NH<sub>3</sub>) al carbanión.</li>
+      <li>Polímero vivo: IUPAC lo define como polimerización en cadena sin terminación ni transferencia irreversibles.</li>
+      <li>Masa de un polímero vivo: M<sub>n</sub> ≈ X<sub>n</sub>·M<sub>monómero</sub> + masa de los grupos terminales (Bu + H).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Homolítica → radicales; heterolítica → iones.</li><li>Catiónica: dadores (isobuteno, éteres vinílicos); disolvente polar acelera.</li><li>Aniónica: aceptores (acrilonitrilo); K/NH<sub>3</sub> → KNH<sub>2</sub>; BuLi → polímero vivo.</li><li>Nylon 6: un monómero (caprolactama); nylon 6,6: dos.</li><li><mark class="ojo">⚠️ Trampa: 2 K + 2 NH<sub>3</sub> → 2 KNH<sub>2</sub> + H<sub>2</sub>; bajar T alarga las cadenas.</mark></li></ul></div>
+</section>
+
+<!-- Ejemplo -->
+<section id="ejemplo">
+  <h2><span class="num">✎</span>Ejemplo resuelto integrador: nylon 6,6 de principio a fin</h2>
+  <p class="lead">Síntesis, cinética, masas medias, cristalinidad y tipo de material en un solo problema.</p>
+  <p><b>Enunciado:</b> se prepara nylon 6,6 a partir de ácido adípico y 1,6-hexanodiamina en proporción estequiométrica exacta. a) Escribe la reacción y di qué tipo de polimerización es. b) ¿Qué extensión p hace falta para M<sub>n</sub> = 20 000 g/mol? c) ¿Cuánta agua se libera por kg de polímero? d) ¿Cuál es el IP esperado a esa p? e) Una fibra del polímero tiene ρ = 1,14 g/cm³: ¿qué cristalinidad tiene? (ρ<sub>c</sub> = 1,213; ρ<sub>a</sub> = 1,07 g/cm³). f) ¿Es termoplástico o termoestable?</p>
+  <div class="step"><b class="n">1</b><div><b>a)</b> n HOOC–(CH<sub>2</sub>)<sub>4</sub>–COOH + n H<sub>2</sub>N–(CH<sub>2</sub>)<sub>6</sub>–NH<sub>2</sub> → –[NH–(CH<sub>2</sub>)<sub>6</sub>–NH–CO–(CH<sub>2</sub>)<sub>4</sub>–CO]<sub>n</sub>– + 2n H<sub>2</sub>O. <b>Policondensación</b> (crecimiento escalonado, A–A + B–B).</div></div>
+  <div class="step"><b class="n">2</b><div><b>b)</b> Unidad repetitiva C<sub>12</sub>H<sub>22</sub>N<sub>2</sub>O<sub>2</sub>: M<sub>0</sub> = 226,32 g/mol, con <b>dos</b> restos de monómero → 113,16 g/mol por resto. X<sub>n</sub> = 20 000/113,16 = <b>176,7</b>. Carothers: p = 1 − 1/X<sub>n</sub> = <b>0,99434</b> (un 99,43 % de los grupos tiene que reaccionar).</div></div>
+  <div class="step"><b class="n">3</b><div><b>c)</b> Por cada unidad repetitiva salen 2 H<sub>2</sub>O (36,03 g). 1000/226,32 = 4,419 mol de unidades → 4,419 × 36,03 = <b>159,2 g de agua por kg</b>.</div></div>
+  <div class="step"><b class="n">4</b><div><b>d)</b> Distribución más probable: IP = 1 + p = <b>1,994 ≈ 2</b>, así que M<sub>w</sub> ≈ 39 900 g/mol.</div></div>
+  <div class="step"><b class="n">5</b><div><b>e)</b> % c = ρ<sub>c</sub>(ρ<sub>s</sub> − ρ<sub>a</sub>)/[ρ<sub>s</sub>(ρ<sub>c</sub> − ρ<sub>a</sub>)] = 1,213·(1,14 − 1,07)/[1,14·(1,213 − 1,07)] = 0,08491/0,16302 = <b>52,1 %</b>. Semicristalino: el estirado de la fibra y los puentes de H ayudan a ordenar las cadenas.</div></div>
+  <div class="step"><b class="n">6</b><div><b>f)</b> Cadenas lineales unidas solo por puentes de H (no covalentes): <b>termoplástico</b>; funde (T<sub>m</sub> ≈ 265 °C) y se puede hilar en fibras.</div></div>
+  <div class="key"><b>Qué te enseña.</b> 1) X<sub>n</sub> de Carothers cuenta restos de monómero, no unidades repetitivas; 2) para 20 000 g/mol hace falta p &gt; 0,994: por eso el escalonado exige reacciones casi perfectas; 3) el subproducto se calcula por unidad repetitiva; 4) IP ≈ 2 al final; 5) la densidad da la cristalinidad; 6) cadena lineal → termoplástico.</div>
+</section>
+
+<!-- Simulacro -->
+<section id="simul">
+  <h2><span class="num">?</span>Simulacro del tema</h2>
+  <p class="lead">Diez preguntas al azar de las 80 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
+  <div id="quiz"></div>
+</section>
+
+<!-- Examen final -->
+<section id="exam">
+  <h2><span class="num">🎓</span>Examen final del Tema 13</h2>
+  <p class="lead">Como el de verdad: 24 preguntas (3 de cada apartado), 45 minutos y ninguna pista hasta que entregues. Después te doy la nota sobre 10, la explicación de cada pregunta y qué apartados repasar.</p>
+  <p style="font-size:15px;color:var(--soft)">Ten a mano papel y calculadora. Masas molares: C 12,011; H 1,008; N 14,007; O 15,999; S 32,06; Cl 35,45 g/mol. En los resultados numéricos puedes usar coma decimal.</p>
+  <div class="check" id="examen"></div>
+</section>
+
+</main>
+<footer>Material de estudio · Materiales (UVa) · Tema 13 completo · 8 apartados, 80 preguntas, problemas resueltos (con todos los ejemplos de los apuntes) y examen final · basado en los apuntes y las diapositivas del tema, con los huecos completados con Callister e IUPAC</footer>
+
+<script>
+"use strict";
+function fmtR(v){if(!isFinite(v))return String(v);if(v!==0&&Math.abs(v)<1e-3){var e=Math.floor(Math.log10(Math.abs(v)));return (+(v/Math.pow(10,e)).toPrecision(3)).toLocaleString('es-ES')+'·10<sup>'+e+'</sup>';}return (+v.toPrecision(4)).toLocaleString('es-ES',{maximumFractionDigits:6});}
+const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css = (()=>{ const m={}; return v => (v in m) ? m[v] : (m[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()); })(); /*movil-v2*/
+const $ = id => document.getElementById(id);
+const sci = (x,d=2) => { if(x===0||!isFinite(x)) return String(x); const e=Math.floor(Math.log10(Math.abs(x))); if(e>=-2&&e<5) return fmt(x, Math.max(0,Math.min(4,d+1-Math.max(e,0)))); return fmt(x/Math.pow(10,e),d)+'·10<sup>'+e+'</sup>'; };
+/* ---------- gráfica genérica ---------- */
+function setup(cv){ /*movil-v2*/ const r=window.devicePixelRatio||1, w=cv.clientWidth||cv._w||600, h=+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+  if(cv._w!==w||cv._h!==h||cv._r!==r){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); cv.style.height=h+'px'; cv._w=w; cv._h=h; cv._r=r; }
+  const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h); c.setLineDash([]); c.globalAlpha=1; return {c,w,h}; }
+function nice(span){ const p=Math.pow(10,Math.floor(Math.log10(span/5))); const m=span/5/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function plot(cv,o){
+  const {c,w,h}=setup(cv), L=62,Rt=18,T=16,B=46, W=w-L-Rt, H=h-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*W, Y=y=>T+(1-(y-o.ymin)/(o.ymax-o.ymin))*H;
+  c.font='13px Segoe UI, sans-serif'; c.fillStyle=css('--soft'); c.strokeStyle=css('--line'); c.lineWidth=1;
+  const sx=nice(o.xmax-o.xmin), sy=nice(o.ymax-o.ymin);
+  if(o.xcat) o.xcat.forEach((t,i)=>{const x=i+1;c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(t,X(x),T+H+18);});
+  else for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(fmt(x,sx<1?(sx<0.1?2:1):0),X(x),T+H+18);}
+  for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax+1e-9;y+=sy){c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+W,Y(y));c.stroke();c.textAlign='right';c.fillText(fmt(y,sy<1?(sy<0.1?2:1):0),L-8,Y(y)+4);}
+  c.strokeStyle=css('--ideal'); c.strokeRect(L,T,W,H);
+  if(o.ymin<0&&o.ymax>0){c.strokeStyle=css('--ideal');c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+W,Y(0));c.stroke();}
+  c.fillStyle=css('--ink'); c.textAlign='center'; c.fillText(o.xlabel,L+W/2,h-8);
+  c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillText(o.ylabel,0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,W,H); c.clip();
+  for(const b of (o.bands||[])){ c.fillStyle=b.color; c.globalAlpha=b.alpha||0.15; c.fillRect(X(b.x1),T,X(b.x2)-X(b.x1),H); c.globalAlpha=1; }
+  for(const s of o.series){ c.strokeStyle=s.color; c.lineWidth=s.width||2.5; c.setLineDash(s.dash||[]); c.beginPath(); let first=true;
+    for(const [x,y] of s.pts){ if(!isFinite(y)){first=true;continue;} if(first){c.moveTo(X(x),Y(y));first=false;} else c.lineTo(X(x),Y(y)); } c.stroke(); }
+  c.setLineDash([]);
+  for(const m of (o.marks||[])){ c.fillStyle=m.color; c.beginPath(); c.arc(X(m.x),Y(m.y),m.r||6,0,7); c.fill(); if(m.label){c.fillStyle=css('--ink');c.textAlign='left';c.fillText(m.label,X(m.x)+9,Y(m.y)-8);} }
+  for(const v of (o.vlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(X(v.x),T); c.lineTo(X(v.x),T+H); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,X(v.x)+6,T+16);} }
+  for(const v of (o.hlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(L,Y(v.y)); c.lineTo(L+W,Y(v.y)); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,L+6,Y(v.y)-5);} }
+  c.restore();
+}
+
+/* ===================== 1a. Distribución de masas ===================== */
+(function(){
+  const cv=$('cvDist'), sT=$('dTipo'), sX=$('dXn'), sS=$('dSig'), sM=$('dM0'), rd=$('dR');
+  function draw(){ const t=sT.value, Xn=+sX.value, sg=+sS.value, M0=+sM.value;
+    let xmax=t==='f'?Math.ceil(Xn*10):t==='p'?Math.ceil(Xn+10*Math.sqrt(Xn)+10):Math.ceil(Xn*Math.exp(3*sg+sg*sg)*1.5);
+    xmax=Math.min(Math.max(xmax,50),200000);
+    const N=new Float64Array(xmax+1);
+    if(t==='f'){ const p=1-1/Xn; for(let x=1;x<=xmax;x++) N[x]=Math.pow(p,x-1)*(1-p); }
+    else if(t==='p'){ const nu=Xn-1; let lf=0; for(let x=1;x<=xmax;x++){ const k=x-1; if(k>0) lf+=Math.log(k); N[x]=nu>0?Math.exp(-nu+k*Math.log(nu)-lf):(x===1?1:0); } }
+    else { const mu=Math.log(Xn)-sg*sg/2; for(let x=1;x<=xmax;x++) N[x]=Math.exp(-Math.pow(Math.log(x)-mu,2)/(2*sg*sg))/x; }
+    let s0=0,s1=0,s2=0,s3=0; for(let x=1;x<=xmax;x++){ const n=N[x]; s0+=n; s1+=n*x; s2+=n*x*x; s3+=n*x*x*x; }
+    const xn=s1/s0, xw=s2/s1, xz=s3/s2;
+    let cum=0, xplot=xmax; for(let x=1;x<=xmax;x++){ cum+=N[x]*x/s1; if(cum>0.995){ xplot=x; break; } }
+    xplot=Math.max(xplot,Math.ceil(xz*1.3));
+    const st=Math.max(1,Math.floor(xplot/400)), pts=[]; let ym=0;
+    for(let x=1;x<=xplot;x+=st){ const w=N[x]*x/s1; pts.push([x*M0/1000,w]); ym=Math.max(ym,w); }
+    plot(cv,{xmin:0,xmax:xplot*M0/1000,ymin:0,ymax:ym*1.15,xlabel:'M (kg/mol)',ylabel:'fracción en peso',series:[{pts,color:css('--real')}],
+      vlines:[{x:xn*M0/1000,color:css('--ideal'),label:'Mn'},{x:xw*M0/1000,color:css('--accent'),label:'Mw'},{x:xz*M0/1000,color:css('--third'),label:'Mz'}]});
+    rd.innerHTML='M<sub>n</sub> = <b>'+fmt(xn*M0,0)+'</b> g/mol · M<sub>w</sub> = <b>'+fmt(xw*M0,0)+'</b> g/mol · M<sub>z</sub> = <b>'+fmt(xz*M0,0)+'</b> g/mol · IP = M<sub>w</sub>/M<sub>n</sub> = <b>'+fmt(xw/xn,3)+'</b>. '+
+      (t==='f'?'Distribución más probable: IP = 1 + p = '+fmt(2-1/Xn,3)+' (tiende a 2).':t==='p'?'Polímero vivo: la curva es estrechísima (IP ≈ 1 + 1/X<sub>n</sub>).':'Distribución ancha: sube σ y verás cómo M<sub>w</sub> y M<sub>z</sub> se alejan de M<sub>n</sub>.'); }
+  [sX,sS,sM].forEach(s=>s.oninput=draw); sT.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 1b. Mezcla de dos fracciones ===================== */
+(function(){
+  const cv=$('cvMix'), a=$('mN1'), b=$('mM1'), c=$('mN2'), d=$('mM2'), rd=$('mR');
+  function draw(){ const n1=+a.value, M1=+b.value, n2=+c.value, M2=+d.value, s0=n1+n2;
+    if(s0<=0){ plot(cv,{xmin:0,xmax:210,ymin:0,ymax:1,xlabel:'M (kg/mol)',ylabel:'fracción en peso',series:[]}); rd.innerHTML='Pon algún mol en alguna de las dos fracciones.'; return; }
+    const s1=n1*M1+n2*M2, s2=n1*M1*M1+n2*M2*M2, s3=n1*M1*M1*M1+n2*M2*M2*M2, Mn=s1/s0, Mw=s2/s1, Mz=s3/s2, w1=n1*M1/s1, w2=n2*M2/s1;
+    plot(cv,{xmin:0,xmax:210,ymin:0,ymax:1.1,xlabel:'M (kg/mol)',ylabel:'fracción en peso w',
+      series:[{pts:[[M1/1000,0],[M1/1000,w1]],color:css('--real'),width:10},{pts:[[M2/1000,0],[M2/1000,w2]],color:css('--third'),width:10}],
+      vlines:[{x:Mn/1000,color:css('--ideal'),label:'Mn'},{x:Mw/1000,color:css('--accent'),label:'Mw'},{x:Mz/1000,color:css('--third'),label:'Mz'}]});
+    rd.innerHTML='Fracciones en número: '+fmt(n1/s0,3)+' y '+fmt(n2/s0,3)+' · en peso: '+fmt(w1,3)+' y '+fmt(w2,3)+'.<br>M<sub>n</sub> = Σn<sub>i</sub>M<sub>i</sub>/Σn<sub>i</sub> = <b>'+fmt(Mn,0)+'</b> · M<sub>w</sub> = <b>'+fmt(Mw,0)+'</b> · M<sub>z</sub> = <b>'+fmt(Mz,0)+'</b> g/mol · IP = <b>'+fmt(Mw/Mn,3)+'</b>.'; }
+  [a,b,c,d].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 2a. Torsión trans/gauche ===================== */
+(function(){
+  const cv=$('cvTors'), sE=$('tDE'), sT=$('tT'), rd=$('tR'), V3=12;
+  function draw(){ const dE=+sE.value, T=+sT.value, pts=[];
+    const V=f=>{ const r=f*Math.PI/180; return V3/2*(1+Math.cos(3*r))+dE/0.75*(1+Math.cos(r))/2; };
+    for(let i=0;i<=360;i++) pts.push([i,V(i)]);
+    const b=Math.exp(-dE*1000/(8.314*T)), fg=2*b/(1+2*b);
+    plot(cv,{xmin:0,xmax:360,ymin:0,ymax:V3+dE/0.75+1,xlabel:'ángulo de torsión (°) · trans = 180°',ylabel:'E (kJ/mol)',series:[{pts,color:css('--real')}],
+      hlines:[{y:8.314*T/1000,color:css('--third'),label:'RT = '+fmt(8.314*T/1000,2)+' kJ/mol'}],
+      marks:[{x:180,y:V(180),color:css('--accent'),label:'trans'},{x:60,y:V(60),color:css('--ideal'),label:'gauche'},{x:300,y:V(300),color:css('--ideal')}]});
+    rd.innerHTML='A '+T+' K: fracción gauche f<sub>g</sub> = 2e<sup>−ΔE/RT</sup>/(1 + 2e<sup>−ΔE/RT</sup>) = <b>'+fmt(100*fg,1)+' %</b>; trans <b>'+fmt(100*(1-fg),1)+' %</b>. '+
+      (fg<0.15?'Casi todo trans: cadena estirada, tipo varilla.':fg>0.55?'Muchos gauche al azar: ovillo estadístico muy plegado.':'Mezcla de trans y gauche al azar: ovillo estadístico.')+' (Límite a T muy alta: 2/3 gauche.)'; }
+  [sE,sT].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 2b. Volumen molar frente a T ===================== */
+(function(){
+  const cv=$('cvVm'), sG=$('vTg'), sM=$('vTm'), sX=$('vX'), sT=$('vT'), rd=$('vR');
+  function draw(){ const Tg=+sG.value, Tm0=Math.max(+sM.value,Tg+20), x=+sX.value/100, T=+sT.value, Tms=Tm0-20*(1-x);
+    const Va=t=>t<Tg?1+2e-4*(t-Tg):1+6e-4*(t-Tg);
+    const Vc=(t,tm)=>t<tm?Va(tm)-0.08-0.08*Math.max(0,(tm-Tg))*6e-4+1.5e-4*(t-tm):Va(t);
+    const A=[],C=[],S=[]; for(let t=-150;t<=350;t+=1){ A.push([t,Va(t)]); C.push([t,Vc(t,Tm0)]); S.push([t,t<Tms?(1-x)*Va(t)+x*Vc(t,Tms):Va(t)]); }
+    const all=[...A,...C].map(p=>p[1]), lo=Math.min(...all), hi=Math.max(...all);
+    plot(cv,{xmin:-150,xmax:350,ymin:lo-0.02,ymax:hi+0.02,xlabel:'T (°C)',ylabel:'Vm (relativo)',
+      series:[{pts:A,color:css('--ideal')},{pts:C,color:css('--accent')},{pts:S,color:css('--third'),width:3.5}],
+      vlines:[{x:Tg,color:css('--ideal'),label:'Tg'},{x:Tms,color:css('--third'),label:'Tm'},{x:T,color:css('--accent2'),label:'T'}]});
+    const est=T<Tg?'por debajo de T<sub>g</sub>: la parte amorfa es un <b>vidrio</b> rígido y los cristales están intactos.':T<Tms?'entre T<sub>g</sub> y T<sub>m</sub>: la parte amorfa es <b>gomosa</b> (cadenas móviles) y la cristalina sigue sólida: material tenaz.':'por encima de T<sub>m</sub>: todo está <b>fundido</b> (líquido viscoso).';
+    rd.innerHTML='Con un '+fmt(100*x,1)+' % de cristalinidad la muestra funde hacia <b>'+fmt(Tms,0)+' °C</b> (T<sub>m</sub>° = '+fmt(Tm0,0)+' °C para el cristal perfecto). A '+T+' °C está '+est+(x===0?' Totalmente amorfa: no hay salto de volumen, solo el cambio de pendiente en T<sub>g</sub>.':'')+(+sM.value<Tg+20?' (T<sub>m</sub> se ha subido a T<sub>g</sub> + 20 °C: siempre T<sub>g</sub> &lt; T<sub>m</sub>.)':''); }
+  [sG,sM,sX,sT].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 3. Módulo frente a T ===================== */
+(function(){
+  const cv=$('cvMod'), sTipo=$('mTipo'), sG=$('mTg'), sT=$('mT'), rd=$('modR');
+  const sig=(t,c,w)=>1/(1+Math.exp((t-c)/w));
+  function lE(t,k,Tg){ const g=sig(t,Tg,8);
+    if(k==='a') return 6+3.3*g-3*(1-sig(t,Tg+70,10));
+    if(k==='s'){ const Tm=Tg+160; return 7.8+1.5*g-3.8*(1-sig(t,Tm,6)); }
+    if(k==='e') return 6.3+3*g;
+    return 8.6+0.7*g; }
+  function draw(){ const k=sTipo.value, Tg=+sG.value, T=+sT.value, pts=[];
+    for(let t=-150;t<=350;t+=1) pts.push([t,lE(t,k,Tg)]);
+    plot(cv,{xmin:-150,xmax:350,ymin:3,ymax:10,xlabel:'T (°C)',ylabel:'log E (Pa)',series:[{pts,color:css('--real')}],
+      vlines:[{x:Tg,color:css('--ideal'),label:'Tg'},{x:T,color:css('--accent2'),label:'T'}].concat(k==='s'?[{x:Tg+160,color:css('--third'),label:'Tm'}]:[]),
+      marks:[{x:T,y:lE(T,k,Tg),color:css('--accent2')}]});
+    const v=lE(T,k,Tg);
+    const txt={a:T<Tg?'vítreo, duro y frágil':T<Tg+60?'gomoso (meseta corta)':'fluye: se puede moldear (termoplástico)',
+      s:T<Tg?'vítreo y rígido':T<Tg+160?'tenaz: amorfo gomoso + cristales que sostienen el material':'fundido: se puede moldear',
+      e:T<Tg?'¡vítreo y frágil! Un elastómero hay que usarlo por encima de T<sub>g</sub>':'gomoso: se estira y recupera gracias a los puentes covalentes; no fluye',
+      t:'rígido a casi cualquier T: la red covalente apenas deja moverse a las cadenas; no funde (a T muy alta se degradaría)'}[k];
+    rd.innerHTML='A '+T+' °C: E ≈ 10<sup>'+fmt(v,1)+'</sup> Pa → <b>'+txt+'</b>.'; }
+  sTipo.onchange=()=>{ const tg={a:100,s:70,e:-60,t:150}[sTipo.value]; sG.value=tg; sG.dispatchEvent(new Event('input')); draw(); };
+  [sG,sT].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 4. Generador de cadenas (tacticidad) ===================== */
+(function(){
+  const cv=$('cvTac'), sP=$('tPm'), sH=$('tHT'), bN=$('tNew'), rd=$('tacR'); let seed=1;
+  function rng(){ seed=(seed*16807)%2147483647; return (seed-1)/2147483646; }
+  function gen(n,Pm,HT){ const side=[], hh=[]; side.push(rng()<0.5?1:-1); for(let i=1;i<n;i++){ side.push(rng()<Pm?side[i-1]:-side[i-1]); hh.push(rng()>HT); } return {side,hh}; }
+  function draw(){ const Pm=+sP.value, HT=+sH.value/100; const s0=seed;
+    const big=gen(4000,Pm,HT); let m=0,mm=0,mr=0,rr=0;
+    for(let i=1;i<big.side.length;i++) if(big.side[i]===big.side[i-1]) m++;
+    for(let i=2;i<big.side.length;i++){ const a=big.side[i-1]===big.side[i-2], b=big.side[i]===big.side[i-1]; if(a&&b) mm++; else if(!a&&!b) rr++; else mr++; }
+    const nt=big.side.length-2, nd=big.side.length-1, nhh=big.hh.filter(x=>x).length;
+    seed=s0; const ch=gen(22,Pm,HT); seed=s0;
+    const {c,w,h}=setup(cv), y0=h/2, dx=(w-40)/(2*22), cx=i=>20+i*dx;
+    c.lineWidth=2.5; c.strokeStyle=css('--accent'); c.beginPath();
+    for(let i=0;i<44;i++){ const y=y0+(i%2?-14:14); if(i===0) c.moveTo(cx(i),y); else c.lineTo(cx(i),y); } c.stroke();
+    for(let j=0;j<22;j++){ const i=2*j+1, x=cx(i), y=y0-14, up=ch.side[j]>0;
+      c.strokeStyle=css('--accent2'); c.beginPath(); c.moveTo(x,y); const ye=up?y-46:y+74; c.lineTo(x,ye); c.stroke();
+      c.fillStyle=css('--accent2'); c.beginPath(); c.arc(x,ye,6,0,7); c.fill();
+      if(j>0&&ch.hh[j-1]){ c.strokeStyle=css('--bad'); c.lineWidth=5; c.beginPath(); c.moveTo(cx(i-2),y0-14); c.lineTo(cx(i-1),y0+14); c.lineTo(x,y0-14); c.stroke(); c.lineWidth=2.5; } }
+    c.fillStyle=css('--soft'); c.font='13px Segoe UI, sans-serif'; c.textAlign='left'; c.fillText('X arriba / X abajo del plano · rojo: unión cabeza–cabeza',20,h-12);
+    const tipo=Pm>=0.9?'predominantemente <b>isotáctico</b> (cristalizable)':Pm<=0.1?'predominantemente <b>sindiotáctico</b> (cristalizable)':Math.abs(Pm-0.5)<0.1?'<b>atáctico</b> (amorfo)':'de tacticidad intermedia (poco cristalino)';
+    rd.innerHTML='Cadena simulada de 4000 unidades: díadas m = <b>'+fmt(100*m/nd,1)+' %</b> (esperado '+fmt(100*Pm,1)+' %). Tríadas mm / mr / rr = <b>'+fmt(mm/nt,3)+' / '+fmt(mr/nt,3)+' / '+fmt(rr/nt,3)+'</b> (Bernoulli: '+fmt(Pm*Pm,3)+' / '+fmt(2*Pm*(1-Pm),3)+' / '+fmt((1-Pm)*(1-Pm),3)+'). Uniones cabeza–cabeza: '+fmt(100*nhh/(nd),1)+' %. Polímero '+tipo+(HT<0.95?'; además, los defectos cabeza–cabeza rompen la regularidad.':'.'); }
+  bN.onclick=()=>{ seed=(seed*48271)%2147483647||7; draw(); };
+  [sP,sH].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 5. Carothers ===================== */
+(function(){
+  const cv=$('cvCar'), sP=$('cP'), sR=$('cR'), rd=$('cRd');
+  const X=(p,r)=>(1+r)/(1+r-2*r*p);
+  function draw(){ const p=+sP.value, r=+sR.value, A=[], B=[];
+    for(let i=0;i<=600;i++){ const q=0.5+0.4999*i/600; A.push([q,Math.log10(X(q,1))]); B.push([q,Math.log10(X(q,r))]); }
+    plot(cv,{xmin:0.5,xmax:1,ymin:0,ymax:4.2,xlabel:'extensión de la reacción p',ylabel:'log10 Xn',series:[{pts:A,color:css('--ideal')},{pts:B,color:css('--third'),dash:r<1?[]:[6,5]}],
+      marks:[{x:p,y:Math.log10(X(p,r)),color:css('--accent2'),label:'Xn = '+fmt(X(p,r),1)}],hlines:[{y:2,color:css('--accent'),label:'Xn = 100 (mínimo útil)'}]});
+    rd.innerHTML='p = '+fmt(p,4)+', r = '+fmt(r,3)+': X<sub>n</sub> = (1 + r)/(1 + r − 2rp) = <b>'+fmt(X(p,r),1)+'</b> (con r = 1 sería 1/(1 − p) = '+fmt(X(p,1),1)+'). IP = 1 + p = <b>'+fmt(1+p,4)+'</b>. '+
+      (r<1?'Techo por el desajuste estequiométrico (p = 1): X<sub>n</sub> = (1 + r)/(1 − r) = <b>'+fmt((1+r)/(1-r),0)+'</b>.':'Con r = 1 el único límite es lo cerca de 1 que llegue p.'); }
+  [sP,sR].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 6a. Escalonado frente a cadena ===================== */
+(function(){
+  const cv=$('cvSC'), sC=$('scC'), sN=$('scN'), rd=$('scR');
+  function draw(){ const cvv=+sC.value, N=+sN.value, A=[], B=[];
+    for(let i=0;i<=500;i++){ const q=0.999*i/500; A.push([q,Math.log10(1/(1-q))]); B.push([q,Math.log10(N)]); }
+    plot(cv,{xmin:0,xmax:1,ymin:0,ymax:4,xlabel:'conversión (fracción de grupos o de monómero)',ylabel:'log10 Xn de las cadenas',series:[{pts:A,color:css('--real')},{pts:B,color:css('--third')}],
+      marks:[{x:cvv,y:Math.log10(1/(1-cvv)),color:css('--real')},{x:cvv,y:Math.log10(N),color:css('--third')}],vlines:[{x:cvv,color:css('--accent2')}]});
+    rd.innerHTML='Al '+fmt(100*cvv,1)+' % de conversión: escalonado X<sub>n</sub> = 1/(1 − p) = <b>'+fmt(1/(1-cvv),1)+'</b>; en cadena, las cadenas ya formadas tienen X<sub>n</sub> ≈ <b>'+fmt(N,0)+'</b> y queda un <b>'+fmt(100*(1-cvv),1)+' %</b> de monómero libre. '+
+      (1/(1-cvv)<N?'La cadena gana: cadenas largas desde el principio.':'Solo a conversiones altísimas el escalonado alcanza esas longitudes.'); }
+  [sC,sN].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 6b. Vida media del iniciador ===================== */
+(function(){
+  const cv=$('cvHalf'), sI=$('hI'), sT=$('hT'), sH=$('hTime'), rd=$('hR');
+  const I=[[1.8e15,128.7,'310–340'],[1e14,146,'382–402'],[6.3e15,157,'377–395'],[1.3e15,152.6,'378–398'],[5e13,170.5,'453–473']];
+  const kd=(i,T)=>I[i][0]*Math.exp(-I[i][1]*1000/(8.314*T));
+  function draw(){ const i=+sI.value, T=+sT.value, th=+sH.value, pts=[];
+    for(let t=300;t<=480;t+=0.5) pts.push([t,Math.log10(Math.LN2/kd(i,t)/3600)]);
+    const k=kd(i,T), t12=Math.LN2/k/3600, f=Math.exp(-k*th*3600);
+    plot(cv,{xmin:300,xmax:480,ymin:-3,ymax:6,xlabel:'T (K)',ylabel:'log10 t½ (h)',series:[{pts,color:css('--real')}],hlines:[{y:0,color:css('--ideal'),label:'t½ = 1 h'}],
+      marks:[{x:T,y:Math.max(-3,Math.min(6,Math.log10(t12))),color:css('--accent2')}]});
+    rd.innerHTML='k<sub>d</sub> = '+sci(I[i][0],1)+'·e<sup>−'+fmt(I[i][1],1)+' kJ/RT</sup> = <b>'+sci(k,3)+' s⁻¹</b> a '+fmt(T,1)+' K → t<sub>½</sub> = ln2/k<sub>d</sub> = <b>'+(t12<1?fmt(t12*60,1)+' min':sci(t12,3)+' h')+'</b>. Tras '+fmt(th,1)+' h queda un <b>'+fmt(100*f,1)+' %</b> del iniciador. Intervalo recomendado: '+I[i][2]+' K.'; }
+  [sT,sH].forEach(s=>s.oninput=draw); sI.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 7. Condensación: masa y subproducto ===================== */
+(function(){
+  const cv=$('cvCond'), sS=$('kSel'), sP=$('kP'), rd=$('kR');
+  const L=[['PET (desde tereftalato de dimetilo)',192.17,'2 CH₃OH',64.08,2],['PET (desde ácido tereftálico)',192.17,'2 H₂O',36.03,2],['Policarbonato',254.28,'2 HCl',72.92,2],['Nylon 6,6',226.32,'2 H₂O',36.03,2],['Nylon 6,10',282.43,'2 H₂O',36.03,2],['Kevlar',238.25,'2 HCl',72.92,2],['Poli(sulfuro de fenileno)',108.16,'2 NaCl',116.88,2],['Poli(óxido de fenileno)',120.15,'H₂O',18.02,1],['Poliuretano (butanodiol + HDI)',258.32,'nada (poliadición)',0,2],['Nylon 6 (desde ácido 6-aminohexanoico)',113.16,'H₂O',18.02,1]];
+  L.forEach((x,i)=>{ const o=document.createElement('option'); o.value=i; o.textContent=x[0]; sS.appendChild(o); }); sS.value=3;
+  function draw(){ const e=L[+sS.value], p=+sP.value, pts=[];
+    const Mn=q=>1/(1-q)*e[1]/e[4];
+    for(let i=0;i<=500;i++){ const q=0.9+0.0999*i/500; pts.push([q,Math.log10(Mn(q))]); }
+    plot(cv,{xmin:0.9,xmax:1,ymin:2,ymax:7,xlabel:'extensión p',ylabel:'log10 Mn (g/mol)',series:[{pts,color:css('--real')}],hlines:[{y:4,color:css('--ideal'),label:'10 000 g/mol'}],marks:[{x:p,y:Math.log10(Mn(p)),color:css('--accent2')}]});
+    rd.innerHTML='<b>'+e[0]+'</b>: unidad repetitiva M<sub>0</sub> = '+fmt(e[1],2)+' g/mol ('+(e[4]===2?'dos restos de monómero':'un resto de monómero')+'); se libera <b>'+e[2]+'</b> por unidad. Con p = '+fmt(p,4)+': X<sub>n</sub> = '+fmt(1/(1-p),1)+' → M<sub>n</sub> ≈ <b>'+fmt(Mn(p),0)+' g/mol</b>. Subproducto: <b>'+fmt(e[3]/e[1]*1000,1)+' g por kg de polímero</b>.'; }
+  sP.oninput=draw; sS.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 8. Polímero vivo frente a Flory ===================== */
+(function(){
+  const cv=$('cvLive'), sM=$('lM'), sR=$('lR'), sC=$('lC'), rd=$('lRd');
+  function draw(){ const M0=+sM.value, nu=Math.max(1,+sR.value*+sC.value), p=1-1/nu, xmax=Math.ceil(nu*4+20), st=Math.max(1,Math.floor(xmax/500));
+    const P=[], F=[]; let ym=0, lf=0; const lam=nu-1, poi=new Float64Array(xmax+1);
+    for(let x=1;x<=xmax;x++){ const k=x-1; if(k>0) lf+=Math.log(k); poi[x]=lam>0?Math.exp(-lam+k*Math.log(lam)-lf):(x===1?1:0); }
+    for(let x=1;x<=xmax;x+=st){ const wp=poi[x]*x/nu, wf=x*Math.pow(p,x-1)*(1-p)*(1-p); P.push([x,wp]); F.push([x,wf]); ym=Math.max(ym,wp,wf); }
+    plot(cv,{xmin:0,xmax:xmax,ymin:0,ymax:ym*1.1,xlabel:'grado de polimerización x',ylabel:'fracción en peso',series:[{pts:F,color:css('--ideal')},{pts:P,color:css('--real')}],vlines:[{x:nu,color:css('--accent2'),label:'Xn'}]});
+    rd.innerHTML='X<sub>n</sub> = [M]<sub>0</sub>·conversión/[I]<sub>0</sub> = <b>'+fmt(nu,1)+'</b> → M<sub>n</sub> ≈ X<sub>n</sub>·'+fmt(M0,2)+' + 58,12 (Bu + H) = <b>'+fmt(nu*M0+58.12,0)+' g/mol</b>. IP Poisson = 1 + (X<sub>n</sub>−1)/X<sub>n</sub>² = <b>'+fmt(1+(nu-1)/(nu*nu),4)+'</b> frente a IP Flory = 1 + p = <b>'+fmt(1+p,3)+'</b>.'; }
+  [sR,sC].forEach(s=>s.oninput=draw); sM.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+
+/* ---------- contenido por apartado: pistas de examen, 10 preguntas, problemas ---------- */
+const mc=(q,o,k,e)=>({type:'mc',q,o,k,e}), num=(q,v,tol,unit,e,hint,abs)=>({type:'num',q,v,tol,unit,e,hint,abs});
+const T='<mark class="ojo">⚠️ Trampa: ';
+const EXTRA = {
+ h1:{
+  tips:`<li><b>Fórmulas:</b> x = M<sub>p</sub>/M<sub>0</sub>; M<sub>n</sub> = Σn<sub>i</sub>M<sub>i</sub>/Σn<sub>i</sub>; M<sub>w</sub> = Σn<sub>i</sub>M<sub>i</sub>²/Σn<sub>i</sub>M<sub>i</sub>; M<sub>z</sub> = Σn<sub>i</sub>M<sub>i</sub>³/Σn<sub>i</sub>M<sub>i</sub>²; IP = M<sub>w</sub>/M<sub>n</sub>.</li>
+   <li><b>Pregunta típica:</b> asociar técnica y media (osmometría → M<sub>n</sub>; dispersión de luz → M<sub>w</sub>; ultracentrifugación → M<sub>z</sub>) y ordenar M<sub>n</sub> &lt; M<sub>w</sub> &lt; M<sub>z</sub>.</li>
+   <li><b>Problema típico:</b> calcular las medias e IP de una mezcla de fracciones, dadas en moles o en masas.</li>
+   <li><b>Error típico:</b> usar fracciones en peso donde van moles. Con masas: M<sub>n</sub> = Σm<sub>i</sub>/Σ(m<sub>i</sub>/M<sub>i</sub>), M<sub>w</sub> = Σm<sub>i</sub>M<sub>i</sub>/Σm<sub>i</sub>.</li>
+   <li><mark class="ojo">⚠️ Trampa: el denominador de M<sub>z</sub> es Σn<sub>i</sub>M<sub>i</sub>² (no Σn<sub>i</sub>M<sub>i</sub>), y en la GPC salen antes las cadenas largas.</mark></li>`,
+  quiz:[
+   mc('¿Qué técnica da la masa molar media en número, M<sub>n</sub>?',['La dispersión de luz, porque las cadenas grandes dispersan más luz','La osmometría (solo cuenta moléculas)','La ultracentrifugación, porque las cadenas grandes sedimentan antes','La difracción de rayos X de la parte cristalina'],1,'Las propiedades coligativas (presión osmótica) cuentan partículas: todas las moléculas pesan igual en la media → M<sub>n</sub>.'),
+   mc('En cualquier muestra con cadenas de distinto tamaño se cumple…',['M<sub>w</sub> &lt; M<sub>n</sub> &lt; M<sub>z</sub>','M<sub>n</sub> = M<sub>w</sub> = M<sub>z</sub>','M<sub>z</sub> &lt; M<sub>w</sub> &lt; M<sub>n</sub>','M<sub>n</sub> &lt; M<sub>w</sub> &lt; M<sub>z</sub>'],3,'Cada media pondera por una potencia más de M, así que las cadenas grandes pesan cada vez más: M<sub>n</sub> &lt; M<sub>w</sub> &lt; M<sub>z</sub>. Solo son iguales si la muestra es monodispersa.'),
+   mc('Un índice de polidispersidad IP = 1 indica que…',['todas las cadenas tienen el mismo tamaño','la distribución es la más probable de Flory, típica de una policondensación','el polímero es totalmente cristalino','la mitad de las cadenas mide el doble que la otra mitad'],0,'IP = M<sub>w</sub>/M<sub>n</sub> = 1 solo si todas las moléculas son iguales (monodisperso). La distribución de Flory tiene IP ≈ 2.'),
+   mc('¿Por qué la dispersión de luz da M<sub>w</sub> y no M<sub>n</sub>?',['Porque solo detecta las cadenas que están cristalizadas','Porque las cadenas grandes dispersan más','Porque mide la presión osmótica de la disolución','Porque separa las cadenas por tamaño en una columna porosa'],1,'Depende del tamaño y de la [soluto]: las cadenas grandes cuentan más → media en peso.'),
+   mc('En una cromatografía de exclusión por tamaños (GPC), ¿qué cadenas salen antes?',['Las más cortas, porque se mueven más deprisa','A la vez, porque en la GPC las cadenas solo se separan por su polaridad','Las más largas, porque no caben en los poros y no se retienen','Las más polares, porque apenas se adsorben'],2,'Las pequeñas entran en los poros del relleno y recorren más camino; las grandes quedan excluidas y eluyen primero. '+T+'en los apuntes esto aparece pegado a la ultracentrifugación, pero es la GPC.</mark>'),
+   mc('¿Cuál es la expresión correcta de M<sub>z</sub>?',['Σn<sub>i</sub>M<sub>i</sub>³ / Σn<sub>i</sub>M<sub>i</sub>','Σn<sub>i</sub>M<sub>i</sub>² / Σn<sub>i</sub>','Σn<sub>i</sub>M<sub>i</sub> / Σn<sub>i</sub>','Σn<sub>i</sub>M<sub>i</sub>³ / Σn<sub>i</sub>M<sub>i</sub>²'],3,'Numerador y denominador suben un grado respecto a M<sub>w</sub>, para que el cociente tenga unidades de masa molar. '+T+'los apuntes ponen Σn<sub>i</sub>M<sub>i</sub> en el denominador, y está mal.</mark>'),
+   mc('La fórmula –(CH<sub>2</sub>–CH<sub>2</sub>)<sub>n</sub>– corresponde a…',['el polietileno (PE)','el poli(tereftalato de etileno), PET','el poli(óxido de etileno), PEO','el polipropileno isotáctico'],0,'Es el polietileno. El PET es un poliéster con anillo aromático. '+T+'los apuntes la rotulan como «PET».</mark>'),
+   mc('Si a una muestra le añadimos unas pocas cadenas muy largas, ¿qué media cambia más?',['M<sub>n</sub>, porque cuenta todas las moléculas por igual','Las tres suben exactamente en la misma proporción','M<sub>z</sub>, que es la más sensible a las cadenas grandes','Solo el grado de polimerización de las cadenas cortas'],2,'Pocas cadenas apenas cambian el número de moléculas (M<sub>n</sub> casi igual), pero pesan muchísimo en M<sub>w</sub> y, sobre todo, en M<sub>z</sub> (M³ en el numerador).'),
+   num('Una mezcla tiene el mismo número de moles de cadenas de 20 000 g/mol y de 80 000 g/mol. Calcula M<sub>w</sub>.',68000,0.01,'g/mol','M<sub>w</sub> = (20 000² + 80 000²)/(20 000 + 80 000) = 6,8·10⁹/10⁵ = 68 000 g/mol (M<sub>n</sub> = 50 000 g/mol; IP = 1,36).','M<sub>w</sub> = Σn<sub>i</sub>M<sub>i</sub>²/Σn<sub>i</sub>M<sub>i</sub>; con n iguales, los n se simplifican.'),
+   num('Un poliestireno (M<sub>0</sub> = 104,15 g/mol) tiene M<sub>w</sub> = 3,12·10⁵ g/mol e IP = 1,5. Calcula su grado de polimerización medio en número.',1997,0.01,'','M<sub>n</sub> = M<sub>w</sub>/IP = 2,08·10⁵ g/mol; X<sub>n</sub> = M<sub>n</sub>/M<sub>0</sub> = 2,08·10⁵/104,15 = 1997.','Primero saca M<sub>n</sub> del IP; luego divide por la masa de la unidad repetitiva.')
+  ],
+  probs:[
+   {t:'Grado de polimerización (ejemplo de los apuntes)',
+    enun:'a) Un polietileno –(CH<sub>2</sub>–CH<sub>2</sub>)<sub>n</sub>– tiene n = 500. ¿Cuántos C tiene el esqueleto? b) ¿Qué grado de polimerización tiene un PE de M<sub>n</sub> = 28 000 g/mol? c) ¿Y un PVC –(CH<sub>2</sub>–CHCl)<sub>n</sub>– de M<sub>n</sub> = 62 500 g/mol?',
+    steps:['a) Cada unidad repetitiva aporta 2 C al esqueleto: 500 × 2 = <b>1000 C</b> (lo que anotan los apuntes).',
+     'b) M<sub>0</sub>(C<sub>2</sub>H<sub>4</sub>) = 2·12,011 + 4·1,008 = 28,05 g/mol → x = 28 000/28,05 = <b>998</b> ≈ 1000.',
+     'c) M<sub>0</sub>(C<sub>2</sub>H<sub>3</sub>Cl) = 62,50 g/mol → x = 62 500/62,50 = <b>1000</b>.',
+     'Como hay cadenas de muchos tamaños, estos x son <b>medios en número</b> (X<sub>n</sub>), porque parten de M<sub>n</sub>.']},
+   {t:'Medias de una mezcla dada en moles',
+    enun:'Una muestra contiene 2 mol de cadenas de 10 000 g/mol, 5 mol de 30 000 g/mol y 3 mol de 60 000 g/mol. Calcula M<sub>n</sub>, M<sub>w</sub>, M<sub>z</sub> e IP.',
+    steps:['Σn<sub>i</sub> = 10 mol; Σn<sub>i</sub>M<sub>i</sub> = 2·10⁴ + 5·3·10⁴ + 3·6·10⁴ = 3,5·10⁵ g.',
+     'M<sub>n</sub> = 3,5·10⁵/10 = <b>35 000 g/mol</b>.',
+     'Σn<sub>i</sub>M<sub>i</sub>² = 2·10⁸ + 5·9·10⁸ + 3·3,6·10⁹ = 1,55·10¹⁰ → M<sub>w</sub> = 1,55·10¹⁰/3,5·10⁵ = <b>44 286 g/mol</b>.',
+     'Σn<sub>i</sub>M<sub>i</sub>³ = 2·10¹² + 5·2,7·10¹³ + 3·2,16·10¹⁴ = 7,85·10¹⁴ → M<sub>z</sub> = 7,85·10¹⁴/1,55·10¹⁰ = <b>50 645 g/mol</b>.',
+     'IP = 44 286/35 000 = <b>1,265</b>. Se cumple M<sub>n</sub> &lt; M<sub>w</sub> &lt; M<sub>z</sub>.']},
+   {t:'Medias de una mezcla dada en masas',
+    enun:'Se mezclan 1 g de un polímero monodisperso de 10 000 g/mol con 1 g de otro de 100 000 g/mol. Calcula M<sub>n</sub>, M<sub>w</sub> e IP.',
+    steps:['Pasa a moles: n<sub>1</sub> = 1/10 000 = 1,0·10⁻⁴ mol; n<sub>2</sub> = 1/100 000 = 1,0·10⁻⁵ mol.',
+     'M<sub>n</sub> = masa total/moles totales = 2/(1,1·10⁻⁴) = <b>18 182 g/mol</b>.',
+     'M<sub>w</sub> = Σw<sub>i</sub>M<sub>i</sub> = 0,5·10 000 + 0,5·100 000 = <b>55 000 g/mol</b>.',
+     'IP = 55 000/18 182 = <b>3,03</b>: distribución muy ancha (bimodal).',
+     '<mark class="ojo">⚠️ Trampa: «a partes iguales en masa» no es lo mismo que «en moles»; aquí hay diez veces más cadenas cortas, y M<sub>n</sub> queda cerca de la fracción corta.</mark>']},
+   {t:'Técnicas y medias',
+    enun:'Para una misma muestra se obtienen tres valores: 85 000, 120 000 y 150 000 g/mol, con osmometría, dispersión de luz y ultracentrifugación (no en ese orden). Asigna cada valor, calcula el IP y explica por qué la GPC da algo más que una media.',
+    steps:['Osmometría cuenta moléculas → la media más baja: <b>M<sub>n</sub> = 85 000</b>.',
+     'Dispersión de luz pesa más las grandes → <b>M<sub>w</sub> = 120 000</b>. Ultracentrifugación, aún más → <b>M<sub>z</sub> = 150 000</b>.',
+     'IP = 120 000/85 000 = <b>1,41</b>.',
+     'La GPC separa las cadenas por tamaño (las largas salen antes porque no entran en los poros) y da la <b>curva de distribución completa</b>; de ella, calibrando, se calculan todas las medias.']}
+  ]},
+ h2:{
+  tips:`<li><b>Fórmulas:</b> f<sub>gauche</sub> = 2e<sup>−ΔE/RT</sup>/(1 + 2e<sup>−ΔE/RT</sup>); % cristalinidad = ρ<sub>c</sub>(ρ<sub>s</sub> − ρ<sub>a</sub>)/[ρ<sub>s</sub>(ρ<sub>c</sub> − ρ<sub>a</sub>)]·100.</li>
+   <li><b>Pregunta típica:</b> dibujar V<sub>m</sub> frente a T para un amorfo, un cristalino y un semicristalino, señalando T<sub>g</sub>, T<sub>m</sub> y T<sub>m</sub>°.</li>
+   <li><b>Conceptos:</b> T<sub>m</sub> = transición de primer orden (salto de V<sub>m</sub>); T<sub>g</sub> = cambio de pendiente (parte amorfa); siempre T<sub>g</sub> &lt; T<sub>m</sub>.</li>
+   <li><b>Error típico:</b> decir que en T<sub>g</sub> «funde» la parte amorfa.</li>
+   <li><mark class="ojo">⚠️ Trampa: la T<sub>m</sub> de un semicristalino es menor que T<sub>m</sub>° (cristales imperfectos e impurezas), y todo trans = varilla, no ovillo.</mark></li>`,
+  quiz:[
+   mc('Si todos los enlaces C–C de una cadena de PE están en trans, la cadena es…',['un ovillo estadístico muy compacto','una varilla rígida, estrecha y larga (zigzag plano)','una hélice 3<sub>1</sub>, como la del polipropileno isotáctico cristalino','una red tridimensional entrecruzada'],1,'La conformación todo trans es el zigzag plano extendido: una varilla. Los gauche al azar la pliegan en un ovillo.'),
+   mc('En la curva V<sub>m</sub>–T de un polímero 100 % cristalino, la fusión aparece como…',['un salto brusco de V<sub>m</sub> en T<sub>m</sub>','un simple cambio de pendiente en T<sub>g</sub>','una disminución de V<sub>m</sub> al calentar','un máximo de V<sub>m</sub> seguido de una caída lenta'],0,'Al fundir, el volumen cambia de golpe a T constante: transición de primer orden.'),
+   mc('¿Qué le ocurre a la parte amorfa de un polímero semicristalino al pasar por T<sub>g</sub>?',['Funde y absorbe el calor latente de fusión de los cristales','Cristaliza de golpe y se vuelve más densa','Pasa de vítrea a gomosa: las cadenas se mueven','Se entrecruza químicamente con la parte cristalina'],2,'En T<sub>g</sub> no hay fusión: cambia la pendiente de V<sub>m</sub> porque las cadenas empiezan a moverse. '+T+'los apuntes dicen «la parte amorfa se funde en la T<sub>g</sub>».</mark>'),
+   mc('Un polímero semicristalino funde algo por debajo de T<sub>m</sub>° porque…',['su T<sub>g</sub> siempre es mayor que su T<sub>m</sub>','las cadenas amorfas funden antes y arrastran consigo a los cristales','la fusión de los polímeros es una transición de segundo orden','sus cristales son pequeños e imperfectos y contiene impurezas'],3,'T<sub>m</sub>° es la del cristal perfecto. Defectos, cristales pequeños e impurezas rebajan la temperatura de fusión.'),
+   mc('¿Qué favorece un grado de cristalinidad alto?',['Cadenas atácticas con ramificaciones frecuentes','Cadenas regulares y enfriamiento lento','Un enfriamiento muy rápido desde el fundido (temple)','Copolimerizar al azar dos monómeros distintos'],1,'La regularidad y el tiempo para ordenarse (o el estirado, que alinea) favorecen los cristales.'),
+   mc('Al subir la temperatura, la fracción de enlaces gauche…',['disminuye, porque la conformación trans se estabiliza más','se queda fija en 1/3 a cualquier temperatura','aumenta, porque más enlaces superan la diferencia ΔE','solo depende de ΔE, no de la temperatura'],2,'Boltzmann: f<sub>g</sub> = 2e<sup>−ΔE/RT</sup>/(1 + 2e<sup>−ΔE/RT</sup>) crece con T y tiende a 2/3.'),
+   mc('Un polímero más cristalino suele ser…',['más denso, rígido y resistente','menos denso, más blando y más transparente','más soluble y con una T<sub>m</sub> menor','más flexible y con una T<sub>g</sub> más baja'],0,'Moléculas más juntas y mejor empaquetadas: más interacciones entre cadenas, más densidad y mejores propiedades mecánicas.'),
+   mc('Por debajo de su T<sub>g</sub>, un polímero amorfo es…',['un líquido viscoso que fluye lentamente','un elastómero que se estira y se recupera','un sólido cristalino con punto de fusión neto','un vidrio duro y frágil'],3,'Sin movilidad de los segmentos, el amorfo es un vidrio (como el PS o el PMMA a temperatura ambiente).'),
+   num('ΔE (gauche − trans) = 2,5 kJ/mol. ¿Qué porcentaje de enlaces está en gauche a 298 K?',42.2,0.01,'%','e<sup>−2500/(8,314·298)</sup> = 0,3646; f<sub>g</sub> = 2·0,3646/(1 + 2·0,3646) = 0,4217 → 42,2 %.','Hay dos gauche y una trans: no olvides el factor 2.'),
+   num('Un PET tiene ρ = 1,40 g/cm³. Con ρ<sub>c</sub> = 1,50 y ρ<sub>a</sub> = 1,31 g/cm³, ¿cuál es su cristalinidad?',50.75,0.01,'%','% c = 1,50·(1,40 − 1,31)/[1,40·(1,50 − 1,31)] = 0,135/0,266 = 50,8 %.','% c = ρ<sub>c</sub>(ρ<sub>s</sub> − ρ<sub>a</sub>)/[ρ<sub>s</sub>(ρ<sub>c</sub> − ρ<sub>a</sub>)]·100.')
+  ],
+  probs:[
+   {t:'Cristalinidad de un polietileno',
+    enun:'Un polietileno tiene ρ = 0,925 g/cm³. a) Calcula su cristalinidad (ρ<sub>c</sub> = 0,998; ρ<sub>a</sub> = 0,870 g/cm³, Callister). b) ¿Qué densidad tendría con un 50 % de cristalinidad?',
+    steps:['a) % c = 0,998·(0,925 − 0,870)/[0,925·(0,998 − 0,870)] = 0,05489/0,1184 = <b>46,4 %</b>.',
+     'b) Despeja ρ<sub>s</sub> de 0,50 = ρ<sub>c</sub>(ρ<sub>s</sub> − ρ<sub>a</sub>)/[ρ<sub>s</sub>(ρ<sub>c</sub> − ρ<sub>a</sub>)]: ρ<sub>s</sub> = ρ<sub>c</sub>ρ<sub>a</sub>/[ρ<sub>c</sub> − 0,5(ρ<sub>c</sub> − ρ<sub>a</sub>)] = 0,8683/0,934 = <b>0,930 g/cm³</b>.',
+     'Más densidad = más cristalino: el PE de alta densidad (lineal) cristaliza más que el de baja densidad (ramificado).',
+     '<mark class="ojo">⚠️ Trampa: la fórmula no es una simple regla de tres lineal en ρ: lleva ρ<sub>c</sub> y ρ<sub>s</sub> fuera del paréntesis porque se reparte en masa, no en volumen.</mark>']},
+   {t:'Trans y gauche con la temperatura',
+    enun:'Con ΔE = 2,5 kJ/mol entre gauche y trans, calcula el porcentaje de gauche a 150 K y a 373 K e interpreta la forma de la cadena.',
+    steps:['f<sub>g</sub> = 2b/(1 + 2b) con b = e<sup>−ΔE/RT</sup>.',
+     '150 K: b = e<sup>−2500/(8,314·150)</sup> = 0,1348 → f<sub>g</sub> = <b>21,2 %</b>.',
+     '373 K: b = 0,4466 → f<sub>g</sub> = <b>47,2 %</b>.',
+     'Al enfriar dominan los trans (tramos estirados, tendencia a varilla); al calentar hay casi la mitad de gauche al azar: <b>ovillo estadístico</b>. El límite a T infinita es 2/3.']},
+   {t:'Calentar un PET (lectura de la curva V<sub>m</sub>–T)',
+    enun:'Un PET semicristalino (T<sub>g</sub> ≈ 70 °C, T<sub>m</sub> ≈ 265 °C) se calienta de 25 a 300 °C. Describe qué pasa en cada tramo y cómo es la curva V<sub>m</sub>–T.',
+    steps:['25–70 °C: por debajo de T<sub>g</sub>. Parte amorfa vítrea, cristales intactos: V<sub>m</sub> crece poco (pendiente pequeña). Material rígido.',
+     'En 70 °C: <b>cambio de pendiente</b> (transición vítrea de la parte amorfa, que se vuelve gomosa). No hay salto de volumen.',
+     '70–265 °C: amorfo gomoso + cristales sólidos: material tenaz; V<sub>m</sub> crece con mayor pendiente.',
+     'En ≈ 265 °C: <b>salto de V<sub>m</sub></b> al fundir la parte cristalina (primer orden), algo por debajo de T<sub>m</sub>° del cristal perfecto. Por encima: líquido viscoso.']},
+   {t:'Cristalinidad de un polipropileno',
+    enun:'Un PP isotáctico tiene ρ = 0,904 g/cm³ (ρ<sub>c</sub> = 0,946; ρ<sub>a</sub> = 0,855 g/cm³). Calcula la cristalinidad. ¿Qué pasaría con un PP atáctico?',
+    steps:['% c = 0,946·(0,904 − 0,855)/[0,904·(0,946 − 0,855)] = 0,04635/0,08226 = <b>56,3 %</b>.',
+     'El isotáctico es regular y cristaliza (hélices 3<sub>1</sub>, como en las diapositivas).',
+     'El atáctico es irregular: casi no cristaliza, su densidad se acerca a 0,855 g/cm³ y es blando (amorfo por encima de su T<sub>g</sub>).']}
+  ]},
+ h3:{
+  tips:`<li><b>Clasificación:</b> fibras (cadenas alineadas por estirado), termoplásticos (sin enlaces entre cadenas, reversibles, solubles), termoestables (red covalente, irreversibles, insolubles), elastómeros (entrecruzamiento intermedio).</li>
+   <li><b>Pregunta típica:</b> ¿qué pasa al calentar y al enfriar un termoplástico y un termoestable? ¿Por qué un caucho recupera su forma y una fibra termoplástica no?</li>
+   <li><b>Vulcanización:</b> % en masa de S = n<sub>S</sub>·32,06/(n<sub>S</sub>·32,06 + 2·68,12) para entrecruzar todo el isopreno con n<sub>S</sub> átomos de S por puente.</li>
+   <li><b>Error típico:</b> llamar «termoestable» a un polímero que aguanta temperatura; lo que lo define es la red covalente.</li>
+   <li><mark class="ojo">⚠️ Trampa: un elastómero solo es elástico por encima de su T<sub>g</sub>; y un termoestable no se puede estirar.</mark></li>`,
+  quiz:[
+   mc('Un termoplástico se caracteriza por…',['tener una red covalente que impide fundirlo','carecer de enlaces covalentes entre cadenas','ser insoluble en cualquier disolvente','recuperar su forma al estirarlo, como un caucho'],1,'Cadenas unidas solo por fuerzas intermoleculares: el proceso con la temperatura es reversible (se pueden reciclar).'),
+   mc('Al calentar mucho un termoestable…',['funde y puede remoldearse muchas veces','se disuelve en agua caliente','se degrada sin fundir: el proceso es irreversible','se convierte en elastómero al pasar por su T<sub>m</sub>'],2,'La red covalente no deja que las cadenas fluyan: si se calienta demasiado se rompen enlaces y, al enfriar, ya no es el mismo polímero.'),
+   mc('¿Por qué un elastómero recupera su forma al dejar de estirarlo?',['Por sus puentes entre cadenas','Porque es un material totalmente cristalino','Porque se usa por debajo de su T<sub>g</sub>','Porque sus cadenas forman una red 3D muy densa'],0,'Entrecruzamiento intermedio: las cadenas se desenrollan al estirar, pero los puentes impiden que se deslicen y las devuelven al estado inicial.'),
+   mc('Al hilar una fibra estirándola mientras se enfría…',['disminuye la cristalinidad, porque se rompen cadenas','se forman enlaces covalentes entre las cadenas','la T<sub>g</sub> baja por debajo de la temperatura ambiente','las cadenas se alinean: más orden y resistencia'],3,'El estirado coloca las cadenas paralelas y más juntas: mejores interacciones, más cristalinidad y más resistencia a lo largo de la fibra.'),
+   mc('¿Cuál de estos materiales es un termoestable?',['El polietileno de una bolsa','La baquelita','El nylon 6,6 de una media','El PET de una botella'],1,'La baquelita forma una red tridimensional de puentes –CH<sub>2</sub>–. Los otros tres son termoplásticos lineales.'),
+   mc('Si estiramos una fibra de un termoplástico y la soltamos…',['vuelve enseguida a su longitud inicial, igual que una goma elástica vulcanizada','se rompen sus enlaces covalentes entre cadenas','no vuelve a su estado inicial, porque no hay enlaces que la recuperen','se transforma en un termoestable'],2,'Sin puentes covalentes, las cadenas deslizan unas sobre otras y la deformación queda. '+T+'eso es lo que distingue una fibra termoplástica de un elastómero.</mark>'),
+   mc('La vulcanización del caucho consiste en…',['entrecruzar el poliisopreno con puentes de S','hidrogenar todos los dobles enlaces del caucho','estirar el caucho para hacerlo cristalino','fundir el caucho y enfriarlo muy deprisa'],0,'Calentando con S se forman puentes –S<sub>x</sub>– entre cadenas: de una goma pegajosa se pasa a un elastómero.'),
+   mc('¿En qué intervalo de temperatura se usa un elastómero?',['Por debajo de su T<sub>g</sub>, cuando es vítreo','Exactamente a su temperatura de fusión','Siempre por encima de 200 °C','Por encima de su T<sub>g</sub>, cuando las cadenas son flexibles'],3,'Solo por encima de T<sub>g</sub> las cadenas pueden desenrollarse; por debajo el caucho es rígido y frágil.'),
+   num('¿Qué porcentaje en masa de azufre hace falta para entrecruzar todas las unidades de isopreno (C<sub>5</sub>H<sub>8</sub>, 68,12 g/mol) si cada puente une dos unidades y contiene 4 átomos de S?',48.5,0.01,'%','Cada puente: 4 S (128,24 g) y 2 isoprenos (136,24 g). % S = 128,24/(128,24 + 136,24) = 48,5 %. Con tanto S el producto sería duro (ebonita).','Plantea la «unidad» puente: 4 S + 2 C<sub>5</sub>H<sub>8</sub>.'),
+   num('Un caucho lleva un 5,0 % en masa de S, con 2 átomos de S por puente y cada puente uniendo dos unidades de isopreno (68,12 g/mol). ¿Qué porcentaje de las unidades de isopreno está entrecruzado?',11.2,0.02,'%','En 100 g: 5,0/32,06 = 0,156 mol S → 0,078 mol de puentes → 0,156 mol de isoprenos entrecruzados. Isopreno total: 95,0/68,12 = 1,395 mol → 11,2 %.','Cuenta moles de S, pásalos a puentes y cada puente a dos unidades.')
+  ],
+  probs:[
+   {t:'Clasificar materiales',
+    enun:'Clasifica y justifica: a) bolsa de PE; b) adhesivo epoxi curado; c) goma elástica; d) hilo de nylon; e) asa de cazuela de baquelita. ¿Cuáles se pueden reciclar fundiéndolos?',
+    steps:['a) <b>Termoplástico</b>: cadenas lineales sin enlaces covalentes entre sí; funde y se remoldea.',
+     'b) <b>Termoestable</b>: el curado con amina crea una red 3D. c) <b>Elastómero</b>: poliisopreno vulcanizado (entrecruzamiento intermedio).',
+     'd) <b>Fibra</b> de un termoplástico: cadenas alineadas por estirado (más cristalina y resistente). e) <b>Termoestable</b> (red fenol–formaldehído).',
+     'Reciclables por fusión: <b>a y d</b>. Los termoestables y el caucho vulcanizado no funden: se degradan.']},
+   {t:'Azufre en la vulcanización',
+    enun:'Para el poliisopreno (68,12 g/mol por unidad), calcula: a) el % en masa de S para entrecruzar todas las unidades con puentes de 1 átomo de S que unen dos unidades; b) la fracción de unidades entrecruzadas en un caucho con 3,0 % de S y puentes de 2 S.',
+    steps:['a) Por puente: 1 S (32,06 g) + 2 isoprenos (136,24 g) → % S = 32,06/168,30 = <b>19,0 %</b>.',
+     'b) En 100 g: 3,0/32,06 = 0,0936 mol S → 0,0468 mol de puentes → 0,0936 mol de unidades entrecruzadas.',
+     'Unidades totales: 97,0/68,12 = 1,424 mol → fracción = 0,0936/1,424 = <b>6,57 %</b>.',
+     'Pocos puentes: elastómero blando. Cuanto más S, más rígido y menos elástico.']},
+   {t:'Calentar un termoplástico y un termoestable',
+    enun:'Se calientan lentamente una pieza de PS (termoplástico amorfo, T<sub>g</sub> ≈ 100 °C) y otra de resina epoxi curada. Describe el comportamiento mecánico de cada una al subir la temperatura y al enfriar después.',
+    steps:['PS por debajo de 100 °C: vítreo, rígido y frágil (módulo ≈ 10⁹ Pa).',
+     'PS por encima de T<sub>g</sub>: cae el módulo varios órdenes; corta meseta gomosa y después <b>fluye</b>: se puede moldear. Al enfriar vuelve a ser el mismo vidrio (reversible).',
+     'Epoxi: la red covalente mantiene el módulo alto; en su T<sub>g</sub> baja poco y <b>no fluye</b>. Si se calienta demasiado se descompone y al enfriar no recupera su estructura (irreversible).',
+     '<mark class="ojo">⚠️ Trampa: «aguanta temperatura» no define al termoestable; lo que lo define es que no funde porque tiene red covalente.</mark>']}
+  ]},
+ h4:{
+  tips:`<li><b>Tipos de isomería:</b> arquitectura (rigidez → T<sub>g</sub>), orientación (cabeza–cola), configuración (iso, sindio, atáctico; ditácticos), geometría (cis/trans en dienos).</li>
+   <li><b>Pregunta típica:</b> ¿cuántos polímeros da el isopreno? 1,2 (3) + 3,4 (3) + 1,4 cis/trans (2) = 8.</li>
+   <li><b>Díadas y tríadas:</b> m (mismo lado), r (opuestos); Bernoulli: mm = P<sub>m</sub>², mr = 2P<sub>m</sub>(1 − P<sub>m</sub>), rr = (1 − P<sub>m</sub>)².</li>
+   <li><b>Error típico:</b> pensar que una cadena con centros quirales debe ser muy activa ópticamente.</li>
+   <li><mark class="ojo">⚠️ Trampa: en la adición 1,4 no hay centro quiral nuevo en el esqueleto: solo cis o trans.</mark></li>`,
+  quiz:[
+   mc('Un polímero isotáctico tiene…',['los sustituyentes alternados a uno y otro lado','todos los sustituyentes al mismo lado del plano de la cadena','los sustituyentes colocados al azar','dos centros quirales en cada unidad repetitiva, con la misma configuración'],1,'Isotáctico: misma configuración relativa en todos los centros; en zigzag plano, todos los X al mismo lado.'),
+   mc('¿Cuántos polímeros distintos pueden obtenerse del isopreno según los apuntes?',['8 (3 + 3 + 2)','3: uno por cada modo de adición','6: iso, sindio y atáctico de las adiciones 1,2 y 1,4','4: cis y trans de las adiciones 1,2 y 1,4'],0,'1,2 y 3,4 generan un centro quiral (iso, sindio, atáctico); la 1,4 deja un doble enlace en la cadena (cis o trans): 3 + 3 + 2 = 8.'),
+   mc('En la adición 1,4 del isopreno solo hay dos opciones porque…',['el C2 queda como centro quiral','la cadena queda totalmente saturada','queda un C=C en la cadena','el C4 queda libre como radical'],2,'La unidad –CH<sub>2</sub>–C(CH<sub>3</sub>)=CH–CH<sub>2</sub>– conserva un C=C: isomería geométrica (cis = caucho natural; trans = gutapercha).'),
+   mc('Si las dos vías de ataque al monómero CH<sub>2</sub>=CHX (por el CH<sub>2</sub> y por el CHX) son igual de probables…',['todos los X quedan en carbonos alternos','aparecen al azar uniones cabeza–cabeza y cola–cola','el polímero sale sindiotáctico','la cadena deja de crecer'],1,'Sin vía preferente, la orientación de cada unidad es aleatoria: se mezclan uniones cabeza–cola, cabeza–cabeza y cola–cola.'),
+   mc('Una cadena vinílica con muchos centros quirales casi no es ópticamente activa porque…',['los centros quirales se racemizan al polimerizar','el polímero que se forma es siempre atáctico','la luz polarizada no atraviesa los polímeros','solo los extremos «ven» asimetría y son pocos'],3,'En el centro de la cadena cada carbono tiene a ambos lados ramas casi iguales; los extremos (R<sub>1</sub> y R<sub>2</sub> distintos) son una fracción minúscula de la cadena.'),
+   mc('Según los apuntes, ¿qué efecto tiene una cadena más rígida sobre la T<sub>g</sub>?',['La baja, porque las cadenas se empaquetan peor','No la cambia: solo afecta a la T<sub>m</sub>','La hace coincidir con la T<sub>m</sub>','La sube'],3,'«Polímero más rígido, mayor T<sub>g</sub>»: el PEO, muy flexible por los –O–, tiene T<sub>g</sub> = 206 K.'),
+   mc('El polipropileno atáctico es…',['amorfo y blando, porque su cadena irregular no cristaliza','muy cristalino y de alta temperatura de fusión','el que se usa en fibras y piezas rígidas','idéntico en propiedades al isotáctico'],0,'Sin regularidad no hay cristales: el PP atáctico es un material amorfo y pegajoso; el útil es el isotáctico.'),
+   mc('Con P<sub>m</sub> = 0 (todas las díadas racémicas), el polímero es…',['isotáctico','atáctico','sindiotáctico','diisotáctico eritro'],2,'Todas las díadas r: sustituyentes siempre alternados → sindiotáctico. P<sub>m</sub> = 1 sería isotáctico y 0,5, atáctico.'),
+   num('En una polimerización con estadística de Bernoulli, P<sub>m</sub> = 0,3. ¿Qué fracción de tríadas es rr (sindiotáctica)?',0.49,0,'(fracción)','rr = (1 − P<sub>m</sub>)² = 0,7² = 0,49. Las otras: mm = 0,09 y mr = 0,42.','La probabilidad de dos díadas r seguidas es (1 − P<sub>m</sub>)·(1 − P<sub>m</sub>).',0.005),
+   num('En una cadena de X<sub>n</sub> = 500 unidades, ¿qué porcentaje de las unidades está en los extremos (las que dan actividad óptica)?',0.4,0.01,'%','Hay 2 extremos: 2/500 = 0,004 → 0,4 %. Por eso la actividad óptica total es tan pequeña.','Cada cadena tiene dos extremos.')
+  ],
+  probs:[
+   {t:'Los 8 polímeros del isopreno (apuntes)',
+    enun:'Escribe las unidades repetitivas que pueden formarse al polimerizar el isopreno, CH<sub>2</sub>=C(CH<sub>3</sub>)–CH=CH<sub>2</sub>, y cuenta cuántos polímeros distintos son posibles.',
+    steps:['<b>1,2</b>: –[CH<sub>2</sub>–C(CH<sub>3</sub>)(CH=CH<sub>2</sub>)]– : el C2 es quiral → iso, sindio, atáctico: <b>3</b>.',
+     '<b>3,4</b>: –[CH(C(CH<sub>3</sub>)=CH<sub>2</sub>)–CH<sub>2</sub>]– : el C3 es quiral → <b>3</b>.',
+     '<b>1,4</b>: –[CH<sub>2</sub>–C(CH<sub>3</sub>)=CH–CH<sub>2</sub>]– : doble enlace en la cadena → cis o trans: <b>2</b>.',
+     'Total: <b>8 polímeros</b>. El cis-1,4 es el caucho natural (elastómero) y el trans-1,4 la gutapercha (dura).']},
+   {t:'Tríadas con estadística de Bernoulli',
+    enun:'Un polímero vinílico se forma con P<sub>m</sub> = 0,8. Calcula las fracciones de tríadas mm, mr y rr y di qué tipo de polímero es.',
+    steps:['mm = P<sub>m</sub>² = <b>0,64</b>.',
+     'mr = 2P<sub>m</sub>(1 − P<sub>m</sub>) = 2·0,8·0,2 = <b>0,32</b> (el 2 porque cuentan mr y rm).',
+     'rr = (1 − P<sub>m</sub>)² = <b>0,04</b>. Suma: 1.',
+     'Predominantemente <b>isotáctico</b>, pero con defectos: cristalizará peor que uno con P<sub>m</sub> ≈ 1. Pruébalo en la simulación.']},
+   {t:'Orientación cabeza–cola (apuntes)',
+    enun:'Un radical R· ataca al monómero CH<sub>2</sub>=CHX. Escribe las dos vías posibles, las cadenas que resultan si predomina cada una o ninguna, y razona cuál suele predominar.',
+    steps:['Vía A: R· + CH<sub>2</sub>=CHX → R–CH<sub>2</sub>–ĊHX (el radical queda en el C que lleva X). Vía B: → ĊH<sub>2</sub>–CHX–R.',
+     'Si domina una vía: –CH<sub>2</sub>–CHX–CH<sub>2</sub>–CHX– (<b>cabeza–cola</b>, X en carbonos alternos).',
+     'Si no hay preferencia: aparecen –CHX–CHX– (cabeza–cabeza) y –CH<sub>2</sub>–CH<sub>2</sub>– (cola–cola) al azar.',
+     'Suele predominar la <b>vía A</b>: el radical en el carbono sustituido está más estabilizado y el CH<sub>2</sub> está menos impedido.']},
+   {t:'Arquitectura y T<sub>g</sub>',
+    enun:'Ordena por T<sub>g</sub> y justifica: poli(óxido de etileno) –(CH<sub>2</sub>–CH<sub>2</sub>–O)<sub>n</sub>–, poli(alcohol vinílico) –(CH<sub>2</sub>–CHOH)<sub>n</sub>– y poliacetaldehído –(CH(CH<sub>3</sub>)–O)<sub>n</sub>–.',
+    steps:['PEO: enlaces –O– muy flexibles y sin grupos laterales → T<sub>g</sub> más baja, <b>206 K</b>.',
+     'Poliacetaldehído: el –CH<sub>3</sub> lateral dificulta el giro → <b>243 K</b>.',
+     'Poli(alcohol vinílico): los –OH forman puentes de H entre cadenas → <b>358 K</b>.',
+     'Orden: PEO &lt; poliacetaldehído &lt; PVA. <mark class="ojo">⚠️ Trampa: los apuntes escriben «CH» como sustituyente en las dos últimas; con –CH<sub>3</sub> la segunda sería PP (T<sub>g</sub> ≈ 260 K), que no cuadra con 358 K.</mark>']}
+  ]},
+ h5:{
+  tips:`<li><b>Fórmulas:</b> p = (N<sub>0</sub> − N)/N<sub>0</sub>; X<sub>n</sub> = 1/(1 − p); con desajuste, X<sub>n</sub> = (1 + r)/(1 + r − 2rp); IP = 1 + p.</li>
+   <li><b>Pregunta típica:</b> rehacer el ejemplo 10 A + 10 B (X<sub>n</sub> y X<sub>máx</sub>) y calcular X<sub>n</sub> para p = 0,95, 0,99 y 0,9999.</li>
+   <li><b>Diferencias escalonado/cadena:</b> quién reacciona, iniciador, monómero residual, evolución de M.</li>
+   <li><b>Error típico:</b> meter p en %, o confundir «no queda monómero» con «p = 1».</li>
+   <li><mark class="ojo">⚠️ Trampa: en el ejemplo, X<sub>n</sub> va en unidades A–B (empieza en 0,5); en Carothers, en restos de monómero (empieza en 1).</mark></li>`,
+  quiz:[
+   mc('En el crecimiento escalonado…',['solo el monómero reacciona con el extremo activo de una cadena','reacciona cualquier par de moléculas complementarias','hace falta siempre un iniciador radicalario','queda monómero sin reaccionar hasta el final'],1,'Monómeros, oligómeros y cadenas reaccionan entre sí; cada reacción es un escalón. No hay iniciador.'),
+   mc('Según Carothers, con p = 0,95 el grado de polimerización medio es…',['20','95, porque X<sub>n</sub> = 100·p','200, el doble que con p = 0,99','1,95, porque X<sub>n</sub> = 1 + p'],0,'X<sub>n</sub> = 1/(1 − 0,95) = 20. Hace falta p ≥ 0,99 para X<sub>n</sub> ≥ 100. (1 + p es el IP, no X<sub>n</sub>.)'),
+   mc('Ejemplo 10 A + 10 B: en el primer instante en que ya no queda monómero libre quedan 6 moléculas para 10 unidades A–B. ¿Cuánto vale X<sub>n</sub>?',['10, porque ya han reaccionado todas las moléculas','0,5, igual que al principio','1,7: las cadenas aún son muy cortas','5, la mitad de las unidades repetitivas'],2,'Quedan 6 moléculas para 10 unidades: X<sub>n</sub> = 10/6 = 1,7. '+T+'que no quede monómero no significa que la reacción haya terminado (p = 0,70).</mark>'),
+   mc('La extensión p de la reacción se define como…',['la fracción de monómero que queda sin reaccionar','el número de moléculas que quedan en el reactor','la masa de polímero formado por litro','(N<sub>0</sub> − N)/N<sub>0</sub>: fracción de grupos reaccionados'],3,'Cada reacción elimina una molécula: p = (N<sub>0</sub> − N)/N<sub>0</sub> y N = N<sub>0</sub>(1 − p).'),
+   mc('¿Qué efecto tiene un pequeño exceso de uno de los dos monómeros?',['Aumenta X<sub>n</sub>, porque al haber más grupos funcionales reaccionan más veces','Limita X<sub>n</sub>, porque los extremos acaban todos con el grupo en exceso','Hace que el IP valga exactamente 1','Convierte la reacción en un crecimiento en cadena'],1,'Con r &lt; 1, cuando se agota el reactivo defectuoso todos los extremos llevan el mismo grupo y ya no pueden unirse: X<sub>n</sub> ≤ (1 + r)/(1 − r).'),
+   mc('Al final de una policondensación, el índice de polidispersidad tiende a…',['1, porque las cadenas crecen todas a la vez','1,5, como en la terminación por recombinación','2, porque IP = 1 + p','infinito, porque p tiende a 1'],2,'La distribución más probable tiene IP = 1 + p → 2.'),
+   mc('En la poliesterificación catalizada, X<sub>n</sub> frente al tiempo…',['crece linealmente, y más deprisa a mayor temperatura','es constante desde el principio de la reacción','disminuye, porque el medio se vuelve viscoso','crece exponencialmente, sin depender de T'],0,'Es la gráfica de los apuntes: rectas X<sub>n</sub>–t con mayor pendiente a T<sub>2</sub> &gt; T<sub>1</sub>.'),
+   mc('¿Por qué el crecimiento escalonado exige reacciones casi perfectas?',['Porque si no se forman termoestables','Porque el iniciador se agota antes de tiempo','Porque los monómeros se descomponen si no reaccionan','X<sub>n</sub> = 1/(1 − p) solo es alto con p ≈ 1'],3,'Con p = 0,99 apenas X<sub>n</sub> = 100; con 0,9999, 10 000. Hacen falta reacciones con rendimiento ≈ 100 % y monómeros muy puros.'),
+   num('¿Qué extensión p hay que alcanzar en una policondensación estequiométrica para tener X<sub>n</sub> = 200?',0.995,0,'','p = 1 − 1/X<sub>n</sub> = 1 − 1/200 = 0,995.','Despeja p de X<sub>n</sub> = 1/(1 − p).',0.0002),
+   num('En una policondensación con r = 0,99 (1 % de exceso de un monómero), ¿cuál es el X<sub>n</sub> máximo, con p = 1?',199,0.01,'','X<sub>n</sub> = (1 + r)/(1 − r) = 1,99/0,01 = 199.','Usa X<sub>n</sub> = (1 + r)/(1 + r − 2rp) con p = 1.')
+  ],
+  probs:[
+   {t:'El ejemplo 10 A + 10 B (apuntes y diapositiva)',
+    enun:'Se parte de 10 moléculas A y 10 B; la unidad repetitiva es A–B. Calcula X<sub>n</sub> (en unidades A–B) cuando hay 20, 15, 11, 6, 5 y 4 moléculas, y la extensión p en cada caso.',
+    steps:['X<sub>n</sub> = 10 unidades/N moléculas: 10/20 = <b>0,5</b>; 10/15 = <b>0,67</b>; 10/11 = <b>0,91</b>; 10/6 = <b>1,7</b>; 10/5 = <b>2,0</b>; 10/4 = <b>2,5</b>.',
+     'p = (20 − N)/20: 0; 0,25; 0,45; 0,70; 0,75; 0,80.',
+     'Comprueba Carothers en restos de monómero: 1/(1 − p) = 1; 1,33; 1,82; 3,33; 4; 5, justo el doble que en unidades A–B.',
+     'Lección: con N = 6 no queda monómero, pero la cadena media tiene menos de 2 unidades. El peso molecular alto solo llega al final.']},
+   {t:'Carothers con p = 95 %, 99 % y 99,99 % (apuntes)',
+    enun:'Calcula X<sub>n</sub> para p = 0,95, 0,99 y 0,9999 e interpreta.',
+    steps:['p = 0,95: X<sub>n</sub> = 1/0,05 = <b>20</b> (muy poco).',
+     'p = 0,99: X<sub>n</sub> = 1/0,01 = <b>100</b>: es lo mínimo; con menos, malas propiedades mecánicas (el material se rompe).',
+     'p = 0,9999: X<sub>n</sub> = <b>10 000</b>: mucho mejor.',
+     '<mark class="ojo">⚠️ Trampa: p en tanto por uno. Los apuntes escriben 1/(1 − 99), que daría un número negativo.</mark>']},
+   {t:'Desajuste estequiométrico',
+    enun:'Se prepara un poliéster con un 2 % de exceso de diol (r = 0,98). Calcula X<sub>n</sub> a p = 0,99 y a p = 1 y compáralo con el caso r = 1.',
+    steps:['X<sub>n</sub> = (1 + r)/(1 + r − 2rp).',
+     'p = 0,99: X<sub>n</sub> = 1,98/(1,98 − 1,9404) = 1,98/0,0396 = <b>50</b> (con r = 1 serían 100).',
+     'p = 1: X<sub>n</sub> = 1,98/0,02 = <b>99</b>: es el techo, por mucho que se alargue la reacción.',
+     'Por eso se pesan los monómeros con mucha exactitud (o se usa la sal de nylon, 1:1 exacta).']},
+   {t:'Deducir la ecuación de Carothers',
+    enun:'Deduce X<sub>n</sub> = 1/(1 − p) para una policondensación A–A + B–B estequiométrica.',
+    steps:['Inicialmente hay N<sub>0</sub> moléculas. Cada reacción entre un A y un B une dos moléculas en una: el número de moléculas baja en 1.',
+     'Si han reaccionado N<sub>0</sub> − N parejas de grupos, la fracción de grupos que ha reaccionado es p = (N<sub>0</sub> − N)/N<sub>0</sub>.',
+     'Despejando: N = N<sub>0</sub>(1 − p).',
+     'El grado de polimerización medio (restos por molécula) es X<sub>n</sub> = N<sub>0</sub>/N = <b>1/(1 − p)</b>.']}
+  ]},
+ h6:{
+  tips:`<li><b>Mecanismo radicalario:</b> iniciación (I → 2R·; R· + M), propagación, terminación por recombinación (cadena suma) o desproporción (dos cadenas, una insaturada).</li>
+   <li><b>Fórmulas:</b> [I] = [I]<sub>0</sub>e<sup>−k<sub>d</sub>t</sup>; t<sub>½</sub> = ln2/k<sub>d</sub>; k<sub>d</sub> = A e<sup>−E<sub>a</sub>/RT</sup>; calor = −ΔH<sub>p</sub>·m/M.</li>
+   <li><b>Pregunta típica:</b> rehacer la tabla de 20 monómeros (X<sub>n</sub>, X<sub>máx</sub>) y compararla con el escalonado.</li>
+   <li><b>Error típico:</b> pensar que en cadena el monómero se gasta primero, como en el escalonado.</li>
+   <li><mark class="ojo">⚠️ Trampa: «90 % sin reaccionar = 1/10» de los apuntes: 1/10 es lo que ha reaccionado.</mark></li>`,
+  quiz:[
+   mc('En la polimerización en cadena, el iniciador…',['es imprescindible para que empiece la reacción','solo acelera una reacción que iría igual sin él','se incorpora en cada una de las unidades repetitivas','solo interviene en la etapa de terminación'],0,'El monómero vinílico no reacciona solo: hace falta un R· (o un ion) que abra el primer doble enlace.'),
+   mc('Comparado con el escalonado, a la misma conversión el crecimiento en cadena da…',['cadenas más cortas y nada de monómero libre','X<sub>máx</sub> mayor y monómero libre','exactamente la misma distribución de tamaños','solo dímeros y trímeros'],1,'Las pocas cadenas activas son largas desde el principio, mientras el resto del monómero espera.'),
+   mc('En la terminación por recombinación de dos radicales…',['se forman dos cadenas, una con doble enlace terminal','la cadena se reactiva con luz ultravioleta','se unen las dos cadenas en una de longitud suma','el radical pasa a una molécula de disolvente'],2,'Acoplamiento: los dos electrones desapareados forman un enlace σ y queda una cadena el doble de larga.'),
+   mc('En la terminación por desproporción…',['las dos cadenas se unen en una sola','se genera un carbanión vivo','se libera una molécula de agua','un radical cede un H al otro'],3,'Dos cadenas muertas de la misma longitud que las activas; una acaba en C=C.'),
+   mc('Un monómero con dos alquilos en el mismo carbono, como el isobuteno, polimeriza…',['por radicales y por vía aniónica','solo por vía catiónica','solo por vía aniónica','igual de bien por las tres vías'],1,'Tabla 3.1: las olefinas 1,1-dialquiladas y los éteres vinílicos solo admiten la catiónica (sustituyentes dadores).'),
+   mc('La polimerización vinílica es exotérmica porque…',['se rompen enlaces σ y se forman enlaces π','se libera agua en cada adición','se cambia un enlace π por un enlace σ, más fuerte','el iniciador se descompone liberando calor'],2,'Por cada monómero se pierde un π y se gana un σ: −ΔH<sub>p</sub> entre 35 y 155 kJ/mol (tabla 3.9).'),
+   mc('Si subimos la temperatura de una polimerización con AIBN…',['su t<sub>½</sub> baja','el AIBN deja de descomponerse','la t<sub>½</sub> del AIBN aumenta','la reacción pasa a ser escalonada'],0,'k<sub>d</sub> = A e<sup>−E<sub>a</sub>/RT</sup> crece con T, así que t<sub>½</sub> = ln2/k<sub>d</sub> baja.'),
+   mc('En la tabla de los apuntes, con un 90 % de monómero sin reaccionar, X<sub>n</sub> = 10/19 porque…',['quedan 19 cadenas de igual longitud','hay 19 radicales activos','se han liberado 19 moléculas de agua','queda una cadena de 2 monómeros y 18 monómeros libres'],3,'Han reaccionado 2 de 20 monómeros, que forman una sola cadena: 18 + 1 = 19 moléculas. '+T+'1/10 es lo que ha reaccionado, no lo que queda.</mark>'),
+   num('Con k<sub>d</sub> = 1,8·10<sup>15</sup>·e<sup>−128,7 kJ/RT</sup> s<sup>−1</sup> (AIBN), ¿cuál es su vida media a 343 K, en horas?',4.26,0.02,'h','k<sub>d</sub> = 1,8·10<sup>15</sup>·e<sup>−128700/(8,314·343)</sup> = 4,52·10<sup>−5</sup> s<sup>−1</sup>; t<sub>½</sub> = 0,6931/4,52·10<sup>−5</sup> = 1,53·10⁴ s = 4,26 h.','Calcula k<sub>d</sub> con R = 8,314 J/mol·K y E<sub>a</sub> en J/mol; luego t<sub>½</sub> = ln2/k<sub>d</sub>.'),
+   num('¿Cuánto calor se libera al polimerizar 1,00 kg de estireno (104,15 g/mol, −ΔH<sub>p</sub> = 68,5 kJ/mol)?',658,0.01,'kJ','n = 1000/104,15 = 9,602 mol → Q = 9,602·68,5 = 658 kJ.','Pasa la masa a moles y multiplica por −ΔH<sub>p</sub>.')
+  ],
+  probs:[
+   {t:'El ejemplo de 20 monómeros en cadena (apuntes y diapositiva)',
+    enun:'Hay 20 monómeros (10 «unidades» de dos restos) y un solo radical que va creciendo. Calcula X<sub>n</sub> y X<sub>máx</sub> cuando queda sin reaccionar el 90, 80, 70, 55 y 25 % del monómero.',
+    steps:['90 %: han reaccionado 2 → 1 cadena + 18 monómeros = 19 moléculas: X<sub>n</sub> = 10/19 = <b>0,53</b>; X<sub>máx</sub> = 2/2 = <b>1</b>.',
+     '80 %: 4 en la cadena + 16 = 17: <b>0,59</b>; X<sub>máx</sub> = <b>2</b>. 70 %: 6 + 14 → 15: <b>0,67</b>; <b>3</b>.',
+     '55 %: 9 + 11 → 12: <b>0,83</b>; <b>4,5</b>. 25 %: 15 + 5 → 6: <b>1,7</b>; <b>7,5</b>.',
+     'Frente al escalonado (con 25 % de monómero libre, X<sub>máx</sub> = 2), aquí la cadena es mucho más larga pero el X<sub>n</sub> global sube despacio porque queda mucho monómero.']},
+   {t:'Mecanismo radicalario del estireno con AIBN',
+    enun:'Escribe las etapas de la polimerización del estireno iniciada con AIBN, (CH<sub>3</sub>)<sub>2</sub>C(CN)–N=N–C(CN)(CH<sub>3</sub>)<sub>2</sub>, y los productos de las dos terminaciones.',
+    steps:['Iniciación: AIBN → 2 (CH<sub>3</sub>)<sub>2</sub>Ċ(CN) + N<sub>2</sub>; R· + CH<sub>2</sub>=CHPh → R–CH<sub>2</sub>–ĊHPh (el radical queda en el C bencílico, estabilizado).',
+     'Propagación: R–CH<sub>2</sub>–ĊHPh + n CH<sub>2</sub>=CHPh → R–(CH<sub>2</sub>–CHPh)<sub>n</sub>–CH<sub>2</sub>–ĊHPh.',
+     'Recombinación: 2 ~CH<sub>2</sub>–ĊHPh → ~CH<sub>2</sub>–CHPh–CHPh–CH<sub>2</sub>~ (una cadena, con una unión cabeza–cabeza en el centro).',
+     'Desproporción: 2 ~CH<sub>2</sub>–ĊHPh → ~CH<sub>2</sub>–CH<sub>2</sub>Ph + ~CH=CHPh (dos cadenas, una insaturada).']},
+   {t:'Vida media del AIBN',
+    enun:'Para el AIBN (k<sub>d</sub> = 1,8·10<sup>15</sup>·e<sup>−128,7 kJ/RT</sup> s<sup>−1</sup>), calcula k<sub>d</sub> y t<sub>½</sub> a 333 K, la fracción que queda tras 5 h y t<sub>½</sub> a 353 K.',
+    steps:['333 K: k<sub>d</sub> = 1,8·10<sup>15</sup>·e<sup>−128700/(8,314·333)</sup> = <b>1,17·10<sup>−5</sup> s<sup>−1</sup></b>.',
+     't<sub>½</sub> = 0,6931/1,17·10<sup>−5</sup> = 5,95·10⁴ s = <b>16,5 h</b>.',
+     'Tras 5 h: [I]/[I]<sub>0</sub> = e<sup>−1,17·10<sup>−5</sup>·18000</sup> = <b>0,811</b> (81 %).',
+     '353 K: k<sub>d</sub> = 1,62·10<sup>−4</sup> s<sup>−1</sup> → t<sub>½</sub> = <b>1,19 h</b>. Veinte grados más: catorce veces más rápido. Por eso el AIBN se usa a 310–340 K.']},
+   {t:'Terminación y calor de polimerización',
+    enun:'a) Si la longitud cinética es ν = 500, ¿qué X<sub>n</sub> se obtiene con terminación por recombinación y por desproporción? b) ¿Cuánto calor se libera al polimerizar 1,00 kg de tetrafluoroetileno (−ΔH<sub>p</sub> = 155,5 kJ/mol)?',
+    steps:['a) Recombinación: se suman dos cadenas → X<sub>n</sub> = 2ν = <b>1000</b>.',
+     'Desproporción: cada cadena conserva su longitud → X<sub>n</sub> = ν = <b>500</b>.',
+     'b) M(C<sub>2</sub>F<sub>4</sub>) = 100,01 g/mol → n = 10,00 mol → Q = 10,00·155,5 = <b>1555 kJ</b>.',
+     'Es la polimerización más exotérmica de la tabla 3.9: hay que refrigerar bien (riesgo de que se dispare).']}
+  ]},
+ h7:{
+  tips:`<li><b>Reacciones que hay que saber escribir:</b> PET (+ CH<sub>3</sub>OH), policarbonato (+ HCl), nylon 6,6 (+ H<sub>2</sub>O), poliuretano (sin subproducto; CO<sub>2</sub> con agua), polisulfuro (+ NaCl), poli(óxido de fenileno) (+ H<sub>2</sub>O), epoxi, fenólicas.</li>
+   <li><b>Cálculo típico:</b> subproducto por kg = (masa liberada por unidad / M<sub>0</sub>)·1000; M<sub>n</sub> ≈ X<sub>n</sub>·M<sub>0</sub>/2 para AA + BB.</li>
+   <li><b>Aplicaciones:</b> PET botellas; PC gafas y faros (BPA disruptor endocrino); nylon piezas y fibras; Kevlar chalecos, velas, altavoces; Spandex ropa deportiva; epoxi adhesivos; baquelita circuitos.</li>
+   <li><b>Error típico:</b> nombrar el nylon x,y al revés.</li>
+   <li><mark class="ojo">⚠️ Trampa: el poliuretano es escalonado pero no libera nada (poliadición); la espuma sale del CO<sub>2</sub> que da el isocianato con agua.</mark></li>`,
+  quiz:[
+   mc('En el nylon 6,10, los números indican…',['6 C en el diácido y 10 C en la diamina','6 C en la diamina y 10 C en el diácido','6 unidades repetitivas y 10 cadenas','los grupos amida que aporta cada monómero'],1,'Primero la diamina (hexametilendiamina, 6 C), después el diácido (sebácico, 10 C). '+T+'los apuntes lo dicen al revés.</mark>'),
+   mc('¿Qué se libera al sintetizar PET a partir de tereftalato de dimetilo y etilenglicol?',['Metanol','Agua','HCl','CO<sub>2</sub>'],0,'Es una transesterificación (catalizada por CH<sub>3</sub>ONa): salen 2 CH<sub>3</sub>OH por unidad. Desde el ácido tereftálico saldría agua.'),
+   mc('La reacción diol + diisocianato que da un poliuretano…',['libera agua en cada escalón','libera HCl, que se neutraliza con NaOH','no desprende nada: es una poliadición','es una polimerización por radicales libres'],2,'El H del –OH pasa al N del isocianato: –O–CO–NH–. '+T+'los apuntes la meten en «condensación (algo se libera)».</mark>'),
+   mc('La espuma de poliuretano se forma porque…',['el diol hierve con el calor de la reacción','hay que inyectar aire a presión','el poliuretano se descompone y libera N<sub>2</sub>','el isocianato reacciona con agua y desprende CO<sub>2</sub>'],3,'–NCO + H<sub>2</sub>O → –NH–COOH → –NH<sub>2</sub> + CO<sub>2</sub>↑; el gas hincha el polímero.'),
+   mc('¿Por qué el policarbonato preocupa desde el punto de vista sanitario?',['Porque libera fosgeno al calentarlo en casa','Por el bisfenol A (disruptor endocrino)','Porque es radiactivo','Porque lleva plomo como catalizador'],1,'El BPA residual puede migrar; también está en el papel térmico de los tiques.'),
+   mc('Las resinas fenólicas (baquelita) son termoestables porque…',['sus cadenas son lineales y muy largas','son polímeros isotácticos','forman una red tridimensional de puentes –CH<sub>2</sub>– muy entrecruzada','se obtienen por radicales libres'],2,'Fenol + formaldehído condensan en orto y para en 3D: más rígido, más resistente y menos soluble.'),
+   mc('¿Qué da al Kevlar su resistencia excepcional?',['Cadenas rígidas muy alineadas','Su alto contenido en azufre','Ser un elastómero muy entrecruzado','Su estructura atáctica y amorfa'],0,'Es una aramida: anillos en la cadena, orden de cristal líquido y puentes N–H···O=C entre cadenas.'),
+   mc('Las resinas epoxi pegan tan bien porque…',['contienen cloro libre que ataca la superficie','son termoplásticos que funden sobre la pieza','se vulcanizan con azufre al aire','sus grupos –OH forman puentes de hidrógeno con la superficie'],3,'Al abrirse los epóxidos durante el curado quedan muchos –OH que se unen por puentes de H a la superficie.'),
+   num('¿Cuántos gramos de agua se liberan por kg de nylon 6,10 (unidad repetitiva C<sub>16</sub>H<sub>30</sub>N<sub>2</sub>O<sub>2</sub>, 282,43 g/mol; 2 H<sub>2</sub>O por unidad)?',127.6,0.01,'g','1000/282,43 = 3,541 mol de unidades × 36,03 g = 127,6 g de agua.','Cuenta unidades repetitivas en 1 kg y multiplica por la masa de agua de cada una.'),
+   num('El Kevlar (unidad C<sub>14</sub>H<sub>10</sub>N<sub>2</sub>O<sub>2</sub>, 238,25 g/mol) se hace con cloruro de tereftaloílo y p-fenilendiamina. ¿Cuántos gramos de HCl se liberan por kg de polímero?',306.1,0.01,'g','2 HCl por unidad (72,92 g). 1000/238,25 = 4,197 mol → 4,197 × 72,92 = 306,1 g.','Cada enlace amida desde un cloruro de ácido libera un HCl; hay dos por unidad repetitiva.')
+  ],
+  probs:[
+   {t:'Escribir las condensaciones (diapositivas)',
+    enun:'Escribe la síntesis y el subproducto de: a) PET; b) policarbonato; c) nylon 6,6; d) poli(sulfuro de fenileno); e) poli(óxido de fenileno).',
+    steps:['a) Tereftalato de dimetilo + etilenglicol (CH<sub>3</sub>ONa) → PET + <b>2 CH<sub>3</sub>OH</b>.',
+     'b) Bisfenol A + fosgeno → policarbonato + <b>2 HCl</b>. c) Ácido adípico + 1,6-hexanodiamina → nylon 6,6 + <b>2 H<sub>2</sub>O</b>.',
+     'd) 1,4-diclorobenceno + Na<sub>2</sub>S → polisulfuro + <b>2 NaCl</b>.',
+     'e) 2,6-dimetilfenol + ½ O<sub>2</sub> (CuCl–piridina, acoplamiento oxidativo) → poli(óxido de fenileno) + <b>H<sub>2</sub>O</b>.']},
+   {t:'Subproducto por kilo de polímero',
+    enun:'Calcula la masa de subproducto liberada por kg de: a) PET desde tereftalato de dimetilo (unidad 192,17 g/mol); b) policarbonato (254,28 g/mol); c) poli(sulfuro de fenileno) (108,16 g/mol).',
+    steps:['a) 2 CH<sub>3</sub>OH = 64,08 g por unidad: 1000/192,17 = 5,204 mol → <b>333,5 g de metanol</b>.',
+     'b) 2 HCl = 72,92 g: 1000/254,28 = 3,933 mol → <b>286,8 g de HCl</b>.',
+     'c) 2 NaCl = 116,88 g: 1000/108,16 = 9,246 mol → <b>1081 g de NaCl</b>: ¡más sal que polímero!',
+     'Moraleja: el subproducto pesa, y hay que eliminarlo para desplazar el equilibrio y llegar a p ≈ 1.']},
+   {t:'Nylon 6,10 de masa dada',
+    enun:'Se quiere nylon 6,10 (unidad repetitiva 282,43 g/mol) con M<sub>n</sub> = 30 000 g/mol, en proporción estequiométrica. ¿Qué extensión p hace falta?',
+    steps:['La unidad tiene dos restos de monómero: masa media por resto = 282,43/2 = 141,22 g/mol.',
+     'X<sub>n</sub> = 30 000/141,22 = <b>212,4</b>.',
+     'p = 1 − 1/X<sub>n</sub> = <b>0,99529</b>.',
+     '<mark class="ojo">⚠️ Trampa: si divides entre la unidad repetitiva entera (282,43) te sale X<sub>n</sub> = 106 y p = 0,9906, que es el doble de error en (1 − p).</mark>']},
+   {t:'Seminario: elegir el polímero',
+    enun:'¿Qué polímero del seminario usarías para: a) un bañador de competición; b) un chaleco antibalas; c) la membrana de un altavoz de gama alta; d) un airbag? Justifica.',
+    steps:['a) <b>Spandex</b> (poliuretano–poliurea): muy elástico, se ajusta al cuerpo; en tejidos técnicos, transpirable e impermeable.',
+     'b) <b>Kevlar</b>: fibras de aramida muy alineadas (cristal líquido), altísima resistencia a la tracción.',
+     'c) <b>Kevlar</b>: rígido, ligero y resistente; el <i>tweeter</i>, aún más exigente, se hace de diamante sintético por CVD.',
+     'd) Mezcla de <b>Kevlar y nylon</b>: tiene que aguantar hincharse y deshincharse en milisegundos.']}
+  ]},
+ h8:{
+  tips:`<li><b>Regla del sustituyente:</b> aceptor (–CN, –COOR) → aniónica; dador (–OR, alquilos) → catiónica; estireno y butadieno, las tres vías.</li>
+   <li><b>Catiónica:</b> disolvente más polar → par iónico más separado → más rápida (k<sub>p</sub> ×14 000 de CCl<sub>4</sub> a dicloroetano).</li>
+   <li><b>Aniónica:</b> 2 K + 2 NH<sub>3</sub> → 2 KNH<sub>2</sub> + H<sub>2</sub>; iniciación, propagación y terminación con NH<sub>3</sub>; BuLi → polímero vivo; X<sub>n</sub> = [M]<sub>0</sub>·conv/[I]<sub>0</sub>; IP ≈ 1.</li>
+   <li><b>Pregunta típica:</b> escribir el mecanismo del acrilonitrilo en K/NH<sub>3</sub> o del isopreno con BuLi; nylon 6 frente a 6,6.</li>
+   <li><mark class="ojo">⚠️ Trampa: la ecuación de los apuntes con «2 H⁺ + 2 e⁻» no está ajustada; y bajar T alarga las cadenas, no las acorta.</mark></li>`,
+  quiz:[
+   mc('Un monómero con un sustituyente aceptor de electrones (–CN) polimeriza bien por vía…',['catiónica, porque su doble enlace es rico en electrones','aniónica, porque el CH<sub>2</sub> queda δ+ y lo ataca un nucleófilo','de condensación, liberando HCN','de apertura de anillo exclusivamente'],1,'El aceptor deja el C terminal pobre en electrones: lo ataca un nucleófilo (NH<sub>2</sub><sup>−</sup>, Bu<sup>−</sup>) y el carbanión queda estabilizado por el CN.'),
+   mc('En la polimerización catiónica, aumentar la polaridad del disolvente…',['separa más el par iónico y acelera la polimerización','frena la reacción porque solvata el monómero','no influye: solo cuenta la temperatura','convierte la reacción en radicalaria'],0,'Más constante dieléctrica → par iónico más separado → catión más libre y reactivo (tabla 4.1).'),
+   mc('La reacción global de descomposición del potasio en NH<sub>3</sub> líquido es…',['K + NH<sub>3</sub> → KH + NH<sub>2</sub>','2 K + 2 NH<sub>3</sub> → 2 KNH<sub>2</sub> + 2 H<sup>+</sup> + 2 e<sup>−</sup>','2 K + 2 NH<sub>3</sub> → 2 KNH<sub>2</sub> + H<sub>2</sub>','K + NH<sub>3</sub> → K<sub>3</sub>N + H<sub>2</sub>O'],2,'Los electrones solvatados reducen el NH<sub>3</sub> a NH<sub>2</sub><sup>−</sup> + H<sub>2</sub>; la amida es el iniciador. '+T+'la versión con «2 H⁺ + 2 e⁻» de los apuntes no está ajustada.</mark>'),
+   mc('Un polímero vivo es…',['un polímero natural extraído de un ser vivo','un polímero biodegradable que se descompone solo','un biopolímero formado por proteínas','una cadena aniónica aún activa'],3,'Sin agua, O<sub>2</sub> ni ácidos, el carbanión no se destruye: puede almacenarse y seguir creciendo si se añade monómero.'),
+   mc('¿Qué ocurre si se baja la temperatura al final de una polimerización aniónica?',['La terminación se acelera mucho y por eso las cadenas salen bastante más cortas','La terminación se hace más difícil y las cadenas salen más grandes','La reacción pasa a ser catiónica','Se forma un termoestable'],1,'La terminación tiene la energía de activación más alta: al enfriar se frena más que la propagación y las cadenas crecen más.'),
+   mc('El nylon 6 se diferencia del nylon 6,6 en que…',['tiene el doble de grupos amida por unidad repetitiva','solo puede obtenerse por radicales','viene de un solo monómero','es un termoestable'],2,'Nylon 6: –[NH–(CH<sub>2</sub>)<sub>5</sub>–CO]– desde la caprolactama (A~B). Nylon 6,6: diamina + diácido (A~A + B~B).'),
+   mc('La distribución de tamaños de un polímero vivo es estrecha porque…',['todas las cadenas empiezan a la vez y crecen al mismo ritmo','las cadenas largas se rompen y se igualan','se purifica por GPC al terminar','la terminación por recombinación iguala las cadenas'],0,'Iniciación rápida y sin terminación: distribución de Poisson, IP ≈ 1 + 1/X<sub>n</sub>.'),
+   mc('En la polimerización aniónica del acrilonitrilo en NH<sub>3</sub> líquido, la terminación se produce…',['por recombinación de dos carbaniones','por desproporción entre dos cadenas','al añadir más potasio','al protonarse con el NH<sub>3</sub>'],3,'~CH<sub>2</sub>–C<sup>−</sup>H(CN) + NH<sub>3</sub> → ~CH<sub>2</sub>–CH<sub>2</sub>(CN) + NH<sub>2</sub><sup>−</sup>: transferencia de protón del disolvente.'),
+   num('Se polimeriza isopreno (68,12 g/mol) 2,0 mol/L con BuLi 4,0·10⁻³ mol/L hasta un 50 % de conversión. Estima M<sub>n</sub> (g/mol).',17088,0.01,'g/mol','X<sub>n</sub> = 2,0·0,50/4,0·10⁻³ = 250 → M<sub>n</sub> = 250·68,12 + 58,12 (Bu + H) ≈ 1,71·10⁴ g/mol.','En un polímero vivo, X<sub>n</sub> = [M]<sub>0</sub>·conversión/[I]<sub>0</sub>.'),
+   num('Según la tabla 4.1, ¿cuántas veces mayor es k<sub>p</sub> del estireno con HClO<sub>4</sub> en dicloroetano (17,0) que en CCl<sub>4</sub> (0,0012 dm³ mol⁻¹ s⁻¹)?',14167,0.015,'veces','17,0/0,0012 = 1,42·10⁴: el disolvente polar separa el par iónico.','Divide las dos constantes.')
+  ],
+  probs:[
+   {t:'Acrilonitrilo con K en NH<sub>3</sub> líquido (apuntes)',
+    enun:'Escribe la formación del iniciador y las etapas de iniciación, propagación y terminación de la polimerización del acrilonitrilo con K en NH<sub>3</sub>(l).',
+    steps:['El K se disuelve: K → K<sup>+</sup>(NH<sub>3</sub>) + e<sup>−</sup>(NH<sub>3</sub>) (electrón solvatado). Se forma la amida: <b>2 K + 2 NH<sub>3</sub> → 2 KNH<sub>2</sub> + H<sub>2</sub></b>.',
+     'Iniciación: H<sub>2</sub>C=CH(CN) + K<sup>+</sup>NH<sub>2</sub><sup>−</sup> → H<sub>2</sub>N–CH<sub>2</sub>–C<sup>−</sup>H(CN) K<sup>+</sup>.',
+     'Propagación: H<sub>2</sub>N–CH<sub>2</sub>–C<sup>−</sup>H(CN) + n H<sub>2</sub>C=CH(CN) → H<sub>2</sub>N–(CH<sub>2</sub>–CH(CN))<sub>n</sub>–CH<sub>2</sub>–C<sup>−</sup>H(CN) K<sup>+</sup>.',
+     'Terminación: + NH<sub>3</sub> → H<sub>2</sub>N–(CH<sub>2</sub>–CH(CN))<sub>n</sub>–CH<sub>2</sub>–CH<sub>2</sub>(CN) + NH<sub>2</sub><sup>−</sup> + K<sup>+</sup>.',
+     '<mark class="ojo">⚠️ Trampa: no escribas «+ 2 H⁺ + 2 e⁻» como en los apuntes: los electrones reducen el NH<sub>3</sub> y sale H<sub>2</sub>.</mark>']},
+   {t:'Isopreno con n-BuLi: polímero vivo (apuntes)',
+    enun:'Escribe la iniciación y la propagación del isopreno con n-BuLi en hexano–Et<sub>2</sub>O y explica qué es un polímero vivo.',
+    steps:['Iniciación (adición 1,4): CH<sub>2</sub>=C(CH<sub>3</sub>)–CH=CH<sub>2</sub> + BuLi → Bu–CH<sub>2</sub>–C(CH<sub>3</sub>)=CH–CH<sub>2</sub><sup>−</sup> Li<sup>+</sup>.',
+     'Propagación: + n isopreno → Bu–[CH<sub>2</sub>–C(CH<sub>3</sub>)=CH–CH<sub>2</sub>]<sub>n+1</sub><sup>−</sup> Li<sup>+</sup>.',
+     'Sin impurezas próticas no hay terminación: el carbanión sigue activo (<b>polímero vivo</b>), es estable y se puede almacenar.',
+     'Pasa a <b>polímero muerto</b> cuando hacemos la etapa terminal a propósito (p. ej., con metanol). Antes se puede añadir otro monómero: copolímero de bloque.']},
+   {t:'Masa de un poliestireno vivo',
+    enun:'a) Se polimeriza estireno 1,0 mol/L con BuLi 1,0·10⁻³ mol/L hasta conversión total. Calcula X<sub>n</sub>, M<sub>n</sub> e IP. b) ¿Cuántos mmol de BuLi harían falta para obtener 52 g de poliestireno de M<sub>n</sub> = 50 000 g/mol?',
+    steps:['a) X<sub>n</sub> = 1,0·1/1,0·10⁻³ = <b>1000</b>.',
+     'M<sub>n</sub> = 1000·104,15 + 58,12 (Bu + H) = <b>1,042·10⁵ g/mol</b>.',
+     'IP (Poisson) = 1 + (X<sub>n</sub> − 1)/X<sub>n</sub>² ≈ <b>1,001</b>: prácticamente monodisperso.',
+     'b) Cada BuLi da una cadena: n = 52/50 000 = 1,04·10⁻³ mol = <b>1,04 mmol</b> de BuLi.']},
+   {t:'Nylon 6 desde la caprolactama',
+    enun:'Escribe la polimerización aniónica de la caprolactama iniciada con BuLi. ¿Cuántas unidades tiene una cadena de M<sub>n</sub> = 22 630 g/mol? Compara con el nylon 6,6.',
+    steps:['BuLi abre el anillo: Bu–CO–(CH<sub>2</sub>)<sub>5</sub>–NH<sup>−</sup> Li<sup>+</sup>; el amiduro ataca otra caprolactama y la cadena crece: Bu–[CO–(CH<sub>2</sub>)<sub>5</sub>–NH]<sub>n</sub>–CO–(CH<sub>2</sub>)<sub>5</sub>–NH<sup>−</sup> Li<sup>+</sup>.',
+     'Unidad –[NH–(CH<sub>2</sub>)<sub>5</sub>–CO]–: C<sub>6</sub>H<sub>11</sub>NO = 113,16 g/mol → n = 22 630/113,16 = <b>200</b> unidades.',
+     'Nylon 6: un solo monómero con los dos grupos (A~B); en la apertura de anillo no se libera nada.',
+     'Nylon 6,6: diamina + diácido (A~A + B~B), policondensación con salida de agua.']}
+  ]}
+};
+
+/* ---------- componentes ---------- */
+/* ---------- componentes ---------- */
+function mkQ(c,onRes){
+  const d=document.createElement('div'); d.className='qitem';
+  d.innerHTML='<p class="qq">'+c.q+'</p>'; const fb=document.createElement('div'); fb.className='cfb';
+  if(c.type==='mc'){
+    c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1; const ok=j===c.k;
+      if(ok){b.classList.add('ok');fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e;}
+      else{b.classList.add('no');d.querySelectorAll('.opt')[c.k].classList.add('ok');fb.className='cfb no';fb.innerHTML='✘ No es esa. '+c.e;}
+      onRes&&onRes(ok); };
+      d.appendChild(b); });
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+c.unit+'</span> <button class="go">Comprobar</button> <button class="go">Ver solución</button>';
+    const inp=row.children[0], bOk=row.children[2], bSol=row.children[3]; let tries=0;
+    const check=()=>{ const x=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
+      tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
+      if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa las unidades y vuelve a probar.');} };
+    bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
+    d.appendChild(row);
+  }
+  d.appendChild(fb); return d;
+}
+function mkQuiz(list,title){
+  const box=document.createElement('div'); box.className='check';
+  box.innerHTML='<div class="qhead"><h4>'+title+'</h4><span class="qscore"></span></div><div class="dots"></div><div class="qbody"></div><div class="pbar"><button>◂ Anterior</button><button>Siguiente ▸</button><button>Empezar de nuevo</button></div>';
+  const dots=box.querySelector('.dots'), body=box.querySelector('.qbody'), sc=box.querySelector('.qscore'), [bP,bN,bR]=box.querySelectorAll('.pbar button');
+  let items=[], res=[], cur=0;
+  function build(){ body.innerHTML=''; dots.innerHTML=''; res=list.map(()=>null);
+    items=list.map((c,i)=>{ const it=mkQ(c,ok=>{res[i]=ok;paint();}); body.appendChild(it);
+      const dt=document.createElement('button'); dt.className='dot'; dt.textContent=i+1; dt.onclick=()=>go(i); dots.appendChild(dt); return it; });
+    go(0); }
+  function paint(){ const a=res.filter(x=>x!==null).length, o=res.filter(x=>x===true).length;
+    sc.textContent='Aciertos: '+o+' / '+a+' respondidas de '+list.length;
+    [...dots.children].forEach((d,i)=>{d.className='dot'+(i===cur?' cur':'')+(res[i]===true?' ok':res[i]===false?' no':'');});
+    if(a===list.length) sc.textContent+=o===list.length?' · ¡Perfecto!':o>=list.length*0.7?' · ¡Bien!':' · Repasa este apartado'; }
+  function go(i){ cur=Math.max(0,Math.min(list.length-1,i)); items.forEach((it,j)=>it.style.display=j===cur?'block':'none'); bP.disabled=cur===0; bN.disabled=cur===list.length-1; paint(); }
+  bP.onclick=()=>go(cur-1); bN.onclick=()=>go(cur+1); bR.onclick=build; build(); return box;
+}
+function mkProbs(sec,probs){
+  const h2=sec.querySelector('h2'), head=document.createElement('div'); head.className='shead';
+  h2.parentNode.insertBefore(head,h2); head.appendChild(h2);
+  const btn=document.createElement('button'); btn.className='pbtn'; btn.textContent='📘 Problemas tipo examen ('+probs.length+')'; head.appendChild(btn);
+  const box=document.createElement('div'); box.className='prob'; head.after(box);
+  const tabs=document.createElement('div'); tabs.className='ptabs'; box.appendChild(tabs); const panes=[];
+  probs.forEach((p,k)=>{ const tb=document.createElement('button'); tb.textContent='Problema '+(k+1); tabs.appendChild(tb);
+    const pane=document.createElement('div'); pane.innerHTML='<h4>'+p.t+'</h4><p class="enun">'+p.enun+'</p><p style="font-size:15px;color:var(--soft);margin:0">Inténtalo primero en papel. Luego ve abriendo la solución paso a paso.</p>'+
+      p.steps.map((s,i)=>'<div class="pstep"><b class="n">'+(i+1)+'</b><div>'+s+'</div></div>').join('')+'<div class="pbar"><button>Siguiente paso ▸</button><button>Ver todo</button><button>Ocultar solución</button></div>';
+    box.appendChild(pane); panes.push([tb,pane]);
+    const st=[...pane.querySelectorAll('.pstep')], [bN,bA,bH]=pane.querySelectorAll('.pbar button'); let n=0;
+    const upd=()=>{st.forEach((x,i)=>x.classList.toggle('show',i<n)); bN.disabled=n>=st.length; bN.textContent=n>=st.length?'Solución completa ✓':'Siguiente paso ▸';};
+    bN.onclick=()=>{n=Math.min(n+1,st.length);upd();}; bA.onclick=()=>{n=st.length;upd();}; bH.onclick=()=>{n=0;upd();}; upd();
+    tb.onclick=()=>panes.forEach(([t,pn],j)=>{t.classList.toggle('on',j===k); pn.style.display=j===k?'block':'none';}); });
+  panes[0][0].onclick(); btn.onclick=()=>{box.classList.toggle('open'); btn.classList.toggle('on');};
+}
+for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
+  mkProbs(sec,e.probs);
+  const t=document.createElement('div'); t.className='exam'; t.innerHTML='<h4>🎯 Para el examen</h4><ul>'+e.tips+'</ul>'; sec.appendChild(t);
+  sec.appendChild(mkQuiz(e.quiz,'✓ Comprueba que lo has entendido · '+e.quiz.length+' preguntas')); }
+
+/* ---------- simulacro: 10 preguntas al azar de todo el tema ---------- */
+(function(){
+  const all=[].concat(...Object.values(EXTRA).map(e=>e.quiz)), host=document.getElementById('quiz');
+  function nuevo(){ const pick=all.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    host.innerHTML=''; host.appendChild(mkQuiz(pick,'Simulacro · 10 preguntas al azar')); }
+  document.getElementById('nuevoSim').onclick=nuevo; nuevo();
+})();
+
+/* ---------- examen final del tema ---------- */
+(function(){
+  const host=document.getElementById('examen'), MIN=45;
+  const NOMBRE={}; document.querySelectorAll('nav a').forEach(a=>NOMBRE[a.getAttribute('href').slice(1)]=a.textContent);
+  let timer=null;
+  function ok(c,a){ if(a==null||a==='') return false; if(c.type==='mc') return a===c.k;
+    const x=parseFloat(String(a).replace(/\s/g,'').replace(',','.')); return isFinite(x)&&Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol); }
+  function nuevo(){
+    clearInterval(timer);
+    let pick=[]; for(const id in EXTRA){ pick.push(...EXTRA[id].quiz.map(c=>[Math.random(),{id,c}]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])); }
+    pick=pick.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    host.innerHTML='<div class="exhead"><span class="extime" id="exTime"></span><button class="pbtn" id="exNew">🔀 Nuevo examen</button></div><div class="nota" id="exNota" style="display:none"></div>';
+    const items=pick.map((p,i)=>{
+      const d=document.createElement('div'); d.className='exq'; d.innerHTML='<p class="qq"><b>'+(i+1)+'.</b> '+p.c.q+'</p>'; let ans=null;
+      if(p.c.type==='mc') p.c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t;
+        b.onclick=()=>{ if(d.dataset.done)return; ans=j; d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; d.appendChild(b); });
+      else { const row=document.createElement('div'); row.className='numrow'; row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+p.c.unit+'</span>';
+        row.firstChild.oninput=e=>{ans=e.target.value;}; d.appendChild(row); }
+      host.appendChild(d); return {p,d,get:()=>ans};
+    });
+    const bar=document.createElement('div'); bar.className='pbar'; bar.innerHTML='<button class="go entregar">✅ Entregar examen</button>'; host.appendChild(bar);
+    let left=MIN*60; const tEl=document.getElementById('exTime');
+    const tick=()=>{ tEl.textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' · '+pick.length+' preguntas · sin pistas hasta entregar'; if(left--<=0) entregar(); };
+    tick(); timer=setInterval(tick,1000);
+    function entregar(){
+      clearInterval(timer); let n=0; const mal={};
+      items.forEach(({p,d,get})=>{ d.dataset.done=1; const a=get(), good=ok(p.c,a); if(good) n++; else mal[p.id]=(mal[p.id]||0)+1;
+        d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
+        if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
+        const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmtR(p.c.v)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        d.appendChild(fb); });
+      const nota=n/items.length*10, nb=document.getElementById('exNota');
+      const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');
+      nb.innerHTML='Nota: '+fmt(nota,1)+' / 10 <small>('+n+' de '+items.length+' correctas)</small><br><small>'+(nota>=9?'¡Sobresaliente! ':nota>=7?'¡Notable! ':nota>=5?'Aprobado, pero hay que afinar. ':'Suspenso: repasa antes de volver a intentarlo. ')+(rep.length?'Repasa: '+rep.join(' · ')+'.':'Sin fallos.')+'</small>';
+      nb.style.display='block'; bar.innerHTML=''; tEl.textContent='Examen corregido · abajo tienes la explicación de cada pregunta'; nb.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    bar.querySelector('button').onclick=()=>{ const sin=items.filter(x=>x.get()==null||x.get()==='').length; if(!sin||confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?')) entregar(); };
+    document.getElementById('exNew').onclick=nuevo;
+  }
+  nuevo();
+})();
+
+/* ---------- casillas para escribir un valor exacto en cada deslizador ---------- */
+document.querySelectorAll('.ctrl input[type=range]').forEach(r=>{
+  const n=document.createElement('input'); n.className='exact'; n.inputMode='decimal'; n.value=String(+r.value).replace('.',','); n.title='Escribe un valor exacto y pulsa Intro';
+  r.after(n);
+  const aplica=()=>{ let v=parseFloat(n.value.replace(/\s/g,'').replace(',','.')); if(!isFinite(v)){n.value=String(+r.value).replace('.',',');return;}
+    v=Math.min(+r.max,Math.max(+r.min,v)); r.value=v; r.oninput&&r.oninput(); n.value=String(+r.value).replace('.',','); };
+  n.onchange=aplica; n.onkeydown=e=>{if(e.key==='Enter')aplica();};
+  r.addEventListener('input',()=>{n.value=String(+r.value).replace('.',',');});
+  const sel=r.closest('.ctrl').querySelector('select'); if(sel) sel.addEventListener('change',()=>{n.value=String(+r.value).replace('.',',');});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materiales · Tema 10 · Propiedades térmicas</title>
+<style>
+:root{
+  --bg:#f8f2fb; --card:#ffffff; --ink:#2b1636; --soft:#6b5876; --line:#ead9f2;
+  --accent:#8e24aa; --accent2:#0f766e; --ok:#15803d; --bad:#b91c1c; --hl:#f3e5f8;
+  --ideal:#64748b; --real:#8e24aa; --third:#0f766e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#3b0a4f 0%,#8e24aa 100%);color:#fff;padding:42px 20px 34px}
+header .wrap{max-width:980px;margin:0 auto}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.75}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.2}
+header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+section h2{margin:0 0 4px;font-size:25px}
+section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.lead{color:var(--soft);margin:2px 0 14px}
+.key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{background:#faff3c;border-left:5px solid #d6c600;color:#1f2600;box-shadow:0 0 0 1px #e8de00 inset;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn *,mark.ojo *{color:#1f2600 !important}
+mark.ojo{background:#faff3c;color:#1f2600;padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:var(--hl);border-radius:12px;border:1px dashed var(--line)}
+.fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr} header h1{font-size:27px} section{padding:20px 16px}}
+.lab{background:var(--hl);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.lab h3{margin:0 0 8px;font-size:16px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;display:block;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+.ctrl select,.ctrl button{font:inherit;font-size:15px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.out{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.read{font-size:15.5px;color:var(--soft);margin-top:8px;min-height:24px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.step{display:flex;gap:12px;margin:10px 0}
+.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.score{font-weight:700;font-size:18px;margin-top:10px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent2);color:var(--accent2);background:#fff;cursor:pointer;white-space:nowrap}
+.pbtn:hover,.pbtn.on{background:var(--accent2);color:#fff}
+.prob{display:none;border:2px solid var(--accent2);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--bg)}
+.prob.open{display:block}
+.prob h4{margin:0 0 6px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.prob .enun{font-weight:600;margin:0 0 10px}
+.prob .pstep{display:none;gap:12px;margin:10px 0}
+.prob .pstep.show{display:flex}
+.prob .pstep b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.prob .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prob .pbar button,.check button.go{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check{border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:18px 0 4px;background:var(--hl)}
+.check h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.check p.qq{margin:0 0 8px;font-weight:600}
+.check .opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check .opt.ok{background:#e9f7ee;border-color:var(--ok)} .check .opt.no{background:#fdecec;border-color:var(--bad)}
+.check .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check input.num{font:inherit;width:140px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.check .cfb{margin-top:8px;font-size:15px}
+.check .cfb.ok{color:var(--ok)} .check .cfb.no{color:var(--bad)}
+.check .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.check .qscore{font-size:14px;font-weight:700;color:var(--soft)}
+.check .dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.check .dot{font:inherit;font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.check .dot.cur{outline:2px solid var(--accent)} .check .dot.ok{background:#e9f7ee;border-color:var(--ok)} .check .dot.no{background:#fdecec;border-color:var(--bad)}
+.check .pbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.check .pbar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check button:disabled,.prob button:disabled{opacity:.45;cursor:default}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ptabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent2);background:#fff;color:var(--accent2);cursor:pointer}
+.ptabs button.on{background:var(--accent2);color:#fff}
+.exam{border-left:5px solid var(--accent);background:var(--hl);border-radius:10px;padding:12px 16px;margin:18px 0 4px}
+.exam h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.exam ul{margin:0;padding-left:20px} .exam li{margin:5px 0;font-size:15.5px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.extime{font-weight:700;color:var(--accent2)}
+.exq{border-top:1px solid var(--line);padding:12px 0}
+.check .opt.sel{border-color:var(--accent2);background:var(--hl);font-weight:600}
+.exq.ok{background:#f3fbf6} .exq.no{background:#fef6f6}
+.nota{font-size:24px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.nota small{font-size:15px;font-weight:500}
+.check button.entregar{font-weight:700;border-color:var(--accent);color:var(--accent)}
+input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);margin-left:6px}
+
+.rx{display:block;font-family:Consolas,"Cambria Math",monospace;font-size:15px;background:var(--hl);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.selout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15.5px;min-height:44px}
+.seg{flex-wrap:wrap} .seg button{margin:2px 0}
+h3{color:var(--accent2)}
+.res1{background:var(--hl);border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0} .res1 h4{margin:0 0 4px;color:var(--accent2);font-size:14px;text-transform:uppercase;letter-spacing:.06em} .res1 ul{margin:0;padding-left:20px} .res1 li{margin:3px 0;font-size:15.5px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+.app{background:#fff;border:1px solid var(--line);border-left:4px solid var(--third);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0;font-size:15.5px}
+.app b.t{color:var(--third)}
+svg text{font-family:"Segoe UI",system-ui,sans-serif}
+
+/* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.lab,.card,.box,.exam,.key,.tip,.warn,details{min-width:0;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+svg{height:auto}
+.ctrl label{flex-wrap:wrap;max-width:100%;min-width:0}
+.ctrl input[type=range]{flex:1 1 120px;min-width:100px;max-width:100%}
+.ctrl select{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f,.rx,.fi,code,pre{white-space:normal;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+canvas{touch-action:pan-y}
+@media (max-width:640px){
+  html{scroll-behavior:auto}
+  body{font-size:16px}
+  .lab{padding:10px}
+  .ctrl{gap:10px 14px}
+  input.exact{width:64px}
+}
+</style>
+<script>/*movil-resize*/(function(){var add=window.addEventListener.bind(window),w=innerWidth;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var g=f;f=function(e){if(innerWidth!==w)g(e);};}return add(t,f,o);};add('resize',function(){setTimeout(function(){w=innerWidth;},0);});})();</script>
+
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">3.º de Química · Universidad de Valladolid · Material interactivo</div>
+  <h1>Materiales · Tema 10 · Propiedades térmicas</h1>
+  <p>Cómo almacena un sólido el calor (capacidad térmica, Dulong-Petit y Debye), por qué se dilata y cuándo deja de hacerlo con normalidad (transiciones de fase, Invar), cómo lo transporta (electrones y fonones, ley de Lorenz) y por qué un cambio brusco de temperatura puede romperlo (choque térmico). Con simulaciones, problemas resueltos y examen final.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#h1">1 · Capacidad térmica</a>
+  <a href="#h2">2 · Dilatación</a>
+  <a href="#h3">3 · Transiciones e Invar</a>
+  <a href="#h4">4 · Conductividad</a>
+  <a href="#h5">5 · Choque térmico</a>
+  <a href="#ejemplo">Ejemplo</a>
+  <a href="#simul">Simulacro</a>
+  <a href="#exam">🎓 Examen final</a>
+</div></nav>
+
+<main>
+
+<!-- 1 -->
+<section id="h1">
+  <h2><span class="num">1</span>Capacidad térmica y calor específico</h2>
+  <p class="lead">Cuánta energía hay que darle a un sólido para subir su temperatura un grado, y por qué a temperatura alta casi todos piden lo mismo por mol de átomos.</p>
+  <p>Las tres propiedades térmicas del tema (capacidad térmica, dilatación y conductividad) nacen de lo mismo: al calentar un sólido, sus <b>átomos vibran</b> alrededor de su posición de equilibrio con más amplitud. Esas vibraciones colectivas de la red están cuantizadas; cada cuanto de vibración se llama <b>fonón</b>. En los metales hay además electrones libres que también pueden llevarse parte de la energía.</p>
+  <div class="grid2">
+    <div class="step"><b class="n">C</b><div><b>Capacidad térmica molar, C:</b> energía necesaria para elevar <b>1 K (1 °C)</b> la temperatura de <b>un mol</b> del material. Unidades: J mol⁻¹ K⁻¹ (o cal mol⁻¹ K⁻¹).</div></div>
+    <div class="step"><b class="n">c</b><div><b>Calor específico, c:</b> energía necesaria para elevar 1 K la temperatura de <b>1 g</b> (o 1 kg) del material. Unidades: J g⁻¹ K⁻¹. Es el más útil en ingeniería.</div></div>
+  </div>
+  <span class="f">C = c · M &nbsp;&nbsp;⟺&nbsp;&nbsp; c = C / M &nbsp;&nbsp;&nbsp;(M = masa molar)</span>
+  <p>Se distingue entre C<sub>p</sub> (a presión constante) y C<sub>V</sub> (a volumen constante). En los sólidos la diferencia es muy pequeña a temperatura ambiente, así que en este tema se usan casi como sinónimos (Callister).</p>
+
+  <h3>Ley de Dulong-Petit</h3>
+  <p>A temperatura suficientemente alta, cada átomo se comporta como un oscilador en tres direcciones; por equipartición, cada mol de átomos almacena 3RT de energía vibracional, y su capacidad térmica es:</p>
+  <span class="f">C ≈ 3R ≈ 24,9 J mol⁻¹ K⁻¹ ≈ 6 cal mol⁻¹ K⁻¹ &nbsp;&nbsp;(R = 8,314 J mol⁻¹ K⁻¹ = 1,987 cal mol⁻¹ K⁻¹)</span>
+  <p>Solo se cumple <b>a temperatura alta</b>. Para un compuesto, el valor límite es <b>3R por mol de átomos</b>: un mol de NaCl (2 átomos por fórmula) tiende a 2·3R ≈ 50 J mol⁻¹ K⁻¹, y uno de Al₂O₃ (5 átomos) a 5·3R ≈ 125 J mol⁻¹ K⁻¹ (regla de Neumann-Kopp).</p>
+
+  <h3>Qué pasa a baja temperatura: el modelo de Debye</h3>
+  <p>Al bajar la temperatura, C cae hacia cero. La razón es cuántica: las vibraciones de alta frecuencia necesitan cuantos de energía hν mayores que kT y quedan «congeladas». Debye trató la red como un medio elástico con una frecuencia máxima; de ahí sale una temperatura característica, la <b>temperatura de Debye θ<sub>D</sub></b>:</p>
+  <ul>
+    <li>Si <b>T ≫ θ<sub>D</sub></b>: C → 3R (Dulong-Petit).</li>
+    <li>Si <b>T ≪ θ<sub>D</sub></b>: <span class="fi">C<sub>V</sub> ≈ (12π⁴/5)·R·(T/θ<sub>D</sub>)³</span>, la <b>ley T³ de Debye</b>.</li>
+    <li>A T = θ<sub>D</sub> ya se alcanza el 95 % de 3R.</li>
+  </ul>
+  <p>θ<sub>D</sub> es alta cuando la red es <b>rígida</b> (enlaces fuertes) y los átomos son <b>ligeros</b>: vibraciones de frecuencia alta. Por eso los <b>cerámicos</b> (y el diamante, θ<sub>D</sub> ≈ 2200 K) llegan a 3R a temperaturas mucho mayores que los metales blandos (Pb, θ<sub>D</sub> ≈ 105 K, ya está en 3R a temperatura ambiente).</p>
+
+  <svg viewBox="0 0 640 270" role="img" aria-label="Capacidad térmica frente a temperatura para un metal y un cerámico">
+    <line x1="60" y1="230" x2="610" y2="230" stroke="var(--ink)" stroke-width="1.5"/>
+    <line x1="60" y1="230" x2="60" y2="20" stroke="var(--ink)" stroke-width="1.5"/>
+    <line x1="60" y1="60" x2="610" y2="60" stroke="var(--ideal)" stroke-dasharray="6 5"/>
+    <text x="66" y="52" font-size="13" fill="var(--ideal)">3R ≈ 25 J mol⁻¹ K⁻¹ (6 cal) por mol de átomos</text>
+    <path d="M60 230 C 90 225, 110 120, 160 85 S 260 62, 600 61" fill="none" stroke="var(--real)" stroke-width="3"/>
+    <path d="M60 230 C 140 228, 200 160, 270 115 S 420 66, 600 63" fill="none" stroke="var(--third)" stroke-width="3"/>
+    <text x="170" y="100" font-size="14" fill="var(--real)">metal (θ<tspan baseline-shift="sub" font-size="10">D</tspan> baja)</text>
+    <text x="300" y="130" font-size="14" fill="var(--third)">cerámico (θ<tspan baseline-shift="sub" font-size="10">D</tspan> alta)</text>
+    <text x="330" y="256" font-size="14" fill="var(--soft)">T</text>
+    <text x="18" y="140" font-size="14" fill="var(--soft)">C</text>
+    <text x="80" y="215" font-size="12" fill="var(--soft)">zona T³</text>
+  </svg>
+
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> una gráfica en la que la curva de los cerámicos se queda <b>por debajo</b> de la de los metales también a temperatura alta. No es así: por mol de átomos, <b>los dos tienden al mismo límite 3R</b>. Lo que cambia es <b>cuándo</b> llegan: el cerámico lo hace a temperatura mayor (θ<sub>D</sub> más alta), que es justo lo que dice el texto de los apuntes («para los cerámicos la T será mayor»). Y si C se expresa por mol de <b>fórmula</b>, el compuesto tiende a 3nR, que es <b>mayor</b> que 3R.</div>
+
+  <div class="lab">
+    <h3>Simulación · Debye frente a Dulong-Petit</h3>
+    <canvas id="cvDeb" height="320"></canvas>
+    <div class="ctrl">
+      <label>Material <select id="debM"></select></label>
+      <label>θ<sub>D</sub> (K) <input id="debTh" type="range" min="50" max="2500" step="1" value="343"></label>
+      <label>T (K) <input id="debT" type="range" min="1" max="1500" step="1" value="298"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>Debye C<sub>V</sub>(T)</span><span><i style="background:var(--ideal)"></i>Dulong-Petit 3R</span><span><i style="background:var(--third)"></i>ley T³ (solo vale a T baja)</span></div>
+    <div class="read" id="debR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo: C<sub>V</sub> = 9R(T/θ<sub>D</sub>)³∫₀<sup>θ<sub>D</sub>/T</sup> x⁴eˣ/(eˣ−1)² dx, integrado numéricamente. θ<sub>D</sub> orientativas: Pb 105 K, Au 165 K, Ag 225 K, Cu 343 K, Al 428 K, Fe 470 K, Si 645 K, diamante 2230 K (con este valor Debye subestima el C<sub>p</sub> experimental del diamante a 298 K, ≈ 6,1 J mol⁻¹ K⁻¹; encaja mejor θ<sub>D</sub> ≈ 1860 K).</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> C = c·M. A T alta, C ≈ 3R ≈ 25 J mol⁻¹ K⁻¹ (6 cal) <b>por mol de átomos</b> (Dulong-Petit). A T baja, C ∝ T³ (Debye). Cuanto más rígida es la red y más ligeros sus átomos, mayor θ<sub>D</sub> y más tarde se alcanza 3R: cerámicos y diamante, más tarde que los metales.</div>
+  <details><summary>Completa la teoría: lo que entra en el examen</summary>
+    <ul>
+      <li><b>Capacidad térmica</b> en sentido estricto es la de un cuerpo concreto (J/K); por mol es la <b>capacidad térmica molar</b>, que es lo que los apuntes llaman C.</li>
+      <li><b>Dulong-Petit</b> permite estimar c de un elemento sin tablas: c ≈ 3R/M. Para el Al: 24,94/26,98 = 0,92 J g⁻¹ K⁻¹ (tabla: 0,90). Para el Fe: 0,447 (tabla: 0,448).</li>
+      <li>Como c = 3R/M, los <b>elementos ligeros</b> tienen calor específico grande y los pesados pequeño (Pb, Au, W ≈ 0,13 J g⁻¹ K⁻¹).</li>
+      <li><b>Por qué cae a T baja:</b> la energía de vibración está cuantizada; si kT es pequeño frente al cuanto hν, ese modo no se excita y no almacena energía.</li>
+      <li><b>Ley T³:</b> C<sub>V</sub> = (12π⁴/5)R(T/θ<sub>D</sub>)³ ≈ 1944·(T/θ<sub>D</sub>)³ J mol⁻¹ K⁻¹. En metales, a muy baja T aparece además una contribución electrónica pequeña, proporcional a T.</li>
+      <li><b>Diamante a temperatura ambiente:</b> C<sub>p</sub> ≈ 6,1 J mol⁻¹ K⁻¹ (0,51 J g⁻¹ K⁻¹), una <b>cuarta parte</b> de 3R, porque 298 K ≪ θ<sub>D</sub>. Debye con θ<sub>D</sub> = 2230 K lo subestima (da ≈ 4); el valor experimental se reproduce con θ<sub>D</sub> ≈ 1860 K.</li>
+      <li>Las <b>transiciones de fase</b> y el orden magnético producen picos o saltos en C(T) (por ejemplo, en el Fe cerca de la temperatura de Curie).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>C (por mol) = c (por gramo) · M.</li><li>T alta: C ≈ 3R ≈ 25 J mol⁻¹ K⁻¹ ≈ 6 cal mol⁻¹ K⁻¹ por mol de átomos.</li><li>T baja: C ∝ T³ (Debye); a T = θ<sub>D</sub>, 95 % de 3R.</li><li>θ<sub>D</sub> alta (red rígida, átomos ligeros) → se tarda más en llegar a 3R: cerámicos, diamante.</li><li><mark class="ojo">⚠️ Trampa: por mol de fórmula, un compuesto tiende a 3nR, no a 3R.</mark></li></ul></div>
+</section>
+
+<!-- 2 -->
+<section id="h2">
+  <h2><span class="num">2</span>Dilatación térmica</h2>
+  <p class="lead">Al calentar, los átomos vibran más y, como el pozo de energía no es simétrico, su distancia media aumenta.</p>
+  <p>Un átomo que vibra con más amplitud se comporta como si tuviera un radio mayor: la distancia media entre átomos crece y con ella las dimensiones del material. Se mide con dos coeficientes:</p>
+  <div class="grid2">
+    <div><b>Dilatación lineal</b><span class="f">α = <span class="frac"><span>ΔL</span><span>L₀ · ΔT</span></span> &nbsp;⟹&nbsp; ΔL = α L₀ ΔT</span></div>
+    <div><b>Dilatación volumétrica</b><span class="f">α<sub>V</sub> = <span class="frac"><span>ΔV</span><span>V₀ · ΔT</span></span> ≈ 3α</span></div>
+  </div>
+  <p>α se da en K⁻¹ (o °C⁻¹, que es lo mismo para un incremento) y es del orden de 10⁻⁶–10⁻⁵ K⁻¹ en metales y cerámicos. α<sub>V</sub> ≈ 3α vale para materiales <b>isótropos</b> y dilataciones pequeñas: (1 + αΔT)³ ≈ 1 + 3αΔT.</p>
+
+  <h3>Por qué se dilata: el pozo asimétrico</h3>
+  <p>La energía potencial entre dos átomos vecinos sube muy deprisa si se acercan (repulsión) y más despacio si se separan (atracción). Al calentar, el átomo oscila entre dos puntos de retorno cada vez más separados; como la rama de la derecha es más suave, el <b>punto medio</b> se desplaza a distancias mayores. Si el pozo fuera una parábola perfecta (oscilador armónico), el punto medio no se movería y <b>no habría dilatación</b>.</p>
+  <svg viewBox="0 0 640 260" role="img" aria-label="Pozo de energía potencial asimétrico con niveles de energía y puntos medios">
+    <line x1="60" y1="30" x2="60" y2="240" stroke="var(--ink)" stroke-width="1.5"/>
+    <line x1="60" y1="70" x2="620" y2="70" stroke="var(--ideal)" stroke-dasharray="4 4"/>
+    <path d="M95 30 C 120 200, 150 225, 185 228 C 240 230, 330 150, 620 78" fill="none" stroke="var(--real)" stroke-width="3"/>
+    <line x1="146" y1="200" x2="245" y2="200" stroke="var(--third)" stroke-width="1.5"/><circle cx="195" cy="200" r="4" fill="var(--third)"/>
+    <line x1="130" y1="165" x2="320" y2="165" stroke="var(--third)" stroke-width="1.5"/><circle cx="225" cy="165" r="4" fill="var(--third)"/>
+    <line x1="118" y1="125" x2="440" y2="125" stroke="var(--third)" stroke-width="1.5"/><circle cx="279" cy="125" r="4" fill="var(--third)"/>
+    <path d="M187 228 L195 200 L225 165 L279 125" fill="none" stroke="var(--third)" stroke-dasharray="5 4"/>
+    <text x="300" y="120" font-size="13" fill="var(--third)">T₃: el punto medio se aleja</text>
+    <text x="330" y="160" font-size="13" fill="var(--third)">T₂</text>
+    <text x="255" y="196" font-size="13" fill="var(--third)">T₁</text>
+    <text x="70" y="250" font-size="13" fill="var(--soft)">r₀ (equilibrio a 0 K)</text>
+    <text x="560" y="250" font-size="14" fill="var(--soft)">r</text>
+    <text x="20" y="40" font-size="14" fill="var(--soft)">E</text>
+  </svg>
+
+  <h3>Qué materiales se dilatan más</h3>
+  <p>Cuanto más <b>fuerte</b> es el enlace, más profundo y simétrico es el pozo y <b>menor es α</b>. Como un enlace fuerte también da una <b>temperatura de fusión alta</b>, los materiales de alto punto de fusión se dilatan poco: el W (T<sub>f</sub> ≈ 3400 °C) tiene α ≈ 4,5·10⁻⁶ K⁻¹; el Pb y el polietileno se dilatan mucho; los cerámicos y el diamante, poco. En los polímeros, entre cadenas solo hay fuerzas de van der Waals, débiles: α ≈ 10⁻⁴ K⁻¹.</p>
+  <table>
+    <tr><th>Material</th><th>α (10⁻⁶ K⁻¹)</th><th>Material</th><th>α (10⁻⁶ K⁻¹)</th></tr>
+    <tr><td>Aluminio</td><td>23,6</td><td>Alúmina (Al₂O₃)</td><td>7,6</td></tr>
+    <tr><td>Cobre</td><td>17,0</td><td>Vidrio sódico-cálcico</td><td>9,0</td></tr>
+    <tr><td>Hierro</td><td>11,8</td><td>Vidrio de borosilicato (Pyrex)</td><td>3,3</td></tr>
+    <tr><td>Wolframio</td><td>4,5</td><td>Sílice fundida</td><td>0,4</td></tr>
+    <tr><td>Invar (Fe-36 % Ni)</td><td>1,6</td><td>Polietileno (alta densidad)</td><td>106–198</td></tr>
+  </table>
+  <p style="font-size:14px;color:var(--soft)">Valores a temperatura ambiente (Callister, tabla de propiedades térmicas).</p>
+  <p>Precauciones al calcular cambios de dimensión (apuntes y Askeland): <b>1) anisotropía</b>: un monocristal no cúbico, o un material con orientación preferente, se dilata distinto según la dirección; <b>2) α depende de T</b>, y no linealmente: se tabula como función de T o como valor medio en un intervalo; <b>3) transiciones de fase</b> y <b>4) dominios magnéticos</b> (apartado 3).</p>
+
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que al calentar «los e⁻ vibran con mayor amplitud». Los que vibran son los <b>átomos</b> (iones) de la red; la dilatación sale de la asimetría del pozo de energía entre átomos, no de una vibración de los electrones.</div>
+  <div class="warn">⚠️ <b>Ojo, en el PDF del tema pone</b> que los coeficientes de los metales están «en el intervalo 5·10⁻⁶ y 2·10⁻⁶ °C⁻¹». El límite superior es <b>2·10⁻⁵</b> (incluso algo más): la propia figura del PDF va de unos 5·10⁻⁶ (W) a 30·10⁻⁶ (Cd, Pb), y Callister da Al 23,6·10⁻⁶ y Pb 29·10⁻⁶.</div>
+
+  <div class="lab">
+    <h3>Simulación · el pozo asimétrico (Morse) frente al armónico</h3>
+    <canvas id="cvMorse" height="320"></canvas>
+    <div class="ctrl">
+      <label>Energía de vibración E/D<sub>e</sub> (≈ temperatura) <input id="moE" type="range" min="0.01" max="0.9" step="0.01" value="0.2"></label>
+      <label>Parámetro a (inverso de la anchura; más alto = pozo más estrecho y rígido) <input id="moA" type="range" min="1" max="4" step="0.05" value="2"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>pozo real (Morse)</span><span><i style="background:var(--ideal)"></i>parábola armónica</span><span><i style="background:var(--third)"></i>nivel de energía y punto medio</span></div>
+    <div class="read" id="moR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo: V(r) = D<sub>e</sub>[1 − e<sup>−a(r−r₀)</sup>]², con r₀ = 1 y D<sub>e</sub> = 1. Puntos de retorno: r = r₀ − ln(1 ± √(E/D<sub>e</sub>))/a.</p>
+  </div>
+
+  <div class="lab">
+    <h3>Simulación · α frente a la temperatura de fusión, y cuánto se alarga una pieza</h3>
+    <canvas id="cvAlfa" height="320"></canvas>
+    <div class="ctrl">
+      <label>Metal <select id="alM"></select></label>
+      <label>L₀ (m) <input id="alL" type="range" min="0.01" max="100" step="0.01" value="1"></label>
+      <label>ΔT (K) <input id="alT" type="range" min="1" max="500" step="1" value="100"></label>
+    </div>
+    <div class="read" id="alR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Datos a temperatura ambiente (Callister y tablas habituales, valores redondeados). La línea discontinua solo guía la vista: la tendencia es la de la figura 15-24 de Askeland.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> ΔL = α·L₀·ΔT y α<sub>V</sub> ≈ 3α. La dilatación existe porque el pozo de energía es <b>asimétrico</b>. Enlace fuerte → pozo profundo → α pequeño y T<sub>f</sub> alta (W, cerámicos, diamante). Enlace débil → α grande (Pb, polímeros).</div>
+  <details><summary>Completa la teoría: matices de examen</summary>
+    <ul>
+      <li><b>α<sub>V</sub> exacto:</b> ΔV/V₀ = (1 + αΔT)³ − 1 = 3αΔT + 3(αΔT)² + (αΔT)³. Con αΔT ~ 10⁻³, los términos extra son despreciables.</li>
+      <li>α es la pendiente <b>relativa</b> de L(T): α = (1/L)(dL/dT) a presión constante.</li>
+      <li>α suele <b>crecer con T</b> y tiende a cero cerca de 0 K, igual que la capacidad térmica (ambas dependen de la población de fonones).</li>
+      <li>Algunos materiales tienen α muy pequeño o incluso negativo en ciertos intervalos (la sílice fundida, ≈ 0,4·10⁻⁶ K⁻¹; ciertas estructuras abiertas): la dilatación depende de la estructura y del enlace, no solo de la amplitud de vibración.</li>
+      <li><b>¿El wolframio?</b> Es el ejemplo de los apuntes: fuerzas de enlace grandes → punto de fusión alto → coeficiente pequeño.</li>
+      <li>Al calcular, ΔT en K o en °C da igual (es una diferencia).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>α = ΔL/(L₀ΔT); α<sub>V</sub> ≈ 3α (isótropo).</li><li>Origen: pozo asimétrico (anarmónico); un pozo armónico no daría dilatación.</li><li>Enlace fuerte → T<sub>f</sub> alta → α bajo: W, cerámicos, diamante. Polímeros: α muy alto.</li><li>Precauciones: anisotropía, α(T) no lineal, transiciones de fase, dominios magnéticos.</li><li><mark class="ojo">⚠️ Trampa: vibran los átomos, no los electrones.</mark></li></ul></div>
+</section>
+
+<!-- 3 -->
+<section id="h3">
+  <h2><span class="num">3</span>Transiciones de fase y dominios magnéticos: el hierro y el Invar</h2>
+  <p class="lead">Dos situaciones en las que la dilatación deja de ser «normal»: un cambio de estructura cristalina y un material magnético.</p>
+  <h3>Transiciones de fase: saltos bruscos</h3>
+  <p>Un material <b>alotrópico</b> cambia de estructura cristalina a ciertas temperaturas, y con ella cambian de golpe su volumen y su coeficiente de dilatación. El ejemplo de los apuntes es el <b>hierro</b>:</p>
+  <span class="rx">α-Fe (BCC)  —912 °C→  γ-Fe (FCC)  —1394 °C→  δ-Fe (BCC)  —1538 °C→  líquido</span>
+  <ul>
+    <li>A 912 °C el hierro pasa de BCC (factor de empaquetamiento 0,68) a FCC (0,74), más compacta: al calentar, la pieza <b>se contrae bruscamente</b>; a 1394 °C vuelve a BCC y se <b>expande</b>.</li>
+    <li>El <b>coeficiente</b> α también salta: el del γ-Fe es mayor que el del α-Fe (figura 15-25a de Askeland).</li>
+    <li>Estos cambios repentinos <b>agrietan los refractarios</b> al calentarlos o enfriarlos y provocan grietas al <b>templar el acero</b>.</li>
+  </ul>
+  <svg viewBox="0 0 640 250" role="img" aria-label="Coeficiente de dilatación del hierro frente a la temperatura">
+    <line x1="60" y1="215" x2="620" y2="215" stroke="var(--ink)" stroke-width="1.5"/>
+    <line x1="60" y1="215" x2="60" y2="20" stroke="var(--ink)" stroke-width="1.5"/>
+    <path d="M66 213 C 80 150, 130 115, 220 100 S 330 92, 380 90" fill="none" stroke="var(--real)" stroke-width="3"/>
+    <line x1="380" y1="90" x2="380" y2="55" stroke="var(--real)" stroke-width="3"/>
+    <line x1="380" y1="55" x2="520" y2="55" stroke="var(--real)" stroke-width="3"/>
+    <line x1="520" y1="55" x2="520" y2="50" stroke="var(--real)" stroke-width="3"/>
+    <line x1="520" y1="50" x2="590" y2="50" stroke="var(--real)" stroke-width="3"/>
+    <line x1="380" y1="20" x2="380" y2="215" stroke="var(--ideal)" stroke-dasharray="4 4"/>
+    <line x1="520" y1="20" x2="520" y2="215" stroke="var(--ideal)" stroke-dasharray="4 4"/>
+    <text x="200" y="88" font-size="15" fill="var(--real)">α-Fe (BCC)</text>
+    <text x="420" y="45" font-size="15" fill="var(--real)">γ-Fe (FCC)</text>
+    <text x="545" y="40" font-size="15" fill="var(--real)">δ</text>
+    <text x="360" y="234" font-size="13" fill="var(--soft)">912 °C</text>
+    <text x="500" y="234" font-size="13" fill="var(--soft)">1394 °C</text>
+    <text x="300" y="248" font-size="13" fill="var(--soft)">T</text>
+    <text x="8" y="120" font-size="14" fill="var(--soft)">α</text>
+    <text x="90" y="140" font-size="12" fill="var(--soft)">cambio de pendiente cerca de</text>
+    <text x="90" y="155" font-size="12" fill="var(--soft)">Curie (770 °C) y saltos en las</text>
+    <text x="90" y="170" font-size="12" fill="var(--soft)">transformaciones alotrópicas</text>
+  </svg>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> las transiciones del hierro a «900» y «1500». Los valores son <b>912 °C</b> (α → γ) y <b>1394 °C</b> (γ → δ); a 1538 °C funde (Callister, diagrama Fe-C). La gráfica de los apuntes representa el <b>coeficiente α</b>, no la longitud: la longitud baja de golpe a 912 °C aunque α suba. Además, en la figura 15-25a del PDF el eje pone «×10⁶»; debe leerse <b>×10⁻⁶</b> °C⁻¹.</div>
+
+  <h3>Dominios magnéticos: el Invar</h3>
+  <p>En algunos materiales ferromagnéticos, el orden magnético cambia las distancias interatómicas (magnetostricción) y <b>compensa</b> la dilatación térmica normal. Así se comporta el <b>Invar</b>, una aleación <b>Fe-36 % Ni</b>: hasta unos 200 °C prácticamente no cambia de dimensiones (su temperatura de Curie, ≈ 280 °C, está algo por encima) (α ≈ 1,6·10⁻⁶ K⁻¹, frente a 11,8·10⁻⁶ del hierro). Por encima de la temperatura de Curie desaparece el orden magnético y se dilata como cualquier aleación de hierro.</p>
+  <div class="app"><b class="t">Aplicaciones.</b> El Invar se usa cuando hace falta que una medida no cambie con la temperatura: <b>balanzas</b> y <b>relojes</b> de precisión (péndulos, muelles), patrones y cintas de medida, instrumentos ópticos y moldes de precisión. Existen variantes como el Super Invar (α ≈ 0,7·10⁻⁶ K⁻¹) y el Kovar (Fe-Ni-Co, α ≈ 5·10⁻⁶ K⁻¹), pensado para uniones con vidrio (apartado 5).</div>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que el Invar «no cambia la longitud hasta los 200 °C». Cambia muy poco, pero algo: α ≈ 1,6·10⁻⁶ K⁻¹ (Callister), unas siete veces menos que el hierro. En la figura del PDF se ve que a 200 °C ya se ha alargado alrededor de un 0,03 %.</div>
+
+  <div class="lab">
+    <h3>Simulación · aluminio, hierro e Invar al calentar</h3>
+    <canvas id="cvInv" height="320"></canvas>
+    <div class="ctrl">
+      <label>T (°C) <input id="ivT" type="range" min="20" max="640" step="1" value="150"></label>
+      <label>L₀ de cada barra (m) <input id="ivL" type="range" min="0.1" max="50" step="0.1" value="1"></label>
+      <label>Fin de la baja dilatación del Invar (°C) <input id="ivC" type="range" min="150" max="300" step="1" value="200"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--third)"></i>aluminio</span><span><i style="background:var(--real)"></i>hierro</span><span><i style="background:var(--ideal)"></i>Invar (Fe-36 % Ni)</span></div>
+    <div class="read" id="ivR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo simplificado con α constantes: Al 23,6·10⁻⁶; Fe 11,8·10⁻⁶; Invar 1,6·10⁻⁶ K⁻¹ hasta el codo y ≈ 15·10⁻⁶ K⁻¹ por encima (pendiente leída en la figura 15-25b de Askeland). En la realidad α crece algo con T y el codo del Invar es más suave.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Una transformación alotrópica cambia de golpe el volumen y α: Fe BCC → FCC a 912 °C (se contrae) y FCC → BCC a 1394 °C (se expande); de ahí las grietas en refractarios y aceros templados. El Invar (Fe-36 % Ni) casi no se dilata por debajo de su T de Curie porque el efecto magnético compensa la dilatación.</div>
+  <details><summary>Completa la teoría: detalles</summary>
+    <ul>
+      <li><b>Factor de empaquetamiento:</b> BCC 0,68; FCC 0,74. Más compacto → menos volumen por átomo → contracción al pasar a FCC.</li>
+      <li>En el α-Fe, α crece con T y cambia de pendiente cerca de la <b>temperatura de Curie</b> (770 °C), donde el hierro deja de ser ferromagnético.</li>
+      <li><b>Refractarios de sílice:</b> las transformaciones del cuarzo y de la cristobalita con la temperatura producen cambios de volumen bruscos; por eso se calientan y enfrían despacio.</li>
+      <li>En el <b>temple</b>, la austenita (FCC) se transforma en martensita con aumento de volumen: tensiones y grietas (Tema 11).</li>
+      <li><b>Invar:</b> efecto magnetovolúmico. La red ferromagnética está «hinchada» por el orden magnético; al calentar, ese orden disminuye y la red tiende a encoger, lo que compensa la dilatación de los fonones.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Fe: α (BCC) → γ (FCC) a 912 °C, se contrae; γ → δ (BCC) a 1394 °C, se expande.</li><li>Cambios bruscos de volumen → grietas en refractarios y al templar acero.</li><li>Invar = Fe-36 % Ni, α ≈ 1,6·10⁻⁶ K⁻¹ hasta unos 200 °C (Curie ≈ 280 °C).</li><li>Usos: balanzas, relojes, patrones de longitud.</li><li><mark class="ojo">⚠️ Trampa: «casi no» se dilata; α no es cero.</mark></li></ul></div>
+</section>
+
+<!-- 4 -->
+<section id="h4">
+  <h2><span class="num">4</span>Conductividad térmica</h2>
+  <p class="lead">Con qué facilidad se transporta el calor a lo largo de un material, y quién lo transporta: los electrones o los fonones.</p>
+  <p>Si un extremo de una barra está más caliente que el otro, se establece un flujo de calor hacia el extremo frío. La <b>conductividad térmica K</b> (también k o κ) relaciona el calor Q que atraviesa por segundo una sección A con el gradiente de temperatura (ley de Fourier):</p>
+  <span class="f"><span class="frac"><span>Q</span><span>A</span></span> = K · <span class="frac"><span>ΔT</span><span>Δx</span></span> &nbsp;&nbsp;&nbsp; (K en W m⁻¹ K⁻¹)</span>
+  <svg viewBox="0 0 640 170" role="img" aria-label="Barra con flujo de calor del extremo caliente al frío">
+    <rect x="80" y="45" width="460" height="80" rx="40" fill="var(--hl)" stroke="var(--ink)"/>
+    <rect x="270" y="45" width="40" height="80" fill="var(--line)" stroke="var(--ink)"/>
+    <text x="283" y="92" font-size="15" fill="var(--ink)">A</text>
+    <path d="M20 85 L80 85" stroke="var(--third)" stroke-width="3"/><path d="M80 85 l-10 -6 v12 z" fill="var(--third)"/>
+    <text x="14" y="70" font-size="13" fill="var(--third)">caliente</text>
+    <path d="M330 85 L470 85" stroke="var(--accent)" stroke-width="3"/><path d="M470 85 l-12 -7 v14 z" fill="var(--accent)"/>
+    <text x="400" y="75" font-size="15" fill="var(--accent)">Q</text>
+    <text x="555" y="70" font-size="13" fill="var(--accent)">frío</text>
+    <line x1="270" y1="140" x2="310" y2="140" stroke="var(--ink)"/><text x="276" y="160" font-size="14" fill="var(--ink)">Δx</text>
+    <text x="150" y="35" font-size="13" fill="var(--soft)">la temperatura baja ΔT a lo largo de Δx</text>
+  </svg>
+  <p>K hace en el transporte de calor el mismo papel que el coeficiente de difusión D en el transporte de masa (primera ley de Fick).</p>
+
+  <h3>Dos mecanismos de transporte</h3>
+  <div class="grid2">
+    <div class="step"><b class="n">e⁻</b><div><b>Electrones móviles.</b> Dominan en los <b>metales</b>: por eso los buenos conductores eléctricos (Ag, Cu, Al) son también buenos conductores térmicos. Los defectos (trabajo en frío, aleantes en solución sólida, segundas fases) dispersan los electrones y bajan K.</div></div>
+    <div class="step"><b class="n">ph</b><div><b>Fonones</b> (vibraciones de la red). Son los únicos portadores en <b>aislantes y cerámicos</b>. Conducen bien en redes <b>rígidas</b>, de átomos <b>ligeros</b>, con enlaces fuertes y <b>sin defectos</b>; los vidrios, los poros y las impurezas dispersan los fonones.</div></div>
+  </div>
+  <p><b>Diamante:</b> no conduce la electricidad, pero es uno de los mejores conductores térmicos que se conocen (≈ 2000 W m⁻¹ K⁻¹, unas cinco veces el cobre): enlaces covalentes muy fuertes, átomos ligeros y una red muy rígida y perfecta transmiten los fonones con poca dispersión. El <b>nitruro de boro</b> cúbico, de estructura análoga, conduce el calor y no la electricidad, aunque peor que el diamante. El <b>arseniuro de boro</b> (BAs) es otro material de conductividad térmica muy alta, solo superado por el diamante.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que el diamante y el BN conducen bien el calor «al tener una estructura compacta». La red del diamante <b>no es compacta</b> (factor de empaquetamiento 0,34). Lo que importa es que sea <b>rígida</b> (alto módulo elástico), de <b>átomos ligeros</b> y con <b>pocos defectos</b>: así los fonones viajan rápido y se dispersan poco. Askeland habla de «estructura compacta, baja densidad y alto módulo» en ese sentido.</div>
+
+  <h3>Metales, cerámicos, semiconductores y polímeros</h3>
+  <ul>
+    <li><b>Metales:</b> K alta (Cu 398, Al 247, Fe 80 W m⁻¹ K⁻¹). Al subir T, K suele bajar al principio, luego queda casi constante y puede subir algo (figura 15-27 de Askeland).</li>
+    <li><b>Cerámicos y vidrios:</b> K baja (vidrio ≈ 1,5; alúmina 39 W m⁻¹ K⁻¹). Los cristalinos conducen más que los amorfos. La <b>porosidad</b> reduce K: el mejor ladrillo aislante tiene muchos poros.</li>
+    <li><b>Semiconductores:</b> conducen sobre todo los fonones; a T alta se suma la contribución de los electrones excitados a la banda de conducción (Askeland).</li>
+    <li><b>Polímeros:</b> K muy baja (0,1–0,5 W m⁻¹ K⁻¹).</li>
+  </ul>
+  <div class="warn">⚠️ <b>Ojo, en el PDF pone</b> que en los semiconductores, a temperatura alta, «la conductividad térmica se incrementa especialmente». Lo que se añade es la <b>contribución electrónica</b>, pero en los semiconductores reales K total <b>baja</b> al subir T, porque domina la dispersión fonón-fonón: el Si pasa de unos 150 W m⁻¹ K⁻¹ a 300 K a unos 60 a 600 K y unos 30 a 1000 K.</div>
+  <div class="warn">⚠️ <b>Ojo, en el PDF pone</b> que «normalmente las cerámicas tienen conductividades térmicas mayores en temperaturas altas». Eso vale para los <b>vidrios</b> y los <b>ladrillos porosos</b> (figura 15-27, donde además la radiación a través de los poros ayuda). Los cerámicos <b>cristalinos densos</b> (Al₂O₃, MgO) hacen lo contrario: su K <b>baja</b> al subir T, porque los fonones chocan más entre sí (Callister).</div>
+  <p><b>Un buen aislante térmico</b> tiene una <b>estructura abierta, no compacta</b> y, mejor aún, porosa: cerámicas porosas (ladrillo refractario aislante), polímeros y espumas. Los polímeros solo sirven a temperaturas moderadas, porque a alta temperatura se funden o se descomponen; los cerámicos porosos aguantan temperaturas altas.</p>
+
+  <h3>Ley de Wiedemann-Franz-Lorenz</h3>
+  <p>En los metales, como electricidad y calor los transportan los mismos electrones, K y la conductividad eléctrica σ están ligadas:</p>
+  <span class="f"><span class="frac"><span>K</span><span>σ · T</span></span> = L &nbsp;&nbsp;&nbsp; L (constante de Lorenz) = <span class="frac"><span>π² k<sub>B</sub>²</span><span>3 e²</span></span> ≈ 2,44·10⁻⁸ W Ω K⁻²</span>
+  <p>Los metales reales dan L entre 2,1 y 2,7·10⁻⁸ W Ω K⁻² a temperatura ambiente (Callister). No sirve para aislantes, donde el calor lo llevan los fonones.</p>
+
+  <div class="lab">
+    <h3>Simulación · ley de Fourier en una pared</h3>
+    <canvas id="cvFou" height="300"></canvas>
+    <div class="ctrl">
+      <label>Material <select id="foM"></select></label>
+      <label>Espesor Δx (mm) <input id="foX" type="range" min="1" max="500" step="1" value="100"></label>
+      <label>T cara caliente (°C) <input id="foT1" type="range" min="-20" max="1200" step="1" value="40"></label>
+      <label>T cara fría (°C) <input id="foT2" type="range" min="-40" max="300" step="1" value="20"></label>
+      <label>Área A (m²) <input id="foA" type="range" min="0.01" max="20" step="0.01" value="1"></label>
+    </div>
+    <div class="read" id="foR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Régimen estacionario, K constante: el perfil de temperatura es una recta. Solo conducción (sin convección en las caras). K orientativas a temperatura ambiente, en W m⁻¹ K⁻¹.</p>
+  </div>
+
+  <div class="lab">
+    <h3>Simulación · ley de Lorenz: K frente a σ</h3>
+    <canvas id="cvLor" height="320"></canvas>
+    <div class="ctrl">
+      <label>T (K) <input id="loT" type="range" min="100" max="1000" step="1" value="293"></label>
+      <label>L (10⁻⁸ W Ω K⁻²) <input id="loL" type="range" min="2" max="3" step="0.01" value="2.44"></label>
+      <label>σ de tu metal (10⁷ S/m) <input id="loS" type="range" min="0.1" max="7" step="0.01" value="3.8"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>K = L·σ·T</span><span><i style="background:var(--third)"></i>metales reales a 20 °C</span></div>
+    <div class="read" id="loR"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Q/A = K·ΔT/Δx. En metales el calor lo llevan los electrones (y K/(σT) = L ≈ 2,44·10⁻⁸ W Ω K⁻²); en cerámicos y aislantes, los fonones, que viajan bien en redes rígidas de átomos ligeros sin defectos (diamante, BN, BAs). Poros, desorden (vidrio) y defectos bajan K: así se hacen los aislantes térmicos.</div>
+  <details><summary>Completa la teoría: matices de examen</summary>
+    <ul>
+      <li><b>Paredes en serie:</b> como resistencias, R<sub>t</sub> = Σ Δx<sub>i</sub>/K<sub>i</sub> (por unidad de área) y Q/A = ΔT<sub>total</sub>/R<sub>t</sub>.</li>
+      <li><b>Unidades del Askeland:</b> 1 cal cm⁻¹ s⁻¹ °C⁻¹ = 418,4 W m⁻¹ K⁻¹.</li>
+      <li><b>Cerámicos cristalinos densos</b> (Al₂O₃, MgO): K suele <b>bajar</b> al subir T, porque los fonones chocan más entre sí; a temperatura muy alta vuelve a subir por la radiación a través de los poros (Callister). En los vidrios y en el ladrillo poroso, K sube con T (figura 15-27 de Askeland).</li>
+      <li>En aleaciones y metales trabajados en frío, K es menor que en el metal puro y recocido: los defectos dispersan los electrones.</li>
+      <li>Diamante, BN cúbico y BAs: aislantes eléctricos con K altísima. Se usan como disipadores de calor en electrónica.</li>
+      <li>El aire en reposo conduce muy mal (≈ 0,026 W m⁻¹ K⁻¹): por eso las espumas y los materiales porosos aíslan.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Fourier: Q/A = K·ΔT/Δx.</li><li>Metales: electrones (K alta). Aislantes: fonones.</li><li>Fonones eficaces: red rígida, átomos ligeros, sin defectos (diamante).</li><li>Aislantes térmicos: estructura abierta, porosa; polímeros a T moderada.</li><li><mark class="ojo">⚠️ Trampa: la ley de Lorenz K/(σT) = L solo vale para metales.</mark></li></ul></div>
+</section>
+
+<!-- 5 -->
+<section id="h5">
+  <h2><span class="num">5</span>Tensiones térmicas y choque térmico</h2>
+  <p class="lead">Nos interesan materiales que aguanten temperaturas altas y que se puedan calentar o enfriar deprisa sin romperse.</p>
+  <h3>Tensiones térmicas</h3>
+  <p>Si un cuerpo no puede dilatarse o contraerse libremente, aparece una tensión. Para una barra con los extremos fijos que se calienta o enfría ΔT (Callister):</p>
+  <span class="f">σ = E · α · ΔT &nbsp;&nbsp;&nbsp; (E = módulo de Young)</span>
+  <ul>
+    <li><b>Calentar</b> una pieza que no puede dilatarse → <b>compresión</b>. <b>Enfriar</b> una que no puede contraerse → <b>tracción</b>.</li>
+    <li><b>Uniones entre materiales de α distinto</b> (metal-vidrio, metal-cerámica, recubrimientos): al calentar o enfriar, cada uno quiere cambiar de tamaño de forma distinta y la unión se rompe. Por eso se buscan pares con α parecido: el platino (α ≈ 9·10⁻⁶ K⁻¹) con el vidrio sódico-cálcico, o aleaciones Fe-Ni-Co tipo Kovar con vidrios duros.</li>
+  </ul>
+
+  <h3>Choque térmico</h3>
+  <p>En un material <b>frágil</b>, un cambio brusco de temperatura no llega a la vez a toda la pieza: la superficie se calienta o enfría antes que el interior. Las capas, que quieren cambiar de tamaño de forma distinta, se tensan entre sí; si la tensión supera la resistencia, el material se rompe. Al <b>enfriar</b> bruscamente, la superficie se contrae sobre un interior aún caliente y queda a <b>tracción</b>, que es lo más peligroso para un cerámico o un vidrio.</p>
+  <svg viewBox="0 0 640 200" role="img" aria-label="Vidrio caliente enfriado bruscamente: superficie a tracción, interior a compresión">
+    <rect x="160" y="40" width="320" height="120" rx="14" fill="var(--third)" opacity=".18" stroke="var(--third)"/>
+    <rect x="200" y="70" width="240" height="60" rx="10" fill="var(--third)" opacity=".35"/>
+    <text x="250" y="105" font-size="14" fill="var(--ink)">interior aún caliente: compresión</text>
+    <text x="205" y="60" font-size="13" fill="var(--ink)">superficie fría que se contrae: tracción</text>
+    <path d="M140 100 h-50" stroke="var(--accent)" stroke-width="3"/><path d="M90 100 l12 -7 v14 z" fill="var(--accent)"/>
+    <path d="M500 100 h50" stroke="var(--accent)" stroke-width="3"/><path d="M550 100 l-12 -7 v14 z" fill="var(--accent)"/>
+    <text x="30" y="190" font-size="13" fill="var(--soft)">agua fría → la grieta nace en la superficie, donde hay tracción</text>
+  </svg>
+  <p><b>Son especialmente sensibles</b> los materiales frágiles con <b>α grande</b> y <b>anisótropo</b>: no mantienen su estructura y pierden sus propiedades. Resisten mejor el choque térmico los que combinan (Callister):</p>
+  <span class="f">resistencia al choque térmico ≈ <span class="frac"><span>σ<sub>f</sub> · K</span><span>E · α</span></span> &nbsp;&nbsp; y &nbsp;&nbsp; ΔT<sub>máx</sub> ≈ <span class="frac"><span>σ<sub>f</sub></span><span>E · α</span></span></span>
+  <p>alta resistencia a la fractura σ<sub>f</sub>, alta conductividad K (iguala antes las temperaturas), α bajo y módulo E bajo. La segunda expresión es una estimación de orden de magnitud a partir de σ = EαΔT.</p>
+  <div class="app"><b class="t">Ejemplos de los apuntes.</b> a) El <b>vidrio común</b> (α ≈ 9·10⁻⁶ °C⁻¹) sufre choque térmico con facilidad; se arregla bajando α, por ejemplo añadiendo <b>B₂O₃</b>: así se obtiene el vidrio de <b>borosilicato (Pyrex)</b>, α ≈ 3,3·10⁻⁶ K⁻¹, que va del horno a la mesa. La <b>sílice fundida</b> (α ≈ 0,4·10⁻⁶ K⁻¹) aguanta incluso que se la meta al rojo en agua. b) El choque térmico es la causa principal de la rotura de la <b>junta de la culata</b> de los motores de combustión interna.</div>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes</b> la lista «anisótropos; cerámicas con ↑ coef. dilatación» no son materiales «que nos interesan», sino los que <b>peor</b> resisten el choque térmico. Los que interesan son los contrarios: α bajo e isótropo, K alta y σ<sub>f</sub> alta.</div>
+
+  <div class="lab">
+    <h3>Simulación · ¿se rompe al enfriarlo de golpe?</h3>
+    <canvas id="cvSh" height="320"></canvas>
+    <div class="ctrl">
+      <label>Material <select id="shM"></select></label>
+      <label>Salto de temperatura ΔT (K) <input id="shT" type="range" min="1" max="500" step="1" value="150"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>tensión máxima σ = EαΔT</span><span><i style="background:var(--third)"></i>resistencia σ<sub>f</sub></span></div>
+    <div class="read" id="shR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Caso más desfavorable (superficie totalmente impedida). Datos orientativos: vidrio sódico-cálcico E = 69 GPa, α = 9,0·10⁻⁶ K⁻¹, σ<sub>f</sub> = 69 MPa, K = 1,7; borosilicato E = 70 GPa, α = 3,3·10⁻⁶, σ<sub>f</sub> = 69 MPa, K = 1,4; sílice fundida E = 73 GPa, α = 0,4·10⁻⁶, σ<sub>f</sub> = 104 MPa, K = 1,4; alúmina E = 380 GPa, α = 7,6·10⁻⁶, σ<sub>f</sub> = 300 MPa, K = 39 W m⁻¹ K⁻¹.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> σ = E·α·ΔT si el material no puede dilatarse. Un frágil con α grande y anisótropo se rompe con un cambio brusco de temperatura (choque térmico); al enfriar, la superficie queda a tracción. Se resiste mejor con σ<sub>f</sub> y K altas y α y E bajos: Pyrex (B₂O₃) mejor que vidrio común; sílice fundida, aún mejor.</div>
+  <details><summary>Completa la teoría: lo que se pregunta</summary>
+    <ul>
+      <li><b>Signo:</b> calentar con restricción → compresión; enfriar con restricción → tracción. Los cerámicos aguantan mucho mejor la compresión que la tracción.</li>
+      <li><b>Por qué ayuda K alta:</b> el calor se reparte antes, el gradiente de temperatura entre superficie e interior es menor y la tensión también.</li>
+      <li><b>Los metales</b> casi no sufren choque térmico: son dúctiles y se deforman plásticamente en lugar de romperse; además, su K es alta.</li>
+      <li><b>Uniones vidrio-metal:</b> tensión aproximada σ ≈ E·Δα·ΔT, con Δα la diferencia de coeficientes.</li>
+      <li>Para evitar el choque térmico: calentar y enfriar despacio, elegir materiales de α bajo, evitar cambios bruscos de sección y concentradores de tensión.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>σ = E·α·ΔT (restricción total).</li><li>Calentar impedido → compresión; enfriar impedido → tracción.</li><li>Choque térmico: frágil + α grande + anisótropo = rotura.</li><li>Mejora: σ<sub>f</sub>·K/(E·α) alto; Pyrex con B₂O₃; sílice fundida.</li><li><mark class="ojo">⚠️ Trampa: al enfriar de golpe, la superficie queda a tracción, no a compresión.</mark></li></ul></div>
+</section>
+
+<!-- Ejemplo -->
+<section id="ejemplo">
+  <h2><span class="num">✎</span>Ejemplo resuelto: una fuente que va del horno al fregadero</h2>
+  <p class="lead">El mismo objeto toca los cinco apartados del tema.</p>
+  <p><b>Enunciado:</b> una fuente de vidrio de 0,800 kg y 30,0 cm de lado sale del horno a 200 °C. a) ¿Cuánto calor almacenó al calentarse desde 20 °C si es de borosilicato (c = 0,85 J g⁻¹ K⁻¹)? b) ¿Cuánto se alargó su lado si es de borosilicato (α = 3,3·10⁻⁶ K⁻¹) y cuánto si fuera de vidrio sódico-cálcico (α = 9,0·10⁻⁶ K⁻¹)? c) Se pone bajo el grifo, de modo que su superficie baja bruscamente a 20 °C. Con E ≈ 70 GPa y σ<sub>f</sub> ≈ 69 MPa para ambos vidrios, ¿cuál puede romperse? d) Ya fría, sobre una placa con su fondo de 5,0 mm a 10 K de diferencia entre caras, ¿qué flujo de calor la atraviesa (K = 1,4 W m⁻¹ K⁻¹)?</p>
+  <div class="step"><b class="n">1</b><div><b>a) Calor almacenado:</b> Q = m·c·ΔT = 800 g · 0,85 J g⁻¹ K⁻¹ · 180 K = <b>1,22·10⁵ J ≈ 122 kJ</b>.</div></div>
+  <div class="step"><b class="n">2</b><div><b>b) Dilatación del lado:</b> ΔL = αL₀ΔT. Borosilicato: 3,3·10⁻⁶ · 300 mm · 180 = <b>0,18 mm</b>. Sódico-cálcico: 9,0·10⁻⁶ · 300 · 180 = <b>0,49 mm</b>, casi tres veces más.</div></div>
+  <div class="step"><b class="n">3</b><div><b>c) Choque térmico:</b> ΔT<sub>máx</sub> ≈ σ<sub>f</sub>/(Eα). Borosilicato: 69·10⁶/(70·10⁹ · 3,3·10⁻⁶) ≈ <b>299 K</b> &gt; 180 K: aguanta. Sódico-cálcico: 69·10⁶/(70·10⁹ · 9,0·10⁻⁶) ≈ <b>110 K</b> &lt; 180 K: <b>puede romperse</b>, porque la superficie que se enfría queda a tracción.</div></div>
+  <div class="step"><b class="n">4</b><div><b>d) Conducción:</b> Q/A = K·ΔT/Δx = 1,4 · 10/0,0050 = <b>2,8·10³ W m⁻²</b>. Es poco comparado con un metal: una sartén de cobre de 2 mm con 100 K de diferencia dejaría pasar unos 2·10⁷ W m⁻².</div></div>
+  <div class="key"><b>Qué te enseña.</b> 1) Q = m·c·ΔT; 2) ΔL = αL₀ΔT y la elección del vidrio cambia α casi tres veces; 3) α bajo (B₂O₃) es lo que da al Pyrex su resistencia al choque térmico; 4) el vidrio conduce mal el calor, lo que agrava los gradientes de temperatura y, con ellos, el choque térmico.</div>
+</section>
+
+<!-- Simulacro -->
+<section id="simul">
+  <h2><span class="num">?</span>Simulacro del tema</h2>
+  <p class="lead">Diez preguntas al azar de las 50 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
+  <div id="quiz"></div>
+</section>
+
+<!-- Examen final -->
+<section id="exam">
+  <h2><span class="num">🎓</span>Examen final del Tema 10</h2>
+  <p class="lead">Como el de verdad: 15 preguntas (3 de cada apartado), 45 minutos y ninguna pista hasta que entregues. Después te doy la nota sobre 10, la explicación de cada pregunta y qué apartados repasar.</p>
+  <p style="font-size:15px;color:var(--soft)">Ten a mano papel y calculadora. R = 8,314 J mol⁻¹ K⁻¹. En los resultados numéricos puedes usar coma decimal.</p>
+  <div class="check" id="examen"></div>
+</section>
+
+</main>
+<footer>Material de estudio · Materiales (UVa) · Tema 10 completo · 5 apartados, 50 preguntas, problemas resueltos y examen final · basado en los apuntes del tema y en el PDF «Propiedades térmicas» (Askeland), con los huecos completados con Callister y Askeland</footer>
+<script>
+"use strict";
+function fmtR(v){if(!isFinite(v))return String(v);if(v!==0&&Math.abs(v)<1e-3){var e=Math.floor(Math.log10(Math.abs(v)));return (+(v/Math.pow(10,e)).toPrecision(3)).toLocaleString('es-ES')+'·10<sup>'+e+'</sup>';}return (+v.toPrecision(4)).toLocaleString('es-ES',{maximumFractionDigits:6});}
+const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css = (()=>{ const m={}; return v => (v in m) ? m[v] : (m[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()); })(); /*movil-v2*/
+const $ = id => document.getElementById(id);
+const sci = (x,d=2) => { if(x===0||!isFinite(x)) return String(x); const e=Math.floor(Math.log10(Math.abs(x))); if(e>=-2&&e<5) return fmt(x, Math.max(0,Math.min(4,d+1-Math.max(e,0)))); return fmt(x/Math.pow(10,e),d)+'·10<sup>'+e+'</sup>'; };
+/* ---------- gráfica genérica ---------- */
+function setup(cv){ /*movil-v2*/ const r=window.devicePixelRatio||1, w=cv.clientWidth||cv._w||600, h=+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+  if(cv._w!==w||cv._h!==h||cv._r!==r){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); cv.style.height=h+'px'; cv._w=w; cv._h=h; cv._r=r; }
+  const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h); c.setLineDash([]); c.globalAlpha=1; return {c,w,h}; }
+function nice(span){ const p=Math.pow(10,Math.floor(Math.log10(span/5))); const m=span/5/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function plot(cv,o){
+  const {c,w,h}=setup(cv), L=62,Rt=18,T=16,B=46, W=w-L-Rt, H=h-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*W, Y=y=>T+(1-(y-o.ymin)/(o.ymax-o.ymin))*H;
+  c.font='13px Segoe UI, sans-serif'; c.fillStyle=css('--soft'); c.strokeStyle=css('--line'); c.lineWidth=1;
+  const sx=nice(o.xmax-o.xmin), sy=nice(o.ymax-o.ymin);
+  if(o.xcat) o.xcat.forEach((t,i)=>{const x=i+1;c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(t,X(x),T+H+18);});
+  else for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(fmt(x,sx<1?(sx<0.1?2:1):0),X(x),T+H+18);}
+  for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax+1e-9;y+=sy){c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+W,Y(y));c.stroke();c.textAlign='right';c.fillText(fmt(y,sy<1?(sy<0.1?2:1):0),L-8,Y(y)+4);}
+  c.strokeStyle=css('--ideal'); c.strokeRect(L,T,W,H);
+  if(o.ymin<0&&o.ymax>0){c.strokeStyle=css('--ideal');c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+W,Y(0));c.stroke();}
+  c.fillStyle=css('--ink'); c.textAlign='center'; c.fillText(o.xlabel,L+W/2,h-8);
+  c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillText(o.ylabel,0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,W,H); c.clip();
+  for(const b of (o.bands||[])){ c.fillStyle=b.color; c.globalAlpha=b.alpha||0.15; c.fillRect(X(b.x1),T,X(b.x2)-X(b.x1),H); c.globalAlpha=1; }
+  for(const s of o.series){ c.strokeStyle=s.color; c.lineWidth=s.width||2.5; c.setLineDash(s.dash||[]); c.beginPath(); let first=true;
+    for(const [x,y] of s.pts){ if(!isFinite(y)){first=true;continue;} if(first){c.moveTo(X(x),Y(y));first=false;} else c.lineTo(X(x),Y(y)); } c.stroke(); }
+  c.setLineDash([]);
+  for(const m of (o.marks||[])){ c.fillStyle=m.color; c.beginPath(); c.arc(X(m.x),Y(m.y),m.r||6,0,7); c.fill(); if(m.label){c.fillStyle=css('--ink');c.textAlign='left';c.fillText(m.label,X(m.x)+9,Y(m.y)-8);} }
+  for(const v of (o.vlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(X(v.x),T); c.lineTo(X(v.x),T+H); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,X(v.x)+6,T+16);} }
+  for(const v of (o.hlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(L,Y(v.y)); c.lineTo(L+W,Y(v.y)); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,L+6,Y(v.y)-5);} }
+  c.restore();
+}
+const R=8.314462618, R3=3*R;
+
+/* ===================== 1. Debye ===================== */
+function debyeC(T,th){ if(T<=0) return 0; const xm=th/T, N=400, hh=xm/N; let s=0;
+  for(let i=0;i<=N;i++){ const x=i*hh; let f=0; if(x>0){ const em=Math.exp(-x); f=Math.pow(x,4)*em/((1-em)*(1-em)); } s+=(i===0||i===N?1:(i%2?4:2))*f; }
+  return 9*R*Math.pow(T/th,3)*s*hh/3; }
+(function(){
+  const cv=$('cvDeb'), sM=$('debM'), sTh=$('debTh'), sT=$('debT'), rd=$('debR');
+  const MAT=[['Pb',105,207.2],['Au',165,196.97],['Ag',225,107.87],['Cu',343,63.55],['Al',428,26.98],['Fe',470,55.85],['Si',645,28.09],['diamante',2230,12.01],['otro (elige θ<sub>D</sub>)',0,0]];
+  MAT.forEach(([n],i)=>{const e=document.createElement('option');e.value=i;e.innerHTML=n;sM.appendChild(e);}); sM.value=3;
+  sM.onchange=()=>{ const m=MAT[+sM.value]; if(m[1]){ sTh.value=m[1]; sTh.dispatchEvent(new Event('input')); } else draw(); };
+  function draw(){ const th=+sTh.value, T=+sT.value, m=MAT[+sM.value], xmax=Math.max(400,Math.min(3000,Math.ceil(1.6*th/100)*100)), pts=[], p3=[];
+    if(m[1]&&m[1]!==th) sM.value=MAT.length-1;
+    for(let i=1;i<=240;i++){ const t=xmax*i/240; pts.push([t,debyeC(t,th)]); const v=1944*Math.pow(t/th,3); p3.push([t,v<30?v:NaN]); }
+    const C=debyeC(T,th);
+    plot(cv,{xmin:0,xmax:xmax,ymin:0,ymax:28,xlabel:'T (K)',ylabel:'C (J mol⁻¹ K⁻¹)',series:[{pts:[[0,0]].concat(pts),color:css('--real')},{pts:[[0,R3],[xmax,R3]],color:css('--ideal'),dash:[6,5]},{pts:p3,color:css('--third'),dash:[3,4],width:2}],
+      marks:T<=xmax?[{x:T,y:C,color:css('--accent2'),label:fmt(C,2)}]:[],vlines:[{x:th,color:css('--ideal'),label:'θD'}]});
+    const mm=MAT[+sM.value];
+    rd.innerHTML='A T = '+T+' K con θ<sub>D</sub> = '+th+' K: C<sub>V</sub> = <b>'+fmt(C,2)+' J mol⁻¹ K⁻¹</b> = <b>'+fmt(100*C/R3,1)+' %</b> de 3R (= '+fmt(R3,2)+'). '+
+      (T<0.1*th?'T ≪ θ<sub>D</sub>: zona T³ (ley T³ da '+fmt(1944*Math.pow(T/th,3),3)+'). ':T>th?'T &gt; θ<sub>D</sub>: ya cerca de Dulong-Petit. ':'Zona intermedia. ')+
+      (mm[2]&&mm[1]===th?'Para el '+mm[0]+' (M = '+fmt(mm[2],2)+' g/mol): c = C/M = <b>'+fmt(C/mm[2],3)+' J g⁻¹ K⁻¹</b>; Dulong-Petit daría '+fmt(R3/mm[2],3)+'.':''); }
+  [sTh,sT].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 2. Morse ===================== */
+(function(){
+  const cv=$('cvMorse'), sE=$('moE'), sA=$('moA'), rd=$('moR');
+  function draw(){ const E=+sE.value, a=+sA.value, pts=[], ph=[];
+    for(let i=0;i<=300;i++){ const r=0.3+2.7*i/300; pts.push([r,Math.pow(1-Math.exp(-a*(r-1)),2)]); const v=a*a*(r-1)*(r-1); ph.push([r,v<1.25?v:NaN]); }
+    const s=Math.sqrt(E), r1=1-Math.log(1+s)/a, r2=1-Math.log(1-s)/a, mid=(r1+r2)/2, h=Math.sqrt(E)/a;
+    plot(cv,{xmin:0.3,xmax:3,ymin:0,ymax:1.2,xlabel:'distancia interatómica r (unidades de r₀)',ylabel:'energía potencial V / De',
+      series:[{pts,color:css('--real')},{pts:ph,color:css('--ideal'),dash:[6,5]},{pts:[[r1,E],[r2,E]],color:css('--third'),width:2}],
+      marks:[{x:mid,y:E,color:css('--third'),label:'medio real'},{x:1,y:E,color:css('--ideal'),r:4}],vlines:[{x:1,color:css('--ideal'),label:'r₀'}]});
+    rd.innerHTML='Puntos de retorno: r₁ = '+fmt(r1,3)+' y r₂ = '+fmt(r2,3)+' → punto medio <b>'+fmt(mid,3)+'</b>: '+fmt(100*(mid-1),2)+' % más que r₀. En la parábola armónica los puntos de retorno serían 1 ± '+fmt(h,3)+' y el punto medio se quedaría en 1,000: <b>sin dilatación</b>. Sube la energía (temperatura): el punto medio real se aleja cada vez más. Sube a (pozo más estrecho, enlace más rígido): el desplazamiento es menor → α menor.'; }
+  [sE,sA].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 2b. α frente a Tf ===================== */
+(function(){
+  const cv=$('cvAlfa'), sM=$('alM'), sL=$('alL'), sT=$('alT'), rd=$('alR');
+  const D=[['Pb',601,29.0],['Mg',923,25.2],['Al',933,23.6],['Ag',1235,19.7],['Au',1337,14.2],['Cu',1358,17.0],['Ni',1728,13.3],['Fe',1811,11.8],['Ti',1941,8.6],['Pt',2041,9.1],['Mo',2896,4.9],['W',3695,4.5]];
+  D.forEach(([n],i)=>{const e=document.createElement('option');e.value=i;e.textContent=n;sM.appendChild(e);}); sM.value=2;
+  function draw(){ const k=+sM.value, d=D[k], L0=+sL.value, dT=+sT.value, dl=d[2]*1e-6*L0*dT;
+    const guide=[]; for(let i=0;i<=60;i++){ const t=500+3300*i/60; guide.push([t,31*Math.pow(600/t,0.98)]); }
+    plot(cv,{xmin:0,xmax:4000,ymin:0,ymax:35,xlabel:'temperatura de fusión (K)',ylabel:'α (10⁻⁶ K⁻¹)',series:[{pts:guide,color:css('--ideal'),dash:[6,5],width:1.5}],
+      marks:D.map((x,i)=>({x:x[1],y:x[2],color:i===k?css('--accent2'):css('--real'),r:i===k?8:5,label:x[0]}))});
+    rd.innerHTML=d[0]+': T<sub>f</sub> = '+d[1]+' K, α = '+fmt(d[2],1)+'·10⁻⁶ K⁻¹. Una pieza de '+fmt(L0,2)+' m calentada '+dT+' K se alarga ΔL = αL₀ΔT = <b>'+fmt(dl*1000,3)+' mm</b> ('+fmt(100*d[2]*1e-6*dT,4)+' %). Su volumen crece ≈ 3αΔT = '+fmt(300*d[2]*1e-6*dT,4)+' %.'; }
+  [sL,sT].forEach(s=>s.oninput=draw); sM.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 3. Invar ===================== */
+(function(){
+  const cv=$('cvInv'), sT=$('ivT'), sL=$('ivL'), sC=$('ivC'), rd=$('ivR');
+  const aAl=23.6e-6, aFe=11.8e-6, a1=1.6e-6, a2=15e-6;
+  const inv=(T,Tc)=>T<=Tc?a1*(T-20):a1*(Tc-20)+a2*(T-Tc);
+  function draw(){ const T=+sT.value, L0=+sL.value, Tc=+sC.value, pA=[], pF=[], pI=[];
+    for(let i=0;i<=200;i++){ const t=20+(660-20)*i/200; pA.push([t,t<=660?100*aAl*(t-20):NaN]); pF.push([t,100*aFe*(t-20)]); pI.push([t,100*inv(t,Tc)]); }
+    plot(cv,{xmin:0,xmax:660,ymin:0,ymax:1.6,xlabel:'T (°C)',ylabel:'ΔL/L₀ (%)',series:[{pts:pA,color:css('--third')},{pts:pF,color:css('--real')},{pts:pI,color:css('--ideal')}],
+      vlines:[{x:T,color:css('--accent2'),label:fmt(T,0)+' °C'},{x:Tc,color:css('--ideal'),label:'codo'}]});
+    const dA=aAl*(T-20)*L0*1000, dF=aFe*(T-20)*L0*1000, dI=inv(T,Tc)*L0*1000;
+    rd.innerHTML='De 20 a '+T+' °C, barras de '+fmt(L0,1)+' m: aluminio <b>'+fmt(dA,2)+' mm</b>, hierro <b>'+fmt(dF,2)+' mm</b>, Invar <b>'+fmt(dI,2)+' mm</b>. '+(T<=Tc?'En su zona de baja dilatación el Invar se alarga '+fmt(dF/Math.max(dI,1e-9),1)+' veces menos que el hierro.':'Pasado el codo (al acercarse a la T de Curie, ≈ 280 °C) el Invar pierde el efecto magnético y se dilata con normalidad.'); }
+  [sT,sL,sC].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 4. Fourier ===================== */
+(function(){
+  const cv=$('cvFou'), sM=$('foM'), sX=$('foX'), s1=$('foT1'), s2=$('foT2'), sA=$('foA'), rd=$('foR');
+  const M=[['Diamante',2000],['Cobre',398],['Aluminio',247],['Hierro',80],['Acero inoxidable 316',15.9],['Alúmina',39],['Vidrio sódico-cálcico',1.7],['Vidrio de borosilicato',1.4],['Polietileno (alta densidad)',0.48],['Ladrillo aislante poroso (≈)',0.15],['Espuma de poliestireno (≈)',0.035]];
+  M.forEach(([n,k],i)=>{const e=document.createElement('option');e.value=i;e.textContent=n+' · K = '+String(k).replace('.',',');sM.appendChild(e);}); sM.value=6;
+  function draw(){ const m=M[+sM.value], dx=+sX.value, T1=+s1.value, T2=+s2.value, A=+sA.value, q=m[1]*(T1-T2)/(dx/1000);
+    const lo=Math.min(T1,T2)-10, hi=Math.max(T1,T2)+10;
+    plot(cv,{xmin:0,xmax:dx,ymin:lo,ymax:hi,xlabel:'posición en la pared x (mm)',ylabel:'T (°C)',series:[{pts:[[0,T1],[dx,T2]],color:css('--real'),width:3}],
+      marks:[{x:0,y:T1,color:css('--third'),label:fmt(T1,0)+' °C'},{x:dx,y:T2,color:css('--accent'),r:5}]});
+    rd.innerHTML=m[0]+' (K = '+String(m[1]).replace('.',',')+' W m⁻¹ K⁻¹), '+dx+' mm, ΔT = '+(T1-T2)+' K: Q/A = KΔT/Δx = <b>'+sci(q,1)+' W m⁻²</b>; por '+fmt(A,2)+' m² pasan <b>'+sci(q*A,1)+' W</b>. Resistencia térmica Δx/K = '+sci(dx/1000/m[1],3)+' m² K W⁻¹. '+(q<0?'El calor va de la cara «fría» a la «caliente»: has puesto la fría más caliente.':''); }
+  [sX,s1,s2,sA].forEach(s=>s.oninput=draw); sM.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 4b. Lorenz ===================== */
+(function(){
+  const cv=$('cvLor'), sT=$('loT'), sL=$('loL'), sS=$('loS'), rd=$('loR');
+  const D=[['Ag',6.8,428],['Cu',6.0,398],['Au',4.3,315],['Al',3.8,247],['latón',1.6,120],['Fe',1.0,80],['Pt',0.94,71.6]];
+  function draw(){ const T=+sT.value, L=+sL.value*1e-8, s=+sS.value*1e7, K=L*s*T;
+    plot(cv,{xmin:0,xmax:7.5,ymin:0,ymax:Math.max(600,Math.ceil(L*7.5e7*T/100)*100),xlabel:'σ (10⁷ S/m)',ylabel:'K (W m⁻¹ K⁻¹)',
+      series:[{pts:[[0,0],[7.5,L*7.5e7*T]],color:css('--real')}],
+      marks:D.map(d=>({x:d[1],y:d[2],color:css('--third'),r:5,label:d[0]})).concat([{x:s/1e7,y:K,color:css('--accent'),r:7}])});
+    rd.innerHTML='Con L = '+fmt(L*1e8,2)+'·10⁻⁸ W Ω K⁻² y T = '+T+' K, un metal con σ = '+fmt(s/1e7,2)+'·10⁷ S/m tendría K = LσT = <b>'+fmt(K,0)+' W m⁻¹ K⁻¹</b>. Los puntos sueltos son datos reales a 20 °C: sus L = K/(σT) van de '+fmt(Math.min(...D.map(d=>d[2]/(d[1]*1e7*293)))*1e8,2)+' a '+fmt(Math.max(...D.map(d=>d[2]/(d[1]*1e7*293)))*1e8,2)+'·10⁻⁸. Pon T = 293 K para compararlos con la recta.'; }
+  [sT,sL,sS].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 5. Choque térmico ===================== */
+(function(){
+  const cv=$('cvSh'), sM=$('shM'), sT=$('shT'), rd=$('shR');
+  const M=[['Vidrio sódico-cálcico',69e9,9.0e-6,69e6,1.7],['Vidrio de borosilicato (Pyrex)',70e9,3.3e-6,69e6,1.4],['Sílice fundida',73e9,0.4e-6,104e6,1.4],['Alúmina',380e9,7.6e-6,300e6,39]];
+  M.forEach(([n],i)=>{const e=document.createElement('option');e.value=i;e.textContent=n;sM.appendChild(e);});
+  function draw(){ const m=M[+sM.value], dT=+sT.value, E=m[1], a=m[2], sf=m[3], k=m[4], s=E*a*dT/1e6, dTm=sf/(E*a), ymax=Math.max(1.6*sf/1e6, 1.1*E*a*500/1e6);
+    plot(cv,{xmin:0,xmax:500,ymin:0,ymax:ymax,xlabel:'salto brusco de temperatura ΔT (K)',ylabel:'tensión (MPa)',series:[{pts:[[0,0],[500,E*a*500/1e6]],color:css('--real'),width:3}],
+      hlines:[{y:sf/1e6,color:css('--third'),label:'σf = '+fmt(sf/1e6,0)+' MPa'}],vlines:[{x:dT,color:css('--ideal'),label:'ΔT = '+dT+' K'}],
+      marks:[{x:dT,y:s,color:s>sf/1e6?css('--accent'):css('--ok'),r:7}]});
+    rd.innerHTML=m[0]+': σ = EαΔT = '+fmt(E/1e9,0)+' GPa · '+fmt(a*1e6,1)+'·10⁻⁶ K⁻¹ · '+dT+' K = <b>'+fmt(s,1)+' MPa</b> '+(s>sf/1e6?'&gt; σ<sub>f</sub>: <b>se rompe</b>.':'&lt; σ<sub>f</sub>: aguanta.')+' ΔT<sub>máx</sub> ≈ σ<sub>f</sub>/(Eα) = <b>'+fmt(dTm,0)+' K</b>. Resistencia al choque σ<sub>f</sub>K/(Eα) ≈ '+fmt(sf*k/(E*a),0)+' W/m'+(+sM.value===3?' (la alúmina compensa su α y su E altos con una K y una σ<sub>f</sub> grandes).':'.'); }
+  sT.oninput=draw; sM.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== preguntas y problemas ===================== */
+const mc=(q,o,k,e)=>({type:'mc',q,o,k,e}), num=(q,v,tol,unit,e,hint,abs)=>({type:'num',q,v,tol,unit,e,hint,abs});
+const EXTRA = {
+ h1:{
+  tips:`<li><b>Fórmulas:</b> C = c·M; Dulong-Petit C ≈ 3R = 24,9 J mol⁻¹ K⁻¹ = 6 cal mol⁻¹ K⁻¹ (por mol de átomos); ley T³: C<sub>V</sub> ≈ 1944·(T/θ<sub>D</sub>)³ J mol⁻¹ K⁻¹; Q = m·c·ΔT.</li>
+   <li><b>Pregunta típica:</b> estimar el calor específico de un elemento con Dulong-Petit (c ≈ 3R/M) o identificar un metal por su c.</li>
+   <li><b>Pregunta típica:</b> dibujar C frente a T para un metal y un cerámico y explicar por qué el cerámico tarda más en llegar a 3R (θ<sub>D</sub> mayor).</li>
+   <li><b>Error típico:</b> aplicar 3R a un compuesto por mol de fórmula; hay que multiplicar por el número de átomos (Neumann-Kopp).</li>
+   <li><b>Trampa:</b> Dulong-Petit solo vale a T alta; a 298 K el diamante solo tiene una cuarta parte de 3R (≈ 6,1 J mol⁻¹ K⁻¹).</li>`,
+  quiz:[
+   mc('Según la ley de Dulong-Petit, la capacidad térmica molar de un sólido elemental a temperatura alta vale aproximadamente…',['3R, unos 25 J mol⁻¹ K⁻¹ (6 cal)','R, unos 8,3 J mol⁻¹ K⁻¹ (2 cal)','3R/2, el valor de un gas monoatómico ideal','6R, unos 50 J mol⁻¹ K⁻¹ (12 cal mol⁻¹ K⁻¹)'],0,'Cada átomo oscila en tres direcciones; por equipartición, cada mol de átomos almacena 3RT y C = 3R ≈ 24,9 J mol⁻¹ K⁻¹ ≈ 6 cal mol⁻¹ K⁻¹.'),
+   mc('¿Qué relación hay entre la capacidad térmica molar C y el calor específico c?',['C = c/M, con M la masa molar del material','C = c·M, con M la masa molar','C = c·ρ, con ρ la densidad del sólido a 25 °C','C = c·N<sub>A</sub>, con N<sub>A</sub> el número de Avogadro'],1,'C se refiere a un mol y c a un gramo: multiplicando c por los gramos que tiene un mol (M) se obtiene C.'),
+   mc('¿Por qué la capacidad térmica de un sólido cae por debajo de 3R a temperatura baja?',['Porque los electrones libres absorben casi todo el calor que se aporta al sólido','Porque el sólido se contrae y ya no le queda sitio para almacenar energía vibracional','Porque los modos de alta frecuencia no se excitan: la energía está cuantizada','Porque se rompen enlaces que liberan calor'],2,'Si kT es menor que el cuanto hν de una vibración, ese modo queda «congelado» y no almacena energía. Por eso C → 0 cuando T → 0.'),
+   mc('¿Cómo depende C<sub>V</sub> de la temperatura cuando T ≪ θ<sub>D</sub> según el modelo de Debye?',['C<sub>V</sub> ∝ T, lineal con la temperatura','C<sub>V</sub> constante e igual a 3R','C<sub>V</sub> ∝ √T','C<sub>V</sub> ∝ T³ (ley T³ de Debye)'],3,'A T baja, C<sub>V</sub> = (12π⁴/5)R(T/θ<sub>D</sub>)³. <mark class="ojo">⚠️ Trampa: lo lineal en T es la contribución de los electrones de los metales, mucho menor salvo a temperaturas muy bajas.</mark>'),
+   mc('Un metal y un cerámico tienden al mismo valor de C por mol de átomos. ¿Qué los diferencia en la curva C(T)?',['El cerámico lo alcanza a mayor temperatura, porque su θ<sub>D</sub> es mayor','El cerámico nunca se acerca a 3R, ni siquiera a temperaturas muy altas cerca de fundir','El metal lo alcanza más tarde por sus electrones','Nada: los dos lo alcanzan a la misma T'],0,'Los cerámicos tienen enlaces fuertes, redes rígidas y a menudo átomos ligeros: θ<sub>D</sub> alta. Necesitan más temperatura para excitar todos sus modos de vibración.'),
+   mc('A 298 K, el diamante tiene C<sub>p</sub> ≈ 6,1 J mol⁻¹ K⁻¹, una cuarta parte de 3R. ¿Por qué?',['Porque es aislante y no tiene electrones libres que almacenen el calor','Porque su θ<sub>D</sub> (≈ 2200 K) es muy superior a 298 K','Porque su masa molar es pequeña, 12 g/mol','Porque su red es compacta y sus átomos no pueden vibrar'],1,'Con T/θ<sub>D</sub> ≈ 0,13–0,16, la mayoría de los modos no se excitan (Debye con θ<sub>D</sub> = 2230 K da incluso menos, ≈ 4 J mol⁻¹ K⁻¹; el dato experimental encaja con θ<sub>D</sub> ≈ 1860 K). En los aislantes el calor se almacena en fonones, no en electrones, pero eso no impide llegar a 3R a T alta.'),
+   mc('Según Neumann-Kopp, ¿a qué valor tiende la capacidad térmica molar del MgO a temperatura alta?',['≈ 3R ≈ 25 J mol⁻¹ K⁻¹, como un elemento','≈ 3R/2 ≈ 12,5 J mol⁻¹ K⁻¹','≈ 2·3R ≈ 50 J mol⁻¹ K⁻¹','≈ 5·3R ≈ 125 J mol⁻¹ K⁻¹'],2,'El límite es 3R por mol de átomos. Un mol de MgO tiene 2 moles de átomos: 6R ≈ 50 J mol⁻¹ K⁻¹. <mark class="ojo">⚠️ Trampa: 3R a secas sería por mol de átomos, no por mol de fórmula.</mark>'),
+   mc('El plomo tiene θ<sub>D</sub> ≈ 105 K. A temperatura ambiente, su capacidad térmica molar es…',['muy inferior a 3R, porque es un metal blando','prácticamente cero, porque los fonones están congelados','mucho mayor que 3R por la contribución electrónica','prácticamente 3R, porque 298 K ≫ θ<sub>D</sub>'],3,'Con T ≈ 3θ<sub>D</sub> ya se ha superado de sobra la zona T³: Debye da un 99 % de 3R.'),
+   num('Estima con Dulong-Petit el calor específico de la plata (M = 107,87 g/mol) en J g⁻¹ K⁻¹.',0.2312,0.02,'J g⁻¹ K⁻¹','c ≈ 3R/M = 24,94/107,87 = 0,231 J g⁻¹ K⁻¹ (tabla: 0,235).','Usa C ≈ 3R = 24,94 J mol⁻¹ K⁻¹ y divide entre la masa molar.'),
+   num('Estima con Neumann-Kopp el calor específico del NaCl a temperatura alta (M = 58,44 g/mol), en J g⁻¹ K⁻¹.',0.8536,0.02,'J g⁻¹ K⁻¹','C ≈ 2·3R = 49,89 J mol⁻¹ K⁻¹ (dos átomos por fórmula) → c = 49,89/58,44 = 0,854 J g⁻¹ K⁻¹.','Cada fórmula NaCl tiene 2 átomos: el límite es 2·3R por mol de fórmula.')
+  ],
+  probs:[
+   {t:'Calor para calentar un bloque de cobre',
+    enun:'¿Cuánto calor hace falta para calentar 1,00 kg de cobre (M = 63,55 g/mol) de 20 °C a 120 °C? Usa Dulong-Petit y compara con el valor de tabla c = 0,386 J g⁻¹ K⁻¹.',
+    steps:['A temperatura ambiente y por encima, el Cu (θ<sub>D</sub> ≈ 343 K) está cerca de Dulong-Petit: C ≈ 3R = 24,94 J mol⁻¹ K⁻¹.',
+     'Moles: 1000/63,55 = 15,74 mol.',
+     'Q = n·C·ΔT = 15,74 · 24,94 · 100 = <b>3,93·10⁴ J ≈ 39,3 kJ</b>.',
+     'Con la tabla: Q = 1000 · 0,386 · 100 = 38,6 kJ. Dulong-Petit acierta con un error del 2 %.']},
+   {t:'Identificar un metal por su calor específico',
+    enun:'Un metal desconocido tiene c = 0,235 J g⁻¹ K⁻¹ a temperatura ambiente. Estima su masa molar con Dulong-Petit y propón de qué metal puede tratarse.',
+    steps:['Dulong-Petit: C = c·M ≈ 3R → M ≈ 3R/c.',
+     'M ≈ 24,94/0,235 = <b>106 g/mol</b>.',
+     'El metal común más cercano es la <b>plata</b> (107,87 g/mol); también el paladio (106,4) encaja.',
+     'Es el método histórico con el que Dulong y Petit corrigieron masas atómicas.']},
+   {t:'Debye a baja temperatura',
+    enun:'El cobre tiene θ<sub>D</sub> ≈ 343 K. Calcula su C<sub>V</sub> a 10 K con la ley T³ y di qué fracción de 3R alcanza a 298 K según el modelo de Debye completo (dato: C<sub>V</sub>(298 K) = 23,4 J mol⁻¹ K⁻¹).',
+    steps:['A 10 K, T ≪ θ<sub>D</sub>: C<sub>V</sub> = (12π⁴/5)R(T/θ<sub>D</sub>)³ = 1943,8 · (10/343)³.',
+     '(10/343)³ = 2,478·10⁻⁵ → C<sub>V</sub> = <b>0,0482 J mol⁻¹ K⁻¹</b>: unas 500 veces menos que 3R.',
+     'A 298 K: 23,4/24,94 = <b>0,94</b>, es decir, un 94 % de 3R.',
+     'Conclusión: a temperatura ambiente el Cu cumple Dulong-Petit con un error de pocas unidades por ciento; a 10 K, en absoluto.']},
+   {t:'La alúmina a temperatura ambiente',
+    enun:'La alúmina (Al₂O₃, M = 101,96 g/mol) tiene c = 0,775 J g⁻¹ K⁻¹ a temperatura ambiente. a) ¿Cuál es su capacidad térmica molar? b) ¿Cuál sería el límite de Dulong-Petit/Neumann-Kopp? c) ¿Qué indica la comparación?',
+    steps:['a) C = c·M = 0,775 · 101,96 = <b>79,0 J mol⁻¹ K⁻¹</b>.',
+     '<mark class="ojo">⚠️ Trampa: por mol de fórmula, 5 átomos por fórmula:</mark> b) 5·3R = <b>124,7 J mol⁻¹ K⁻¹</b>.',
+     'c) 79,0/124,7 = 0,63: a 298 K la alúmina solo tiene el <b>63 %</b> del valor límite.',
+     'Su θ<sub>D</sub> es alta (red iónico-covalente rígida, átomos ligeros): como dicen los apuntes, el cerámico necesita una T mayor para llegar al valor de Dulong-Petit.']}
+  ]},
+ h2:{
+  tips:`<li><b>Fórmulas:</b> α = ΔL/(L₀ΔT); ΔL = αL₀ΔT; α<sub>V</sub> ≈ 3α; ΔV/V₀ ≈ 3αΔT.</li>
+   <li><b>Pregunta típica:</b> explicar el origen de la dilatación con el pozo de energía potencial asimétrico (dibujo con los niveles y sus puntos medios).</li>
+   <li><b>Pregunta típica:</b> ordenar materiales por α relacionándolo con la fuerza de enlace y la T<sub>f</sub> (W &lt; Fe &lt; Cu &lt; Al &lt; Pb &lt; polietileno).</li>
+   <li><b>Error típico:</b> decir que vibran los electrones, o que en un pozo armónico también habría dilatación.</li>
+   <li><b>Trampa:</b> α<sub>V</sub> ≈ 3α solo en materiales isótropos; un cristal no cúbico se dilata distinto en cada dirección.</li>`,
+  quiz:[
+   mc('¿Cuál es el origen microscópico de la dilatación térmica?',['La asimetría (anarmonicidad) del pozo de energía potencial entre átomos','Que los electrones vibran con mayor amplitud','Que los átomos aumentan su radio real al absorber el calor que se les aporta','Que aparecen muchas vacantes al calentar'],0,'<mark class="ojo">⚠️ Trampa: vibran los átomos, no los electrones.</mark> Al vibrar con más amplitud, el átomo oscila entre puntos de retorno cada vez más separados; como el pozo es más suave hacia distancias grandes, el punto medio se desplaza hacia fuera.'),
+   mc('¿Cómo se define el coeficiente de dilatación térmica lineal?',['α = ΔL·L₀/ΔT, en m² K⁻¹','α = ΔL/(L₀·ΔT)','α = ΔT/(L₀·ΔL)','α = L₀/(ΔL·ΔT), en K⁻¹'],1,'Es el alargamiento relativo ΔL/L₀ por cada grado: α = ΔL/(L₀ΔT), en K⁻¹.'),
+   mc('Para un material isótropo, ¿qué relación hay entre α<sub>V</sub> y α?',['α<sub>V</sub> ≈ α, porque el sólido se dilata igual','α<sub>V</sub> ≈ α³, por tener tres dimensiones','α<sub>V</sub> ≈ 3α','α<sub>V</sub> ≈ α/3, porque la dilatación se reparte en tres direcciones'],2,'(1 + αΔT)³ ≈ 1 + 3αΔT, porque αΔT ≪ 1.'),
+   mc('¿Cuál de estos materiales tiene el coeficiente de dilatación lineal más pequeño?',['Plomo, un metal blando','Polietileno de alta densidad','Aluminio, un metal ligero','Wolframio'],3,'El W tiene enlaces metálicos muy fuertes y la T<sub>f</sub> más alta de los metales: α ≈ 4,5·10⁻⁶ K⁻¹. El polietileno supera los 10⁻⁴ K⁻¹.'),
+   mc('¿Qué relación suele haber entre la temperatura de fusión de un metal y su α?',['Cuanto mayor es T<sub>f</sub>, menor es α: enlaces más fuertes','Cuanto mayor es T<sub>f</sub>, mayor es α, porque los átomos vibran más','No hay ninguna relación: α depende solo de la estructura cristalina','Solo depende de la masa atómica'],0,'Los dos dependen de la fuerza de enlace: pozo profundo → T<sub>f</sub> alta y poca asimetría en la zona que se explora → α pequeño (figura 15-24).'),
+   mc('¿Qué significa que la dilatación de un cristal sea anisótropa?',['Que su α es exactamente igual en todas las direcciones cristalográficas','Que se dilata de forma distinta según la dirección cristalográfica','Que se contrae al calentarlo','Que su α no depende de T'],1,'En cristales no cúbicos o materiales con orientación preferente, α depende de la dirección: genera tensiones internas al calentar.'),
+   mc('Si el pozo de energía potencial entre dos átomos fuera una parábola perfecta (armónico)…',['la dilatación sería el doble de la real','el material se contraería al calentarlo','la posición media no cambiaría con T: no habría dilatación','la dilatación sería la misma que en un pozo real'],2,'En una parábola los puntos de retorno son simétricos respecto al mínimo: el punto medio no se mueve, por mucha amplitud que haya.'),
+   mc('¿Por qué los polímeros tienen coeficientes de dilatación tan grandes (≈ 10⁻⁴ K⁻¹)?',['Porque sus átomos son bastante más pesados que los de los metales','Porque tienen muchos electrones libres que se mueven entre las cadenas','Porque su red es muy rígida y compacta','Porque entre cadenas solo hay fuerzas débiles de van der Waals'],3,'Las cadenas están unidas por enlaces covalentes fuertes, pero entre ellas solo actúan fuerzas secundarias: pozo poco profundo y muy asimétrico.'),
+   num('Un carril de acero (α = 12·10⁻⁶ K⁻¹) mide 50,0 m. ¿Cuánto se alarga, en mm, si su temperatura sube 40 K?',24,0.02,'mm','ΔL = αL₀ΔT = 12·10⁻⁶ · 50 000 mm · 40 = 24,0 mm.','Pasa la longitud a mm y multiplica α·L₀·ΔT.'),
+   num('Un vidrio isótropo tiene α = 9,0·10⁻⁶ K⁻¹. ¿Cuánto vale su coeficiente de dilatación volumétrica? Da el resultado en unidades de 10⁻⁶ K⁻¹.',27,0.02,'·10⁻⁶ K⁻¹','α<sub>V</sub> ≈ 3α = 27·10⁻⁶ K⁻¹.','Para un material isótropo, α<sub>V</sub> ≈ 3α.')
+  ],
+  probs:[
+   {t:'Alargamiento de una barra de aluminio',
+    enun:'Una barra de aluminio (α = 23,6·10⁻⁶ K⁻¹) mide 2,000 m a 20 °C. ¿Cuánto mide a 80 °C?',
+    steps:['ΔT = 80 − 20 = 60 K.',
+     'ΔL = αL₀ΔT = 23,6·10⁻⁶ · 2000 mm · 60 = <b>2,83 mm</b>.',
+     'L = 2000 + 2,83 = <b>2002,83 mm</b>.',
+     'Un aumento de 60 K alarga la barra un 0,14 %: poco, pero suficiente para que en una estructura rígida aparezcan tensiones (apartado 5).']},
+   {t:'Juntas de dilatación en una vía',
+    enun:'Se colocan carriles de acero (α = 12·10⁻⁶ K⁻¹) de 25,0 m a 10 °C. ¿Qué hueco mínimo hay que dejar entre carriles para que no se toquen hasta 45 °C?',
+    steps:['ΔT = 45 − 10 = 35 K.',
+     'ΔL = 12·10⁻⁶ · 25 000 mm · 35 = <b>10,5 mm</b>.',
+     '<mark class="ojo">⚠️ Trampa: pasa los 25 m a mm antes de multiplicar.</mark> Cada carril se alarga 10,5 mm (la mitad hacia cada lado si está centrado): el hueco entre dos carriles debe ser de al menos <b>10,5 mm</b>.',
+     'Si no hay hueco, la dilatación impedida produce compresión y el carril puede pandear.']},
+   {t:'Montaje en caliente (zunchado)',
+    enun:'Un anillo de latón (α = 20·10⁻⁶ K⁻¹) tiene un diámetro interior de 49,95 mm a 20 °C y hay que montarlo sobre un eje de 50,00 mm. ¿A qué temperatura mínima hay que calentar el anillo?',
+    steps:['El diámetro interior del anillo se dilata como cualquier longitud del anillo: ΔD = αD₀ΔT.',
+     'Hace falta ΔD = 50,00 − 49,95 = 0,05 mm.',
+     'ΔT = ΔD/(αD₀) = 0,05/(20·10⁻⁶ · 49,95) = <b>50 K</b> → T ≈ <b>70 °C</b> (en la práctica, algo más, para tener holgura).',
+     'Al enfriarse, el anillo queda apretado sobre el eje: la dilatación impedida da una unión firme.']},
+   {t:'Volumen: aproximación frente a cálculo exacto',
+    enun:'Una esfera de cobre (α = 17,0·10⁻⁶ K⁻¹) se calienta 100 K. Calcula el aumento relativo de volumen con α<sub>V</sub> ≈ 3α y con la expresión exacta.',
+    steps:['Aproximado: ΔV/V₀ ≈ 3αΔT = 3 · 17,0·10⁻⁶ · 100 = <b>0,510 %</b>.',
+     'Exacto: (1 + αΔT)³ − 1 = (1,0017)³ − 1 = <b>0,511 %</b>.',
+     'La diferencia (3(αΔT)² ≈ 9·10⁻⁶) es despreciable: por eso α<sub>V</sub> ≈ 3α.',
+     'Solo fallaría para un material anisótropo, donde α<sub>V</sub> = α₁ + α₂ + α₃.']},
+   {t:'Ordenar por dilatación',
+    enun:'Ordena de menor a mayor α y justifica: aluminio, wolframio, polietileno, hierro, plomo, cobre.',
+    steps:['La regla: enlace más fuerte → pozo más profundo → T<sub>f</sub> más alta → α más pequeño.',
+     'Metales por T<sub>f</sub>: W (3695 K) &gt; Fe (1811) &gt; Cu (1358) &gt; Al (933) &gt; Pb (601).',
+     'Orden: <b>W (4,5) &lt; Fe (11,8) &lt; Cu (17,0) &lt; Al (23,6) &lt; Pb (29) &lt; polietileno (≈ 100–200)</b>, en 10⁻⁶ K⁻¹.',
+     'El polietileno va el último: entre sus cadenas solo hay fuerzas de van der Waals.']}
+  ]},
+ h3:{
+  tips:`<li><b>Datos:</b> Fe α (BCC) → γ (FCC) a 912 °C; γ → δ (BCC) a 1394 °C; fusión a 1538 °C. Invar = Fe-36 % Ni, α ≈ 1,6·10⁻⁶ K⁻¹ hasta unos 200 °C (su T de Curie, ≈ 280 °C, está algo por encima).</li>
+   <li><b>Pregunta típica:</b> dibujar α (o ΔL) del hierro frente a T y explicar los saltos.</li>
+   <li><b>Pregunta típica:</b> por qué el Invar casi no se dilata y para qué se usa (balanzas, relojes, patrones).</li>
+   <li><b>Error típico:</b> pensar que al pasar a FCC el hierro se expande; se contrae, porque la FCC es más compacta.</li>
+   <li><b>Trampa:</b> por encima de la T de Curie el Invar se dilata con normalidad.</li>`,
+  quiz:[
+   mc('Al calentar hierro a través de 912 °C (α-Fe → γ-Fe), la pieza…',['se contrae bruscamente: la FCC es más compacta que la BCC','se dilata bruscamente: la FCC ocupa más volumen que la BCC','no cambia de dimensiones; solo cambia el valor de su coeficiente α','funde parcialmente'],0,'BCC (empaquetamiento 0,68) → FCC (0,74): menos volumen por átomo, contracción brusca. A 1394 °C ocurre lo contrario. <mark class="ojo">⚠️ Trampa: aunque α suba a 912 °C, la longitud baja.</mark>'),
+   mc('¿Por qué las transformaciones alotrópicas agrietan los refractarios al calentarlos o enfriarlos?',['Porque cambian la composición química del refractario','Porque producen cambios de dimensión bruscos','Porque aumentan mucho su conductividad térmica','Porque eliminan la porosidad del material'],1,'Un cambio súbito de volumen en una parte de la pieza, mientras el resto aún no se ha transformado, genera tensiones que un material frágil no aguanta.'),
+   mc('¿Qué es el Invar?',['Un acero inoxidable con 18 % de Cr y 8 % de Ni','Una aleación de Ni con 36 % de Fe y algo de Co','Una aleación de hierro con un 36 % de níquel','Un vidrio de borosilicato para uso en laboratorio'],2,'Invar = Fe-36 % Ni. <mark class="ojo">⚠️ Trampa: Fe-Ni-Co es el Kovar; Fe-18Cr-8Ni es el inoxidable austenítico.</mark>'),
+   mc('¿Por qué el Invar apenas se dilata por debajo de su temperatura de Curie?',['Porque su punto de fusión es mucho más alto que el del hierro','Porque es un material amorfo, sin red cristalina','Porque sus enlaces son covalentes, como en el diamante','Porque el magnetismo compensa la dilatación'],3,'El orden ferromagnético «hincha» la red; al calentar, ese orden disminuye y la red tiende a encoger, lo que compensa la dilatación de los fonones.'),
+   mc('¿Qué le ocurre al Invar por encima de su temperatura de Curie?',['Se dilata con normalidad, como otras aleaciones de hierro','Se contrae cada vez más deprisa a medida que sube la temperatura','Deja de dilatarse por completo hasta que alcanza su punto de fusión','Se vuelve frágil y se rompe'],0,'Sin orden magnético no hay compensación: su pendiente ΔL/L₀ frente a T pasa a ser parecida a la del hierro (figura 15-25b).'),
+   mc('Según los apuntes, ¿para qué es útil el Invar?',['Para hacer cables eléctricos de baja resistencia','Para balanzas y relojes de precisión','Para imanes permanentes de alta coercitividad','Para disipadores de calor en electrónica'],1,'Interesa donde una longitud no debe cambiar con la temperatura: balanzas, relojes, patrones, instrumentos ópticos.'),
+   mc('Entre dos transformaciones de fase, ¿cómo varía α con la temperatura?',['Es estrictamente constante en todo el intervalo','Disminuye linealmente al aumentar T','Varía de forma no lineal con T','Solo cambia en los metales magnéticos'],2,'α es función de T, y no lineal; por eso se tabula por intervalos: los manuales dan α(T) o un valor medio para un intervalo concreto.'),
+   mc('¿Qué ocurre a 1394 °C al calentar hierro?',['El hierro funde: es su temperatura de fusión a presión normal','Pasa de BCC a FCC y se contrae','Se vuelve paramagnético por primera vez al perder el orden magnético','Vuelve a BCC (δ-Fe) y su volumen aumenta bruscamente'],3,'γ (FCC) → δ (BCC): estructura menos compacta, expansión brusca. Funde a 1538 °C; deja de ser ferromagnético a 770 °C.'),
+   num('Una varilla de Invar (α = 1,6·10⁻⁶ K⁻¹) mide 1,000 m. ¿Cuánto se alarga, en µm, si se calienta 15 K?',24,0.02,'µm','ΔL = 1,6·10⁻⁶ · 1,000 m · 15 = 2,4·10⁻⁵ m = 24 µm.','ΔL = αL₀ΔT; 1 m = 10⁶ µm.'),
+   num('¿Cuántas veces más se alarga una barra de hierro (α = 11,8·10⁻⁶ K⁻¹) que una de Invar (α = 1,6·10⁻⁶ K⁻¹) de la misma longitud al calentarlas igual (por debajo de la T de Curie)?',7.375,0.02,'veces','Con la misma L₀ y el mismo ΔT, el cociente es el de los α: 11,8/1,6 = 7,4 veces.','ΔL es proporcional a α si L₀ y ΔT son iguales.')
+  ],
+  probs:[
+   {t:'Cinta métrica de acero o de Invar',
+    enun:'Una cinta de agrimensor de 30,000 m se calibró a 20 °C y se usa a 45 °C. Calcula el error si es de acero (α = 12·10⁻⁶ K⁻¹) y si es de Invar (α = 1,6·10⁻⁶ K⁻¹).',
+    steps:['ΔT = 25 K.',
+     'Acero: ΔL = 12·10⁻⁶ · 30 000 mm · 25 = <b>9,0 mm</b>.',
+     'Invar: ΔL = 1,6·10⁻⁶ · 30 000 · 25 = <b>1,2 mm</b>.',
+     '<mark class="ojo">⚠️ Trampa: la cinta dilatada marca de menos, no de más</mark> (sus divisiones están más separadas). El Invar reduce el error unas 7,5 veces.']},
+   {t:'Reloj de péndulo',
+    enun:'El periodo de un péndulo es T = 2π√(L/g). Si la temperatura sube 10 K, ¿cuántos segundos al día atrasa un reloj con péndulo de acero (α = 12·10⁻⁶ K⁻¹)? ¿Y uno de Invar (α = 1,6·10⁻⁶ K⁻¹)?',
+    steps:['T ∝ √L → ΔT<sub>periodo</sub>/T = ½·ΔL/L = ½·α·ΔT (ΔT de temperatura).',
+     'Acero: ½ · 12·10⁻⁶ · 10 = 6,0·10⁻⁵ → por día: 86 400 s · 6,0·10⁻⁵ = <b>5,2 s/día</b> de atraso.',
+     'Invar: ½ · 1,6·10⁻⁶ · 10 = 8,0·10⁻⁶ → <b>0,69 s/día</b>.',
+     'Por eso los apuntes citan los relojes como aplicación típica del Invar.']},
+   {t:'Calentar hierro hasta 1450 °C',
+    enun:'Describe cómo cambian la longitud y el coeficiente α de una barra de hierro puro al calentarla desde temperatura ambiente hasta 1450 °C.',
+    steps:['Hasta 912 °C (α-Fe, BCC): la longitud aumenta y α crece con T, con un cambio de pendiente cerca de la temperatura de Curie (770 °C).',
+     'A <b>912 °C</b>: α-Fe → γ-Fe (FCC, más compacta): la barra <b>se contrae</b> bruscamente; a partir de ahí α es mayor que antes.',
+     'Entre 912 y 1394 °C (γ-Fe): vuelve a alargarse con α casi constante.',
+     'A <b>1394 °C</b>: γ → δ-Fe (BCC): <b>expansión</b> brusca. Sigue dilatándose hasta fundir a 1538 °C.']},
+   {t:'Elegir material para una balanza de precisión',
+    enun:'Se fabrica el brazo de una balanza de precisión de 0,400 m que trabajará entre 15 y 35 °C. Compara el cambio de longitud con latón (α = 20·10⁻⁶ K⁻¹), acero (12·10⁻⁶) e Invar (1,6·10⁻⁶). ¿Cuál eliges?',
+    steps:['ΔT = 20 K; ΔL = α · 400 mm · 20.',
+     'Latón: <b>0,160 mm</b>; acero: <b>0,096 mm</b>; Invar: <b>0,0128 mm</b> (13 µm).',
+     'Se elige el <b>Invar</b>: el intervalo de trabajo está muy por debajo de su temperatura de Curie, donde su α es mínimo.',
+     'Si hubiera que trabajar por encima de unos 200 °C, el Invar perdería su ventaja.']}
+  ]},
+ h4:{
+  tips:`<li><b>Fórmulas:</b> Fourier Q/A = K·ΔT/Δx; paredes en serie: Q/A = ΔT/Σ(Δx<sub>i</sub>/K<sub>i</sub>); Lorenz K/(σT) = L ≈ 2,44·10⁻⁸ W Ω K⁻²; 1 cal cm⁻¹ s⁻¹ °C⁻¹ = 418,4 W m⁻¹ K⁻¹.</li>
+   <li><b>Pregunta típica:</b> explicar por qué el diamante es aislante eléctrico y excelente conductor térmico (fonones en una red rígida, de átomos ligeros, sin defectos).</li>
+   <li><b>Pregunta típica:</b> cómo debe ser un buen aislante térmico: estructura abierta y porosa; cerámicas porosas, polímeros (estos, solo a T moderada).</li>
+   <li><b>Error típico:</b> aplicar la ley de Lorenz a un aislante o a un semiconductor.</li>
+   <li><b>Trampa:</b> los vidrios conducen peor que los cristales de la misma composición; la porosidad baja K.</li>`,
+  quiz:[
+   mc('¿Cuál es la ley de Fourier para la conducción del calor a través de una sección A?',['Q/A = K·ΔT/Δx','Q/A = K·Δx/ΔT','Q/A = ΔT/(K·Δx)','Q·A = K·ΔT·Δx'],0,'El flujo de calor por unidad de área es proporcional al gradiente de temperatura; la constante es la conductividad térmica K.'),
+   mc('El diamante no conduce la electricidad, pero es un conductor térmico excelente. ¿Por qué?',['Porque tiene muchos electrones libres','Porque sus fonones viajan muy bien en una red muy rígida de átomos ligeros','Porque su estructura es la más compacta posible','Porque es un material amorfo, sin fronteras de grano que dispersen el calor'],1,'Enlaces C–C muy fuertes, átomos ligeros y una red casi sin defectos: fonones rápidos y poco dispersados. <mark class="ojo">⚠️ Trampa: su red no es compacta (empaquetamiento 0,34).</mark>'),
+   mc('¿Quién transporta la mayor parte del calor en un metal?',['Los fonones de la red','Los iones de la red, que se desplazan','Los electrones libres','Los huecos de la banda de valencia'],2,'En metales domina la contribución electrónica; por eso K y σ van de la mano (ley de Lorenz).'),
+   mc('¿Qué dice la ley de Wiedemann-Franz-Lorenz?',['K·σ·T = constante para cualquier sólido','K/σ es independiente de la temperatura','K = σ en unidades del SI para los metales','K/(σT) ≈ L ≈ 2,44·10⁻⁸ W Ω K⁻² en los metales'],3,'Calor y carga los llevan los mismos electrones; por eso el cociente K/(σT) es casi igual para todos los metales. <mark class="ojo">⚠️ Trampa: no vale para aislantes, donde conducen los fonones.</mark>'),
+   mc('¿Qué efecto tiene la porosidad sobre la conductividad térmica de un cerámico?',['La disminuye: el gas de los poros conduce muy mal','La aumenta, porque el gas transporta calor','No influye en ningún caso','La aumenta solo a temperatura baja'],0,'El aire en reposo tiene K ≈ 0,026 W m⁻¹ K⁻¹; los poros cortan el camino de los fonones. Por eso el mejor ladrillo aislante es muy poroso.'),
+   mc('Un vidrio y un cristal de composición parecida: ¿cuál conduce mejor el calor?',['El vidrio, porque es más denso','El cristal: el desorden del vidrio dispersa más los fonones','Los dos igual, pues tienen los mismos enlaces','El vidrio, porque no tiene fronteras de grano'],1,'En un sólido amorfo los fonones se dispersan en cada irregularidad: su recorrido libre es muy corto.'),
+   mc('¿Cómo afecta el trabajo en frío (o una aleación en solución sólida) a la K de un metal?',['La sube, porque compacta la red','No la cambia, porque K solo depende de la composición','La baja, porque los defectos dispersan a los electrones','La baja solo por encima de la T de fusión'],2,'Dislocaciones, átomos de soluto y segundas fases dispersan a los electrones: bajan σ y K.'),
+   mc('Según Askeland, ¿qué se añade a la conducción del calor en un semiconductor a temperatura alta?',['La radiación emitida por los átomos de la superficie','El transporte de calor por los iones de la red que se desplazan','La conducción por los huecos de la banda de valencia vacía','La contribución de los electrones excitados a la banda de conducción'],3,'A T baja el calor lo llevan los fonones; a T alta se suman los electrones excitados a través del gap. <mark class="ojo">⚠️ Trampa: eso no significa que K total suba; en el Si real baja con T, porque domina la dispersión fonón-fonón.</mark>'),
+   num('Estima con la ley de Lorenz (L = 2,44·10⁻⁸ W Ω K⁻²) la conductividad térmica de la plata a 300 K, sabiendo que σ = 6,8·10⁷ S/m.',497.76,0.02,'W m⁻¹ K⁻¹','K = LσT = 2,44·10⁻⁸ · 6,8·10⁷ · 300 = 498 W m⁻¹ K⁻¹ (valor real ≈ 428: L real de la plata algo menor).','Despeja K de K/(σT) = L.'),
+   num('Una pared de ladrillo refractario de 25 cm (K = 1,0 W m⁻¹ K⁻¹) tiene una cara a 1020 °C y la otra a 20 °C. ¿Qué flujo de calor la atraviesa, en W m⁻²?',4000,0.02,'W m⁻²','Q/A = KΔT/Δx = 1,0 · 1000/0,25 = 4000 W m⁻².','Pasa el espesor a metros: 25 cm = 0,25 m.')
+  ],
+  probs:[
+   {t:'Pérdida de calor por una ventana',
+    enun:'Una ventana de vidrio (K = 1,7 W m⁻¹ K⁻¹) de 4,0 mm de espesor y 1,5 m² tiene sus caras a 20 °C y 0 °C. ¿Qué potencia se pierde solo por conducción?',
+    steps:['Q/A = KΔT/Δx = 1,7 · 20/0,0040 = <b>8,5·10³ W m⁻²</b>.',
+     'Q = 8,5·10³ · 1,5 = <b>1,3·10⁴ W</b> (12,75 kW).',
+     '<mark class="ojo">⚠️ Trampa: el espesor va en metros (4,0 mm = 0,0040 m).</mark> Es una cota muy alta: en la realidad las capas de aire pegadas al vidrio frenan mucho el paso del calor y la diferencia entre las caras del vidrio es mucho menor de 20 K.',
+     'Un doble acristalamiento intercala aire (K ≈ 0,026), que conduce unas 65 veces peor que el vidrio.']},
+   {t:'Pared de dos capas',
+    enun:'Una pared tiene 10 cm de ladrillo (K = 0,70 W m⁻¹ K⁻¹) y 5,0 cm de espuma aislante (K = 0,035 W m⁻¹ K⁻¹). Entre el interior y el exterior hay 20 K. ¿Qué flujo de calor atraviesa la pared? ¿Qué capa aísla más?',
+    steps:['En serie, se suman las resistencias térmicas por unidad de área: R = Δx/K.',
+     'Ladrillo: 0,10/0,70 = 0,143 m² K W⁻¹; espuma: 0,050/0,035 = 1,429 m² K W⁻¹; total 1,571.',
+     'Q/A = 20/1,571 = <b>12,7 W m⁻²</b>.',
+     'La espuma, con la mitad de espesor, aporta el <b>91 %</b> de la resistencia: su estructura abierta y llena de gas es la de un buen aislante.']},
+   {t:'Comprobar la ley de Lorenz',
+    enun:'A 20 °C, el cobre tiene K = 398 W m⁻¹ K⁻¹ y σ = 6,0·10⁷ S/m, y el hierro K = 80 W m⁻¹ K⁻¹ y σ = 1,0·10⁷ S/m. Calcula L para ambos y compáralo con el valor teórico.',
+    steps:['L = K/(σT), con T = 293 K.',
+     'Cu: 398/(6,0·10⁷ · 293) = <b>2,26·10⁻⁸ W Ω K⁻²</b>.',
+     'Fe: 80/(1,0·10⁷ · 293) = <b>2,73·10⁻⁸ W Ω K⁻²</b>.',
+     'Teórico: π²k<sub>B</sub>²/(3e²) = 2,44·10⁻⁸. Los dos quedan a menos de un 12 %: en los metales el calor lo llevan sobre todo los electrones (en el Fe, los fonones aportan algo más).']},
+   {t:'Ordenar por conductividad térmica',
+    enun:'Ordena de mayor a menor K y justifica: vidrio, cobre, diamante, alúmina, ladrillo aislante poroso, acero inoxidable, polietileno.',
+    steps:['<b>Diamante</b> (≈ 2000): fonones en red rígida de átomos ligeros, casi sin defectos.',
+     '<b>Cobre</b> (398): electrones libres. <b>Alúmina</b> (39): cerámico cristalino denso, fonones. <b>Acero inoxidable</b> (16): metal muy aleado; los aleantes dispersan a los electrones.',
+     '<b>Vidrio</b> (≈ 1,5): amorfo, mucha dispersión de fonones. <b>Polietileno</b> (≈ 0,5): enlaces débiles entre cadenas.',
+     '<b>Ladrillo aislante poroso</b> (≈ 0,1–0,2): los poros llenos de gas cortan el paso de los fonones.']},
+   {t:'Unidades del Askeland',
+    enun:'En la figura 15-27 de Askeland, el aluminio sólido tiene K ≈ 0,5 cal cm⁻¹ s⁻¹ °C⁻¹. Pásalo a W m⁻¹ K⁻¹ y compáralo con el valor de tabla (247 W m⁻¹ K⁻¹).',
+    steps:['1 cal = 4,184 J; 1 cm⁻¹ = 100 m⁻¹; 1 °C⁻¹ (de diferencia) = 1 K⁻¹.',
+     '1 cal cm⁻¹ s⁻¹ °C⁻¹ = 4,184 · 100 = 418,4 W m⁻¹ K⁻¹.',
+     '0,5 · 418,4 = <b>209 W m⁻¹ K⁻¹</b>.',
+     'Coincide en orden de magnitud con 247 (la lectura de la gráfica es aproximada y el valor depende de T y de la pureza).']}
+  ]},
+ h5:{
+  tips:`<li><b>Fórmulas:</b> σ = E·α·ΔT (restricción total); unión de dos materiales σ ≈ E·Δα·ΔT; ΔT<sub>máx</sub> ≈ σ<sub>f</sub>/(Eα); resistencia al choque térmico ≈ σ<sub>f</sub>K/(Eα).</li>
+   <li><b>Pregunta típica:</b> qué es el choque térmico, por qué afecta a los frágiles y cómo se evita (vidrio con B₂O₃ = Pyrex).</li>
+   <li><b>Pregunta típica:</b> por qué hay que emparejar coeficientes de dilatación en una unión metal-vidrio.</li>
+   <li><b>Error típico:</b> el signo: calentar impedido = compresión; enfriar impedido = tracción.</li>
+   <li><b>Trampa:</b> anisotropía y α alto empeoran el choque térmico; no son propiedades deseables.</li>`,
+  quiz:[
+   mc('Una barra con los extremos fijos se calienta ΔT. ¿Qué tensión aparece?',['σ = E·α·ΔT','σ = E/(α·ΔT)','σ = α·ΔT/E','σ = E·α/ΔT'],0,'La deformación impedida es αΔT; por la ley de Hooke, σ = E·αΔT (Callister).'),
+   mc('Si la barra con los extremos fijos se calienta, la tensión es de…',['tracción','compresión','cizalla pura','torsión'],1,'Quiere alargarse y no la dejan: los apoyos la comprimen. <mark class="ojo">⚠️ Trampa: al enfriarla, en cambio, queda a tracción.</mark>'),
+   mc('Se sumerge en agua fría un vaso de vidrio muy caliente. ¿Dónde y de qué tipo es la tensión peligrosa?',['En el interior, a tracción, porque está caliente','En la superficie, a compresión, porque se enfría antes','En la superficie, que se enfría y contrae: queda a tracción','No aparece ninguna tensión si el vidrio es homogéneo'],2,'<mark class="ojo">⚠️ Trampa: la superficie se contrae sobre un interior aún caliente y dilatado: queda a tracción, no a compresión.</mark> Los vidrios y cerámicos son muy débiles a tracción.'),
+   mc('¿Por qué el vidrio de borosilicato (Pyrex) resiste mejor el choque térmico que el vidrio común?',['Porque es mucho más denso que el vidrio común y aguanta más','Porque conduce el calor diez veces mejor que el vidrio común','Porque es un material cristalino y no amorfo como el vidrio','Porque su α es unas tres veces menor (se añade B₂O₃)'],3,'α ≈ 3,3·10⁻⁶ frente a 9·10⁻⁶ K⁻¹: con la misma ΔT, la tensión es casi tres veces menor (σ = EαΔT).'),
+   mc('¿Qué combinación de propiedades da la mayor resistencia al choque térmico?',['σ<sub>f</sub> alta, K alta, α baja y E bajo','σ<sub>f</sub> baja, K baja, α alta y E alto','K baja y α alta, con cualquier E','Solo importa que E sea muy alto'],0,'Resistencia ≈ σ<sub>f</sub>K/(Eα): conviene que el material aguante mucho, iguale pronto las temperaturas, se dilate poco y sea poco rígido.'),
+   mc('Al unir un metal con un vidrio, ¿qué hay que procurar para que la unión no se rompa al calentarla o enfriarla?',['Que el metal tenga una K mucho mayor que el vidrio','Que los dos tengan coeficientes de dilatación parecidos','Que el vidrio sea más grueso que el metal','Que el metal sea ferromagnético'],1,'Si los α son distintos, cada material quiere cambiar de tamaño de forma distinta: σ ≈ EΔαΔT. Por eso se usan Pt con vidrio común o Kovar con vidrios duros.'),
+   mc('¿Qué material es el más propenso a sufrir choque térmico?',['Un metal dúctil con K alta','Un vidrio de sílice fundida (α ≈ 0,4·10⁻⁶ K⁻¹)','Un cerámico frágil, anisótropo y con α alto','Un acero de bajo carbono recocido'],2,'Fragilidad, α alto y anisotropía son justo lo que señalan los apuntes: el material no mantiene su estructura y se rompe.'),
+   mc('Según el PDF del tema, ¿cuál es la causa principal de la rotura de la junta de la culata de un motor de combustión?',['La corrosión por los gases de escape','El desgaste por rozamiento del pistón','La fatiga por las vibraciones del motor','El choque térmico'],3,'Los ciclos rápidos de calentamiento y enfriamiento entre piezas que se dilatan de forma distinta acaban rompiendo la junta.'),
+   num('Una barra de aluminio (E = 69 GPa, α = 23,6·10⁻⁶ K⁻¹) con los extremos fijos se calienta 50 K. ¿Qué tensión aparece, en MPa?',81.42,0.02,'MPa','σ = EαΔT = 69·10⁹ · 23,6·10⁻⁶ · 50 = 8,14·10⁷ Pa = 81,4 MPa (de compresión).','σ = E·α·ΔT; pasa los GPa a Pa y el resultado a MPa.'),
+   num('Estima el salto brusco de temperatura máximo que aguanta una pieza de nitruro de silicio (Si₃N₄) con σ<sub>f</sub> = 700 MPa, E = 304 GPa y α = 3,1·10⁻⁶ K⁻¹ (usa ΔT<sub>máx</sub> ≈ σ<sub>f</sub>/(Eα)), en K.',742.78,0.03,'K','ΔT<sub>máx</sub> = 700·10⁶/(304·10⁹ · 3,1·10⁻⁶) ≈ 743 K: por eso el Si₃N₄ se usa en piezas sometidas a calentamientos bruscos.','Iguala σ<sub>f</sub> = E·α·ΔT y despeja ΔT.')
+  ],
+  probs:[
+   {t:'Barra de acero empotrada',
+    enun:'Una barra de acero (E = 207 GPa, α = 12·10⁻⁶ K⁻¹) se fija entre dos paredes rígidas a 20 °C. ¿Qué tensión aparece si se calienta hasta 60 °C? ¿De qué tipo es?',
+    steps:['ΔT = 40 K. La dilatación libre sería αΔT = 4,8·10⁻⁴; las paredes la impiden.',
+     'σ = EαΔT = 207·10⁹ · 12·10⁻⁶ · 40 = 9,94·10⁷ Pa = <b>99 MPa</b>.',
+     '<mark class="ojo">⚠️ Trampa: es de <b>compresión</b>, no de tracción</mark> (la barra quiere alargarse y no puede).',
+     'Si se enfriara 40 K por debajo de la temperatura de montaje, sería la misma tensión pero de tracción.']},
+   {t:'Tres vidrios frente al choque térmico',
+    enun:'Estima el ΔT<sub>máx</sub> ≈ σ<sub>f</sub>/(Eα) para: a) vidrio sódico-cálcico (E = 69 GPa, α = 9,0·10⁻⁶ K⁻¹, σ<sub>f</sub> = 69 MPa); b) borosilicato (E = 70 GPa, α = 3,3·10⁻⁶ K⁻¹, σ<sub>f</sub> = 69 MPa); c) sílice fundida (E = 73 GPa, α = 0,4·10⁻⁶ K⁻¹, σ<sub>f</sub> = 104 MPa).',
+    steps:['a) 69·10⁶/(69·10⁹ · 9,0·10⁻⁶) = <b>111 K</b>.',
+     'b) 69·10⁶/(70·10⁹ · 3,3·10⁻⁶) = <b>299 K</b>.',
+     'c) 104·10⁶/(73·10⁹ · 0,4·10⁻⁶) ≈ <b>3,6·10³ K</b>: en la práctica, inmune al choque térmico.',
+     'Lo que cambia de uno a otro es sobre todo α: por eso añadir B₂O₃ (Pyrex) o usar sílice pura mejora tanto el comportamiento. Son estimaciones del caso más desfavorable.']},
+   {t:'Hilo metálico sellado en vidrio',
+    enun:'Se sella un hilo metálico en vidrio sódico-cálcico (E = 69 GPa, α = 9,0·10⁻⁶ K⁻¹, σ<sub>f</sub> ≈ 69 MPa) a unos 320 °C y se enfría a 20 °C. Estima la tensión σ ≈ E·Δα·ΔT si el hilo es de cobre (α = 17·10⁻⁶ K⁻¹) y si es de platino (α = 9,1·10⁻⁶ K⁻¹).',
+    steps:['ΔT = 300 K.',
+     'Cobre: Δα = 8·10⁻⁶ K⁻¹ → σ ≈ 69·10⁹ · 8·10⁻⁶ · 300 = <b>166 MPa</b> &gt; σ<sub>f</sub>: el vidrio se agrieta.',
+     'Platino: Δα = 0,1·10⁻⁶ K⁻¹ → σ ≈ <b>2 MPa</b>: la unión aguanta.',
+     'Por eso, como dice el PDF, las uniones metal-vidrio necesitan aleaciones con coeficientes parecidos a los del vidrio (Pt, Kovar…).']},
+   {t:'¿Alúmina o vidrio común?',
+    enun:'Compara la resistencia al choque térmico σ<sub>f</sub>K/(Eα) del vidrio sódico-cálcico (σ<sub>f</sub> = 69 MPa, K = 1,7 W m⁻¹ K⁻¹, E = 69 GPa, α = 9,0·10⁻⁶ K⁻¹) y de la alúmina (σ<sub>f</sub> = 300 MPa, K = 39 W m⁻¹ K⁻¹, E = 380 GPa, α = 7,6·10⁻⁶ K⁻¹).',
+    steps:['Vidrio: 69·10⁶ · 1,7/(69·10⁹ · 9,0·10⁻⁶) ≈ <b>189 W/m</b>.',
+     'Alúmina: 300·10⁶ · 39/(380·10⁹ · 7,6·10⁻⁶) ≈ <b>4,1·10³ W/m</b>.',
+     'La alúmina resiste unas 20 veces mejor, aunque su E es mayor y su α parecido: su σ<sub>f</sub> es 4 veces mayor y su K, 23 veces mayor (iguala antes las temperaturas).',
+     'Con solo ΔT<sub>máx</sub> ≈ σ<sub>f</sub>/(Eα) (sin K) saldrían parecidas (111 y 104 K): la conductividad marca la diferencia en un enfriamiento real.']}
+  ]}
+};
+/* ---------- baraja las opciones de cada pregunta de test (la correcta cambia de letra) ---------- */
+/* reparto equilibrado: en cada apartado la correcta cae el mismo número de veces en cada letra (2/2/2/2 con 8 de test) */
+for(const id in EXTRA){ const mcs=EXTRA[id].quiz.filter(c=>c.type==='mc');
+  const slots=mcs.map((_,i)=>i%4).map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  mcs.forEach((c,i)=>{ const t=Math.min(slots[i],c.o.length-1);
+    const rest=c.o.map((_,j)=>j).filter(j=>j!==c.k).map(j=>[Math.random(),j]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    rest.splice(t,0,c.k); c.o=rest.map(j=>c.o[j]); c.k=t; }); }
+
+/* ---------- componentes ---------- */
+function mkQ(c,onRes){
+  const d=document.createElement('div'); d.className='qitem';
+  d.innerHTML='<p class="qq">'+c.q+'</p>'; const fb=document.createElement('div'); fb.className='cfb';
+  if(c.type==='mc'){
+    c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1; const ok=j===c.k;
+      if(ok){b.classList.add('ok');fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e;}
+      else{b.classList.add('no');d.querySelectorAll('.opt')[c.k].classList.add('ok');fb.className='cfb no';fb.innerHTML='✘ No es esa. '+c.e;}
+      onRes&&onRes(ok); };
+      d.appendChild(b); });
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+c.unit+'</span> <button class="go">Comprobar</button> <button class="go">Ver solución</button>';
+    const inp=row.children[0], bOk=row.children[2], bSol=row.children[3]; let tries=0;
+    const check=()=>{ const x=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
+      tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
+      if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa las unidades y vuelve a probar.');} };
+    bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
+    d.appendChild(row);
+  }
+  d.appendChild(fb); return d;
+}
+function mkQuiz(list,title){
+  const box=document.createElement('div'); box.className='check';
+  box.innerHTML='<div class="qhead"><h4>'+title+'</h4><span class="qscore"></span></div><div class="dots"></div><div class="qbody"></div><div class="pbar"><button>◂ Anterior</button><button>Siguiente ▸</button><button>Empezar de nuevo</button></div>';
+  const dots=box.querySelector('.dots'), body=box.querySelector('.qbody'), sc=box.querySelector('.qscore'), [bP,bN,bR]=box.querySelectorAll('.pbar button');
+  let items=[], res=[], cur=0;
+  function build(){ body.innerHTML=''; dots.innerHTML=''; res=list.map(()=>null);
+    items=list.map((c,i)=>{ const it=mkQ(c,ok=>{res[i]=ok;paint();}); body.appendChild(it);
+      const dt=document.createElement('button'); dt.className='dot'; dt.textContent=i+1; dt.onclick=()=>go(i); dots.appendChild(dt); return it; });
+    go(0); }
+  function paint(){ const a=res.filter(x=>x!==null).length, o=res.filter(x=>x===true).length;
+    sc.textContent='Aciertos: '+o+' / '+a+' respondidas de '+list.length;
+    [...dots.children].forEach((d,i)=>{d.className='dot'+(i===cur?' cur':'')+(res[i]===true?' ok':res[i]===false?' no':'');});
+    if(a===list.length) sc.textContent+=o===list.length?' · ¡Perfecto!':o>=list.length*0.7?' · ¡Bien!':' · Repasa este apartado'; }
+  function go(i){ cur=Math.max(0,Math.min(list.length-1,i)); items.forEach((it,j)=>it.style.display=j===cur?'block':'none'); bP.disabled=cur===0; bN.disabled=cur===list.length-1; paint(); }
+  bP.onclick=()=>go(cur-1); bN.onclick=()=>go(cur+1); bR.onclick=build; build(); return box;
+}
+function mkProbs(sec,probs){
+  const h2=sec.querySelector('h2'), head=document.createElement('div'); head.className='shead';
+  h2.parentNode.insertBefore(head,h2); head.appendChild(h2);
+  const btn=document.createElement('button'); btn.className='pbtn'; btn.textContent='📘 Problemas tipo examen ('+probs.length+')'; head.appendChild(btn);
+  const box=document.createElement('div'); box.className='prob'; head.after(box);
+  const tabs=document.createElement('div'); tabs.className='ptabs'; box.appendChild(tabs); const panes=[];
+  probs.forEach((p,k)=>{ const tb=document.createElement('button'); tb.textContent='Problema '+(k+1); tabs.appendChild(tb);
+    const pane=document.createElement('div'); pane.innerHTML='<h4>'+p.t+'</h4><p class="enun">'+p.enun+'</p><p style="font-size:15px;color:var(--soft);margin:0">Inténtalo primero en papel. Luego ve abriendo la solución paso a paso.</p>'+
+      p.steps.map((s,i)=>'<div class="pstep"><b class="n">'+(i+1)+'</b><div>'+s+'</div></div>').join('')+'<div class="pbar"><button>Siguiente paso ▸</button><button>Ver todo</button><button>Ocultar solución</button></div>';
+    box.appendChild(pane); panes.push([tb,pane]);
+    const st=[...pane.querySelectorAll('.pstep')], [bN,bA,bH]=pane.querySelectorAll('.pbar button'); let n=0;
+    const upd=()=>{st.forEach((x,i)=>x.classList.toggle('show',i<n)); bN.disabled=n>=st.length; bN.textContent=n>=st.length?'Solución completa ✓':'Siguiente paso ▸';};
+    bN.onclick=()=>{n=Math.min(n+1,st.length);upd();}; bA.onclick=()=>{n=st.length;upd();}; bH.onclick=()=>{n=0;upd();}; upd();
+    tb.onclick=()=>panes.forEach(([t,pn],j)=>{t.classList.toggle('on',j===k); pn.style.display=j===k?'block':'none';}); });
+  panes[0][0].onclick(); btn.onclick=()=>{box.classList.toggle('open'); btn.classList.toggle('on');};
+}
+for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
+  mkProbs(sec,e.probs);
+  const t=document.createElement('div'); t.className='exam'; t.innerHTML='<h4>🎯 Para el examen</h4><ul>'+e.tips+'</ul>'; sec.appendChild(t);
+  sec.appendChild(mkQuiz(e.quiz,'✓ Comprueba que lo has entendido · '+e.quiz.length+' preguntas')); }
+
+/* ---------- simulacro: 10 preguntas al azar de todo el tema ---------- */
+(function(){
+  const all=[].concat(...Object.values(EXTRA).map(e=>e.quiz)), host=document.getElementById('quiz');
+  function nuevo(){ const pick=all.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    host.innerHTML=''; host.appendChild(mkQuiz(pick,'Simulacro · 10 preguntas al azar')); }
+  document.getElementById('nuevoSim').onclick=nuevo; nuevo();
+})();
+
+/* ---------- examen final del tema ---------- */
+(function(){
+  const host=document.getElementById('examen'), MIN=45;
+  const NOMBRE={}; document.querySelectorAll('nav a').forEach(a=>NOMBRE[a.getAttribute('href').slice(1)]=a.textContent);
+  let timer=null;
+  function ok(c,a){ if(a==null||a==='') return false; if(c.type==='mc') return a===c.k;
+    const x=parseFloat(String(a).replace(/\s/g,'').replace(',','.')); return isFinite(x)&&Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol); }
+  function nuevo(){
+    clearInterval(timer);
+    let pick=[]; for(const id in EXTRA){ pick.push(...EXTRA[id].quiz.map(c=>[Math.random(),{id,c}]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])); }
+    pick=pick.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    host.innerHTML='<div class="exhead"><span class="extime" id="exTime"></span><button class="pbtn" id="exNew">🔀 Nuevo examen</button></div><div class="nota" id="exNota" style="display:none"></div>';
+    const items=pick.map((p,i)=>{
+      const d=document.createElement('div'); d.className='exq'; d.innerHTML='<p class="qq"><b>'+(i+1)+'.</b> '+p.c.q+'</p>'; let ans=null;
+      if(p.c.type==='mc') p.c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t;
+        b.onclick=()=>{ if(d.dataset.done)return; ans=j; d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; d.appendChild(b); });
+      else { const row=document.createElement('div'); row.className='numrow'; row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+p.c.unit+'</span>';
+        row.firstChild.oninput=e=>{ans=e.target.value;}; d.appendChild(row); }
+      host.appendChild(d); return {p,d,get:()=>ans};
+    });
+    const bar=document.createElement('div'); bar.className='pbar'; bar.innerHTML='<button class="go entregar">✅ Entregar examen</button>'; host.appendChild(bar);
+    let left=MIN*60; const tEl=document.getElementById('exTime');
+    const tick=()=>{ tEl.textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' · '+pick.length+' preguntas · sin pistas hasta entregar'; if(left--<=0) entregar(); };
+    tick(); timer=setInterval(tick,1000);
+    function entregar(){
+      clearInterval(timer); let n=0; const mal={};
+      items.forEach(({p,d,get})=>{ d.dataset.done=1; const a=get(), good=ok(p.c,a); if(good) n++; else mal[p.id]=(mal[p.id]||0)+1;
+        d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
+        if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
+        const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmtR(p.c.v)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        d.appendChild(fb); });
+      const nota=n/items.length*10, nb=document.getElementById('exNota');
+      const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');
+      nb.innerHTML='Nota: '+fmt(nota,1)+' / 10 <small>('+n+' de '+items.length+' correctas)</small><br><small>'+(nota>=9?'¡Sobresaliente! ':nota>=7?'¡Notable! ':nota>=5?'Aprobado, pero hay que afinar. ':'Suspenso: repasa antes de volver a intentarlo. ')+(rep.length?'Repasa: '+rep.join(' · ')+'.':'Sin fallos.')+'</small>';
+      nb.style.display='block'; bar.innerHTML=''; tEl.textContent='Examen corregido · abajo tienes la explicación de cada pregunta'; nb.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    bar.querySelector('button').onclick=()=>{ const sin=items.filter(x=>x.get()==null||x.get()==='').length; if(!sin||confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?')) entregar(); };
+    document.getElementById('exNew').onclick=nuevo;
+  }
+  nuevo();
+})();
+
+/* ---------- casillas para escribir un valor exacto en cada deslizador ---------- */
+document.querySelectorAll('.ctrl input[type=range]').forEach(r=>{
+  const n=document.createElement('input'); n.className='exact'; n.inputMode='decimal'; n.value=String(+r.value).replace('.',','); n.title='Escribe un valor exacto y pulsa Intro';
+  r.after(n);
+  const aplica=()=>{ let v=parseFloat(n.value.replace(/\s/g,'').replace(',','.')); if(!isFinite(v)){n.value=String(+r.value).replace('.',',');return;}
+    v=Math.min(+r.max,Math.max(+r.min,v)); r.value=v; r.oninput&&r.oninput(); n.value=String(+r.value).replace('.',','); };
+  n.onchange=aplica; n.onkeydown=e=>{if(e.key==='Enter')aplica();};
+  r.addEventListener('input',()=>{n.value=String(+r.value).replace('.',',');});
+  const sel=r.closest('.ctrl').querySelector('select'); if(sel) sel.addEventListener('change',()=>{n.value=String(+r.value).replace('.',',');});
+});
+</script>
+</body>
+</html>

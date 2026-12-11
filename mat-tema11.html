@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materiales · Tema 11 · Solidificación</title>
+<style>
+:root{
+  --bg:#f8f2fb; --card:#ffffff; --ink:#2b1636; --soft:#6b5876; --line:#ead9f2;
+  --accent:#8e24aa; --accent2:#0f766e; --ok:#15803d; --bad:#b91c1c; --hl:#f3e5f8;
+  --ideal:#64748b; --real:#8e24aa; --third:#0f766e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#3b0a4f 0%,#8e24aa 100%);color:#fff;padding:42px 20px 34px}
+header .wrap{max-width:980px;margin:0 auto}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.75}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.2}
+header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;z-index:5;background:rgba(248,242,251,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+section h2{margin:0 0 4px;font-size:25px}
+section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.lead{color:var(--soft);margin:2px 0 14px}
+.key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{background:#faff3c;border-left:5px solid #d6c600;color:#1f2600;box-shadow:0 0 0 1px #e8de00 inset;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn *,mark.ojo *{color:#1f2600 !important}
+mark.ojo{background:#faff3c;color:#1f2600;padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:var(--bg);border-radius:12px;border:1px dashed var(--line)}
+.fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr} header h1{font-size:27px} section{padding:20px 16px}}
+.lab{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.lab h3{margin:0 0 8px;font-size:16px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;display:block;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+.ctrl select,.ctrl button{font:inherit;font-size:15px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.out{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.read{font-size:15.5px;color:var(--soft);margin-top:8px;min-height:24px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.step{display:flex;gap:12px;margin:10px 0}
+.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.score{font-weight:700;font-size:18px;margin-top:10px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent2);color:var(--accent2);background:#fff;cursor:pointer;white-space:nowrap}
+.pbtn:hover,.pbtn.on{background:var(--accent2);color:#fff}
+.prob{display:none;border:2px solid var(--accent2);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--bg)}
+.prob.open{display:block}
+.prob h4{margin:0 0 6px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.prob .enun{font-weight:600;margin:0 0 10px}
+.prob .pstep{display:none;gap:12px;margin:10px 0}
+.prob .pstep.show{display:flex}
+.prob .pstep b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.prob .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prob .pbar button,.check button.go{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check{border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:18px 0 4px;background:var(--bg)}
+.check h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.check p.qq{margin:0 0 8px;font-weight:600}
+.check .opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check .opt.ok{background:#e9f7ee;border-color:var(--ok)} .check .opt.no{background:#fdecec;border-color:var(--bad)}
+.check .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check input.num{font:inherit;width:140px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.check .cfb{margin-top:8px;font-size:15px}
+.check .cfb.ok{color:var(--ok)} .check .cfb.no{color:var(--bad)}
+.check .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.check .qscore{font-size:14px;font-weight:700;color:var(--soft)}
+.check .dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.check .dot{font:inherit;font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.check .dot.cur{outline:2px solid var(--accent)} .check .dot.ok{background:#e9f7ee;border-color:var(--ok)} .check .dot.no{background:#fdecec;border-color:var(--bad)}
+.check .pbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.check .pbar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check button:disabled,.prob button:disabled{opacity:.45;cursor:default}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ptabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent2);background:#fff;color:var(--accent2);cursor:pointer}
+.ptabs button.on{background:var(--accent2);color:#fff}
+.exam{border-left:5px solid var(--accent);background:var(--hl);border-radius:10px;padding:12px 16px;margin:18px 0 4px}
+.exam h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.exam ul{margin:0;padding-left:20px} .exam li{margin:5px 0;font-size:15.5px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.extime{font-weight:700;color:var(--accent2)}
+.exq{border-top:1px solid var(--line);padding:12px 0}
+.check .opt.sel{border-color:var(--accent2);background:var(--hl);font-weight:600}
+.exq.ok{background:#f3fbf6} .exq.no{background:#fef6f6}
+.nota{font-size:24px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.nota small{font-size:15px;font-weight:500}
+.check button.entregar{font-weight:700;border-color:var(--accent);color:var(--accent)}
+input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);margin-left:6px}
+
+.rx{display:block;font-family:Consolas,"Cambria Math",monospace;font-size:15px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.selout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15.5px;min-height:44px}
+.seg{flex-wrap:wrap} .seg button{margin:2px 0}
+h3{color:var(--accent2)}
+.res1{background:var(--hl);border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0} .res1 h4{margin:0 0 4px;color:var(--accent2);font-size:14px;text-transform:uppercase;letter-spacing:.06em} .res1 ul{margin:0;padding-left:20px} .res1 li{margin:3px 0;font-size:15.5px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+
+/* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.lab,.card,.box,.exam,.key,.tip,.warn,details{min-width:0;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+svg{height:auto}
+.ctrl label{flex-wrap:wrap;max-width:100%;min-width:0}
+.ctrl input[type=range]{flex:1 1 120px;min-width:100px;max-width:100%}
+.ctrl select{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f,.rx,.fi,code,pre{white-space:normal;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+canvas{touch-action:pan-y}
+@media (max-width:640px){
+  html{scroll-behavior:auto}
+  body{font-size:16px}
+  .lab{padding:10px}
+  .ctrl{gap:10px 14px}
+  input.exact{width:64px}
+}
+</style>
+<script>/*movil-resize*/(function(){var add=window.addEventListener.bind(window),w=innerWidth;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var g=f;f=function(e){if(innerWidth!==w)g(e);};}return add(t,f,o);};add('resize',function(){setTimeout(function(){w=innerWidth;},0);});})();</script>
+
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">3.º de Química · Universidad de Valladolid · Material interactivo</div>
+  <h1>Materiales · Tema 11 · Solidificación</h1>
+  <p>Cómo pasa un metal de líquido a sólido: nucleación homogénea y heterogénea, crecimiento planar y dendrítico, solidificación de soluciones sólidas y de sistemas con solubilidad parcial, endurecimiento, los aceros (diagrama Fe–C), la reacción martensítica y las aleaciones con memoria de forma (Nitinol). Con simulaciones, problemas resueltos y examen final.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#h1">1 · Nucleación homogénea</a>
+  <a href="#h2">2 · Heterogénea y crecimiento</a>
+  <a href="#h3">3 · Solución sólida</a>
+  <a href="#h4">4 · Solubilidad parcial</a>
+  <a href="#h5">5 · Aceros (Fe–C)</a>
+  <a href="#h6">6 · Martensita</a>
+  <a href="#h7">7 · Memoria de forma</a>
+  <a href="#ejemplo">Ejemplo</a>
+  <a href="#simul">Simulacro</a>
+  <a href="#exam">🎓 Examen final</a>
+</div></nav>
+
+<main>
+
+<!-- 1 -->
+<section id="h1">
+  <h2><span class="num">1</span>Nucleación homogénea: radio crítico y subenfriamiento</h2>
+  <p class="lead">Solidificar no es «bajar de T<sub>f</sub> y ya»: primero tiene que aparecer un trocito de sólido lo bastante grande como para sobrevivir.</p>
+  <p>La solidificación ocurre en <b>dos etapas</b>: <b>1) nucleación</b>, la aparición de pequeñas partículas de sólido dentro del líquido, y <b>2) crecimiento</b> de esas partículas, que puede ser <b>planar</b> o <b>dendrítico</b> (apartado 2). La nucleación puede ser <b>homogénea</b>, cuando los núcleos los forma el propio líquido (metal <b>puro</b>, sin superficies que ayuden), o <b>heterogénea</b>, cuando se forman sobre una superficie ajena (<b>impurezas</b>, paredes del molde).</p>
+
+  <div class="grid2">
+    <div>
+      <h3>Por qué el sólido es estable por debajo de T<sub>f</sub></h3>
+      <p>La energía libre de Gibbs del líquido y la del sólido bajan con la temperatura, pero con distinta pendiente (−S): el líquido, más desordenado, baja más deprisa. Se cruzan en la <b>temperatura de solidificación T<sub>f</sub></b> (en los apuntes, T<sub>s</sub>). Por encima es más estable el líquido; por debajo, el sólido. La diferencia por unidad de volumen, <span class="fi">ΔG<sub>v</sub> = G<sub>sólido</sub> − G<sub>líquido</sub></span>, es <b>negativa</b> por debajo de T<sub>f</sub> y crece en valor absoluto al enfriar:</p>
+      <span class="f">|ΔG<sub>v</sub>| ≈ ΔH<sub>f</sub> · ΔT / T<sub>f</sub> &nbsp;&nbsp; con &nbsp; ΔT = T<sub>f</sub> − T</span>
+      <p style="font-size:15px;color:var(--soft)">ΔH<sub>f</sub> = calor latente de fusión <b>por unidad de volumen</b> (J/cm³); T<sub>f</sub> en kelvin.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 320 230" role="img" aria-label="G frente a T del sólido y del líquido">
+        <line x1="40" y1="200" x2="300" y2="200" style="stroke:var(--ink);stroke-width:1.5"/>
+        <line x1="40" y1="200" x2="40" y2="15" style="stroke:var(--ink);stroke-width:1.5"/>
+        <text x="20" y="22" style="fill:var(--ink);font-size:14px">G</text><text x="292" y="218" style="fill:var(--ink);font-size:14px">T</text>
+        <line x1="55" y1="70" x2="290" y2="130" style="stroke:var(--accent);stroke-width:2.5"/>
+        <line x1="55" y1="30" x2="290" y2="160" style="stroke:var(--accent2);stroke-width:2.5"/>
+        <text x="244" y="110" style="fill:var(--accent);font-size:13px">sólido</text>
+        <text x="236" y="166" style="fill:var(--accent2);font-size:13px">líquido</text>
+        <line x1="189" y1="104" x2="189" y2="200" style="stroke:var(--soft);stroke-dasharray:4 4"/>
+        <circle cx="189" cy="104" r="4" style="fill:var(--ink)"/>
+        <text x="180" y="216" style="fill:var(--ink);font-size:13px">T<tspan dy="3" font-size="10">f</tspan></text>
+        <line x1="110" y1="61" x2="110" y2="84" style="stroke:var(--ok);stroke-width:2"/>
+        <text x="116" y="78" style="fill:var(--ok);font-size:12px">ΔG<tspan dy="3" font-size="9">v</tspan><tspan dy="-3"> &lt; 0</tspan></text>
+        <text x="70" y="214" style="fill:var(--soft);font-size:11px">← sólido estable</text>
+        <text x="196" y="190" style="fill:var(--soft);font-size:11px">líquido estable →</text>
+      </svg>
+    </div>
+  </div>
+
+  <div class="warn">⚠️ <b>Ojo, en los apuntes</b> las curvas de G del sólido y del líquido suben con T. En realidad <b>bajan</b>: su pendiente es (∂G/∂T)<sub>p</sub> = −S, y el líquido, con más entropía, baja más deprisa. Por eso por debajo de T<sub>f</sub> el sólido queda por debajo (más estable) y por encima, el líquido.</div>
+  <h3>Balance de energía de un embrión esférico</h3>
+  <p>Al formarse una esfera de sólido de radio r se gana energía de volumen (el sólido es más estable), pero hay que «pagar» la nueva <b>intercara sólido–líquido</b>, con energía superficial σ (J/cm²):</p>
+  <span class="f">ΔG(r) = <span class="frac"><span>4</span><span>3</span></span>πr³·ΔG<sub>v</sub> &nbsp;+&nbsp; 4πr²·σ</span>
+  <p>El primer término (volumétrico) es <b>negativo</b> y crece con r³; el segundo (superficial) es <b>positivo</b> y crece con r². En partículas pequeñas la relación superficie/volumen (3/r) es muy grande, así que domina el término desfavorable: <b>ΔG sube</b>. Solo a partir de un radio crítico gana el volumen y ΔG baja. Derivando e igualando a cero:</p>
+  <span class="f">r* = −<span class="frac"><span>2σ</span><span>ΔG<sub>v</sub></span></span> = <span class="frac"><span>2σ·T<sub>f</sub></span><span>ΔH<sub>f</sub>·ΔT</span></span> &nbsp;&nbsp;&nbsp; ΔG* = <span class="frac"><span>16πσ³</span><span>3ΔG<sub>v</sub>²</span></span> = <span class="frac"><span>16πσ³T<sub>f</sub>²</span><span>3ΔH<sub>f</sub>²ΔT²</span></span></span>
+  <div class="grid2">
+    <div class="step"><b class="n">E</b><div><b>r &lt; r*: embriones.</b> Crecer les sube la energía: lo normal es que se redisuelvan en el líquido.</div></div>
+    <div class="step"><b class="n">N</b><div><b>r &gt; r*: núcleos.</b> Crecer les baja la energía: son estables y siguen creciendo.</div></div>
+  </div>
+  <p><b>Papel del subenfriamiento.</b> Cuanto más baja la temperatura (↓T, ↑ΔT), mayor |ΔG<sub>v</sub>|, <b>menor r*</b> (r* ∝ 1/ΔT) y <b>menor barrera</b> ΔG* (∝ 1/ΔT²): al embrión no le hace falta crecer tanto para ser estable. Por eso un metal puro y limpio <b>no solidifica justo a T<sub>f</sub></b>: hay que enfriarlo por debajo. El <b>subenfriamiento</b> ΔT = T<sub>f</sub> − T es lo que hay que enfriar el sistema para que empiece la nucleación. En nucleación homogénea es grande:</p>
+  <table>
+    <tr><th>Metal</th><th>T<sub>f</sub> (°C)</th><th>ΔT máximo para nucleación homogénea (°C)</th><th>En los apuntes</th></tr>
+    <tr><td>Galio</td><td>30</td><td>76</td><td>78</td></tr>
+    <tr><td>Plomo</td><td>327</td><td>80</td><td>78</td></tr>
+    <tr><td>Plata</td><td>962</td><td>250</td><td>250</td></tr>
+    <tr><td>Cobre</td><td>1085</td><td>236</td><td>—</td></tr>
+    <tr><td>Hierro</td><td>1538</td><td>420</td><td>—</td></tr>
+    <tr><td>Níquel</td><td>1453</td><td>480</td><td>450</td></tr>
+  </table>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «Ga = −78», «Pb = −78 °C», «Ag = −250» y «Ni = −450» respecto a T<sub>s</sub>. El signo menos solo indica «por debajo de T<sub>f</sub>». Los valores de la tabla del Askeland (de donde vienen) son <b>Ga 76 °C, Pb 80 °C, Ag 250 °C y Ni 480 °C</b>; el orden (Ni &gt; Ag &gt; Pb ≈ Ga) no cambia.</div>
+
+  <div class="lab">
+    <h3>Simulación · ΔG frente a r (cobre)</h3>
+    <canvas id="cvNuc" height="320"></canvas>
+    <div class="ctrl">
+      <label>Subenfriamiento ΔT (K) <input id="nucT" type="range" min="20" max="400" step="1" value="236"></label>
+      <label>σ (10⁻⁷ J/cm²) <input id="nucS" type="range" min="50" max="300" step="1" value="177"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--ideal)"></i>término de superficie (+)</span><span><i style="background:var(--third)"></i>término de volumen (−)</span><span><i style="background:var(--real)"></i>ΔG total</span></div>
+    <div class="read" id="nucR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Datos del cobre (Askeland): T<sub>f</sub> = 1358 K, ΔH<sub>f</sub> = 1628 J/cm³, σ = 177·10⁻⁷ J/cm², a = 0,3615 nm (FCC, 4 átomos por celdilla). Baja ΔT y mira cómo crecen r* y la barrera.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> ΔG = volumen (−, ∝ r³) + superficie (+, ∝ r²). El máximo está en r* = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT). Embriones (r &lt; r*) se redisuelven; núcleos (r &gt; r*) crecen. Más subenfriamiento → r* y ΔG* más pequeños → nucleación más fácil.</div>
+  <details><summary>Completa la teoría: deducción y detalles de examen</summary>
+    <ul>
+      <li><b>Deducción de r*:</b> dΔG/dr = 4πr²ΔG<sub>v</sub> + 8πrσ = 0 → r* = −2σ/ΔG<sub>v</sub>. Sustituyendo en ΔG(r) sale ΔG* = 16πσ³/(3ΔG<sub>v</sub>²).</li>
+      <li><b>De dónde sale |ΔG<sub>v</sub>| = ΔH<sub>f</sub>ΔT/T<sub>f</sub>:</b> ΔG = ΔH − TΔS y, en T<sub>f</sub>, ΔS<sub>f</sub> = ΔH<sub>f</sub>/T<sub>f</sub>; suponiendo ΔH y ΔS constantes cerca de T<sub>f</sub>, |ΔG<sub>v</sub>| = ΔH<sub>f</sub>(T<sub>f</sub> − T)/T<sub>f</sub>.</li>
+      <li><b>Dependencias:</b> r* ∝ σ/ΔT y ΔG* ∝ σ³/ΔT². Duplicar ΔT divide r* entre 2 y ΔG* entre 4.</li>
+      <li><b>«Hay muy poco sólido pero es más estable»:</b> justo por debajo de T<sub>f</sub> el sólido ya es la fase estable, pero aún no hay núcleos de tamaño crítico; por eso el líquido puede quedar subenfriado un tiempo.</li>
+      <li><b>Unidades:</b> σ en J/cm², ΔH<sub>f</sub> en J/cm³ → r* en cm (pásalo a nm: 1 cm = 10⁷ nm); ΔG* en J.</li>
+      <li><b>Nucleación homogénea en la práctica:</b> casi nunca ocurre en la industria; siempre hay paredes o partículas que la hacen heterogénea (apartado 2).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Solidificación = nucleación (homogénea o heterogénea) + crecimiento (planar o dendrítico).</li><li>ΔG(r) = (4/3)πr³ΔG<sub>v</sub> + 4πr²σ; el término de superficie domina a r pequeño.</li><li>r* = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT); ΔG* = 16πσ³T<sub>f</sub>²/(3ΔH<sub>f</sub>²ΔT²).</li><li>Embrión r &lt; r* (se redisuelve); núcleo r &gt; r* (crece).</li><li><mark class="ojo">⚠️ Trampa: más subenfriamiento NO dificulta: hace r* más pequeño y la nucleación más fácil.</mark></li></ul></div>
+</section>
+
+<!-- 2 -->
+<section id="h2">
+  <h2><span class="num">2</span>Nucleación heterogénea y crecimiento planar o dendrítico</h2>
+  <p class="lead">Una impureza o la pared del molde «regalan» parte de la superficie: el núcleo es solo un casquete y nace con muy poco subenfriamiento.</p>
+  <div class="grid2">
+    <div>
+      <p>En la <b>nucleación heterogénea</b> el sólido se forma sobre una superficie ya existente (impureza, pared del molde, partícula añadida a propósito: <b>inoculante</b> o refinador de grano). El núcleo es un <b>casquete esférico</b> que moja la superficie con un <b>ángulo de contacto θ</b>. El radio de curvatura crítico es el mismo r* de antes, pero el volumen (y la barrera) es solo una fracción f(θ) de la esfera:</p>
+      <span class="f">ΔG*<sub>het</sub> = ΔG*<sub>hom</sub> · f(θ) &nbsp;&nbsp; f(θ) = <span class="frac"><span>(2 + cos θ)(1 − cos θ)²</span><span>4</span></span></span>
+      <p>Con θ = 90° el núcleo es <b>media esfera</b>: f = ½, «solo hay que formar ½ partícula para llegar a r*», como dicen los apuntes. Si el sólido moja bien la superficie (θ pequeño), f es diminuto y la nucleación es <b>mucho más fácil</b>: basta un subenfriamiento de pocos grados.</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 320 190" role="img" aria-label="Casquete esférico sobre una impureza">
+        <rect x="20" y="130" width="280" height="22" style="fill:var(--hl);stroke:var(--ink)"/>
+        <path d="M60 130 A100 100 0 0 1 260 130" style="fill:var(--line);stroke:var(--accent);stroke-width:2.5" transform="translate(0,0)"/>
+        <line x1="160" y1="130" x2="230" y2="60" style="stroke:var(--accent2);stroke-width:2"/>
+        <text x="200" y="88" style="fill:var(--accent2);font-size:13px">r*</text>
+        <text x="110" y="172" style="fill:var(--ink);font-size:13px">impureza / pared del molde</text>
+        <text x="130" y="100" style="fill:var(--accent);font-size:13px">sólido</text>
+        <text x="30" y="40" style="fill:var(--soft);font-size:13px">líquido</text>
+        <path d="M60 130 L60 110" style="stroke:var(--soft)"/>
+        <text x="66" y="122" style="fill:var(--ink);font-size:12px">θ = 90°</text>
+      </svg>
+    </div>
+  </div>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que en la nucleación heterogénea «no hay subenfriamiento». No es cero: es <b>mucho menor</b> que en la homogénea (unos pocos grados frente a cientos), porque la barrera ΔG* se reduce por f(θ). Sin nada de subenfriamiento (ΔT = 0) no habría fuerza impulsora: ΔG<sub>v</sub> = 0 y r* = ∞.</div>
+
+  <div class="lab">
+    <h3>Simulación · factor f(θ) de la nucleación heterogénea</h3>
+    <canvas id="cvHet" height="280"></canvas>
+    <div class="ctrl">
+      <label>Ángulo de contacto θ (°) <input id="hetA" type="range" min="1" max="180" step="1" value="90"></label>
+    </div>
+    <div class="read" id="hetR"></div>
+  </div>
+
+  <h3>Crecimiento: hay que quitar el calor latente</h3>
+  <p>Cada vez que un átomo del líquido se une al núcleo libera <b>calor latente de fusión</b>, que hay que disipar. <b>Hacia dónde se va ese calor</b> decide la forma del frente de solidificación.</p>
+  <div class="grid2">
+    <div>
+      <svg viewBox="0 0 300 170" role="img" aria-label="Perfil de temperatura en el crecimiento planar">
+        <line x1="30" y1="150" x2="290" y2="150" style="stroke:var(--ink)"/><line x1="30" y1="150" x2="30" y2="10" style="stroke:var(--ink)"/>
+        <text x="12" y="18" style="fill:var(--ink);font-size:13px">T</text>
+        <line x1="30" y1="70" x2="290" y2="70" style="stroke:var(--soft);stroke-dasharray:4 4"/><text x="4" y="74" style="fill:var(--ink);font-size:12px">T<tspan dy="3" font-size="9">f</tspan></text>
+        <path d="M30 128 Q110 110 160 70 Q220 52 290 30" style="fill:none;stroke:var(--accent);stroke-width:2.5"/>
+        <line x1="160" y1="70" x2="160" y2="150" style="stroke:var(--soft);stroke-dasharray:3 3"/>
+        <text x="70" y="166" style="fill:var(--ink);font-size:12px">sólido</text><text x="200" y="166" style="fill:var(--ink);font-size:12px">líquido</text>
+        <text x="40" y="24" style="fill:var(--accent2);font-size:13px;font-weight:600">PLANAR</text>
+      </svg>
+      <p><b>Planar.</b> El líquido delante del frente está <b>por encima de T<sub>f</sub></b> (no está subenfriado): el calor solo puede irse <b>por el sólido</b>, el lado frío. Si se forma un saliente, se mete en líquido más caliente y deja de crecer: el frente se queda <b>plano</b>. Es lo típico cuando la nucleación es <b>heterogénea</b> (apenas hay subenfriamiento).</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 300 170" role="img" aria-label="Perfil de temperatura en el crecimiento dendrítico">
+        <line x1="30" y1="150" x2="290" y2="150" style="stroke:var(--ink)"/><line x1="30" y1="150" x2="30" y2="10" style="stroke:var(--ink)"/>
+        <text x="12" y="18" style="fill:var(--ink);font-size:13px">T</text>
+        <line x1="30" y1="70" x2="290" y2="70" style="stroke:var(--soft);stroke-dasharray:4 4"/><text x="4" y="74" style="fill:var(--ink);font-size:12px">T<tspan dy="3" font-size="9">f</tspan></text>
+        <path d="M30 128 Q110 110 160 70" style="fill:none;stroke:var(--accent);stroke-width:2.5"/>
+        <path d="M160 70 Q200 100 290 92" style="fill:none;stroke:var(--accent2);stroke-width:2.5"/>
+        <line x1="160" y1="70" x2="160" y2="150" style="stroke:var(--soft);stroke-dasharray:3 3"/>
+        <text x="70" y="166" style="fill:var(--ink);font-size:12px">sólido</text><text x="180" y="166" style="fill:var(--ink);font-size:12px">líquido subenfriado</text>
+        <text x="40" y="24" style="fill:var(--accent2);font-size:13px;font-weight:600">DENDRÍTICO</text>
+      </svg>
+      <p><b>Dendrítico.</b> El líquido delante del frente está <b>subenfriado</b> (por debajo de T<sub>f</sub>): el calor puede irse <b>hacia los dos lados</b>, y en el líquido se disipa mejor. Un saliente se encuentra con líquido aún más frío, crece más deprisa y genera más salientes: brazos ramificados, las <b>dendritas</b>. Es lo típico tras una nucleación <b>homogénea</b> (mucho subenfriamiento).</p>
+    </div>
+  </div>
+  <p>El calor latente que sueltan las dendritas <b>calienta el líquido</b>. Llega un momento en que el líquido deja de estar subenfriado y lo que queda crece ya de forma <b>planar</b> (la nota (A) de los apuntes). La fracción que solidifica de forma dendrítica se estima con el calor que puede absorber el líquido subenfriado (Askeland): <span class="fi">f<sub>dendrítica</sub> = c·ΔT/ΔH<sub>f</sub></span> (c = calor específico por unidad de volumen). Si sale ≥ 1, todo el metal solidifica de forma dendrítica.</p>
+  <div class="key"><b>Cómo leer los dibujos de los apuntes (foto 210512).</b> <b>Planar:</b> el calor sale por el sólido. Un punto del frente plano tiene sólido detrás en 180°; un saliente tiene menos sólido detrás (&lt; 180°), así que disipa peor su calor latente, se calienta y se frena: el frente vuelve a ser plano. <b>Dendrítico:</b> el calor sale por el líquido subenfriado. La punta de un saliente «ve» más de 180° de líquido frío, pierde calor por más lados, crece más deprisa y echa nuevos salientes.</div>
+
+  <div class="lab">
+    <h3>Simulación · curva de enfriamiento del hierro puro</h3>
+    <canvas id="cvCool" height="300"></canvas>
+    <div class="ctrl">
+      <label>Subenfriamiento antes de nuclear ΔT (°C) <input id="coolT" type="range" min="0" max="420" step="1" value="10"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>temperatura del metal</span><span><i style="background:var(--ideal)"></i>T<sub>f</sub> = 1538 °C</span></div>
+    <div class="read" id="coolR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Esquema: enfriamiento newtoniano, recalescencia hasta T<sub>f</sub> y meseta. Datos del hierro (Askeland): c = 5,78 J/(cm³·°C), ΔH<sub>f</sub> = 1737 J/cm³; homogénea ≈ 420 °C. Prueba 5 °C (heterogénea, inoculado) y 420 °C (homogénea).</p>
+  </div>
+
+  <details><summary>Completa la teoría: curvas de enfriamiento y matices</summary>
+    <ul>
+      <li><b>Curva de enfriamiento de un metal puro:</b> el líquido se enfría, baja un poco por debajo de T<sub>f</sub> (subenfriamiento), nuclea, el calor latente lo devuelve a T<sub>f</sub> (<b>recalescencia</b>) y aparece una <b>meseta</b> a T<sub>f</sub> mientras dura la solidificación; luego se enfría el sólido.</li>
+      <li><b>En una aleación de solución sólida</b> no hay meseta: solidifica en un intervalo, entre la línea de líquido y la de sólido (apartado 3). En un eutéctico vuelve a haber meseta, a T<sub>E</sub>.</li>
+      <li><b>r* es el mismo</b> en homogénea y heterogénea (depende de σ y ΔT); lo que baja es el volumen del núcleo y la barrera, ambos en el factor f(θ).</li>
+      <li><b>Inoculación (refino de grano):</b> se añaden partículas que nuclean heterogéneamente; salen muchos núcleos → granos pequeños → material más resistente (apartados 3 y 4).</li>
+      <li><b>Planar ↔ heterogénea, dendrítico ↔ homogénea</b> (como en los apuntes): no es que el tipo de nucleación «fabrique» la forma, sino que fija el subenfriamiento del líquido, y eso decide.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Heterogénea: casquete sobre una superficie; ΔG*<sub>het</sub> = f(θ)·ΔG*<sub>hom</sub>, f(90°) = ½.</li><li>Poco subenfriamiento (pocos grados), no cero.</li><li>Planar: líquido caliente, calor por el sólido, frente plano.</li><li>Dendrítico: líquido subenfriado, calor por los dos lados, ramas; f = cΔT/ΔH<sub>f</sub>.</li><li><mark class="ojo">⚠️ Trampa: r* no cambia con θ; cambia ΔG*.</mark></li></ul></div>
+</section>
+
+<!-- 3 -->
+<section id="h3">
+  <h2><span class="num">3</span>Solidificación de una solución sólida: ideal y real</h2>
+  <p class="lead">En un sistema con solubilidad total (como el Cu–Ni) el sólido que se forma no tiene la composición del líquido: depende de cómo de rápido enfríes.</p>
+  <p>En un diagrama de solubilidad total (forma de «lente») hay dos curvas: la de <b>líquido</b> (arriba) y la de <b>sólido</b> (abajo). Entre ellas coexisten líquido y sólido α, y sus composiciones se leen con la <b>línea de reparto</b> (horizontal) y sus cantidades con la <b>regla de la palanca</b>:</p>
+  <span class="f">f<sub>α</sub> = <span class="frac"><span>C<sub>0</sub> − C<sub>L</sub></span><span>C<sub>α</sub> − C<sub>L</sub></span></span> &nbsp;&nbsp;&nbsp; f<sub>L</sub> = <span class="frac"><span>C<sub>α</sub> − C<sub>0</sub></span><span>C<sub>α</sub> − C<sub>L</sub></span></span></span>
+  <div class="grid2">
+    <div class="step"><b class="n">I</b><div><b>Ideal (equilibrio, enfriamiento muy lento).</b> Ejemplo de los apuntes: aleación con un 40 % de B. 1) Todo líquido L<sub>40</sub>. 2) Al cortar la línea de líquido aparecen los primeros cristales, ricos en el componente de mayor T<sub>f</sub> (α<sub>90</sub>). 3) Al bajar T, el sólido cambia de composición <b>por difusión</b> siguiendo la línea de sólido (α<sub>80</sub>) y el líquido se empobrece (L<sub>10</sub>). 4) Al cortar la línea de sólido todo es α<sub>40</sub>, <b>homogéneo</b>, con granos que vienen de núcleos distintos (orientaciones distintas → bordes de grano). La última gota de líquido es L<sub>5</sub>.</div></div>
+    <div class="step"><b class="n">R</b><div><b>Real (fuera del equilibrio, enfriamiento normal).</b> La difusión en el sólido es lenta: «no da tiempo». Cada capa nueva se deposita alrededor de la anterior con la composición de ese momento y el centro no se reajusta. El núcleo queda rico en B (α<sub>90</sub>) y las capas externas, cada vez más pobres (α<sub>50</sub>…). La composición <b>media</b> del sólido (α<sub>85</sub> en el paso 3, en lugar de α<sub>80</sub>) va por delante de la línea de sólido, así que la solidificación acaba a <b>menor temperatura</b> (la «x» de los apuntes: nueva T de solidificación, cuando se acaba el último líquido). Resultado: <b>segregación</b> o estructura con núcleos (<i>coring</i>): sólido en capas de distinta composición.</div></div>
+  </div>
+  <svg viewBox="0 0 640 150" role="img" aria-label="Grano homogéneo frente a grano segregado">
+    <text x="60" y="16" style="fill:var(--ink);font-size:13px;font-weight:600">Ideal: granos α<tspan dy="3" font-size="10">40</tspan><tspan dy="-3"> homogéneos</tspan></text>
+    <circle cx="130" cy="85" r="52" style="fill:var(--hl);stroke:var(--ink)"/>
+    <path d="M130 33 L130 85 L84 110 M130 85 L178 105" style="stroke:var(--ink);fill:none"/>
+    <text x="104" y="70" style="fill:var(--accent);font-size:12px">α40</text><text x="140" y="70" style="fill:var(--accent);font-size:12px">α40</text><text x="120" y="122" style="fill:var(--accent);font-size:12px">α40</text>
+    <text x="370" y="16" style="fill:var(--ink);font-size:13px;font-weight:600">Real: núcleos α<tspan dy="3" font-size="10">90</tspan><tspan dy="-3"> rodeados de capas más pobres</tspan></text>
+    <g>
+      <circle cx="420" cy="88" r="40" style="fill:var(--card);stroke:var(--accent)"/><circle cx="420" cy="88" r="26" style="fill:var(--hl);stroke:var(--accent)"/><circle cx="420" cy="88" r="12" style="fill:var(--accent);stroke:var(--accent)"/>
+      <circle cx="530" cy="70" r="40" style="fill:var(--card);stroke:var(--accent)"/><circle cx="530" cy="70" r="26" style="fill:var(--hl);stroke:var(--accent)"/><circle cx="530" cy="70" r="12" style="fill:var(--accent);stroke:var(--accent)"/>
+      <text x="402" y="146" style="fill:var(--soft);font-size:12px">centro α90 → borde α50</text>
+    </g>
+  </svg>
+
+  <div class="lab">
+    <h3>Simulación · diagrama de solubilidad total y regla de la palanca (arrastra el punto)</h3>
+    <canvas id="cvIso" height="340"></canvas>
+    <div class="ctrl">
+      <label>Composición C<sub>0</sub> (% at. B) <input id="isoC" type="range" min="0" max="100" step="0.5" value="40"></label>
+      <label>Temperatura (K) <input id="isoT" type="range" min="1300" max="1780" step="1" value="1560"></label>
+      <label><input id="isoS" type="checkbox"> enfriamiento real (sólido medio sin difusión)</label>
+    </div>
+    <div class="legend"><span><i style="background:var(--third)"></i>línea de líquido</span><span><i style="background:var(--real)"></i>línea de sólido</span><span><i style="background:var(--ideal)"></i>sólido medio fuera del equilibrio</span></div>
+    <div class="read" id="isoR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo de solución ideal con A ≈ Cu (T<sub>f</sub> 1358 K, ΔH<sub>f</sub> 13,26 kJ/mol) y B ≈ Ni (T<sub>f</sub> 1728 K, ΔH<sub>f</sub> 17,48 kJ/mol); composiciones en % atómico. La curva «real» es el límite sin ninguna difusión en el sólido (modelo de Scheil): marca dónde está de verdad la composición media del sólido.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> En equilibrio, el sólido acaba con la composición de la aleación y es homogéneo. Si se enfría deprisa no da tiempo a difundir: núcleos ricos en el componente de mayor T<sub>f</sub>, capas cada vez más pobres, la solidificación termina por debajo de la línea de sólido y queda <b>segregación</b>.</div>
+  <details><summary>Completa la teoría: consecuencias de la segregación y del tamaño de grano</summary>
+    <ul>
+      <li><b>Regla de la palanca:</b> el brazo que se usa para una fase es el <b>opuesto</b> a ella (para f<sub>α</sub>, la distancia de C<sub>0</sub> a C<sub>L</sub>).</li>
+      <li><b>Problemas de la segregación:</b> propiedades distintas de un punto a otro y, al recalentar, las zonas pobres (las últimas en solidificar) pueden fundir por debajo de la línea de sólido (Askeland). Se corrige con un <b>recocido de homogeneización</b> por debajo de la línea de sólido, para que difunda.</li>
+      <li><b>Endurecimiento por solución sólida:</b> los átomos de B, de distinto tamaño, distorsionan la red y frenan a las dislocaciones; la aleación es más dura que los metales puros.</li>
+      <li><b>Más núcleos → más resistencia.</b> Cuantos más núcleos (enfriamiento más rápido, más subenfriamiento, inoculantes), más granos y más bordes de grano; los bordes frenan el movimiento de las dislocaciones y el material es más duro y resistente (relación de Hall-Petch).</li>
+      <li><b>Composición del primer sólido:</b> siempre más rica en el componente de mayor temperatura de fusión; la del último líquido, más rica en el de menor.</li>
+    </ul>
+  </details>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «el mat con más defectos será el más duro. Hay menos dislocaciones ya que el borde del sólido las para». Lo que pasa no es que haya <b>menos</b> dislocaciones, sino que <b>se mueven peor</b>: los bordes de grano las bloquean. Por eso un material de grano fino (muchos núcleos) es más resistente.</div>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Lente: línea de líquido arriba, de sólido abajo; palanca con el brazo opuesto.</li><li>Ideal: difusión completa, α final = C<sub>0</sub>, homogéneo.</li><li>Real: núcleos ricos en el componente de mayor T<sub>f</sub>, capas, fin de solidificación a menor T: segregación.</li><li>Arreglo: recocido de homogeneización.</li><li><mark class="ojo">⚠️ Trampa: el primer sólido NO tiene la composición de la aleación.</mark></li></ul></div>
+</section>
+
+<!-- 4 -->
+<section id="h4">
+  <h2><span class="num">4</span>Solubilidad parcial, eutécticos y endurecimiento</h2>
+  <p class="lead">Cuando A y B solo se disuelven en parte, aparecen dos soluciones sólidas (α y β) y con ellas los mecanismos que hacen duro a un metal.</p>
+  <h3>Aleación con un 20 % de B (ejemplo de los apuntes)</h3>
+  <p>1) Líquido L<sub>20</sub>. 2) Al cortar la línea de líquido precipitan cristales de α<sub>ss</sub> (solución sólida de B en A). 3) Al cortar la de sólido, todo es α<sub>ss</sub>, en granos. 4) Al bajar de la línea de <b>solvus</b>, A ya no puede disolver tanto B y precipita <b>β<sub>ss</sub></b> (rica en B, pero con algo de A disuelto) dentro y en los bordes de los granos de α. Queda una <b>dispersión</b>: una solución sólida dispersa en otra. α<sub>ss</sub> es la <b>matriz</b> (fase continua) y β<sub>ss</sub> el <b>precipitado</b> (fase discontinua). Las partículas y los bordes bloquean a las dislocaciones: <b>endurecimiento por dispersión</b>.</p>
+
+  <h3>Factores que favorecen el endurecimiento</h3>
+  <div class="grid2">
+    <div class="step"><b class="n">1</b><div><b>Matriz blanda y precipitado duro.</b> En las zonas duras tienden a formarse grietas; si la fase dura está en partículas aisladas, la grieta queda confinada en una de ellas y la matriz blanda la detiene. Al revés (matriz dura y frágil continua), la grieta crece y rompe el material.</div></div>
+    <div class="step"><b class="n">2</b><div><b>Más precipitado:</b> más obstáculos para las dislocaciones.</div></div>
+    <div class="step"><b class="n">3</b><div><b>Granos y partículas más pequeños</b> (a igualdad de masa): muchos pequeños dan más bordes que pocos grandes.</div></div>
+    <div class="step"><b class="n">4</b><div><b>Precipitado esférico:</b> las formas de aguja concentran tensiones en las puntas y tienden a formar grietas.</div></div>
+  </div>
+
+  <h3>Solidificación eutéctica, hipoeutéctica e hipereutéctica</h3>
+  <p><b>Composición eutéctica:</b> el líquido llega a T<sub>E</sub> y no se mueve de ahí hasta que desaparece: <span class="fi">L → α<sub>ss</sub> + β<sub>ss</sub></span> a la vez, en <b>capas alternas</b> (láminas). Es una solidificación eficiente: los átomos solo tienen que difundir distancias cortas; si α y β se formaran por separado, lejos una de otra, tendrían que difundir distancias largas y eso no ocurre. Muchas láminas = muchos bordes = <b>muy resistente</b>. Además es la composición de <b>menor punto de fusión</b> (de ahí las soldaduras blandas Pb–Sn).</p>
+  <p><b>Hipoeutéctica</b> (menos B que el eutéctico): primero precipita α<sub>ss</sub> (<b>fase primaria</b> o proeutéctica); al llegar a T<sub>E</sub>, el líquido que queda tiene la composición eutéctica y solidifica como eutéctico alrededor. <b>Hipereutéctica:</b> igual, pero la fase primaria es β<sub>ss</sub>.</p>
+
+  <div class="lab">
+    <h3>Simulación · diagrama eutéctico tipo Pb–Sn y regla de la palanca (arrastra el punto)</h3>
+    <canvas id="cvEut" height="340"></canvas>
+    <div class="ctrl">
+      <label>Composición C<sub>0</sub> (% en peso de Sn) <input id="eutC" type="range" min="0" max="100" step="0.1" value="40"></label>
+      <label>Temperatura (°C) <input id="eutT" type="range" min="20" max="340" step="1" value="150"></label>
+    </div>
+    <div class="read" id="eutR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Puntos del Pb–Sn (Callister): T<sub>f</sub>(Pb) = 327 °C, T<sub>f</sub>(Sn) = 232 °C, eutéctico a 183 °C y 61,9 % Sn; α máx. 18,3 % Sn y β mín. 97,8 % Sn a 183 °C. Las líneas entre esos puntos son aproximadas.</p>
+  </div>
+
+  <h3>Resistencia frente a composición</h3>
+  <div class="grid2">
+    <svg viewBox="0 0 300 200" role="img" aria-label="Resistencia frente a composición en un sistema eutéctico">
+      <line x1="30" y1="175" x2="285" y2="175" style="stroke:var(--ink)"/><line x1="30" y1="175" x2="30" y2="10" style="stroke:var(--ink)"/>
+      <text x="6" y="16" style="fill:var(--ink);font-size:12px">R</text><text x="26" y="192" style="fill:var(--ink);font-size:12px">A</text><text x="276" y="192" style="fill:var(--ink);font-size:12px">B</text>
+      <polyline points="32,150 60,118 100,88 158,40 214,86 252,118 280,150" style="fill:none;stroke:var(--accent);stroke-width:2.5"/>
+      <g style="fill:var(--accent2)"><circle cx="32" cy="150" r="4"/><circle cx="60" cy="118" r="4"/><circle cx="100" cy="88" r="4"/><circle cx="158" cy="40" r="4"/><circle cx="214" cy="86" r="4"/><circle cx="252" cy="118" r="4"/><circle cx="280" cy="150" r="4"/></g>
+      <g style="fill:var(--ink);font-size:11px"><text x="38" y="150">1</text><text x="64" y="132">2</text><text x="102" y="104">3</text><text x="152" y="32">4</text><text x="218" y="100">5</text><text x="240" y="132">6</text><text x="266" y="150">7</text></g>
+    </svg>
+    <ul style="font-size:15.5px">
+      <li><b>1 → 2:</b> aumenta el B disuelto en A: <b>endurecimiento por solución sólida</b>. En 2 se alcanza la solubilidad máxima.</li>
+      <li><b>2 → 3:</b> aparece β<sub>ss</sub> precipitado en la matriz α: <b>endurecimiento por dispersión</b>.</li>
+      <li><b>3 → 4:</b> cada vez más microconstituyente eutéctico: <b>endurecimiento por estructura eutéctica</b>. El máximo, en la composición eutéctica (4).</li>
+      <li><b>4 → 7:</b> lo mismo, simétrico, cambiando α<sub>ss</sub> por β<sub>ss</sub>.</li>
+    </ul>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Matriz blanda + precipitado duro, abundante, fino y esférico: así endurece una dispersión. El eutéctico (láminas alternas, distancias de difusión cortas) es la microestructura más fina y resistente del diagrama y la de menor punto de fusión.</div>
+  <details><summary>Completa la teoría: regla de la palanca con microconstituyentes</summary>
+    <ul>
+      <li><b>Justo por debajo de T<sub>E</sub></b> en una hipoeutéctica: fracción de α primaria = (C<sub>E</sub> − C<sub>0</sub>)/(C<sub>E</sub> − C<sub>α</sub>); fracción de eutéctico = (C<sub>0</sub> − C<sub>α</sub>)/(C<sub>E</sub> − C<sub>α</sub>) (palanca entre α<sub>máx</sub> y el eutéctico).</li>
+      <li><b>Fracción total de α</b> (primaria + la del eutéctico): palanca entre C<sub>α</sub> y C<sub>β</sub>: (C<sub>β</sub> − C<sub>0</sub>)/(C<sub>β</sub> − C<sub>α</sub>).</li>
+      <li><b>Fase ≠ microconstituyente:</b> el eutéctico no es una fase: es una mezcla de α y β con una morfología propia.</li>
+      <li><b>Solvus:</b> línea que da la solubilidad máxima en el sólido; baja al bajar T, por eso precipita β al enfriar.</li>
+      <li><b>«Solidificación eficiente»</b> (apuntes): las láminas crecen juntas porque el B que expulsa α lo recoge la lámina de β de al lado, y al revés.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Bajo el solvus precipita β en α: dispersión (matriz continua + precipitado discontinuo).</li><li>Endurece: matriz blanda/precipitado duro, más precipitado, más fino, esférico.</li><li>Eutéctico: L → α + β a T<sub>E</sub> en láminas; máximo de resistencia y mínimo de T<sub>f</sub>.</li><li>Hipo: fase primaria α; hiper: fase primaria β.</li><li><mark class="ojo">⚠️ Trampa: en la palanca de microconstituyentes el otro extremo es C<sub>E</sub>, no C<sub>β</sub>.</mark></li></ul></div>
+</section>
+
+<!-- 5 -->
+<section id="h5">
+  <h2><span class="num">5</span>Aceros: el diagrama Fe–C y sus microestructuras</h2>
+  <p class="lead">El hierro cambia de estructura cristalina con la temperatura y disuelve el carbono de forma muy distinta en cada una: de ahí sale toda la metalurgia del acero.</p>
+  <div class="grid2">
+    <div>
+      <p><b>Acero:</b> aleación Fe–C con <b>menos de un 2,14 % de C</b> (los apuntes redondean a 2 %). <b>Fundición:</b> <b>más de un 2,14 %</b> (típicamente 3–4,5 %; los apuntes, «4 %»).</p>
+      <table>
+        <tr><th>Fase</th><th>Estructura</th><th>C máximo</th></tr>
+        <tr><td><b>Ferrita α</b></td><td>cúbica centrada en el cuerpo (BCC)</td><td>0,022 % (a 727 °C)</td></tr>
+        <tr><td><b>Austenita γ</b></td><td>cúbica centrada en las caras (FCC)</td><td>2,14 % (a 1147 °C)</td></tr>
+        <tr><td><b>Ferrita δ</b></td><td>BCC, solo a T alta (1394–1538 °C)</td><td>0,09 %</td></tr>
+        <tr><td><b>Cementita Fe₃C</b></td><td>carburo ortorrómbico, duro y frágil</td><td>6,70 % (fija)</td></tr>
+      </table>
+      <p><b>¿Por qué la austenita disuelve más C?</b> La FCC es <b>más compacta</b>: aunque deja menos espacio libre en total y tiene menos huecos, sus huecos <b>octaédricos son más grandes</b> que los de la BCC, y en ellos cabe mejor el átomo de C.</p>
+    </div>
+    <svg viewBox="0 0 600 420" role="img" aria-label="Diagrama Fe–Fe3C">
+      <rect x="60" y="30" width="500" height="350" style="fill:none;stroke:var(--ink)"/>
+      <g style="fill:none;stroke:var(--accent);stroke-width:2">
+        <polyline points="60,48 99.6,61.2 380.9,162.1 560,138.8"/>
+        <polyline points="60,48 66.7,61.2 72.7,61.2 219.7,162.1"/>
+        <line x1="66.7" y1="61.2" x2="99.6" y2="61.2"/>
+        <polyline points="60,90 66.7,61.2"/><polyline points="60,90 72.7,61.2"/>
+        <line x1="219.7" y1="162.1" x2="560" y2="162.1"/>
+        <polyline points="60,231.3 116.7,284.6 219.7,162.1"/>
+        <polyline points="60,231.3 61.6,284.6 60.8,380"/>
+        <line x1="61.6" y1="284.6" x2="560" y2="284.6"/>
+      </g>
+      <line x1="219.7" y1="30" x2="219.7" y2="380" style="stroke:var(--soft);stroke-dasharray:5 4"/>
+      <g style="fill:var(--ink);font-size:13px">
+        <text x="250" y="80">L</text><text x="120" y="150">γ (austenita)</text><text x="230" y="120">γ + L</text><text x="462" y="159" style="font-size:10px">L + Fe₃C</text>
+        <text x="330" y="230">γ + Fe₃C</text><text x="300" y="340">α + Fe₃C</text><text x="64" y="270" style="font-size:11px">α+γ</text><text x="64" y="80" style="font-size:11px">δ</text>
+        <text x="20" y="52" style="font-size:11px">1538</text><text x="26" y="235" style="font-size:11px">912</text><text x="26" y="288" style="font-size:11px">727</text><text x="20" y="166" style="font-size:11px">1147</text>
+        <text x="108" y="300" style="font-size:11px">0,76</text><text x="208" y="176" style="font-size:11px">2,14</text><text x="370" y="176" style="font-size:11px">4,30</text>
+        <text x="540" y="398" style="font-size:12px">6,70</text><text x="250" y="412" style="font-size:12px">% C (en peso)</text>
+        <text x="96" y="372" style="font-size:12px;fill:var(--accent2)">aceros</text><text x="232" y="372" style="font-size:12px;fill:var(--accent2)">fundiciones</text>
+      </g>
+      <g style="fill:var(--accent2)"><circle cx="116.7" cy="284.6" r="4"/><circle cx="380.9" cy="162.1" r="4"/></g>
+    </svg>
+  </div>
+  <p><b>Diagrama metaestable.</b> El diagrama que se usa (Fe–Fe₃C) es <b>metaestable</b>: la cementita no es la fase de equilibrio termodinámico (con tiempos larguísimos se descompondría en ferrita + grafito), pero al enfriar normalmente no da tiempo a llegar al equilibrio y es la que se forma. El diagrama <b>estable</b> (Fe–grafito) es el que los apuntes marcan en rojo. Puntos invariantes: <b>eutéctico</b> a 1147 °C y 4,30 % C (L → γ + Fe₃C, ledeburita) y <b>eutectoide</b> a 727 °C y 0,76 % C:</p>
+  <span class="rx">γ (0,76 % C)  →  α (0,022 % C)  +  Fe₃C (6,70 % C)          perlita: láminas alternas α / Fe₃C</span>
+  <div class="grid2">
+    <div class="step"><b class="n">B</b><div><b>Fundición blanca:</b> el carbono queda como Fe₃C (diagrama metaestable). Muy dura y <b>muy frágil</b>; casi no se puede mecanizar.</div></div>
+    <div class="step"><b class="n">G</b><div><b>Fundición gris:</b> el carbono queda como <b>láminas de grafito</b> (diagrama estable; lo favorecen el Si y el enfriamiento lento). Fácil de mecanizar, amortigua vibraciones, resiste bien a compresión: más campo de aplicaciones.</div></div>
+  </div>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que la ferrita α disuelve «~0,5 %» de C: su máximo es <b>0,022 %</b> (a 727 °C), y a temperatura ambiente, casi nada. También dice que la fundición gris es «más resistente»: es <b>menos frágil y más mecanizable</b> que la blanca y resiste bien a compresión, pero a <b>tracción es poco resistente</b>, porque las láminas de grafito actúan como grietas (Callister).</div>
+
+  <h3>Microestructuras al enfriar lentamente desde γ</h3>
+  <div class="grid2">
+    <div class="step"><b class="n">=</b><div><b>Eutectoide (0,76 %):</b> granos de γ → justo por debajo de 727 °C todo se transforma en <b>perlita</b> (láminas muy finas de α y Fe₃C). La perlita es dura: mucho más resistente que el Fe puro.</div></div>
+    <div class="step"><b class="n">&lt;</b><div><b>Hipoeutectoide (&lt; 0,76 %):</b> entre A₃ y 727 °C precipita <b>ferrita proeutectoide</b> en los <b>bordes de grano</b> de la austenita (el borde favorece la nucleación: es nucleación heterogénea). Por debajo de 727 °C, la austenita que queda pasa a perlita. Matriz <b>blanda</b> (α) + perlita dura: la situación <b>más favorable</b>.</div></div>
+    <div class="step"><b class="n">&gt;</b><div><b>Hipereutectoide (&gt; 0,76 %):</b> precipita <b>cementita proeutectoide</b> en los bordes de grano y forma una red continua, dura y frágil; dentro, perlita. Matriz dura: menos tenaz.</div></div>
+    <div class="step"><b class="n">%</b><div><b>Palanca justo por debajo de 727 °C</b> (Callister): hipo: W<sub>α′</sub> = (0,76 − C<sub>0</sub>)/0,74; W<sub>perlita</sub> = (C<sub>0</sub> − 0,022)/0,74. Hiper: W<sub>Fe₃C′</sub> = (C<sub>0</sub> − 0,76)/5,94; W<sub>perlita</sub> = (6,70 − C<sub>0</sub>)/5,94.</div></div>
+  </div>
+
+  <div class="lab">
+    <h3>Simulación · zona eutectoide del diagrama Fe–Fe₃C (arrastra el punto)</h3>
+    <canvas id="cvFe" height="340"></canvas>
+    <div class="ctrl">
+      <label>% C <input id="feC" type="range" min="0" max="2.14" step="0.01" value="0.4"></label>
+      <label>Temperatura (°C) <input id="feT" type="range" min="600" max="1000" step="1" value="700"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>A₃ y A<sub>cm</sub></span><span><i style="background:var(--third)"></i>eutectoide 727 °C</span></div>
+    <div class="read" id="feR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Por debajo de 727 °C, fracciones con los datos exactos del Callister. Por encima, A₃ y A<sub>cm</sub> se aproximan por rectas: las fracciones de α + γ y γ + Fe₃C son orientativas.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Acero &lt; 2,14 % C. α (BCC, 0,022 %), γ (FCC, 2,14 %), Fe₃C (6,70 %). Eutectoide 727 °C / 0,76 %: γ → perlita (α + Fe₃C en láminas). Hipo: α proeutectoide en bordes + perlita (matriz blanda, favorable); hiper: red de Fe₃C en bordes + perlita (matriz dura).</div>
+  <details><summary>Completa la teoría: alotropía del hierro y cifras clave</summary>
+    <ul>
+      <li><b>Alotropía del Fe puro:</b> α (BCC) hasta 912 °C → γ (FCC) hasta 1394 °C → δ (BCC) hasta fundir a 1538 °C. La δ es «al revés» de lo esperable: vuelve a ser BCC a alta T.</li>
+      <li><b>Peritéctico</b> a 1493 °C: δ + L → γ (zona del Fe casi puro).</li>
+      <li><b>Línea A₃:</b> comienzo de la precipitación de α en los hipoeutectoides; <b>A<sub>cm</sub>:</b> de Fe₃C en los hipereutectoides; <b>A₁</b> = 727 °C.</li>
+      <li><b>Perlita:</b> 88,9 % α y 11,1 % Fe₃C (≈ 8 : 1), de (6,70 − 0,76)/(6,70 − 0,022).</li>
+      <li><b>Por qué la ferrita nuclea en los bordes:</b> el borde de grano aporta superficie (energía de intercara que se ahorra), como una impureza en la nucleación heterogénea.</li>
+      <li><b>Fundición nodular (dúctil):</b> con Mg o Ce el grafito sale en esferas en vez de láminas: mucho más tenaz (Callister). Encaja con el factor «precipitado esférico» del apartado 4.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Acero &lt; 2,14 % C; fundición &gt; 2,14 %.</li><li>α BCC 0,022 %; γ FCC 2,14 % (huecos mayores); δ BCC a T alta; Fe₃C 6,70 %.</li><li>Fe–Fe₃C es metaestable; el estable es Fe–grafito (fundición gris).</li><li>Eutectoide 727 °C, 0,76 %: perlita. Eutéctico 1147 °C, 4,30 %.</li><li><mark class="ojo">⚠️ Trampa: la ferrita disuelve 0,022 % C, no 0,5 %.</mark></li></ul></div>
+</section>
+
+<!-- 6 -->
+<section id="h6">
+  <h2><span class="num">6</span>Reacción martensítica y tratamientos térmicos</h2>
+  <p class="lead">Si enfrías la austenita tan deprisa que el carbono no puede moverse, la red cambia igual, pero «a la fuerza»: así nace la martensita.</p>
+  <p>La difusión en los sólidos es lenta, así que los cambios de fase que dependen de ella también lo son. Pero hay transformaciones en las que los átomos <b>no tienen que difundir</b>: se desplazan todos a la vez, una distancia menor que la interatómica (por cizalla), sin cambiar de vecinos. El cambio es <b>muy rápido</b> y el producto tiene <b>la misma composición</b> que la fase de partida. Es la <b>transformación martensítica</b>.</p>
+  <span class="rx">Austenita γ  —enfriamiento normal (lento)→  Perlita (α + Fe₃C)          [con difusión]</span>
+  <span class="rx">Austenita γ  —enfriamiento rápido (temple)→  Martensita  —Δ, por debajo de 727 °C (revenido)→  martensita revenida (α + Fe₃C finísima)</span>
+  <span class="rx">Martensita o perlita  —Δ, por encima de 727 °C→  Austenita γ</span>
+  <div class="grid2">
+    <div>
+      <p><b>Martensita del acero:</b> solución sólida <b>sobresaturada</b> de C en hierro con estructura <b>tetragonal centrada en el cuerpo</b> (BCT): el carbono que la austenita tenía disuelto queda atrapado en una red que «querría» ser BCC y la estira en una dirección. Esa distorsión bloquea a las dislocaciones: es la fase <b>más dura y resistente</b> del acero, pero <b>frágil</b>. Es <b>metaestable</b>: al calentar tiende a dar α + Fe₃C.</p>
+      <p><b>Revenido:</b> calentar la martensita por debajo de 727 °C. El C difunde y precipita como partículas finísimas de Fe₃C en una matriz de ferrita: se pierde algo de dureza pero se gana mucha <b>tenacidad</b> y ductilidad. Cuanto más caliente y más tiempo, más blanda (los apuntes: «depende lo q caliente»).</p>
+    </div>
+    <svg viewBox="0 0 300 200" role="img" aria-label="Celdilla BCC frente a BCT">
+      <g style="fill:none;stroke:var(--ink)"><rect x="30" y="70" width="80" height="80"/><rect x="50" y="50" width="80" height="80"/><line x1="30" y1="70" x2="50" y2="50"/><line x1="110" y1="70" x2="130" y2="50"/><line x1="30" y1="150" x2="50" y2="130"/><line x1="110" y1="150" x2="130" y2="130"/></g>
+      <circle cx="80" cy="100" r="7" style="fill:var(--accent)"/>
+      <g style="fill:none;stroke:var(--ink)"><rect x="180" y="50" width="80" height="110"/><rect x="200" y="30" width="80" height="110"/><line x1="180" y1="50" x2="200" y2="30"/><line x1="260" y1="50" x2="280" y2="30"/><line x1="180" y1="160" x2="200" y2="140"/><line x1="260" y1="160" x2="280" y2="140"/></g>
+      <circle cx="230" cy="95" r="7" style="fill:var(--accent)"/><circle cx="230" cy="40" r="4" style="fill:var(--accent2)"/><circle cx="230" cy="150" r="4" style="fill:var(--accent2)"/>
+      <text x="40" y="180" style="fill:var(--ink);font-size:12px">ferrita BCC (a = c)</text><text x="180" y="185" style="fill:var(--ink);font-size:12px">martensita BCT (c &gt; a)</text>
+      <text x="236" y="44" style="fill:var(--accent2);font-size:11px">C</text>
+    </svg>
+  </div>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que la martensita es «metaestable (Fe₃C)». La martensita <b>no contiene Fe₃C</b>: es una solución sólida sobresaturada de C en Fe tetragonal. La cementita aparece al <b>revenirla</b>. Y la flecha del revenido no da perlita: da <b>martensita revenida</b>, que tiene las mismas fases (α + Fe₃C) pero en forma de partículas diminutas, no de láminas, y es más tenaz que la perlita a igual dureza.</div>
+
+  <div class="lab">
+    <h3>Simulación · velocidad de enfriamiento y microestructura (acero eutectoide, esquema)</h3>
+    <canvas id="cvCCT" height="330"></canvas>
+    <div class="ctrl">
+      <label>Constante de enfriamiento log₁₀ τ (s) <input id="cctK" type="range" min="-1.5" max="4" step="0.05" value="2"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>inicio y fin de la transformación por difusión</span><span><i style="background:var(--third)"></i>curva de enfriamiento</span><span><i style="background:var(--ideal)"></i>M<sub>s</sub></span></div>
+    <div class="read" id="cctR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Esquema cualitativo de un diagrama de enfriamiento continuo (forma según Callister; valores no reales). Baja τ (enfriamiento más rápido) hasta «esquivar la nariz» de la curva: ya no da tiempo a la perlita y se forma martensita al cruzar M<sub>s</sub>.</p>
+  </div>
+
+  <div class="key"><b>Aplicaciones: materiales metálicos (seminario).</b> Acero <b>sin</b> tratamiento térmico: ferrita + perlita; <b>con</b> tratamiento térmico: martensita, más resistente. Los rascacielos Taipei 101 (desde la planta 62) y Burj Khalifa (desde la 156) usan solo cinco tipos de acero de alta resistencia con algo de ductilidad, obtenidos por <b>TMCP</b> (<i>thermo-mechanical control process</i>: laminación y enfriamiento controlados). Cuando el peso importa: aleaciones de <b>aluminio</b> 2024 (Al–Cu) y 7075 (Al–Zn), con buena resistencia y tolerancia al daño y densidad 2,7 g/cm³ frente a 7,8 del acero. El <b>magnesio</b>, aún más ligero, se usa en coches, pero reacciona con el agua (Mg + H₂O → MgO + H₂ + mucho calor): los bomberos no deben apagarlo con agua.</div>
+  <details><summary>Completa la teoría: velocidades de enfriamiento y martensita</summary>
+    <ul>
+      <li><b>Velocidad de enfriamiento</b> (Callister): en el horno (recocido) → perlita gruesa; al aire (normalizado) → perlita fina; en agua o aceite (temple) → martensita. En un acero al carbono eutectoide enfriado de forma continua no se forma bainita; la bainita sale con tratamientos isotérmicos por debajo de la «nariz».</li>
+      <li><b>M<sub>s</sub> y M<sub>f</sub>:</b> temperaturas de inicio y fin de la martensita. La cantidad que se forma depende de cuánto se baje por debajo de M<sub>s</sub>, no del tiempo (transformación atérmica).</li>
+      <li><b>Por qué es tan dura:</b> el C atrapado distorsiona la red (tetragonalidad, c/a &gt; 1, mayor cuanto más C) y hay muchísimas dislocaciones y maclas que se estorban entre sí.</li>
+      <li><b>Composición:</b> la martensita tiene el mismo %C que la austenita de la que viene (no hay difusión).</li>
+      <li><b>Martensita en otros sistemas:</b> la transformación martensítica también se da en aleaciones no férreas; en el Nitinol es <b>reversible</b>, y en eso se basa la memoria de forma (apartado 7).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Martensítica = sin difusión, por cizalla, muy rápida, misma composición.</li><li>γ + temple → martensita BCT sobresaturada: muy dura y frágil.</li><li>Revenido (&lt; 727 °C) → α + Fe₃C fina: más tenaz.</li><li>Lento → perlita; muy rápido (se esquiva la nariz) → martensita.</li><li><mark class="ojo">⚠️ Trampa: la martensita no es Fe₃C ni el revenido da perlita.</mark></li></ul></div>
+</section>
+
+<!-- 7 -->
+<section id="h7">
+  <h2><span class="num">7</span>Aleaciones con memoria de forma: el Nitinol</h2>
+  <p class="lead">Una transformación martensítica reversible convierte un alambre en un músculo: lo doblas en frío y, al calentarlo, vuelve solo a su forma.</p>
+  <p>El <b>Nitinol</b> es una aleación de <b>níquel y titanio al 50 % en átomos</b> (≈ 55 % en peso de Ni). El nombre viene de <b>Ni</b> + <b>Ti</b> + <b>N</b>aval <b>O</b>rdnance <b>L</b>aboratory, donde se descubrió su memoria de forma a principios de los años sesenta. Tiene dos fases sólidas:</p>
+  <div class="grid2">
+    <div class="step"><b class="n">A</b><div><b>Austenita</b> (alta T): cúbica, ordenada tipo CsCl (B2); en el esquema plano del seminario, celdillas «rectangulares». <b>Rígida y elástica</b>: si la doblas, rebota.</div></div>
+    <div class="step"><b class="n">M</b><div><b>Martensita</b> (baja T): monoclínica; en el esquema plano, celdillas «oblicuas». <b>Blanda</b>: se dobla con facilidad y se queda doblada.</div></div>
+  </div>
+  <svg viewBox="0 0 660 190" role="img" aria-label="Ciclo de memoria de forma">
+    <g style="fill:none;stroke:var(--accent);stroke-width:1.6">
+      <rect x="20" y="40" width="30" height="30"/><rect x="50" y="40" width="30" height="30"/><rect x="80" y="40" width="30" height="30"/><rect x="20" y="70" width="30" height="30"/><rect x="50" y="70" width="30" height="30"/><rect x="80" y="70" width="30" height="30"/>
+      <path d="M220 40 l30 0 l10 30 l-30 0 z M250 40 l30 0 l-10 30 l-30 0 z M280 40 l30 0 l10 30 l-30 0 z M230 70 l30 0 l-10 30 l-30 0 z M260 70 l30 0 l10 30 l-30 0 z M290 70 l30 0 l-10 30 l-30 0 z"/>
+      <path d="M450 40 l30 0 l15 30 l-30 0 z M480 40 l30 0 l15 30 l-30 0 z M510 40 l30 0 l15 30 l-30 0 z M465 70 l30 0 l15 30 l-30 0 z M495 70 l30 0 l15 30 l-30 0 z M525 70 l30 0 l15 30 l-30 0 z"/>
+    </g>
+    <g style="fill:var(--ink);font-size:12px">
+      <text x="20" y="25">austenita (T alta)</text><text x="210" y="25">martensita maclada (enfriar)</text><text x="440" y="25">martensita deformada (doblar)</text>
+      <text x="125" y="72">enfriar →</text><text x="345" y="72">doblar →</text>
+      <text x="215" y="125" style="fill:var(--soft)">la forma macroscópica no cambia</text>
+      <text x="440" y="125" style="fill:var(--soft)">la pieza queda doblada</text>
+    </g>
+    <path d="M560 150 Q330 190 70 115" style="fill:none;stroke:var(--accent2);stroke-width:2;stroke-dasharray:6 4"/>
+    <text x="230" y="178" style="fill:var(--accent2);font-size:13px;font-weight:600">calentar (Δ) por encima de A<tspan dy="3" font-size="10">f</tspan><tspan dy="-3"> → recupera la forma inicial</tspan></text>
+  </svg>
+  <p><b>Efecto memoria de forma.</b> 1) Al <b>enfriar</b> la austenita se forma martensita en variantes macladas que se compensan: la pieza no cambia de forma («macroscópicamente es igual»). 2) Al <b>doblarla</b> en frío, las celdillas oblicuas se reorientan (se «desmaclan») sin romper enlaces ni mover dislocaciones: la pieza queda doblada. 3) Al <b>calentarla</b> por encima de su temperatura de transición pasa a austenita, y las celdillas rectangulares <b>solo se pueden colocar de una manera</b>: vuelve a la forma original. Es una transformación martensítica <b>reversible</b>.</p>
+  <p><b>Superelasticidad.</b> Si el Nitinol está ya en austenita (por encima de A<sub>f</sub>) y se dobla, la tensión induce martensita; al soltar vuelve a austenita: recupera deformaciones enormes, como un muelle. Por eso las monturas de gafas de Nitinol no se deforman.</p>
+  <p><b>Cómo se ajusta.</b> La temperatura de transición se fija con la composición (≈ 47–51 % de Ni, en átomos) y puede ir de unos −140 °C a 75 °C según el cuadernillo. La forma «memorizada» se entrena sujetando la pieza en esa forma y calentándola a unos <b>500 °C</b>: los defectos de la red se reordenan y quedan fijados en esa forma.</p>
+
+  <div class="lab">
+    <h3>Simulación · histéresis de la transformación del Nitinol</h3>
+    <canvas id="cvNiti" height="320"></canvas>
+    <div class="ctrl">
+      <label>A<sub>f</sub> (°C) <input id="niAf" type="range" min="-40" max="90" step="0.5" value="30"></label>
+      <label>Histéresis A<sub>f</sub> − M<sub>s</sub> (°C) <input id="niH" type="range" min="10" max="60" step="1" value="20"></label>
+      <label>Temperatura de uso (°C) <input id="niT" type="range" min="-60" max="120" step="0.5" value="37"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>calentando (M → A)</span><span><i style="background:var(--third)"></i>enfriando (A → M)</span></div>
+    <div class="read" id="niR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo sigmoide esquemático: A<sub>s</sub> = A<sub>f</sub> − 15 °C, M<sub>s</sub> = A<sub>f</sub> − histéresis, M<sub>f</sub> = M<sub>s</sub> − 15 °C. Prueba un alambre de ortodoncia (A<sub>f</sub> ≈ 30 °C) a 35 °C (boca) y a 0 °C (agua helada).</p>
+  </div>
+
+  <div class="key"><b>Aplicaciones (seminario y cuadernillo).</b> Por <b>memoria de forma</b>: válvulas y muelles termostáticos (cafeteras, duchas que cortan el agua demasiado caliente), conectores de tuberías que se contraen al calentarlos, alas que cambian de forma sin bisagras, actuadores calentados con corriente (robots, juguetes), la cuchara «mágica» que se dobla en agua caliente, grapas óseas, el enganche entre señuelo y anzuelo (pesca). Por <b>superelasticidad</b>: <b>stents</b> cardiovasculares (la aplicación médica que destacan los apuntes), hilos de ortodoncia, monturas de gafas flexibles, antenas, instrumental quirúrgico.</div>
+  <details><summary>Completa la teoría: temperaturas de transformación</summary>
+    <ul>
+      <li><b>Cuatro temperaturas:</b> al enfriar, M<sub>s</sub> (empieza la martensita) y M<sub>f</sub> (acaba); al calentar, A<sub>s</sub> y A<sub>f</sub>. Las de calentamiento están más altas: hay <b>histéresis</b>.</li>
+      <li><b>Memoria de forma:</b> se usa por debajo de M<sub>f</sub> (pieza deformable) y se activa calentando por encima de A<sub>f</sub>.</li>
+      <li><b>Superelasticidad:</b> se usa por encima de A<sub>f</sub> (en el cuerpo, a 37 °C, un stent con A<sub>f</sub> menor es superelástico).</li>
+      <li><b>Diferencia con el acero:</b> en el acero la martensita aparece por temple y no vuelve atrás al calentar (se reviene o se reaustenitiza con difusión); en el Nitinol la transformación es reversible y sin difusión en los dos sentidos.</li>
+      <li><b>Por qué el doblado se recupera:</b> no hay deformación plástica por dislocaciones, solo reorientación de variantes de martensita.</li>
+    </ul>
+  </details>
+  <div class="warn">⚠️ <b>Ojo, el cuadernillo del Nitinol dice que se descubrió «en 1965».</b> El efecto memoria lo encontró W. J. Buehler en el Naval Ordnance Laboratory entre 1959 y 1962 (se publicó en 1963): a principios de los años sesenta.</div>
+  <div class="warn">⚠️ <b>Ojo, en el cuadernillo del Nitinol</b> (en inglés) se dice que la temperatura de transición va de −140 °C a 75 °C, pero en una de sus respuestas propone para una cafetera unos 93 °C, fuera de ese intervalo. Quédate con la idea: la temperatura de transición se elige según el uso (ortodoncia, 27–32 °C; gafas, muy por debajo de 0 °C).</div>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Nitinol: Ni–Ti 50 % at.; austenita (T alta, rígida) ↔ martensita (T baja, blanda).</li><li>Memoria: deformar en martensita, calentar sobre A<sub>f</sub> → vuelve a la forma.</li><li>Superelasticidad: sobre A<sub>f</sub>, la tensión induce martensita y al soltar se revierte.</li><li>Forma entrenada a ~500 °C; transición ajustable con el % de Ni.</li><li><mark class="ojo">⚠️ Trampa: al enfriar sin carga la pieza NO cambia de forma.</mark></li></ul></div>
+</section>
+
+<!-- Ejemplo -->
+<section id="ejemplo">
+  <h2><span class="num">✎</span>Ejemplo resuelto integrador: un acero con 0,40 % C, del molde al temple</h2>
+  <p class="lead">Todo el tema en una pieza: nucleación, crecimiento, palanca, perlita, martensita y la comparación con el Nitinol.</p>
+  <p><b>Enunciado:</b> se cuela un acero con 0,40 % C en un molde. a) ¿Cómo nuclea y crece el sólido? b) ¿Qué fase hay a 900 °C? c) Si se enfría lentamente, ¿qué fracciones de ferrita proeutectoide y perlita hay justo por debajo de 727 °C, y cuántas fases α y Fe₃C en total? d) Si se templa desde 900 °C, ¿qué se obtiene? e) ¿Qué fases tiene tras un revenido y en qué proporción? f) ¿En qué se parece y en qué se diferencia su martensita de la del Nitinol?</p>
+  <div class="step"><b class="n">1</b><div><b>a) Nucleación:</b> heterogénea, sobre las paredes del molde y las inclusiones (θ pequeño → f(θ) pequeño → bastan pocos grados de subenfriamiento). <b>Crecimiento:</b> como es una aleación, el sólido primario (δ y luego γ) sale con distinta composición que el líquido y crece normalmente en forma dendrítica, con <b>segregación</b> entre el centro de las dendritas y los espacios entre ellas.</div></div>
+  <div class="step"><b class="n">2</b><div><b>b) A 900 °C</b> estamos por encima de A₃ (unos 800 °C para un 0,40 % C): <b>austenita γ</b> (FCC), con todo el C disuelto.</div></div>
+  <div class="step"><b class="n">3</b><div><b>c) Enfriamiento lento:</b> entre A₃ y 727 °C precipita ferrita proeutectoide en los bordes de grano de γ. Justo por debajo de 727 °C: W<sub>α′</sub> = (0,76 − 0,40)/(0,76 − 0,022) = <b>0,488</b>; W<sub>perlita</sub> = (0,40 − 0,022)/0,738 = <b>0,512</b>. Fases totales: W<sub>α</sub> = (6,70 − 0,40)/(6,70 − 0,022) = <b>0,943</b>; W<sub>Fe₃C</sub> = <b>0,057</b>.</div></div>
+  <div class="step"><b class="n">4</b><div><b>d) Temple desde 900 °C:</b> la austenita no tiene tiempo de difundir: <b>martensita</b> BCT sobresaturada con el <b>0,40 % C</b> de la austenita. Máxima dureza, frágil.</div></div>
+  <div class="step"><b class="n">5</b><div><b>e) Revenido</b> (por debajo de 727 °C): martensita revenida, α + Fe₃C en partículas finas, con las mismas fracciones de fases de equilibrio: <b>94,3 % α y 5,7 % Fe₃C</b>. Gana tenacidad.</div></div>
+  <div class="step"><b class="n">6</b><div><b>f) Comparación:</b> en las dos la transformación es martensítica (sin difusión, por cizalla, misma composición). En el acero es por temple, metaestable y no reversible al calentar; en el Nitinol es <b>reversible</b>: al calentar vuelve a austenita y recupera la forma.</div></div>
+  <div class="key"><b>Qué te enseña.</b> 1) La nucleación real es heterogénea; 2) las aleaciones solidifican en un intervalo y segregan; 3) la palanca da fases (con 0,022 y 6,70) o microconstituyentes (con 0,022 y 0,76); 4) la velocidad de enfriamiento decide perlita o martensita; 5) el revenido cambia la forma de las fases, no su proporción de equilibrio.</div>
+</section>
+
+<!-- Simulacro -->
+<section id="simul">
+  <h2><span class="num">?</span>Simulacro del tema</h2>
+  <p class="lead">Diez preguntas al azar de las 70 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
+  <div id="quiz"></div>
+</section>
+
+<!-- Examen final -->
+<section id="exam">
+  <h2><span class="num">🎓</span>Examen final del Tema 11</h2>
+  <p class="lead">Como el de verdad: 21 preguntas (3 de cada apartado), 45 minutos y ninguna pista hasta que entregues. Después te doy la nota sobre 10, la explicación de cada pregunta y qué apartados repasar.</p>
+  <p style="font-size:15px;color:var(--soft)">Ten a mano papel y calculadora. Composiciones en % en peso salvo que se diga otra cosa. En los resultados numéricos puedes usar coma decimal.</p>
+  <div class="check" id="examen"></div>
+</section>
+
+</main>
+<footer>Material de estudio · Materiales (UVa) · Tema 11 completo · 7 apartados, 70 preguntas, problemas resueltos (con todos los ejemplos de los apuntes) y examen final · basado en los apuntes del tema y en los seminarios «Materiales metálicos» y «Nitinol», con los huecos completados con Callister y Askeland</footer>
+
+<script>
+"use strict";
+function fmtR(v){if(!isFinite(v))return String(v);if(v!==0&&Math.abs(v)<1e-3){var e=Math.floor(Math.log10(Math.abs(v)));return (+(v/Math.pow(10,e)).toPrecision(3)).toLocaleString('es-ES')+'·10<sup>'+e+'</sup>';}return (+v.toPrecision(4)).toLocaleString('es-ES',{maximumFractionDigits:6});}
+const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css = (()=>{ const m={}; return v => (v in m) ? m[v] : (m[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()); })(); /*movil-v2*/
+const $ = id => document.getElementById(id);
+const sci = (x,d=2) => { if(x===0||!isFinite(x)) return String(x); const e=Math.floor(Math.log10(Math.abs(x))); if(e>=-2&&e<5) return fmt(x, Math.max(0,Math.min(4,d+1-Math.max(e,0)))); return fmt(x/Math.pow(10,e),d)+'·10<sup>'+e+'</sup>'; };
+/* ---------- gráfica genérica ---------- */
+function setup(cv){ /*movil-v2*/ const r=window.devicePixelRatio||1, w=cv.clientWidth||cv._w||600, h=+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+  if(cv._w!==w||cv._h!==h||cv._r!==r){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); cv.style.height=h+'px'; cv._w=w; cv._h=h; cv._r=r; }
+  const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h); c.setLineDash([]); c.globalAlpha=1; return {c,w,h}; }
+function nice(span){ const p=Math.pow(10,Math.floor(Math.log10(span/5))); const m=span/5/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function plot(cv,o){
+  const {c,w,h}=setup(cv), L=62,Rt=18,T=16,B=46, W=w-L-Rt, H=h-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*W, Y=y=>T+(1-(y-o.ymin)/(o.ymax-o.ymin))*H;
+  c.font='13px Segoe UI, sans-serif'; c.fillStyle=css('--soft'); c.strokeStyle=css('--line'); c.lineWidth=1;
+  const sx=nice(o.xmax-o.xmin), sy=nice(o.ymax-o.ymin);
+  if(o.xcat) o.xcat.forEach((t,i)=>{const x=i+1;c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(t,X(x),T+H+18);});
+  else for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(fmt(x,sx<1?(sx<0.1?2:1):0),X(x),T+H+18);}
+  for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax+1e-9;y+=sy){c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+W,Y(y));c.stroke();c.textAlign='right';c.fillText(fmt(y,sy<1?(sy<0.1?2:1):0),L-8,Y(y)+4);}
+  c.strokeStyle=css('--soft'); c.strokeRect(L,T,W,H);
+  if(o.ymin<0&&o.ymax>0){c.strokeStyle=css('--soft');c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+W,Y(0));c.stroke();}
+  c.fillStyle=css('--ink'); c.textAlign='center'; c.fillText(o.xlabel,L+W/2,h-8);
+  c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillText(o.ylabel,0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,W,H); c.clip();
+  for(const b of (o.bands||[])){ c.fillStyle=b.color; c.globalAlpha=b.alpha||0.15; c.fillRect(X(b.x1),T,X(b.x2)-X(b.x1),H); c.globalAlpha=1; }
+  for(const s of o.series){ c.strokeStyle=s.color; c.lineWidth=s.width||2.5; c.setLineDash(s.dash||[]); c.beginPath(); let first=true;
+    for(const [x,y] of s.pts){ if(!isFinite(y)){first=true;continue;} if(first){c.moveTo(X(x),Y(y));first=false;} else c.lineTo(X(x),Y(y)); } c.stroke(); }
+  c.setLineDash([]);
+  for(const m of (o.marks||[])){ c.fillStyle=m.color; c.beginPath(); c.arc(X(m.x),Y(m.y),m.r||6,0,7); c.fill(); if(m.label){c.fillStyle=css('--ink');c.textAlign='left';c.fillText(m.label,X(m.x)+9,Y(m.y)-8);} }
+  for(const v of (o.vlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(X(v.x),T); c.lineTo(X(v.x),T+H); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,X(v.x)+6,T+16);} }
+  for(const v of (o.hlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(L,Y(v.y)); c.lineTo(L+W,Y(v.y)); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,L+6,Y(v.y)-5);} }
+  c.restore();
+}
+
+/* ---------- arrastrar un punto sobre una gráfica de plot() ---------- */
+function dragOn(cv,rng,cb){ let on=false;
+  const go=e=>{ const r=cv.getBoundingClientRect(), o=rng(), L=62,Rt=18,T=16,B=46, W=r.width-L-Rt, H=(+cv.dataset.h||r.height)-T-B;
+    const x=o.xmin+(e.clientX-r.left-L)/W*(o.xmax-o.xmin), y=o.ymin+(1-(e.clientY-r.top-T)/H)*(o.ymax-o.ymin);
+    cb(Math.min(o.xmax,Math.max(o.xmin,x)),Math.min(o.ymax,Math.max(o.ymin,y))); };
+  cv.addEventListener('pointerdown',e=>{on=true;go(e);});
+  cv.addEventListener('pointermove',e=>{if(on)go(e);});
+  ['pointerup','pointerleave','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{on=false;})); }
+function setR(s,v){ s.value=v; s.dispatchEvent(new Event('input')); }
+
+/* ===================== 1. ΔG frente a r ===================== */
+(function(){
+  const cv=$('cvNuc'), sT=$('nucT'), sS=$('nucS'), rd=$('nucR'), Tm=1358, Hf=1628, a=0.3615e-7;
+  function draw(){ const dT=+sT.value, s=+sS.value*1e-7, dGv=-Hf*dT/Tm, rs=-2*s/dGv, rsn=rs*1e7, Gs=16*Math.PI*s**3/(3*dGv*dGv);
+    const xmax=Math.max(4,2.6*rsn), G=r=>{const rc=r*1e-7; return [4/3*Math.PI*rc**3*dGv*1e18, 4*Math.PI*rc*rc*s*1e18];}, pts=[];
+    for(let i=0;i<=300;i++) pts.push(xmax*i/300);
+    const g=Gs*1e18;
+    plot(cv,{xmin:0,xmax,ymin:-2.2*g,ymax:2.4*g,xlabel:'radio r (nm)',ylabel:'ΔG (10⁻¹⁸ J)',
+      series:[{pts:pts.map(r=>[r,G(r)[1]]),color:css('--ideal')},{pts:pts.map(r=>[r,G(r)[0]]),color:css('--third')},{pts:pts.map(r=>[r,G(r)[0]+G(r)[1]]),color:css('--real'),width:3}],
+      marks:[{x:rsn,y:g,color:css('--accent'),label:'r*, ΔG*'}],vlines:[{x:rsn,color:css('--accent2'),label:'r* = '+fmt(rsn,2)+' nm'}]});
+    const at=4*(4/3*Math.PI*rs**3)/a**3;
+    rd.innerHTML='ΔG<sub>v</sub> = −'+fmt(Hf*dT/Tm,1)+' J/cm³ · <b>r* = '+fmt(rsn,3)+' nm</b> · <b>ΔG* = '+sci(Gs,3)+' J</b> · el núcleo crítico tiene unos <b>'+Math.round(at).toLocaleString('es-ES')+' átomos</b> ('+fmt(at/4,0)+' celdillas). '+
+      (dT<100?'Con tan poco subenfriamiento el núcleo crítico es enorme: la nucleación homogénea es prácticamente imposible.':dT>=230?'Es el orden del subenfriamiento con el que nuclea de verdad el cobre puro de forma homogénea (≈ 236 °C).':'Sigue bajando la temperatura (más ΔT) y verás cómo se encoge r*.'); }
+  [sT,sS].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 2a. f(θ) ===================== */
+(function(){
+  const cv=$('cvHet'), sA=$('hetA'), rd=$('hetR'), f=t=>{const c=Math.cos(t*Math.PI/180); return (2+c)*(1-c)*(1-c)/4;}, xs=[];
+  for(let i=0;i<=360;i++) xs.push(i/2);
+  function draw(){ const th=+sA.value, v=f(th);
+    plot(cv,{xmin:0,xmax:180,ymin:0,ymax:1.05,xlabel:'ángulo de contacto θ (°)',ylabel:'f(θ) = ΔG*het / ΔG*hom',series:[{pts:xs.map(t=>[t,f(t)]),color:css('--real')}],
+      marks:[{x:th,y:v,color:css('--accent2'),label:'f = '+fmt(v,v<0.01?4:3)}],hlines:[{y:0.5,color:css('--ideal'),label:'media esfera (θ = 90°)'}]});
+    rd.innerHTML='θ = '+th+'° → <b>f(θ) = '+fmt(v,v<0.01?4:3)+'</b>: la barrera y el volumen del núcleo crítico son el '+fmt(100*v,v<0.01?3:1)+' % de los de la nucleación homogénea. Para el cobre con ΔT = 236 K: ΔG*<sub>het</sub> = '+sci(1.161e-18*v,2)+' J. '+
+      (th<=30?'Moja muy bien la superficie: basta un subenfriamiento de pocos grados (así funcionan los inoculantes).':th>=170?'Casi no moja: la superficie no ayuda y es como una nucleación homogénea.':''); }
+  sA.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 2b. curva de enfriamiento ===================== */
+(function(){
+  const cv=$('cvCool'), sT=$('coolT'), rd=$('coolR'), Tm=1538, c=5.78, Hf=1737, T0=1650, Ta=25, tau=600, Pmax=150;
+  function draw(){ const dT=+sT.value, Tn=Tm-dT, t1=tau*Math.log((T0-Ta)/(Tn-Ta)), fd=c*dT/Hf, pts=[];
+    for(let t=0;t<=t1;t+=1) pts.push([t,Ta+(T0-Ta)*Math.exp(-t/tau)]);
+    let Tp, t3; if(fd<1){ Tp=Tm; pts.push([t1+3,Tm]); t3=t1+3+Pmax*(1-fd); pts.push([t3,Tm]); } else { Tp=Tn+Hf/c; t3=t1+3; pts.push([t3,Tp]); }
+    for(let t=0;t<=260;t+=2) pts.push([t3+t,Ta+(Tp-Ta)*Math.exp(-t/tau)]);
+    const tmax=t3+260;
+    plot(cv,{xmin:0,xmax:tmax,ymin:Math.min(1100,Tn-60),ymax:1680,xlabel:'tiempo (s, esquemático)',ylabel:'T (°C)',series:[{pts,color:css('--real'),width:3}],hlines:[{y:Tm,color:css('--ideal'),label:'Tf'}],
+      marks:dT>0?[{x:t1,y:Tn,color:css('--accent2'),label:'nuclea (ΔT = '+dT+' °C)'}]:[]});
+    rd.innerHTML='Fracción que solidifica de forma dendrítica: f = cΔT/ΔH<sub>f</sub> = 5,78·'+dT+'/1737 = <b>'+fmt(fd,3)+'</b>. '+(fd<1?'El calor latente devuelve el metal a T<sub>f</sub> (recalescencia) y el resto ('+fmt(100*(1-fd),1)+' %) solidifica de forma planar en la meseta.':'f ≥ 1: <b>todo</b> solidifica de forma dendrítica; el calor latente no basta para volver a T<sub>f</sub> y no hay meseta.')+(dT<=15?' Subenfriamiento pequeño: nucleación heterogénea.':dT>=400?' Subenfriamiento del orden del de la nucleación homogénea del hierro (≈ 420 °C).':''); }
+  sT.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 3. solución sólida ideal ===================== */
+(function(){
+  const cv=$('cvIso'), sC=$('isoC'), sT=$('isoT'), cS=$('isoS'), rd=$('isoR'), R=8.314, TA=1358, TB=1728, HA=13260, HB=17480;
+  const lens=T=>{ const kA=Math.exp(HA*(1-T/TA)/(R*T)), kB=Math.exp(HB*(1-T/TB)/(R*T)), xl=(1-kA)/(kB-kA); return [100*xl,100*kB*xl]; };
+  const solve=(fn,C)=>{ let lo=TA+1e-6, hi=TB-1e-6; for(let i=0;i<60;i++){ const m=(lo+hi)/2; if(fn(m)>C) hi=m; else lo=m; } return (lo+hi)/2; };
+  const rng=()=>({xmin:0,xmax:100,ymin:1300,ymax:1780});
+  function scheil(C0){ const out=[]; if(C0<=0.01||C0>=99.99) return out; let T=solve(T=>lens(T)[0],C0), fs=0, xl=C0;
+    while(T>TA+0.6&&fs<0.995){ T-=0.5; const [l,s]=lens(T), dfs=(1-fs)*(l-xl)/(l-s); fs+=dfs; xl=l; if(fs>1e-4) out.push([(C0-(1-fs)*xl)/fs,T,fs]); }
+    return out; }
+  function draw(){ const C0=+sC.value, T=+sT.value, liq=[], sol=[];
+    for(let i=0;i<=200;i++){ const t=TA+(TB-TA)*i/200; const [l,s]=i===0?[0,0]:i===200?[100,100]:lens(t); liq.push([l,t]); sol.push([s,t]); }
+    const ser=[{pts:liq,color:css('--third')},{pts:sol,color:css('--real')}], sch=cS.checked?scheil(C0):[];
+    if(sch.length) ser.push({pts:sch.map(p=>[p[0],p[1]]),color:css('--ideal'),dash:[6,4]});
+    let txt, marks=[{x:C0,y:T,color:css('--accent2'),label:'C₀'}];
+    if(T>=TB||(T>TA&&C0<=lens(T)[0])) txt='<b>Todo líquido</b> (L<sub>'+fmt(C0,1)+'</sub>).';
+    else if(T<=TA||C0>=lens(T)[1]) txt='<b>Todo sólido α</b> con la composición de la aleación ('+fmt(C0,1)+' % B), si el enfriamiento ha sido de equilibrio.';
+    else { const [l,s]=lens(T), fs=(C0-l)/(s-l); marks.push({x:l,y:T,color:css('--third'),r:5},{x:s,y:T,color:css('--real'),r:5});
+      ser.push({pts:[[l,T],[s,T]],color:css('--accent2'),width:1.5});
+      txt='<b>L + α.</b> Línea de reparto: C<sub>L</sub> = <b>'+fmt(l,1)+' %</b>, C<sub>α</sub> = <b>'+fmt(s,1)+' %</b>. Palanca: f<sub>α</sub> = ('+fmt(C0,1)+' − '+fmt(l,1)+')/('+fmt(s,1)+' − '+fmt(l,1)+') = <b>'+fmt(fs,3)+'</b>; f<sub>L</sub> = <b>'+fmt(1-fs,3)+'</b>.'; }
+    if(C0>0.01&&C0<99.99){ const Tl=solve(t=>lens(t)[0],C0), Ts=solve(t=>lens(t)[1],C0); txt+=' Empieza a solidificar a '+fmt(Tl,0)+' K (primer sólido α<sub>'+fmt(lens(Tl)[1],0)+'</sub>) y, en equilibrio, acaba a '+fmt(Ts,0)+' K (último líquido L<sub>'+fmt(lens(Ts)[0],0)+'</sub>).';
+      if(sch.length){ const p=sch.find(q=>q[2]>=0.95)||sch[sch.length-1], q=sch.reduce((b,x)=>Math.abs(x[1]-T)<Math.abs(b[1]-T)?x:b,sch[0]);
+        txt+=' <b>Sin difusión en el sólido:</b> el 95 % no está sólido hasta '+fmt(p[1],0)+' K ('+fmt(Ts-p[1],0)+' K por debajo de la línea de sólido)'+(T<Tl&&T>q[1]-1&&T>TA?'; a esta T, sólido medio α<sub>'+fmt(q[0],1)+'</sub> y f<sub>α</sub> = '+fmt(q[2],3)+' (menos sólido que en equilibrio).':'.'); } }
+    plot(cv,Object.assign(rng(),{xlabel:'% atómico de B (A ≈ Cu, B ≈ Ni)',ylabel:'T (K)',series:ser,marks}));
+    rd.innerHTML=txt; }
+  [sC,sT].forEach(s=>s.oninput=draw); cS.onchange=draw; addEventListener('resize',draw);
+  dragOn(cv,rng,(x,y)=>{ sC.value=Math.round(x*2)/2; sT.value=Math.round(y); sC.dispatchEvent(new Event('input')); sT.dispatchEvent(new Event('input')); }); draw();
+})();
+
+/* ===================== 4. eutéctico Pb–Sn ===================== */
+(function(){
+  const cv=$('cvEut'), sC=$('eutC'), sT=$('eutT'), rd=$('eutR'), TE=183, CE=61.9, Ca=18.3, Cb=97.8, p=2.6;
+  const sa=T=>2+16.3*Math.pow((T-20)/163,p), sb=T=>99.5-1.7*Math.pow((T-20)/163,p);
+  const rng=()=>({xmin:0,xmax:100,ymin:20,ymax:340});
+  function draw(){ const C=+sC.value, T=+sT.value, ts=[]; for(let i=0;i<=60;i++) ts.push(20+163*i/60);
+    const ser=[{pts:[[0,327],[CE,TE],[100,232]],color:css('--third')},{pts:[[0,327],[Ca,TE],[Cb,TE],[100,232]],color:css('--real')},
+      {pts:ts.map(t=>[sa(t),t]),color:css('--real')},{pts:ts.map(t=>[sb(t),t]),color:css('--real')}], marks=[{x:C,y:T,color:css('--accent2'),label:'C₀'}];
+    let txt; const f=x=>fmt(x,3), pc=x=>fmt(x,1);
+    const TL=C<=CE?327-144*C/CE:232-49*(100-C)/(100-CE);
+    if(T>=TE){ if(T>=TL) txt='<b>Líquido</b>.';
+      else if(C<=CE){ if(C<=Ca&&T<=327-144*C/Ca) txt='<b>α</b> (solución sólida de Sn en Pb), una sola fase.';
+        else { const ca=(327-T)*Ca/144, cl=(327-T)*CE/144, fa=(cl-C)/(cl-ca); ser.push({pts:[[ca,T],[cl,T]],color:css('--accent2'),width:1.5}); txt='<b>α + L</b>: C<sub>α</sub> = '+pc(ca)+' %, C<sub>L</sub> = '+pc(cl)+' % → f<sub>α</sub> = <b>'+f(fa)+'</b>, f<sub>L</sub> = <b>'+f(1-fa)+'</b>. α es la fase primaria (hipoeutéctica).'; } }
+      else { if(C>=Cb&&T<=232-49*(100-C)/(100-Cb)) txt='<b>β</b> (solución sólida de Pb en Sn), una sola fase.';
+        else { const cb=100-(232-T)*(100-Cb)/49, cl=100-(232-T)*(100-CE)/49, fb=(C-cl)/(cb-cl); ser.push({pts:[[cl,T],[cb,T]],color:css('--accent2'),width:1.5}); txt='<b>β + L</b>: C<sub>L</sub> = '+pc(cl)+' %, C<sub>β</sub> = '+pc(cb)+' % → f<sub>β</sub> = <b>'+f(fb)+'</b>, f<sub>L</sub> = <b>'+f(1-fb)+'</b>. β es la fase primaria (hipereutéctica).'; } } }
+    else { const a=sa(T), b=sb(T);
+      if(C<=a) txt='<b>α</b>, una sola fase (por debajo de la línea de sólido y fuera del solvus).';
+      else if(C>=b) txt='<b>β</b>, una sola fase.';
+      else { const fa=(b-C)/(b-a); ser.push({pts:[[a,T],[b,T]],color:css('--accent2'),width:1.5});
+        txt='<b>α + β</b>: C<sub>α</sub> = '+pc(a)+' %, C<sub>β</sub> = '+pc(b)+' % → fases: f<sub>α</sub> = <b>'+f(fa)+'</b>, f<sub>β</sub> = <b>'+f(1-fa)+'</b>.';
+        if(C<Ca) txt+=' Es la aleación del ejemplo de los apuntes: β ha precipitado desde el solvus dentro de α (<b>dispersión</b>).';
+        else if(C<CE-0.05) txt+=' Microconstituyentes (palanca a 183 °C): α primaria <b>'+f((CE-C)/(CE-Ca))+'</b> y eutéctico <b>'+f((C-Ca)/(CE-Ca))+'</b>.';
+        else if(C<=CE+0.05) txt+=' Composición eutéctica: <b>100 % eutéctico</b> (láminas alternas α/β).';
+        else if(C<Cb) txt+=' Microconstituyentes (palanca a 183 °C): β primaria <b>'+f((C-CE)/(Cb-CE))+'</b> y eutéctico <b>'+f((Cb-C)/(Cb-CE))+'</b>.'; } }
+    plot(cv,Object.assign(rng(),{xlabel:'% en peso de Sn',ylabel:'T (°C)',series:ser,marks,hlines:[{y:TE,color:css('--ideal'),label:'183 °C'}]}));
+    rd.innerHTML=txt; }
+  [sC,sT].forEach(s=>s.oninput=draw); addEventListener('resize',draw);
+  dragOn(cv,rng,(x,y)=>{ sC.value=Math.round(x*10)/10; sT.value=Math.round(y); sC.dispatchEvent(new Event('input')); sT.dispatchEvent(new Event('input')); }); draw();
+})();
+
+/* ===================== 5. Fe–Fe3C eutectoide ===================== */
+(function(){
+  const cv=$('cvFe'), sC=$('feC'), sT=$('feT'), rd=$('feR');
+  const rng=()=>({xmin:0,xmax:2.2,ymin:600,ymax:1000});
+  function draw(){ const C=+sC.value, T=+sT.value, f=x=>fmt(x,3); let txt;
+    const ser=[{pts:[[0,912],[0.76,727],[2.14,1147]],color:css('--real')},{pts:[[0.022,727],[2.2,727]],color:css('--third')},{pts:[[0,912],[0.022,727],[0.008,600]],color:css('--real'),width:1.5}];
+    if(T<727){ if(C<=0.022) txt='<b>Ferrita α</b> (casi sin carbono).';
+      else { const wa=(6.70-C)/(6.70-0.022); txt='<b>α + Fe₃C.</b> Fases: α <b>'+f(wa)+'</b>, Fe₃C <b>'+f(1-wa)+'</b>. ';
+        if(C<0.76) txt+='<b>Hipoeutectoide:</b> ferrita proeutectoide W<sub>α′</sub> = (0,76 − '+fmt(C,2)+')/0,738 = <b>'+f((0.76-C)/0.738)+'</b> y perlita W<sub>p</sub> = <b>'+f((C-0.022)/0.738)+'</b>.';
+        else if(C<=0.765) txt+='<b>Eutectoide:</b> 100 % perlita.';
+        else txt+='<b>Hipereutectoide:</b> cementita proeutectoide W<sub>Fe₃C′</sub> = ('+fmt(C,2)+' − 0,76)/5,94 = <b>'+f((C-0.76)/5.94)+'</b> y perlita W<sub>p</sub> = <b>'+f((6.70-C)/5.94)+'</b>.'; } }
+    else { const ca=T<=912?0.022*(912-T)/185:0, A3=912-185*C/0.76, Acm=727+420*(C-0.76)/1.38;
+      if(T<912&&C<ca) txt='<b>Ferrita α</b>.';
+      else if(C<=0.76&&T<A3){ const cg=0.76*(912-T)/185, fg=(C-ca)/(cg-ca); ser.push({pts:[[ca,T],[cg,T]],color:css('--accent2'),width:1.5}); txt='<b>α + γ</b> (precipita ferrita proeutectoide en los bordes de grano): C<sub>α</sub> ≈ '+fmt(ca,3)+' %, C<sub>γ</sub> ≈ '+fmt(cg,2)+' % → γ ≈ <b>'+f(fg)+'</b>, α ≈ <b>'+f(1-fg)+'</b> (orientativo).'; }
+      else if(C>0.76&&T<Acm){ const cg=0.76+1.38*(T-727)/420, fc=(C-cg)/(6.70-cg); ser.push({pts:[[cg,T],[2.2,T]],color:css('--accent2'),width:1.5}); txt='<b>γ + Fe₃C</b> (precipita cementita proeutectoide en los bordes de grano): C<sub>γ</sub> ≈ '+fmt(cg,2)+' % → Fe₃C ≈ <b>'+f(fc)+'</b> (orientativo).'; }
+      else txt='<b>Austenita γ</b> (FCC): todo el carbono disuelto.'; }
+    plot(cv,Object.assign(rng(),{xlabel:'% C en peso',ylabel:'T (°C)',series:ser,marks:[{x:C,y:T,color:css('--accent2'),label:fmt(C,2)+' % C'}],vlines:[{x:0.76,color:css('--ideal'),label:'0,76'}]}));
+    rd.innerHTML=txt; }
+  [sC,sT].forEach(s=>s.oninput=draw); addEventListener('resize',draw);
+  dragOn(cv,rng,(x,y)=>{ sC.value=Math.round(Math.min(2.14,x)*100)/100; sT.value=Math.round(y); sC.dispatchEvent(new Event('input')); sT.dispatchEvent(new Event('input')); }); draw();
+})();
+
+/* ===================== 6. enfriamiento continuo (esquema) ===================== */
+(function(){
+  const cv=$('cvCCT'), sK=$('cctK'), rd=$('cctR'), Ms=220;
+  const ls=T=>T>=540?3.2*Math.pow((T-540)/187,2):3.6*Math.pow((540-T)/320,2), lf=T=>ls(T)+1.2;
+  function draw(){ const k=+sK.value, tau=Math.pow(10,k), st=[], fi=[], cool=[];
+    for(let T=Ms;T<=722;T+=2){ st.push([ls(T),T]); fi.push([lf(T),T]); }
+    let cs=null, cf=null;
+    for(let x=-1.5;x<=5;x+=0.005){ const T=20+830*Math.exp(-Math.pow(10,x)/tau); cool.push([x,T]);
+      if(T>Ms&&T<727){ if(cs===null&&x>=ls(T)) cs=T; if(cf===null&&x>=lf(T)) cf=T; } }
+    plot(cv,{xmin:-1.5,xmax:5,ymin:0,ymax:900,xlabel:'log₁₀ t (escala esquemática)',ylabel:'T (°C)',
+      series:[{pts:st,color:css('--real')},{pts:fi,color:css('--real'),dash:[6,4]},{pts:cool,color:css('--third'),width:3}],
+      hlines:[{y:727,color:css('--ideal'),label:'727 °C'},{y:Ms,color:css('--ideal'),label:'Ms'}]});
+    let r;
+    if(cs===null) r='La curva esquiva la «nariz»: no da tiempo a que difunda el carbono. Al cruzar M<sub>s</sub> la austenita se transforma en <b>martensita</b> (temple): máxima dureza, frágil.';
+    else if(cf===null) r='Empieza a formarse perlita (desde unos '+fmt(cs,0)+' °C) pero no termina: el resto de austenita llega a M<sub>s</sub> y da martensita → <b>perlita fina + martensita</b>.';
+    else r='La transformación por difusión empieza y acaba (entre '+fmt(cs,0)+' y '+fmt(cf,0)+' °C): <b>100 % perlita '+(cs>690?'gruesa</b> (enfriamiento lento, en el horno: recocido).':'fina</b> (enfriamiento más rápido, al aire: normalizado).');
+    rd.innerHTML='τ = '+sci(tau,2)+' s. '+r; }
+  sK.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 7. histéresis del Nitinol ===================== */
+(function(){
+  const cv=$('cvNiti'), sA=$('niAf'), sH=$('niH'), sT=$('niT'), rd=$('niR'), w=15/(2*Math.log(49));
+  function draw(){ const Af=+sA.value, H=+sH.value, T=+sT.value, As=Af-15, Ms=Af-H, Mf=Ms-15;
+    const fh=t=>1/(1+Math.exp((t-(As+Af)/2)/w)), fc=t=>1/(1+Math.exp((t-(Ms+Mf)/2)/w)), xs=[];
+    for(let i=0;i<=360;i++) xs.push(-60+i*0.5);
+    plot(cv,{xmin:-60,xmax:120,ymin:0,ymax:1.05,xlabel:'T (°C)',ylabel:'fracción de martensita',series:[{pts:xs.map(t=>[t,fh(t)]),color:css('--real')},{pts:xs.map(t=>[t,fc(t)]),color:css('--third')}],
+      vlines:[{x:T,color:css('--accent2'),label:fmt(T,1)+' °C'}],marks:[{x:Af,y:0.02,color:css('--real'),r:4,label:'Af'},{x:Ms,y:0.98,color:css('--third'),r:4,label:'Ms'}]});
+    let r='M<sub>f</sub> = '+fmt(Mf,1)+' · M<sub>s</sub> = '+fmt(Ms,1)+' · A<sub>s</sub> = '+fmt(As,1)+' · A<sub>f</sub> = '+fmt(Af,1)+' °C. A '+fmt(T,1)+' °C: ';
+    if(T>=Af) r+='<b>austenita</b> sea cual sea la historia: rígida y <b>superelástica</b>; si la deformaste en frío, aquí ya ha recuperado su forma.';
+    else if(T<=Mf) r+='<b>martensita</b>: blanda, se deja doblar y se queda doblada; recuperará la forma al calentarla por encima de A<sub>f</sub>.';
+    else r+='depende de la historia (histéresis): viniendo de caliente, '+fmt(100*fc(T),0)+' % de martensita; viniendo de frío, '+fmt(100*fh(T),0)+' %.';
+    rd.innerHTML=r; }
+  [sA,sH,sT].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ---------- contenido por apartado: pistas de examen, 10 preguntas, problemas ---------- */
+const mc=(q,o,k,e)=>({type:'mc',q,o,k,e}), num=(q,v,tol,unit,e,hint,abs)=>({type:'num',q,v,tol,unit,e,hint,abs});
+const EXTRA = {
+ h1:{
+  tips:`<li><b>Fórmulas:</b> ΔG(r) = (4/3)πr³ΔG<sub>v</sub> + 4πr²σ; r* = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT); ΔG* = 16πσ³T<sub>f</sub>²/(3ΔH<sub>f</sub>²ΔT²); |ΔG<sub>v</sub>| = ΔH<sub>f</sub>ΔT/T<sub>f</sub>.</li>
+   <li><b>Pregunta típica:</b> dibujar ΔG frente a r con los dos términos y explicar embrión, núcleo y radio crítico.</li>
+   <li><b>Pregunta típica:</b> calcular r* (pasa T<sub>f</sub> a K y el resultado de cm a nm) y el número de átomos del núcleo (volumen de la esfera / volumen de celdilla × átomos por celdilla).</li>
+   <li><b>Error típico:</b> usar T<sub>f</sub> en °C, o ΔH<sub>f</sub> por mol en vez de por volumen.</li>
+   <li><b>Trampa:</b> <mark class="ojo">más subenfriamiento = r* menor y nucleación MÁS fácil</mark>; r* ∝ 1/ΔT pero ΔG* ∝ 1/ΔT².</li>`,
+  quiz:[
+   mc('¿Por qué un embrión con r &lt; r* tiende a redisolverse en el líquido?',['Porque al crecer subiría su energía libre: a radios pequeños manda el término de superficie, que es positivo','Porque el líquido que lo rodea está siempre por encima de la temperatura de fusión','Porque su término de volumen es positivo por debajo de T<sub>f</sub>','Porque un metal puro no admite subenfriamiento'],0,'Para r &lt; r*, dΔG/dr &gt; 0: crecer cuesta energía, porque la superficie (positiva, ∝ r²) pesa más que el volumen (negativo, ∝ r³).'),
+   mc('¿Qué expresión da el radio crítico de nucleación homogénea?',['r* = 2σΔT/(ΔH<sub>f</sub>·T<sub>f</sub>), que aumenta con el subenfriamiento','r* = 2σT<sub>f</sub>/(ΔH<sub>f</sub>·ΔT)','r* = 16πσ³/(3ΔG<sub>v</sub>²)','r* = σ·ΔT'],1,'De dΔG/dr = 0: r* = −2σ/ΔG<sub>v</sub> y |ΔG<sub>v</sub>| = ΔH<sub>f</sub>ΔT/T<sub>f</sub>. 16πσ³/(3ΔG<sub>v</sub>²) es la barrera ΔG*, no el radio.'),
+   mc('Al aumentar el subenfriamiento ΔT de un metal puro…',['r* aumenta, porque el sólido tiene que ser más grande para ser estable frente al líquido frío','r* disminuye, pero la barrera ΔG* aumenta mucho y la nucleación se frena','r* y ΔG* disminuyen y la nucleación es más fácil','r* depende solo de σ, no de ΔT'],2,'r* ∝ 1/ΔT y ΔG* ∝ 1/ΔT². <mark class="ojo">⚠️ Trampa: enfriar más NO dificulta la nucleación; la facilita.</mark>'),
+   mc('¿Qué es el subenfriamiento?',['La diferencia entre la temperatura del molde y la del ambiente del taller durante la colada','El calor latente que se libera por unidad de volumen al solidificar el metal líquido','La temperatura a la que el sólido vuelve a fundir al recalentar la pieza ya colada','Lo que hay que bajar de T<sub>f</sub> para que nuclee'],3,'ΔT = T<sub>f</sub> − T: lo que hay que enfriar el sistema por debajo de la temperatura de solidificación para que empiece la nucleación.'),
+   mc('Según la tabla del Askeland, ¿cuál de estos metales necesita más subenfriamiento para nuclear de forma homogénea?',['El níquel, con unos 480 °C','El galio','El plomo','La plata'],0,'Ni ≈ 480 °C &gt; Ag ≈ 250 °C &gt; Pb ≈ 80 °C ≈ Ga ≈ 76 °C (los apuntes dan 450, 250, 78 y 78).'),
+   mc('¿Por qué domina el término de superficie cuando la partícula es muy pequeña?',['Porque σ crece al disminuir el radio de la partícula','Porque la relación superficie/volumen (3/r) es muy grande','Porque el término de volumen es positivo','Porque ΔG<sub>v</sub> se anula por debajo de T<sub>f</sub> y deja sola a la superficie'],1,'Superficie ∝ r², volumen ∝ r³: su cociente es 3/r, enorme a r pequeño. σ no depende de r.'),
+   mc('¿Cómo depende la barrera de nucleación homogénea ΔG* del subenfriamiento?',['ΔG* ∝ ΔT², así que crece al enfriar más el líquido','ΔG* ∝ 1/ΔT, igual que el radio crítico r*','ΔG* ∝ 1/ΔT², así que baja deprisa','ΔG* no depende de ΔT'],2,'ΔG* = 16πσ³T<sub>f</sub>²/(3ΔH<sub>f</sub>²ΔT²): duplicar ΔT divide la barrera entre 4 (y r* entre 2).'),
+   mc('En el diagrama ΔG–r, ¿qué es un núcleo?',['Una partícula de sólido que se forma por encima de T<sub>f</sub>, en el líquido estable','Una partícula de radio menor que r*, que tiende a redisolverse','Cualquier impureza del molde, aunque no sea sólida','Una partícula con r &gt; r*, que crece'],3,'Embrión: r &lt; r* (inestable). Núcleo: r &gt; r*, crecer le baja la energía libre y sigue creciendo.'),
+   num('Calcula el radio crítico de nucleación homogénea del cobre con un subenfriamiento de 150 K. Datos: σ = 177·10⁻⁷ J/cm², ΔH<sub>f</sub> = 1628 J/cm³, T<sub>f</sub> = 1358 K. Da el resultado en nm.',1.969,0.02,'nm','r* = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT) = 2·177·10⁻⁷·1358/(1628·150) = 1,969·10⁻⁷ cm = <b>1,97 nm</b>.','Usa T<sub>f</sub> en kelvin y pasa de cm a nm multiplicando por 10⁷.'),
+   num('Si el subenfriamiento de un líquido pasa de 50 K a 200 K, ¿por qué factor se divide la barrera de nucleación ΔG*?',16,0.01,'(factor)','ΔG* ∝ 1/ΔT²: (200/50)² = 4² = <b>16</b>.','La barrera es inversamente proporcional al cuadrado del subenfriamiento.')
+  ],
+  probs:[
+   {t:'Ejemplo del Askeland · radio crítico y átomos del núcleo del cobre',
+    enun:'Calcula el radio crítico de un núcleo homogéneo de cobre puro (T<sub>f</sub> = 1085 °C, ΔH<sub>f</sub> = 1628 J/cm³, σ = 177·10⁻⁷ J/cm², subenfriamiento máximo ΔT = 236 °C) y el número de átomos que contiene. El Cu es FCC con a = 0,3615 nm.',
+    steps:['T<sub>f</sub> = 1085 + 273 = <b>1358 K</b> (en la fórmula va en kelvin; ΔT vale lo mismo en °C que en K).',
+     'r* = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT) = 2·177·10⁻⁷·1358/(1628·236) = <b>1,25·10⁻⁷ cm = 1,25 nm</b>.',
+     'Volumen del núcleo: (4/3)π(1,25·10⁻⁷)³ = <b>8,18·10⁻²¹ cm³</b>. Volumen de la celdilla: (3,615·10⁻⁸)³ = <b>4,72·10⁻²³ cm³</b>.',
+     'Celdillas: 8,18·10⁻²¹/4,72·10⁻²³ ≈ <b>173</b>; átomos: 173 × 4 ≈ <b>690</b>. Un núcleo estable necesita unos cientos de átomos ordenados a la vez: por eso hace falta tanto subenfriamiento.']},
+   {t:'Apuntes · subenfriamiento de Ga, Pb, Ag y Ni',
+    enun:'Los apuntes dan, «respecto a T<sub>s</sub>», Ga = −78, Pb = −78 °C, Ag = −250 y Ni = −450. a) ¿Qué significan? b) ¿A qué temperatura empezaría a nuclear de forma homogénea el níquel (T<sub>f</sub> = 1453 °C) y el plomo (T<sub>f</sub> = 327 °C)? c) ¿Qué metal es el más «difícil» de nuclear y por qué en la práctica nunca se ve tanto subenfriamiento?',
+    steps:['a) Son los <b>subenfriamientos máximos</b>: cuánto hay que bajar por debajo de T<sub>f</sub> para que nuclee el metal puro sin ayuda. El signo menos solo indica «por debajo».',
+     'b) Con la tabla del Askeland: Ni: 1453 − 480 = <b>973 °C</b> (con el dato de los apuntes, 1453 − 450 = 1003 °C). Pb: 327 − 80 = <b>247 °C</b>.',
+     'c) El <b>níquel</b> (el mayor ΔT). En la práctica siempre hay paredes de molde o impurezas: la nucleación es <b>heterogénea</b> y basta un subenfriamiento de pocos grados.',
+     '<mark class="ojo">⚠️ Ojo:</mark> los valores exactos del Askeland son Ga 76, Pb 80, Ag 250 y Ni 480 °C.']},
+   {t:'Efecto de duplicar el subenfriamiento',
+    enun:'Para el cobre (datos del problema 1), compara r* y ΔG* con ΔT = 118 K y con ΔT = 236 K. ¿Qué regla general sale?',
+    steps:['r*(118) = 2·177·10⁻⁷·1358/(1628·118) = <b>2,50 nm</b>; r*(236) = <b>1,25 nm</b>.',
+     'ΔG* = 16πσ³T<sub>f</sub>²/(3ΔH<sub>f</sub>²ΔT²): ΔG*(118) = <b>4,64·10⁻¹⁸ J</b>; ΔG*(236) = <b>1,16·10⁻¹⁸ J</b>.',
+     'Al duplicar ΔT, r* se divide entre <b>2</b> y ΔG* entre <b>4</b>: r* ∝ 1/ΔT y ΔG* ∝ 1/ΔT².',
+     'Compruébalo en la simulación moviendo ΔT de 118 a 236.']},
+   {t:'Deducción de r* y ΔG*',
+    enun:'A partir de ΔG(r) = (4/3)πr³ΔG<sub>v</sub> + 4πr²σ, deduce r* y ΔG*, y escribe r* en función del subenfriamiento.',
+    steps:['dΔG/dr = 4πr²ΔG<sub>v</sub> + 8πrσ = 0 → <b>r* = −2σ/ΔG<sub>v</sub></b> (positivo, porque ΔG<sub>v</sub> &lt; 0).',
+     'Sustituyendo: ΔG* = (4/3)π(−2σ/ΔG<sub>v</sub>)³ΔG<sub>v</sub> + 4π(2σ/ΔG<sub>v</sub>)²σ = −32πσ³/(3ΔG<sub>v</sub>²) + 16πσ³/ΔG<sub>v</sub>² = <b>16πσ³/(3ΔG<sub>v</sub>²)</b>.',
+     'Con ΔG = ΔH − TΔS y ΔS<sub>f</sub> = ΔH<sub>f</sub>/T<sub>f</sub>: |ΔG<sub>v</sub>| = ΔH<sub>f</sub>ΔT/T<sub>f</sub> → <b>r* = 2σT<sub>f</sub>/(ΔH<sub>f</sub>ΔT)</b>, la fórmula de los apuntes.']}
+  ]},
+ h2:{
+  tips:`<li><b>Fórmulas:</b> ΔG*<sub>het</sub> = f(θ)·ΔG*<sub>hom</sub>, f(θ) = (2 + cos θ)(1 − cos θ)²/4; f(90°) = ½. Fracción dendrítica f = cΔT/ΔH<sub>f</sub>.</li>
+   <li><b>Pregunta típica:</b> explicar con perfiles de temperatura por qué el crecimiento es planar o dendrítico.</li>
+   <li><b>Pregunta típica:</b> dibujar la curva de enfriamiento de un metal puro (subenfriamiento, recalescencia, meseta).</li>
+   <li><b>Error típico:</b> decir que la heterogénea «no tiene subenfriamiento» (tiene poco) o que cambia r* (cambia ΔG*).</li>
+   <li><b>Trampa:</b> <mark class="ojo">en el planar el líquido está más caliente que T<sub>f</sub>; en el dendrítico, subenfriado</mark>.</li>`,
+  quiz:[
+   mc('¿Por qué la nucleación heterogénea necesita mucho menos subenfriamiento que la homogénea?',['Porque la superficie ajena aporta parte de la intercara y el núcleo es solo un casquete con menor barrera','Porque las impurezas suben la temperatura de fusión del metal','Porque en ella el radio crítico es mucho menor','Porque no hay calor latente'],0,'ΔG*<sub>het</sub> = f(θ)·ΔG*<sub>hom</sub> con f ≤ 1. El radio de curvatura crítico es el mismo; lo que baja es el volumen del núcleo y la barrera.'),
+   mc('¿Cuánto vale f(θ) para un ángulo de contacto de 90°?',['1, como en la nucleación homogénea','0,5: el núcleo es media esfera','0, sin barrera','0,25 en cualquier metal'],1,'f(90°) = (2 + 0)(1 − 0)²/4 = ½: «solo hay que formar ½ partícula», como dicen los apuntes.'),
+   mc('¿Qué afirmación sobre el subenfriamiento en la nucleación heterogénea es correcta?',['Es nulo: la impureza ya es sólida y basta con llegar justo a T<sub>f</sub>','Es mayor que en la homogénea por culpa de las impurezas','Es pequeño (pocos grados), pero no cero','Solo existe en metales impuros'],2,'Sin subenfriamiento no hay fuerza impulsora (ΔG<sub>v</sub> = 0). <mark class="ojo">⚠️ Trampa: los apuntes dicen «no hay subenfriamiento»; es pequeño, no nulo.</mark>'),
+   mc('¿Cuándo crece el sólido con un frente planar?',['Cuando el líquido delante del frente está muy subenfriado y el calor se va por los dos lados','Cuando la nucleación ha sido homogénea, con cientos de grados de subenfriamiento','Cuando el calor latente se acumula en el líquido sin poder disiparse','Si el líquido está más caliente que T<sub>f</sub>'],3,'Planar: el líquido no está subenfriado, el calor solo sale por el sólido y un saliente se mete en líquido caliente y se frena.'),
+   mc('En el crecimiento dendrítico, ¿hacia dónde se disipa el calor latente?',['Hacia el sólido y hacia el líquido subenfriado, que lo absorbe mejor','Solo hacia el sólido','Solo hacia el molde','Se queda en la intercara'],0,'Con el líquido subenfriado el calor puede irse a los dos lados; en el líquido se disipa más fácilmente y los salientes crecen deprisa.'),
+   mc('¿Por qué una protuberancia del frente crece más deprisa en el caso dendrítico?',['Porque toca líquido más caliente, que funde el sólido de alrededor','Porque se mete en líquido más frío y pierde calor por más lados','Porque su radio crítico es mayor','Porque allí no se libera calor latente al solidificar'],1,'Con el líquido subenfriado, la punta del saliente ve más líquido frío (ángulo &gt; 180°), se enfría más y crece más rápido, generando más salientes: la dendrita.'),
+   mc('En la curva de enfriamiento de un metal puro, ¿qué es la recalescencia?',['La caída brusca de temperatura cuando el sólido ya formado se enfría al aire','El intervalo de temperaturas entre las líneas de líquido y de sólido','La subida de temperatura hasta T<sub>f</sub> por el calor latente tras nuclear','El tiempo total de colada'],2,'Tras el subenfriamiento nuclea el sólido, el calor latente calienta el metal hasta T<sub>f</sub> y aparece la meseta de solidificación.'),
+   mc('¿Qué cambia al pasar de nucleación homogénea a heterogénea con el mismo ΔT?',['El radio de curvatura crítico r*, que se hace mucho más pequeño','La temperatura de fusión del metal puro, que sube por las impurezas','El calor latente de fusión por unidad de volumen del metal','La barrera ΔG*'],3,'r* = −2σ/ΔG<sub>v</sub> no depende de la geometría. <mark class="ojo">⚠️ Trampa: lo que se reduce es ΔG* (y el volumen del núcleo), multiplicado por f(θ).</mark>'),
+   num('¿Qué fracción de la barrera homogénea (ΔG*<sub>het</sub>/ΔG*<sub>hom</sub>) queda si el sólido moja la impureza con un ángulo de contacto de 60°?',0.156,0.02,'(fracción)','f(60°) = (2 + 0,5)(1 − 0,5)²/4 = 2,5·0,25/4 = <b>0,156</b>.','cos 60° = 0,5; sustituye en (2 + cos θ)(1 − cos θ)²/4.'),
+   num('El hierro líquido (c = 5,78 J/(cm³·°C), ΔH<sub>f</sub> = 1737 J/cm³) nuclea con 50 °C de subenfriamiento. ¿Qué fracción solidifica de forma dendrítica?',0.1664,0.02,'(fracción)','f = cΔT/ΔH<sub>f</sub> = 5,78·50/1737 = <b>0,166</b>; el resto solidifica de forma planar.','El líquido subenfriado absorbe c·ΔT por cm³; compáralo con el calor latente.')
+  ],
+  probs:[
+   {t:'Apuntes · media esfera sobre una impureza',
+    enun:'Los apuntes dicen que en la nucleación heterogénea «solo se tiene que formar ½ partícula para llegar al r*». a) ¿A qué ángulo de contacto corresponde? b) ¿Cuánto vale entonces la barrera para el cobre con ΔT = 236 K (ΔG*<sub>hom</sub> = 1,16·10⁻¹⁸ J)? c) ¿Y con θ = 30°?',
+    steps:['a) Media esfera = casquete con <b>θ = 90°</b>: f = (2 + 0)(1 − 0)²/4 = <b>0,5</b>.',
+     'b) ΔG*<sub>het</sub> = 0,5·1,16·10⁻¹⁸ = <b>5,8·10⁻¹⁹ J</b>, con el mismo r* = 1,25 nm.',
+     'c) θ = 30°: cos θ = 0,866 → f = 2,866·0,134²/4 = <b>0,0129</b> → ΔG*<sub>het</sub> = <b>1,5·10⁻²⁰ J</b>, unas 80 veces menor que la homogénea.',
+     'Conclusión: cuanto mejor moja el sólido la superficie, más fácil es nuclear y menos subenfriamiento hace falta.']},
+   {t:'Ejemplo del Askeland · solidificación dendrítica del hierro',
+    enun:'Calcula qué fracción del hierro solidifica de forma dendrítica si nuclea a) con 10 °C de subenfriamiento, b) con 100 °C, c) de forma homogénea (ΔT = 420 °C). Datos: c = 5,78 J/(cm³·°C), ΔH<sub>f</sub> = 1737 J/cm³.',
+    steps:['El líquido subenfriado puede absorber c·ΔT por cm³ antes de volver a T<sub>f</sub>; el calor latente es ΔH<sub>f</sub>: <b>f = cΔT/ΔH<sub>f</sub></b>.',
+     'a) f = 5,78·10/1737 = <b>0,033</b> (3,3 %).',
+     'b) f = 5,78·100/1737 = <b>0,333</b> (33 %).',
+     'c) f = 5,78·420/1737 = 1,40 &gt; 1 → <b>todo</b> solidifica de forma dendrítica.',
+     'Con poco subenfriamiento (heterogénea) casi todo crece planar; con nucleación homogénea, todo es dendrítico. Míralo en la simulación de la curva de enfriamiento.']},
+   {t:'Apuntes · planar frente a dendrítico',
+    enun:'Explica con los perfiles de temperatura de los apuntes por qué el crecimiento es planar en un caso y dendrítico en otro, qué significan los ángulos de 180° y «&gt; 180°» y qué pasa con el calor latente en el caso dendrítico (nota (A)).',
+    steps:['<b>Planar:</b> la T del líquido sube al alejarse del frente (líquido por encima de T<sub>f</sub>). El calor latente solo puede salir por el sólido, el lado frío. Un punto del frente plano tiene sólido detrás en 180°; un saliente tiene menos sólido detrás (&lt; 180°, el dibujo de la foto 210512), disipa peor su calor, se calienta y se frena (además entra en líquido más caliente): el frente plano es estable.',
+     '<b>Dendrítico:</b> el líquido está subenfriado (su T baja al alejarse del frente). El calor se disipa a los dos lados y mejor en el líquido.',
+     '<b>Ángulos en el dendrítico:</b> ahora el calor sale por el líquido. Un punto del frente plano «ve» el líquido en 180°; la punta de una protuberancia, en más de 180°: con líquido frío pierde calor por más lados, crece más deprisa y genera más protuberancias → dendrita.',
+     '<b>Nota (A):</b> el calor latente de las dendritas calienta el líquido; cuando deja de estar frío, el resto solidifica de forma planar.']},
+   {t:'Curva de enfriamiento de un metal puro',
+    enun:'Dibuja y describe la curva de enfriamiento de un metal puro que nuclea a) de forma homogénea y b) sobre las paredes de un molde inoculado. ¿En qué se diferencian?',
+    steps:['Tramo 1: el líquido se enfría. Tramo 2: baja por debajo de T<sub>f</sub> (subenfriamiento ΔT) sin solidificar. Tramo 3: nuclea, el calor latente lo calienta (recalescencia). Tramo 4: meseta a T<sub>f</sub> mientras solidifica. Tramo 5: se enfría el sólido.',
+     'a) Homogénea: subenfriamiento de cientos de grados (hierro ≈ 420 °C); en el hierro, f = cΔT/ΔH<sub>f</sub> &gt; 1, ni siquiera vuelve a T<sub>f</sub>.',
+     'b) Inoculado: subenfriamiento de pocos grados, recalescencia apenas visible y meseta larga (casi todo crece planar).',
+     'Una aleación de solución sólida no tendría meseta, sino un cambio de pendiente entre la línea de líquido y la de sólido.']}
+  ]},
+ h3:{
+  tips:`<li><b>Regla de la palanca:</b> f<sub>α</sub> = (C<sub>0</sub> − C<sub>L</sub>)/(C<sub>α</sub> − C<sub>L</sub>); el brazo opuesto a la fase.</li>
+   <li><b>Pregunta típica:</b> dibujar los pasos 1–5 de la solidificación ideal y real de una aleación y explicar la segregación.</li>
+   <li><b>Pregunta típica:</b> leer C<sub>L</sub> y C<sub>α</sub> en una línea de reparto y calcular fracciones.</li>
+   <li><b>Error típico:</b> usar el brazo de la propia fase; creer que el primer sólido tiene la composición de la aleación.</li>
+   <li><b>Trampa:</b> <mark class="ojo">fuera del equilibrio la solidificación acaba POR DEBAJO de la línea de sólido</mark>.</li>`,
+  quiz:[
+   mc('En una aleación de solubilidad total que empieza a solidificar, el primer sólido que aparece es…',['más rico en el componente de mayor temperatura de fusión que el líquido del que sale','de la misma composición que la aleación','más rico en el componente de menor T<sub>f</sub>','siempre del metal puro A'],0,'La línea de reparto a la T de la línea de líquido corta a la de sólido en una composición más rica en el componente de mayor T<sub>f</sub> (α<sub>90</sub> para L<sub>40</sub> en los apuntes).'),
+   mc('En la solidificación de equilibrio («ideal»), ¿qué hace posible que el sólido final sea homogéneo?',['Que el líquido se mezcla por convección y arrastra a los cristales','Que la difusión en el sólido reajusta su composición','Que la composición del sólido no cambia nunca','Que se forma un único monocristal'],1,'Con enfriamiento muy lento, el sólido ya formado va cambiando de composición por difusión siguiendo la línea de sólido, y al final todo es α con C<sub>0</sub>.'),
+   mc('¿Qué es la segregación (estructura con núcleos) de una solución sólida?',['La separación del líquido en dos líquidos inmiscibles de distinta densidad','La precipitación de una segunda fase β desde la línea de solvus','Granos con capas de distinta composición por falta de difusión','Una mezcla eutéctica'],2,'Al enfriar deprisa, cada capa nueva se deposita con la composición de ese momento y el centro no se reajusta: núcleos ricos en el componente de mayor T<sub>f</sub> y bordes más pobres.'),
+   mc('Fuera del equilibrio, la solidificación de una solución sólida termina…',['exactamente en la línea de sólido, igual que en el equilibrio','por encima de la línea de sólido, porque el sólido es más rico','antes de empezar, porque el líquido se queda subenfriado','a menor T'],3,'La composición media del sólido va «retrasada» respecto a la línea de sólido, así que hace falta bajar más la temperatura para acabar con el último líquido (la «x» de los apuntes).'),
+   mc('¿Cómo se elimina la segregación de una pieza colada?',['Con un recocido de homogeneización por debajo de la línea de sólido, para que difunda','Fundiéndola y templándola otra vez','Con un temple muy rápido','Deformándola en frío'],0,'Manteniéndola caliente (sin llegar a fundir) el soluto difunde y la composición se iguala.'),
+   mc('Para una fase α en una línea de reparto, ¿qué brazo va en el numerador de la regla de la palanca?',['El de la propia fase α, de C<sub>0</sub> a C<sub>α</sub>','El brazo opuesto a la fase, de C<sub>0</sub> a C<sub>L</sub>','La longitud total de la línea','El de C<sub>L</sub> a la composición del metal puro A'],1,'f<sub>α</sub> = (C<sub>0</sub> − C<sub>L</sub>)/(C<sub>α</sub> − C<sub>L</sub>): el brazo opuesto. <mark class="ojo">⚠️ Trampa: usar el brazo propio invierte las fracciones.</mark>'),
+   mc('¿Por qué un enfriamiento más rápido suele dar una aleación más resistente?',['Porque elimina todos los defectos de la red y el cristal queda perfecto','Porque disuelve más soluto del que admite el diagrama','Más núcleos, granos finos y más bordes de grano','No: siempre la debilita'],2,'Más núcleos fuera del equilibrio → grano más fino → más bordes de grano, que bloquean el movimiento de las dislocaciones.'),
+   mc('En el ejemplo de los apuntes (L<sub>40</sub>), ¿cuál es la última gota de líquido en el equilibrio?',['L<sub>40</sub>, la composición de la aleación','L<sub>90</sub>, rica en B, la del componente que funde más alto','α<sub>40</sub>, que coincide con el sólido final','L<sub>5</sub>'],3,'Al llegar a la línea de sólido (α<sub>40</sub>), el líquido en equilibrio es el extremo de la línea de reparto: L<sub>5</sub>, muy pobre en B.'),
+   num('Una aleación con un 50 % de B está a una temperatura en la que C<sub>L</sub> = 30 % y C<sub>α</sub> = 60 %. ¿Qué fracción de sólido α hay?',0.6667,0.02,'(fracción)','f<sub>α</sub> = (C<sub>0</sub> − C<sub>L</sub>)/(C<sub>α</sub> − C<sub>L</sub>) = (50 − 30)/(60 − 30) = <b>0,667</b>.','Palanca: brazo opuesto a α (de C<sub>0</sub> a C<sub>L</sub>) entre la longitud total.'),
+   num('Una aleación con un 28 % de Ni está a una T en la que el líquido tiene un 20 % de Ni y el sólido un 36 %. ¿Qué fracción de líquido queda?',0.5,0.02,'(fracción)','f<sub>L</sub> = (C<sub>α</sub> − C<sub>0</sub>)/(C<sub>α</sub> − C<sub>L</sub>) = (36 − 28)/(36 − 20) = <b>0,50</b>.','Para el líquido, el brazo opuesto va de C<sub>0</sub> a C<sub>α</sub>.')
+  ],
+  probs:[
+   {t:'Apuntes · solidificación ideal de L<sub>40</sub>',
+    enun:'Una aleación A–B con un 40 % de B se enfría en equilibrio (dibujo de los apuntes). En el paso 3 el líquido es L<sub>10</sub> y el sólido α<sub>80</sub>. a) Describe los pasos 1–4. b) ¿Qué fracción de sólido hay en el paso 3? c) ¿Cómo termina?',
+    steps:['a) 1) Todo L<sub>40</sub>. 2) Al cortar la línea de líquido, primeros cristales α<sub>90</sub>. 3) Al bajar T, el sólido cambia por difusión (α<sub>80</sub>) y el líquido se empobrece en B (L<sub>10</sub>). 4) En la línea de sólido, todo α<sub>40</sub>, en granos de núcleos distintos (orientaciones distintas).',
+     'b) f<sub>α</sub> = (40 − 10)/(80 − 10) = 30/70 = <b>0,43</b>; f<sub>L</sub> = <b>0,57</b>.',
+     'c) Termina en la línea de sólido con <b>α<sub>40</sub> homogéneo</b>; la última gota de líquido es <b>L<sub>5</sub></b>.']},
+   {t:'Apuntes · solidificación real de L<sub>40</sub>',
+    enun:'La misma aleación se enfría a velocidad normal. En el paso 3 el núcleo del grano es α<sub>90</sub>, la capa externa α<sub>80</sub> y la composición global del sólido α<sub>85</sub>; el líquido, L<sub>10</sub>. a) ¿Por qué α<sub>85</sub> y no α<sub>80</sub>? b) Fracción de sólido. c) ¿Qué es la «x» y qué es el paso 5?',
+    steps:['a) No da tiempo a que el centro difunda: conserva composiciones más ricas en B y la media (α<sub>85</sub>) queda por encima de la de equilibrio (α<sub>80</sub>).',
+     'b) Palanca con la composición media: f<sub>α</sub> = (40 − 10)/(85 − 10) = <b>0,40</b>, menos sólido que en equilibrio (0,43) a la misma T.',
+     'c) La «x» es la nueva temperatura de fin de solidificación: el punto en el que la composición media del sólido llega a 40 % (más abajo que la línea de sólido). El paso 5 es la <b>segregación</b>: granos en capas (α<sub>90</sub> en el centro, α<sub>50</sub> fuera).',
+     'Compruébalo en la simulación con la casilla «enfriamiento real».']},
+   {t:'Ejemplo del Callister · palanca en el Cu–Ni',
+    enun:'Una aleación Cu–Ni con un 35 % en peso de Ni está a 1250 °C, en la región α + L. La línea de reparto da C<sub>L</sub> = 31,5 % Ni y C<sub>α</sub> = 42,5 % Ni. Calcula las fracciones de cada fase.',
+    steps:['f<sub>L</sub> = (C<sub>α</sub> − C<sub>0</sub>)/(C<sub>α</sub> − C<sub>L</sub>) = (42,5 − 35)/(42,5 − 31,5) = <b>0,68</b>.',
+     'f<sub>α</sub> = (C<sub>0</sub> − C<sub>L</sub>)/(C<sub>α</sub> − C<sub>L</sub>) = (35 − 31,5)/11 = <b>0,32</b>.',
+     'Comprobación: 0,68 + 0,32 = 1. El sólido (más rico en Ni, el de mayor T<sub>f</sub>) es todavía minoritario.']},
+   {t:'Segregación, grano y endurecimiento',
+    enun:'Explica: a) qué problemas da la segregación y cómo se arregla; b) por qué, según los apuntes, «cuantos más núcleos fuera del equilibrio, más resistencia».',
+    steps:['a) Propiedades distintas de un punto a otro y, al recalentar, las zonas más pobres (las últimas en solidificar) pueden fundir por debajo de la línea de sólido. Se arregla con un <b>recocido de homogeneización</b> por debajo de la línea de sólido.',
+     'b) Más subenfriamiento o enfriamiento más rápido → más núcleos → <b>granos más pequeños</b> → más bordes de grano.',
+     'Los bordes bloquean el movimiento de las dislocaciones: el material es más duro y resistente. <mark class="ojo">⚠️ Ojo:</mark> no es que haya menos dislocaciones, sino que se mueven peor.']}
+  ]},
+ h4:{
+  tips:`<li><b>Palancas:</b> fases (entre C<sub>α</sub> y C<sub>β</sub>) y microconstituyentes (entre C<sub>α,máx</sub> y C<sub>E</sub> en una hipoeutéctica).</li>
+   <li><b>Pregunta típica:</b> los 4 factores que favorecen el endurecimiento por dispersión, con su porqué.</li>
+   <li><b>Pregunta típica:</b> curva de resistencia frente a composición (solución sólida → dispersión → eutéctico).</li>
+   <li><b>Error típico:</b> llamar fase al eutéctico; poner la fase dura como matriz.</li>
+   <li><b>Trampa:</b> <mark class="ojo">el eutéctico es la composición más resistente y la de MENOR punto de fusión</mark>.</li>`,
+  quiz:[
+   mc('En una dispersión endurecida, ¿qué combinación de matriz y precipitado es la más favorable?',['Matriz blanda y continua con precipitado duro en partículas aisladas','Matriz dura y frágil con precipitado blando','Matriz y precipitado igual de duros','Sin precipitado'],0,'Las grietas nacen en la fase dura; si está aislada, la grieta queda confinada y la matriz blanda la frena. Al revés, la grieta recorre la matriz dura y rompe el material.'),
+   mc('¿Qué forma de precipitado endurece mejor sin fragilizar?',['En agujas largas, porque bloquean más dislocaciones','Esférica, sin puntas donde se concentren las tensiones','En láminas gruesas y continuas que envuelven los granos','En forma de red continua por los bordes de grano'],1,'Las agujas concentran tensiones en sus puntas y favorecen las grietas; las esferas no.'),
+   mc('A igualdad de masa de precipitado, ¿qué endurece más?',['Pocas partículas grandes, porque son más difíciles de cortar','Que el precipitado se disuelva por completo en la matriz','Muchas partículas pequeñas, que aportan más intercaras','Da igual el tamaño'],2,'Más partículas y granos más pequeños = más intercaras y bordes que bloquean las dislocaciones.'),
+   mc('¿Por qué la estructura eutéctica es tan resistente?',['Porque es una sola fase muy pura, sin bordes de grano internos que la debiliten','Porque tiene más cantidad de B que cualquier otra composición del diagrama','Porque se enfría siempre más deprisa que el resto de las aleaciones del sistema','Láminas finas: muchos bordes'],3,'α y β crecen juntas en láminas alternas muy finas (difusión a corta distancia): muchísimas intercaras que frenan las dislocaciones.'),
+   mc('En una aleación hipoeutéctica, ¿qué se forma primero al enfriar?',['α primaria (proeutéctica), antes de llegar a T<sub>E</sub>','El eutéctico α + β','β primaria','Un precipitado de β en α'],0,'Entre la línea de líquido y T<sub>E</sub> precipita α primaria; a T<sub>E</sub>, el líquido restante (de composición eutéctica) da el eutéctico.'),
+   mc('¿Qué ocurre en una aleación con un 20 % de B al bajar de la línea de solvus (ejemplo de los apuntes)?',['Vuelve a fundir parcialmente porque el solvus es una línea de líquido','Precipita β<sub>ss</sub> dentro de α: dispersión','Se forma eutéctico','Se transforma en martensita'],1,'A menor T, α disuelve menos B: el exceso precipita como β<sub>ss</sub> (con algo de A disuelto). Matriz α continua + precipitado β discontinuo.'),
+   mc('En la curva de resistencia frente a composición, ¿qué mecanismo actúa entre el metal puro A y el límite de solubilidad de B?',['Endurecimiento por estructura eutéctica, con láminas alternas de las dos fases','Endurecimiento por dispersión de partículas de β en la matriz α','Endurecimiento por solución sólida','Por deformación en frío'],2,'Tramo 1 → 2: el B disuelto distorsiona la red. Luego, 2 → 3, dispersión; 3 → 4, eutéctico.'),
+   mc('¿Qué composición de un sistema eutéctico tiene el menor punto de fusión?',['La del metal puro de menor temperatura de fusión de los dos','La de máxima solubilidad de B en α, justo en el extremo de la línea','Cualquiera de la zona α + β por debajo del solvus','La eutéctica'],3,'El eutéctico funde a T<sub>E</sub>, por debajo de los dos metales puros: por eso las soldaduras blandas son de composición casi eutéctica.'),
+   num('Una aleación Pb–Sn con un 30 % en peso de Sn está justo por debajo de 183 °C. ¿Qué fracción de α primaria tiene? (Eutéctico: 61,9 % Sn; α máx.: 18,3 % Sn.)',0.7317,0.02,'(fracción)','W<sub>α′</sub> = (61,9 − 30)/(61,9 − 18,3) = 31,9/43,6 = <b>0,732</b>; el resto (0,268) es eutéctico.','Palanca entre α<sub>máx</sub> (18,3) y el eutéctico (61,9).'),
+   num('Una aleación Pb–Sn con un 90 % en peso de Sn está justo por debajo de 183 °C. ¿Qué fracción de β primaria tiene? (Eutéctico: 61,9 %; β mín.: 97,8 % Sn.)',0.7827,0.02,'(fracción)','W<sub>β′</sub> = (90 − 61,9)/(97,8 − 61,9) = 28,1/35,9 = <b>0,783</b>.','Hipereutéctica: palanca entre el eutéctico (61,9) y β (97,8).')
+  ],
+  probs:[
+   {t:'Apuntes · aleación con un 20 % de B',
+    enun:'En el diagrama de solubilidad parcial de los apuntes, describe los pasos 1–4 de una aleación con un 20 % de B y explica por qué el resultado es más resistente.',
+    steps:['1) L<sub>20</sub>. 2) Al cortar la línea de líquido precipitan cristales de α<sub>ss</sub>. 3) Al cortar la de sólido, todo es α<sub>ss</sub> en granos.',
+     '4) Al cortar la línea de <b>solvus</b>, α ya no puede disolver tanto B y precipita <b>β<sub>ss</sub></b> (rica en B pero con algo de A disuelto), dentro de los granos y en sus bordes.',
+     'Resultado: <b>dispersión</b>: α<sub>ss</sub> matriz (continua) y β<sub>ss</sub> precipitado (discontinuo).',
+     'Más bordes, intercaras y defectos → las dislocaciones se bloquean → <b>endurecimiento por dispersión</b>.']},
+   {t:'Ejemplo del Callister · Pb–Sn al 40 % Sn a 150 °C',
+    enun:'Una aleación Pb–Sn con un 40 % en peso de Sn está a 150 °C, en la región α + β. La línea de reparto da C<sub>α</sub> ≈ 11 % Sn y C<sub>β</sub> ≈ 99 % Sn. Calcula las fracciones de fase.',
+    steps:['W<sub>α</sub> = (C<sub>β</sub> − C<sub>0</sub>)/(C<sub>β</sub> − C<sub>α</sub>) = (99 − 40)/(99 − 11) = <b>0,67</b>.',
+     'W<sub>β</sub> = (40 − 11)/88 = <b>0,33</b>.',
+     'Prueba en la simulación (40 %, 150 °C): con las líneas aproximadas sale lo mismo.']},
+   {t:'Ejemplo del Callister · microconstituyentes al 50 % Sn',
+    enun:'Una aleación Pb–Sn con un 50 % en peso de Sn se enfría hasta justo por debajo de 183 °C. Calcula a) las fracciones de α primaria y de eutéctico; b) la fracción total de fase α. (α máx. 18,3 %, eutéctico 61,9 %, β 97,8 % Sn.)',
+    steps:['a) Hipoeutéctica. W<sub>α′</sub> = (61,9 − 50)/(61,9 − 18,3) = <b>0,273</b>; W<sub>eutéctico</sub> = (50 − 18,3)/43,6 = <b>0,727</b>.',
+     'b) Fases: W<sub>α</sub> = (97,8 − 50)/(97,8 − 18,3) = <b>0,601</b>; W<sub>β</sub> = <b>0,399</b>.',
+     'La α total (0,601) es mayor que la primaria (0,273) porque el eutéctico también contiene α. <mark class="ojo">⚠️ Trampa: fase ≠ microconstituyente.</mark>']},
+   {t:'Apuntes · resistencia frente a composición',
+    enun:'Explica la curva de resistencia de los apuntes, con los puntos 1 a 7 de un sistema eutéctico, y di qué aleación elegirías para una soldadura blanda.',
+    steps:['<b>1 → 2:</b> aumenta el B disuelto en A: endurecimiento por solución sólida. En 2, A ya no disuelve más B.',
+     '<b>2 → 3:</b> precipita β<sub>ss</sub> en la matriz α: endurecimiento por dispersión.',
+     '<b>3 → 4:</b> aparece y crece el eutéctico (láminas finas): endurecimiento por estructura eutéctica; 3 tiene fase primaria (menos bordes) y menos B que 4. Máximo en el eutéctico (4).',
+     '<b>4 → 7:</b> simétrico, cambiando α<sub>ss</sub> por β<sub>ss</sub>.',
+     'Soldadura blanda: la <b>eutéctica</b>, que además de ser la más resistente tiene el menor punto de fusión.']},
+   {t:'Pb–Sn hipereutéctica al 75 % Sn',
+    enun:'Calcula las fracciones de β primaria y de eutéctico de una aleación Pb–Sn con un 75 % en peso de Sn justo por debajo de 183 °C y describe su microestructura.',
+    steps:['Hipereutéctica (75 &gt; 61,9): la fase primaria es β.',
+     'W<sub>β′</sub> = (75 − 61,9)/(97,8 − 61,9) = <b>0,365</b>; W<sub>eutéctico</sub> = (97,8 − 75)/35,9 = <b>0,635</b>.',
+     'Microestructura: granos de β primaria rodeados de eutéctico laminar α/β (como el dibujo hipoeutéctico de los apuntes, pero «con la fase primaria β<sub>ss</sub>»).']}
+  ]},
+ h5:{
+  tips:`<li><b>Cifras clave:</b> 0,022 % (α), 0,76 % y 727 °C (eutectoide), 2,14 % (γ máx., límite acero/fundición), 4,30 % y 1147 °C (eutéctico), 6,70 % (Fe₃C); 912, 1394 y 1538 °C.</li>
+   <li><b>Palancas</b> (justo bajo 727 °C): W<sub>α′</sub> = (0,76 − C<sub>0</sub>)/0,738; W<sub>p</sub> = (C<sub>0</sub> − 0,022)/0,738; W<sub>Fe₃C′</sub> = (C<sub>0</sub> − 0,76)/5,94.</li>
+   <li><b>Pregunta típica:</b> dibujar la microestructura de un acero hipo, eutectoide e hipereutectoide al enfriar desde γ.</li>
+   <li><b>Error típico:</b> confundir fase (α, Fe₃C) con microconstituyente (perlita).</li>
+   <li><b>Trampa:</b> <mark class="ojo">Fe–Fe₃C es metaestable; la fundición gris sigue el diagrama estable (grafito)</mark>.</li>`,
+  quiz:[
+   mc('¿Por qué la austenita disuelve mucho más carbono que la ferrita?',['Porque, aunque es más compacta, sus huecos octaédricos son más grandes que los de la BCC','Porque tiene más huecos que la ferrita','Porque es BCC','Porque está siempre a más baja temperatura'],0,'La FCC tiene menos espacio libre en total, pero sus huecos individuales son mayores: el C cabe mejor (2,14 % frente a 0,022 %).'),
+   mc('¿Cuál es la solubilidad máxima del carbono en la ferrita α?',['Alrededor de un 0,5 %, que es lo que pone en los apuntes del tema','0,022 %, a 727 °C, la temperatura eutectoide','2,14 % a 1147 °C','6,70 % en cualquier caso'],1,'<mark class="ojo">⚠️ Trampa: los apuntes dicen «~0,5 %»; es 0,022 %.</mark> El 2,14 % es de la austenita y el 6,70 %, la composición de la cementita.'),
+   mc('¿Qué reacción ocurre en el punto eutectoide del diagrama Fe–Fe₃C?',['L → γ + Fe₃C a 1147 °C, con un 4,30 % de carbono (ledeburita)','δ + L → γ a 1493 °C, en la zona del hierro casi puro','γ → α + Fe₃C a 727 °C (perlita)','α → γ a 912 °C'],2,'Eutectoide: un sólido da dos sólidos: γ (0,76 % C) → α + Fe₃C, en láminas alternas: perlita.'),
+   mc('¿Por qué se dice que el diagrama Fe–Fe₃C es metaestable?',['Porque solo es válido por encima de 727 °C y no por debajo','Porque el carbono no se disuelve en el hierro sólido','Porque la cementita es la fase más estable termodinámicamente','La Fe₃C no es de equilibrio'],3,'Con tiempo infinito la cementita daría α + grafito (diagrama estable). Al enfriar a velocidad normal no da tiempo y se forma Fe₃C.'),
+   mc('En un acero hipoeutectoide enfriado lentamente, ¿dónde nuclea la ferrita proeutectoide?',['En los bordes de grano de la austenita, que facilitan la nucleación heterogénea','En el centro de los granos','En la cementita','En las láminas de la perlita'],0,'El borde de grano aporta superficie y abarata la nucleación (heterogénea), como una impureza.'),
+   mc('¿Por qué un acero hipoeutectoide es más tenaz que uno hipereutectoide?',['Porque tiene más cementita repartida en una red continua por los bordes de grano','Porque su matriz es la ferrita blanda y la perlita dura queda dispersa','Porque no tiene perlita','Porque es una fundición'],1,'Matriz blanda + fase dura dispersa (favorable). En el hipereutectoide la Fe₃C proeutectoide forma una red dura y frágil continua.'),
+   mc('¿En qué se diferencian la fundición blanca y la gris?',['La blanca tiene grafito en láminas y la gris cementita, por eso la gris es más frágil','Las dos tienen el carbono como Fe₃C pero con distinto tamaño de grano','La blanca tiene Fe₃C (dura y frágil); la gris, grafito (mecanizable)','Solo en el color de la fractura'],2,'Blanca: diagrama metaestable, Fe₃C. Gris: diagrama estable, láminas de grafito; se mecaniza bien. <mark class="ojo">⚠️ Trampa: a tracción, la gris es poco resistente.</mark>'),
+   mc('Un acero con un 0,60 % C se enfría lentamente hasta temperatura ambiente. ¿Qué fracción total de la FASE Fe₃C tiene?',['Un 21,7 %, que es la fracción de ferrita proeutectoide del acero','Un 78,3 %, que es la fracción de perlita','Un 11,1 %, la misma que en la perlita','Un 8,7 %'],3,'Fases: palanca entre 0,022 y 6,70: W<sub>Fe₃C</sub> = (0,60 − 0,022)/(6,70 − 0,022) = <b>0,087</b>. <mark class="ojo">⚠️ Trampa: 0,783 es la perlita (microconstituyente) y 0,217 la ferrita proeutectoide; el 11,1 % solo vale para un acero eutectoide.</mark>'),
+   num('Un acero con un 0,60 % C se enfría lentamente hasta justo por debajo de 727 °C. ¿Qué fracción de perlita tiene?',0.7832,0.02,'(fracción)','W<sub>p</sub> = (0,60 − 0,022)/(0,76 − 0,022) = 0,578/0,738 = <b>0,783</b>; el resto (0,217) es ferrita proeutectoide.','Hipoeutectoide: palanca entre 0,022 y 0,76.'),
+   num('Un acero con un 1,20 % C se enfría lentamente hasta justo por debajo de 727 °C. ¿Qué fracción de cementita proeutectoide tiene?',0.0741,0.03,'(fracción)','W<sub>Fe₃C′</sub> = (1,20 − 0,76)/(6,70 − 0,76) = 0,44/5,94 = <b>0,074</b>.','Hipereutectoide: palanca entre 0,76 y 6,70.')
+  ],
+  probs:[
+   {t:'Ejemplo del Callister · acero con un 0,35 % C',
+    enun:'Un acero con un 0,35 % C se enfría lentamente desde la región γ hasta justo por debajo de 727 °C. Calcula a) las fracciones de ferrita proeutectoide y de perlita; b) las fracciones totales de las fases α y Fe₃C.',
+    steps:['a) Hipoeutectoide. W<sub>α′</sub> = (0,76 − 0,35)/(0,76 − 0,022) = <b>0,56</b>; W<sub>p</sub> = (0,35 − 0,022)/0,738 = <b>0,44</b>.',
+     'b) W<sub>α</sub> = (6,70 − 0,35)/(6,70 − 0,022) = <b>0,95</b>; W<sub>Fe₃C</sub> = (0,35 − 0,022)/6,678 = <b>0,05</b>.',
+     'La α total (0,95) incluye la proeutectoide (0,56) y la de la perlita (0,39).']},
+   {t:'Acero hipereutectoide con un 1,40 % C',
+    enun:'Calcula las fracciones de cementita proeutectoide y de perlita de un acero con un 1,40 % C justo por debajo de 727 °C, y la fracción total de α. ¿Por qué es más frágil que uno de 0,35 %?',
+    steps:['W<sub>Fe₃C′</sub> = (1,40 − 0,76)/(6,70 − 0,76) = <b>0,108</b>; W<sub>p</sub> = (6,70 − 1,40)/5,94 = <b>0,892</b>.',
+     'W<sub>α</sub> = (6,70 − 1,40)/(6,70 − 0,022) = <b>0,794</b>.',
+     'La cementita proeutectoide forma una <b>red continua</b> en los bordes de grano de la antigua austenita: matriz dura y frágil por la que corren las grietas.']},
+   {t:'Del microscopio a la composición',
+    enun:'En la micrografía de un acero enfriado lentamente se mide un 50 % de ferrita proeutectoide y un 50 % de perlita. ¿Cuál es su contenido en carbono?',
+    steps:['W<sub>α′</sub> = (0,76 − C<sub>0</sub>)/(0,76 − 0,022) = 0,5.',
+     'C<sub>0</sub> = 0,76 − 0,5·0,738 = <b>0,39 % C</b> (hipoeutectoide).']},
+   {t:'Apuntes · microestructuras de los tres aceros',
+    enun:'Describe, como en los dibujos de los apuntes, cómo evoluciona la microestructura de un acero hipoeutectoide, uno eutectoide y uno hipereutectoide al enfriar lentamente desde γ, y explica por qué la situación hipoeutectoide es la más favorable.',
+    steps:['<b>Eutectoide (0,76 %):</b> 1) granos de γ; 2) justo por debajo de 727 °C toda la γ pasa a <b>perlita</b> (láminas muy finas α/Fe₃C), dura, mucho más resistente que el Fe puro.',
+     '<b>Hipo:</b> 1) granos de γ; 2) al cruzar A₃ precipita α en los <b>bordes de grano</b> (el borde favorece la nucleación); 3) a 727 °C la γ restante pasa a perlita: α (matriz blanda) + perlita.',
+     '<b>Hiper:</b> 1) γ; 2) al cruzar A<sub>cm</sub> precipita Fe₃C en los bordes; 3) la γ restante pasa a perlita: red de Fe₃C (matriz dura) + perlita.',
+     '<b>Por qué hipo:</b> cumple el factor «matriz blanda + precipitado duro» del apartado 4: las grietas que nacen en la perlita quedan frenadas por la ferrita.']},
+   {t:'Fases de la perlita',
+    enun:'Calcula la composición en fases de la perlita y explica por qué las láminas de ferrita son mucho más gruesas que las de cementita.',
+    steps:['A 0,76 % C justo por debajo de 727 °C: W<sub>α</sub> = (6,70 − 0,76)/(6,70 − 0,022) = <b>0,889</b>; W<sub>Fe₃C</sub> = <b>0,111</b>.',
+     'Relación ≈ 8 : 1 (en masa; en volumen es parecida porque las densidades son próximas): por eso las láminas de ferrita son unas 8 veces más gruesas.']}
+  ]},
+ h6:{
+  tips:`<li><b>Esquema obligatorio:</b> γ —lento→ perlita; γ —temple→ martensita —revenido→ martensita revenida (α + Fe₃C fina); calentar &gt; 727 °C → γ.</li>
+   <li><b>Pregunta típica:</b> qué es una transformación martensítica (sin difusión, cizalla, rápida, misma composición) y por qué la martensita es dura.</li>
+   <li><b>Pregunta típica:</b> elegir el tratamiento (recocido, normalizado, temple, temple + revenido) según la aplicación.</li>
+   <li><b>Error típico:</b> decir que la martensita contiene Fe₃C o que el revenido da perlita.</li>
+   <li><b>Trampa:</b> <mark class="ojo">la martensita tiene el MISMO %C que la austenita de la que viene</mark>.</li>`,
+  quiz:[
+   mc('¿Qué caracteriza a una transformación martensítica?',['Es sin difusión: los átomos se desplazan a la vez menos de una distancia interatómica, muy deprisa','Necesita mucha difusión de C a larga distancia','Solo ocurre al calentar','Cambia la composición'],0,'Es una transformación por cizalla, sin difusión, casi instantánea; el producto conserva la composición de la fase madre.'),
+   mc('¿Qué es la martensita de un acero?',['Una mezcla de láminas de ferrita y cementita, igual que la perlita pero más fina','Una solución sólida sobresaturada de C en Fe tetragonal (BCT)','Cementita pura','Austenita retenida a temperatura ambiente'],1,'El C de la austenita queda atrapado en una red que querría ser BCC y la estira: BCT. <mark class="ojo">⚠️ Trampa: no contiene Fe₃C (los apuntes ponen «(Fe₃C)»).</mark>'),
+   mc('¿Qué se obtiene al revenir una martensita (calentarla por debajo de 727 °C)?',['Perlita en láminas, igual que con un enfriamiento lento desde la austenita','Austenita, porque el calentamiento la devuelve a la fase de alta temperatura','Martensita revenida: α + Fe₃C fina, más tenaz','Más martensita'],2,'El C difunde y precipita como partículas finísimas de Fe₃C en ferrita. <mark class="ojo">⚠️ Trampa: no es perlita (no hay láminas).</mark>'),
+   mc('¿Por qué la martensita es tan dura?',['Porque tiene menos carbono que la ferrita y su red BCC es más compacta','Porque es una fase de equilibrio estable a temperatura ambiente','Porque contiene mucha cementita en láminas muy finas, como la perlita','El C atrapado distorsiona la red'],3,'La tetragonalidad y la gran densidad de dislocaciones y maclas bloquean el deslizamiento: máxima dureza, pero frágil.'),
+   mc('¿Cómo debe enfriarse la austenita para obtener martensita?',['Muy deprisa (temple), esquivando la nariz de la curva de transformación','Lentamente, dentro del horno','Al aire en calma','Manteniéndola a 727 °C'],0,'Si da tiempo a cortar la curva de inicio, se forma perlita; con el temple se llega a M<sub>s</sub> sin difusión.'),
+   mc('Un acero eutectoide se enfría lentamente dentro del horno. ¿Qué microestructura tendrá?',['Martensita, porque el horno lo mantiene caliente mucho tiempo y endurece','Perlita gruesa, porque transforma a alta temperatura','Martensita revenida','Austenita a temperatura ambiente'],1,'Enfriamiento lento (recocido): la transformación empieza a alta T y da perlita gruesa; al aire (normalizado), perlita fina.'),
+   mc('¿Qué tratamiento elegirías para un engranaje que debe ser duro pero no frágil?',['Recocido completo en el horno para obtener perlita gruesa y blanda','Temple sin revenido para conseguir la máxima dureza posible','Temple seguido de revenido','Normalizado al aire'],2,'El temple da la dureza (martensita) y el revenido recupera tenacidad a costa de un poco de dureza.'),
+   mc('Según el seminario de materiales metálicos, ¿por qué se usan las aleaciones de aluminio 2024 y 7075?',['Porque son más densas que el acero y dan más rigidez a la estructura','Porque son las únicas que se pueden templar para obtener martensita','Porque son aleaciones con memoria de forma','Ligeras y resistentes'],3,'Densidad 2,7 g/cm³ frente a 7,8 del acero, con buena resistencia y tolerancia al daño: «cuando el peso es importante».'),
+   num('Una pieza de acero (7,8 g/cm³) pesa 15,6 kg. ¿Cuánto pesaría la misma pieza, con el mismo volumen, en una aleación de aluminio (2,7 g/cm³)?',5.4,0.02,'kg','Mismo volumen: m(Al) = 15,6·2,7/7,8 = <b>5,4 kg</b>, casi tres veces menos.','Con el mismo volumen, la masa es proporcional a la densidad.'),
+   num('Un acero con un 0,50 % C se templa y se reviene. ¿Qué fracción en masa de cementita tiene la martensita revenida (fases de equilibrio)?',0.0716,0.03,'(fracción)','W<sub>Fe₃C</sub> = (0,50 − 0,022)/(6,70 − 0,022) = 0,478/6,678 = <b>0,072</b>; el resto, α.','El revenido da las fases de equilibrio α + Fe₃C: palanca entre 0,022 y 6,70.')
+  ],
+  probs:[
+   {t:'Apuntes · el esquema austenita → perlita / martensita',
+    enun:'Explica el esquema de los apuntes: austenita γ —enfriamiento normal→ perlita; austenita γ —enfriamiento rápido→ martensita; martensita —Δ→ (revenido) y —Δ→ austenita. Corrige lo que no esté bien.',
+    steps:['<b>Enfriamiento normal:</b> da tiempo a difundir el C: γ → <b>perlita</b> (α + Fe₃C en láminas), metaestable respecto a α + grafito.',
+     '<b>Enfriamiento rápido:</b> no hay difusión: la red cambia por cizalla y el C queda atrapado: <b>martensita</b> BCT, más dura y resistente, metaestable.',
+     '<b>Revenido</b> (calentar por debajo de 727 °C; el resultado «depende de lo que calientes»): α + Fe₃C en partículas finas, la <b>martensita revenida</b>, más tenaz. <b>Calentar por encima de 727 °C:</b> vuelve a austenita.',
+     '<mark class="ojo">⚠️ Correcciones:</mark> la martensita no contiene Fe₃C, y el revenido no da perlita, sino martensita revenida (mismas fases, distinta forma).']},
+   {t:'Temple y revenido de un acero eutectoide',
+    enun:'Un acero con un 0,76 % C se austeniza, se templa y después se reviene. a) ¿Qué composición tiene la martensita? b) ¿Qué fases y en qué proporción tiene tras el revenido? c) ¿En qué se diferencia de la perlita del mismo acero?',
+    steps:['a) <b>0,76 % C</b>, la de la austenita: sin difusión no cambia la composición.',
+     'b) α y Fe₃C: W<sub>α</sub> = (6,70 − 0,76)/6,678 = <b>0,889</b>; W<sub>Fe₃C</sub> = <b>0,111</b>.',
+     'c) Las mismas fases y proporciones que la perlita, pero la Fe₃C está en <b>partículas finas</b> repartidas en la ferrita, no en láminas: a igual dureza, más tenaz.']},
+   {t:'Elegir el tratamiento térmico',
+    enun:'Indica el enfriamiento o tratamiento para: a) una lima o herramienta de corte que debe ser durísima; b) un eje o engranaje duro y tenaz; c) una chapa que se va a doblar y mecanizar; d) una viga de un rascacielos con alta resistencia y algo de ductilidad.',
+    steps:['a) <b>Temple</b> (martensita); como mucho, un revenido suave.',
+     'b) <b>Temple + revenido</b> (martensita revenida).',
+     'c) <b>Recocido</b>: enfriamiento lento en el horno → perlita gruesa + ferrita, blanda y mecanizable.',
+     'd) Aceros de alta resistencia obtenidos por <b>TMCP</b> (laminación y enfriamiento controlados), como los del Taipei 101 y el Burj Khalifa del seminario.']},
+   {t:'Seminario · aluminio y magnesio frente a acero',
+    enun:'a) Una pieza de acero de 0,01 m³: ¿cuánto pesa en acero (7,8 g/cm³) y en aluminio (2,7 g/cm³)? b) ¿Por qué el magnesio de los coches es un riesgo para los bomberos?',
+    steps:['a) Acero: 7800 kg/m³ · 0,01 m³ = <b>78 kg</b>; aluminio: 2700 · 0,01 = <b>27 kg</b>. El aluminio pesa 7,8/2,7 = <b>2,9 veces</b> menos (por eso se usa el 2024 o el 7075 cuando el peso importa).',
+     'b) El Mg en llamas reacciona con el agua: Mg + H₂O → MgO + H₂, con <b>mucho calor</b>, y además libera hidrógeno inflamable. No se apaga con agua: «los bomberos también tienen que aprender química».']}
+  ]},
+ h7:{
+  tips:`<li><b>Definición:</b> aleación que, deformada en martensita, recupera su forma al calentarla por encima de A<sub>f</sub> (transformación martensítica reversible).</li>
+   <li><b>Pregunta típica:</b> explicar el ciclo enfriar → doblar → calentar con las celdillas «rectangulares» (austenita) y «oblicuas» (martensita).</li>
+   <li><b>Pregunta típica:</b> memoria de forma frente a superelasticidad, con un ejemplo de cada una.</li>
+   <li><b>Error típico:</b> decir que la pieza cambia de forma al enfriar sin carga.</li>
+   <li><b>Trampa:</b> <mark class="ojo">la austenita es la de alta T y la rígida; la martensita, la de baja T y la blanda</mark>.</li>`,
+  quiz:[
+   mc('¿Qué es el Nitinol?',['Una aleación de níquel y titanio al 50 % en átomos, con memoria de forma','Un acero inoxidable al níquel','Una cerámica de nitruro de titanio','Un polímero superelástico'],0,'Ni + Ti + Naval Ordnance Laboratory (efecto descubierto a principios de los sesenta; <mark class="ojo">⚠️ el cuadernillo dice «1965»</mark>). Es la aleación con memoria de forma más usada.'),
+   mc('¿Qué fase del Nitinol es estable a baja temperatura y cómo se comporta?',['La austenita, que es rígida y rebota como un muelle cuando se dobla','La martensita, blanda y fácil de doblar','La cementita, dura y frágil','La perlita'],1,'Martensita (celdillas «oblicuas») a baja T: blanda y deformable. Austenita (celdillas «rectangulares») a alta T: rígida y elástica.'),
+   mc('¿Por qué un alambre de Nitinol doblado en frío recupera su forma al calentarlo?',['Porque al calentarlo se funde parcialmente y se vuelve a moldear él solo','Porque el calor elimina las dislocaciones creadas al doblarlo','Porque la austenita solo admite una disposición de celdillas','Porque se oxida'],2,'Al doblarlo se reorientan las celdillas oblicuas de la martensita; la austenita (rectangular) solo se puede colocar de una manera: la forma original.'),
+   mc('¿Qué le pasa a una pieza de Nitinol en austenita si se enfría sin aplicarle ninguna carga?',['Se dobla sola hacia la forma que tenía antes de entrenarla','Se rompe por la contracción brusca de volumen al cambiar de fase','Recupera su forma original de alta temperatura','Pasa a martensita sin cambiar de forma'],3,'Se forma martensita maclada, con variantes que se compensan: «macroscópicamente es igual». <mark class="ojo">⚠️ Trampa: el cambio de forma solo aparece si la deformas.</mark>'),
+   mc('¿Qué es la superelasticidad del Nitinol?',['Por encima de A<sub>f</sub>, la carga induce martensita y al soltarla vuelve a austenita: recupera grandes deformaciones','Que es rígida a cualquier temperatura','Que conduce la electricidad sin resistencia','Que funde a baja temperatura'],0,'Por eso las monturas de gafas y los hilos de ortodoncia se pueden doblar mucho sin quedar deformados.'),
+   mc('¿Cómo se «entrena» o fija la forma que recuerda una pieza de Nitinol?',['Doblándola en frío muchas veces seguidas hasta que la recuerde por costumbre','Sujetándola en la nueva forma y calentándola a unos 500 °C','Templándola en agua','Con corriente eléctrica a temperatura ambiente'],1,'A unos 500 °C los defectos de la red se reordenan y quedan fijados en la nueva forma (actividad «Shape Up!» del cuadernillo).'),
+   mc('¿Cómo se ajusta la temperatura de transformación del Nitinol?',['Cambiando el tamaño de la pieza: cuanto más gruesa, más alta es la transición','Templándola en aceite o en agua según la temperatura que se quiera','Variando la proporción de Ni y Ti (≈ 47–51 % de Ni)','Con un campo magnético'],2,'Pequeños cambios de composición desplazan mucho las temperaturas de transformación (de unos −140 °C a 75 °C, según el cuadernillo).'),
+   mc('Un stent de Nitinol se usa a 37 °C de forma superelástica. ¿Cómo tiene que ser su A<sub>f</sub>?',['Muy por encima de 37 °C, para que esté en martensita blanda dentro del cuerpo','Exactamente igual a la temperatura ambiente del quirófano, unos 20 °C','Por encima de 100 °C, para que no cambie de fase nunca dentro del cuerpo','Menor que 37 °C'],3,'Para ser superelástico debe estar en austenita a la temperatura de uso: A<sub>f</sub> por debajo de 37 °C.'),
+   num('Un Nitinol tiene un 50,5 % en átomos de Ni. ¿Qué porcentaje en peso de Ni tiene? (M: Ni 58,69; Ti 47,87 g/mol)',55.57,0.005,'% en peso','w<sub>Ni</sub> = 0,505·58,69/(0,505·58,69 + 0,495·47,87) = 29,64/53,33 = <b>55,6 %</b>.','Multiplica cada fracción atómica por su masa molar y normaliza.'),
+   num('Un Nitinol tiene un 54,0 % en peso de Ni. ¿Qué porcentaje en átomos de Ti tiene? (M: Ni 58,69; Ti 47,87 g/mol)',51.09,0.005,'% at.','Moles en 100 g: Ni 54,0/58,69 = 0,920; Ti 46,0/47,87 = 0,961 → x<sub>Ti</sub> = 0,961/1,881 = <b>51,1 %</b>.','Pasa a moles en 100 g de aleación y calcula la fracción de Ti.')
+  ],
+  probs:[
+   {t:'Apuntes · el ciclo de memoria de forma',
+    enun:'Explica el esquema de los apuntes y del seminario: austenita (↑T) —enfriar→ martensita (↓T) —doblar→ … —Δ→ austenita: «aleación con efecto memoria». ¿Qué papel tienen las celdillas rectangulares y oblicuas?',
+    steps:['<b>Enfriar:</b> la austenita (rectangular, alta T) pasa a martensita (oblicua, estable a baja T) en variantes macladas que se compensan: la pieza no cambia de forma.',
+     '<b>Doblar:</b> las celdillas oblicuas se reorientan en otra disposición (no se mueven dislocaciones): la pieza queda doblada.',
+     '<b>Calentar (Δ):</b> por encima de A<sub>f</sub> vuelve a austenita; las celdillas rectangulares solo encajan de una manera → <b>recupera la forma inicial</b>.',
+     'Es una transformación martensítica <b>reversible</b> y sin difusión; aplicación destacada en los apuntes: los <b>stents</b> en medicina.']},
+   {t:'Cuadernillo · hilo de ortodoncia',
+    enun:'Un hilo de ortodoncia de Nitinol tiene una temperatura de transición de 27–32 °C y la boca está a unos 35 °C. a) ¿En qué fase está en la boca y qué hace? b) ¿Por qué un vaso de agua helada alivia el dolor?',
+    steps:['a) 35 °C &gt; A<sub>f</sub>: está en <b>austenita</b>. El ortodoncista lo dobló a la forma actual de los dientes; en la boca intenta volver a su forma entrenada y <b>empuja</b> los dientes con una fuerza suave y continua.',
+     'b) Con agua helada baja de M<sub>s</sub>–M<sub>f</sub> y pasa a <b>martensita</b>, blanda: deja de empujar un rato.',
+     'Ventajas: menos dolor y más tiempo entre visitas. Compruébalo en la simulación con A<sub>f</sub> = 30 °C.']},
+   {t:'Composición del Nitinol',
+    enun:'El Nitinol es Ni–Ti «50:50». a) ¿Es en átomos o en peso? Calcula el % en peso de Ni de la aleación equiatómica. b) ¿Entre qué % en peso de Ni varía si la composición atómica va del 47 al 51 % de Ni? (M: Ni 58,69; Ti 47,87 g/mol)',
+    steps:['a) En <b>átomos</b> (la fase B2 es equiatómica). w<sub>Ni</sub> = 58,69/(58,69 + 47,87) = <b>55,1 %</b>.',
+     'b) 47 % at.: 0,47·58,69/(0,47·58,69 + 0,53·47,87) = <b>52,1 %</b>; 51 % at.: <b>56,1 %</b> en peso.']},
+   {t:'Memoria de forma o superelasticidad',
+    enun:'Clasifica estas aplicaciones del cuadernillo según usen la memoria de forma o la superelasticidad, y di cómo debe ser su temperatura de transformación: a) monturas de gafas Flexon; b) conector de tuberías que se contrae al calentarlo; c) stent cardiovascular; d) muelle de una cafetera que corta el calentador.',
+    steps:['a) <b>Superelasticidad</b>: en austenita a cualquier temperatura ambiente → A<sub>f</sub> muy por debajo de 0 °C (el cuadernillo: «muy por debajo de la congelación»).',
+     'b) <b>Memoria de forma</b>: se monta deformado en martensita y al calentarlo recupera un diámetro menor y aprieta.',
+     'c) <b>Superelasticidad</b> (y autoexpansión): A<sub>f</sub> por debajo de 37 °C.',
+     'd) <b>Memoria de forma</b> como interruptor térmico: A<sub>f</sub> cerca de la temperatura de preparación del café. <mark class="ojo">⚠️ Ojo:</mark> el cuadernillo propone unos 93 °C, por encima del máximo de 75 °C que él mismo da.']}
+  ]}
+};
+/* ---------- baraja las opciones de cada pregunta de test (la correcta cambia de letra) ---------- */
+/* reparto equilibrado: en cada apartado la correcta cae el mismo número de veces en cada letra (2/2/2/2 con 8 de test) */
+for(const id in EXTRA){ const mcs=EXTRA[id].quiz.filter(c=>c.type==='mc');
+  const slots=mcs.map((_,i)=>i%4).map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  mcs.forEach((c,i)=>{ const t=Math.min(slots[i],c.o.length-1);
+    const rest=c.o.map((_,j)=>j).filter(j=>j!==c.k).map(j=>[Math.random(),j]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    rest.splice(t,0,c.k); c.o=rest.map(j=>c.o[j]); c.k=t; }); }
+
+/* ---------- componentes ---------- */
+/* ---------- componentes ---------- */
+function mkQ(c,onRes){
+  const d=document.createElement('div'); d.className='qitem';
+  d.innerHTML='<p class="qq">'+c.q+'</p>'; const fb=document.createElement('div'); fb.className='cfb';
+  if(c.type==='mc'){
+    c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1; const ok=j===c.k;
+      if(ok){b.classList.add('ok');fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e;}
+      else{b.classList.add('no');d.querySelectorAll('.opt')[c.k].classList.add('ok');fb.className='cfb no';fb.innerHTML='✘ No es esa. '+c.e;}
+      onRes&&onRes(ok); };
+      d.appendChild(b); });
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+c.unit+'</span> <button class="go">Comprobar</button> <button class="go">Ver solución</button>';
+    const inp=row.children[0], bOk=row.children[2], bSol=row.children[3]; let tries=0;
+    const check=()=>{ const x=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
+      tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
+      if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa las unidades y vuelve a probar.');} };
+    bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
+    d.appendChild(row);
+  }
+  d.appendChild(fb); return d;
+}
+function mkQuiz(list,title){
+  const box=document.createElement('div'); box.className='check';
+  box.innerHTML='<div class="qhead"><h4>'+title+'</h4><span class="qscore"></span></div><div class="dots"></div><div class="qbody"></div><div class="pbar"><button>◂ Anterior</button><button>Siguiente ▸</button><button>Empezar de nuevo</button></div>';
+  const dots=box.querySelector('.dots'), body=box.querySelector('.qbody'), sc=box.querySelector('.qscore'), [bP,bN,bR]=box.querySelectorAll('.pbar button');
+  let items=[], res=[], cur=0;
+  function build(){ body.innerHTML=''; dots.innerHTML=''; res=list.map(()=>null);
+    items=list.map((c,i)=>{ const it=mkQ(c,ok=>{res[i]=ok;paint();}); body.appendChild(it);
+      const dt=document.createElement('button'); dt.className='dot'; dt.textContent=i+1; dt.onclick=()=>go(i); dots.appendChild(dt); return it; });
+    go(0); }
+  function paint(){ const a=res.filter(x=>x!==null).length, o=res.filter(x=>x===true).length;
+    sc.textContent='Aciertos: '+o+' / '+a+' respondidas de '+list.length;
+    [...dots.children].forEach((d,i)=>{d.className='dot'+(i===cur?' cur':'')+(res[i]===true?' ok':res[i]===false?' no':'');});
+    if(a===list.length) sc.textContent+=o===list.length?' · ¡Perfecto!':o>=list.length*0.7?' · ¡Bien!':' · Repasa este apartado'; }
+  function go(i){ cur=Math.max(0,Math.min(list.length-1,i)); items.forEach((it,j)=>it.style.display=j===cur?'block':'none'); bP.disabled=cur===0; bN.disabled=cur===list.length-1; paint(); }
+  bP.onclick=()=>go(cur-1); bN.onclick=()=>go(cur+1); bR.onclick=build; build(); return box;
+}
+function mkProbs(sec,probs){
+  const h2=sec.querySelector('h2'), head=document.createElement('div'); head.className='shead';
+  h2.parentNode.insertBefore(head,h2); head.appendChild(h2);
+  const btn=document.createElement('button'); btn.className='pbtn'; btn.textContent='📘 Problemas tipo examen ('+probs.length+')'; head.appendChild(btn);
+  const box=document.createElement('div'); box.className='prob'; head.after(box);
+  const tabs=document.createElement('div'); tabs.className='ptabs'; box.appendChild(tabs); const panes=[];
+  probs.forEach((p,k)=>{ const tb=document.createElement('button'); tb.textContent='Problema '+(k+1); tabs.appendChild(tb);
+    const pane=document.createElement('div'); pane.innerHTML='<h4>'+p.t+'</h4><p class="enun">'+p.enun+'</p><p style="font-size:15px;color:var(--soft);margin:0">Inténtalo primero en papel. Luego ve abriendo la solución paso a paso.</p>'+
+      p.steps.map((s,i)=>'<div class="pstep"><b class="n">'+(i+1)+'</b><div>'+s+'</div></div>').join('')+'<div class="pbar"><button>Siguiente paso ▸</button><button>Ver todo</button><button>Ocultar solución</button></div>';
+    box.appendChild(pane); panes.push([tb,pane]);
+    const st=[...pane.querySelectorAll('.pstep')], [bN,bA,bH]=pane.querySelectorAll('.pbar button'); let n=0;
+    const upd=()=>{st.forEach((x,i)=>x.classList.toggle('show',i<n)); bN.disabled=n>=st.length; bN.textContent=n>=st.length?'Solución completa ✓':'Siguiente paso ▸';};
+    bN.onclick=()=>{n=Math.min(n+1,st.length);upd();}; bA.onclick=()=>{n=st.length;upd();}; bH.onclick=()=>{n=0;upd();}; upd();
+    tb.onclick=()=>panes.forEach(([t,pn],j)=>{t.classList.toggle('on',j===k); pn.style.display=j===k?'block':'none';}); });
+  panes[0][0].onclick(); btn.onclick=()=>{box.classList.toggle('open'); btn.classList.toggle('on');};
+}
+for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
+  mkProbs(sec,e.probs);
+  const t=document.createElement('div'); t.className='exam'; t.innerHTML='<h4>🎯 Para el examen</h4><ul>'+e.tips+'</ul>'; sec.appendChild(t);
+  sec.appendChild(mkQuiz(e.quiz,'✓ Comprueba que lo has entendido · '+e.quiz.length+' preguntas')); }
+
+/* ---------- simulacro: 10 preguntas al azar de todo el tema ---------- */
+(function(){
+  const all=[].concat(...Object.values(EXTRA).map(e=>e.quiz)), host=document.getElementById('quiz');
+  function nuevo(){ const pick=all.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    host.innerHTML=''; host.appendChild(mkQuiz(pick,'Simulacro · 10 preguntas al azar')); }
+  document.getElementById('nuevoSim').onclick=nuevo; nuevo();
+})();
+
+/* ---------- examen final del tema ---------- */
+(function(){
+  const host=document.getElementById('examen'), MIN=45;
+  const NOMBRE={}; document.querySelectorAll('nav a').forEach(a=>NOMBRE[a.getAttribute('href').slice(1)]=a.textContent);
+  let timer=null;
+  function ok(c,a){ if(a==null||a==='') return false; if(c.type==='mc') return a===c.k;
+    const x=parseFloat(String(a).replace(/\s/g,'').replace(',','.')); return isFinite(x)&&Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol); }
+  function nuevo(){
+    clearInterval(timer);
+    let pick=[]; for(const id in EXTRA){ pick.push(...EXTRA[id].quiz.map(c=>[Math.random(),{id,c}]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])); }
+    pick=pick.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    host.innerHTML='<div class="exhead"><span class="extime" id="exTime"></span><button class="pbtn" id="exNew">🔀 Nuevo examen</button></div><div class="nota" id="exNota" style="display:none"></div>';
+    const items=pick.map((p,i)=>{
+      const d=document.createElement('div'); d.className='exq'; d.innerHTML='<p class="qq"><b>'+(i+1)+'.</b> '+p.c.q+'</p>'; let ans=null;
+      if(p.c.type==='mc') p.c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t;
+        b.onclick=()=>{ if(d.dataset.done)return; ans=j; d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; d.appendChild(b); });
+      else { const row=document.createElement('div'); row.className='numrow'; row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+p.c.unit+'</span>';
+        row.firstChild.oninput=e=>{ans=e.target.value;}; d.appendChild(row); }
+      host.appendChild(d); return {p,d,get:()=>ans};
+    });
+    const bar=document.createElement('div'); bar.className='pbar'; bar.innerHTML='<button class="go entregar">✅ Entregar examen</button>'; host.appendChild(bar);
+    let left=MIN*60; const tEl=document.getElementById('exTime');
+    const tick=()=>{ tEl.textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' · '+pick.length+' preguntas · sin pistas hasta entregar'; if(left--<=0) entregar(); };
+    tick(); timer=setInterval(tick,1000);
+    function entregar(){
+      clearInterval(timer); let n=0; const mal={};
+      items.forEach(({p,d,get})=>{ d.dataset.done=1; const a=get(), good=ok(p.c,a); if(good) n++; else mal[p.id]=(mal[p.id]||0)+1;
+        d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
+        if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
+        const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmtR(p.c.v)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        d.appendChild(fb); });
+      const nota=n/items.length*10, nb=document.getElementById('exNota');
+      const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');
+      nb.innerHTML='Nota: '+fmt(nota,1)+' / 10 <small>('+n+' de '+items.length+' correctas)</small><br><small>'+(nota>=9?'¡Sobresaliente! ':nota>=7?'¡Notable! ':nota>=5?'Aprobado, pero hay que afinar. ':'Suspenso: repasa antes de volver a intentarlo. ')+(rep.length?'Repasa: '+rep.join(' · ')+'.':'Sin fallos.')+'</small>';
+      nb.style.display='block'; bar.innerHTML=''; tEl.textContent='Examen corregido · abajo tienes la explicación de cada pregunta'; nb.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    bar.querySelector('button').onclick=()=>{ const sin=items.filter(x=>x.get()==null||x.get()==='').length; if(!sin||confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?')) entregar(); };
+    document.getElementById('exNew').onclick=nuevo;
+  }
+  nuevo();
+})();
+
+/* ---------- casillas para escribir un valor exacto en cada deslizador ---------- */
+document.querySelectorAll('.ctrl input[type=range]').forEach(r=>{
+  const n=document.createElement('input'); n.className='exact'; n.inputMode='decimal'; n.value=String(+r.value).replace('.',','); n.title='Escribe un valor exacto y pulsa Intro';
+  r.after(n);
+  const aplica=()=>{ let v=parseFloat(n.value.replace(/\s/g,'').replace(',','.')); if(!isFinite(v)){n.value=String(+r.value).replace('.',',');return;}
+    v=Math.min(+r.max,Math.max(+r.min,v)); r.value=v; r.oninput&&r.oninput(); n.value=String(+r.value).replace('.',','); };
+  n.onchange=aplica; n.onkeydown=e=>{if(e.key==='Enter')aplica();};
+  r.addEventListener('input',()=>{n.value=String(+r.value).replace('.',',');});
+  const sel=r.closest('.ctrl').querySelector('select'); if(sel) sel.addEventListener('change',()=>{n.value=String(+r.value).replace('.',',');});
+});
+</script>
+</body>
+</html>

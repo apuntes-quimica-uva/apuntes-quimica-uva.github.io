@@ -1,0 +1,1464 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materiales · Tema 9 · Propiedades ópticas</title>
+<style>
+:root{
+  --bg:#f8f2fb; --card:#ffffff; --ink:#2b1636; --soft:#6b5876; --line:#ead9f2;
+  --accent:#8e24aa; --accent2:#0f766e; --ok:#15803d; --bad:#b91c1c; --hl:#f3e5f8;
+  --ideal:#64748b; --real:#8e24aa; --third:#0f766e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#3b0a4f 0%,#8e24aa 100%);color:#fff;padding:42px 20px 34px}
+header .wrap{max-width:980px;margin:0 auto}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.75}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.2}
+header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;z-index:5;background:rgba(248,242,251,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+section h2{margin:0 0 4px;font-size:25px}
+section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.lead{color:var(--soft);margin:2px 0 14px}
+.key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{background:#faff3c;border-left:5px solid #d6c600;color:#1f2600;box-shadow:0 0 0 1px #e8de00 inset;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn *,mark.ojo *{color:#1f2600 !important}
+mark.ojo{background:#faff3c;color:#1f2600;padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:#fbf6fd;border-radius:12px;border:1px dashed var(--line)}
+.fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr} header h1{font-size:27px} section{padding:20px 16px}}
+.lab{background:#fbf6fd;border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.lab h3{margin:0 0 8px;font-size:16px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;display:block;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+.ctrl select,.ctrl button{font:inherit;font-size:15px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.out{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.read{font-size:15.5px;color:var(--soft);margin-top:8px;min-height:24px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;background:#fcf8fd}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.step{display:flex;gap:12px;margin:10px 0}
+.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.score{font-weight:700;font-size:18px;margin-top:10px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent2);color:var(--accent2);background:#fff;cursor:pointer;white-space:nowrap}
+.pbtn:hover,.pbtn.on{background:var(--accent2);color:#fff}
+.prob{display:none;border:2px solid var(--accent2);border-radius:14px;padding:16px 18px;margin:14px 0;background:#f0f9f8}
+.prob.open{display:block}
+.prob h4{margin:0 0 6px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.prob .enun{font-weight:600;margin:0 0 10px}
+.prob .pstep{display:none;gap:12px;margin:10px 0}
+.prob .pstep.show{display:flex}
+.prob .pstep b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.prob .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prob .pbar button,.check button.go{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check{border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:18px 0 4px;background:#fbf6fd}
+.check h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.check p.qq{margin:0 0 8px;font-weight:600}
+.check .opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check .opt.ok{background:#e9f7ee;border-color:var(--ok)} .check .opt.no{background:#fdecec;border-color:var(--bad)}
+.check .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check input.num{font:inherit;width:140px;padding:6px 10px;border-radius:8px;border:1px solid #dcc4e8;background:#fff;color:var(--ink)}
+.check .cfb{margin-top:8px;font-size:15px}
+.check .cfb.ok{color:var(--ok)} .check .cfb.no{color:var(--bad)}
+.check .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.check .qscore{font-size:14px;font-weight:700;color:var(--soft)}
+.check .dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.check .dot{font:inherit;font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.check .dot.cur{outline:2px solid var(--accent)} .check .dot.ok{background:#e9f7ee;border-color:var(--ok)} .check .dot.no{background:#fdecec;border-color:var(--bad)}
+.check .pbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.check .pbar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check button:disabled,.prob button:disabled{opacity:.45;cursor:default}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ptabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent2);background:#fff;color:var(--accent2);cursor:pointer}
+.ptabs button.on{background:var(--accent2);color:#fff}
+.exam{border-left:5px solid var(--accent);background:#f7eefb;border-radius:10px;padding:12px 16px;margin:18px 0 4px}
+.exam h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.exam ul{margin:0;padding-left:20px} .exam li{margin:5px 0;font-size:15.5px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.extime{font-weight:700;color:var(--accent2)}
+.exq{border-top:1px solid var(--line);padding:12px 0}
+.check .opt.sel{border-color:var(--accent2);background:#f3e5f8;font-weight:600}
+.exq.ok{background:#f3fbf6} .exq.no{background:#fef6f6}
+.nota{font-size:24px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.nota small{font-size:15px;font-weight:500}
+.check button.entregar{font-weight:700;border-color:var(--accent);color:var(--accent)}
+input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px solid #dcc4e8;border-radius:6px;background:#fff;color:var(--ink);margin-left:6px}
+
+.rx{display:block;font-family:Consolas,"Cambria Math",monospace;font-size:15px;background:#fbf6fd;border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.selout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15.5px;min-height:44px}
+.seg{flex-wrap:wrap} .seg button{margin:2px 0}
+h3{color:var(--accent2)}
+.res1{background:#f7eefb;border:1px solid #e2c9ee;border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0} .res1 h4{margin:0 0 4px;color:var(--accent2);font-size:14px;text-transform:uppercase;letter-spacing:.06em} .res1 ul{margin:0;padding-left:20px} .res1 li{margin:3px 0;font-size:15.5px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+
+/* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.lab,.card,.box,.exam,.key,.tip,.warn,details{min-width:0;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+svg{height:auto}
+.ctrl label{flex-wrap:wrap;max-width:100%;min-width:0}
+.ctrl input[type=range]{flex:1 1 120px;min-width:100px;max-width:100%}
+.ctrl select{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f,.rx,.fi,code,pre{white-space:normal;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+canvas{touch-action:pan-y}
+@media (max-width:640px){
+  html{scroll-behavior:auto}
+  body{font-size:16px}
+  .lab{padding:10px}
+  .ctrl{gap:10px 14px}
+  input.exact{width:64px}
+}
+</style>
+<script>/*movil-resize*/(function(){var add=window.addEventListener.bind(window),w=innerWidth;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var g=f;f=function(e){if(innerWidth!==w)g(e);};}return add(t,f,o);};add('resize',function(){setTimeout(function(){w=innerWidth;},0);});})();</script>
+
+
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">3.º de Química · Universidad de Valladolid · Material interactivo</div>
+  <h1>Materiales · Tema 9 · Propiedades ópticas</h1>
+  <p>Cómo responde un sólido a la luz: constante dieléctrica y índice de refracción complejos, reflectividad; aislantes, conductores y frecuencia de plasma; luminiscencia y tubo fluorescente; láseres de rubí, Nd-YAG y de semiconductores; gap directo e indirecto, unión p-n, LED y célula fotovoltaica; fibra óptica. Con simulaciones, problemas resueltos y examen final.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#h1">1 · ε y n complejos</a>
+  <a href="#h2">2 · Aislantes</a>
+  <a href="#h3">3 · Conductores</a>
+  <a href="#h4">4 · Luminiscencia</a>
+  <a href="#h5">5 · Láseres</a>
+  <a href="#h6">6 · Semiconductores</a>
+  <a href="#h7">7 · Unión p-n</a>
+  <a href="#h8">8 · Fibra óptica</a>
+  <a href="#ejemplo">Ejemplo</a>
+  <a href="#simul">Simulacro</a>
+  <a href="#exam">🎓 Examen final</a>
+</div></nav>
+
+<main>
+
+<div class="warn">⚠️ <b>Ojo:</b> la hoja con la cabecera de este tema no está fotografiada. El título «Propiedades ópticas» se deduce del contenido de las páginas 21–24 del cuaderno y del boletín «Problemas Temas 7, 8 y 9». Los apuntes citan como libro de referencia el <b>Smart y Moore</b> («Solid State Chemistry»).</div>
+
+<!-- 1 -->
+<section id="h1">
+  <h2><span class="num">1</span>Luz y materia: ε y n complejos, reflectividad</h2>
+  <p class="lead">La luz es un campo eléctrico que oscila. El sólido responde polarizándose, y de cómo lo haga depende que la luz se refleje, se absorba o lo atraviese.</p>
+  <p>Cuando una onda electromagnética entra en un sólido, su campo eléctrico desplaza las cargas: la nube electrónica respecto al núcleo (<b>polarización electrónica</b>, α<sub>e</sub>), los iones respecto a la red (<b>polarización iónica</b>, α<sub>i</sub>) y, si hay dipolos permanentes, su orientación. Cada mecanismo tiene una inercia distinta, así que <b>deja de seguir al campo a partir de cierta frecuencia</b>:</p>
+  <ul>
+    <li>A frecuencias bajas contribuyen todos: la constante dieléctrica real es grande (α<sub>i</sub> + α<sub>e</sub>).</li>
+    <li>En el <b>infrarrojo</b> los iones, pesados, ya no pueden seguir al campo: desaparece α<sub>i</sub> y ε' cae a un escalón más bajo.</li>
+    <li>En el <b>ultravioleta</b> tampoco lo sigue la nube electrónica: ε' vuelve a caer (hacia 1).</li>
+  </ul>
+  <p>Justo donde un mecanismo deja de seguir al campo, la polarización se queda <b>retrasada</b> respecto al campo (<b>desfase temporal</b>) y el material <b>absorbe energía</b>. Para describir a la vez la respuesta en fase y la desfasada se usa una constante dieléctrica <b>compleja</b>:</p>
+  <span class="f">ε = ε' + i ε''    ;    n = n' + i n''    ;    n² = ε</span>
+  <p><b>ε'</b> (parte real) mide cuánto se polariza el material en fase con el campo; <b>ε''</b> (parte imaginaria) está asociada a la <b>absorción</b>: solo es distinta de cero cerca de las frecuencias en las que el material «pierde el paso». Igual con el índice de refracción complejo: <b>n'</b> es el <b>índice de refracción</b> de siempre (c/v) y <b>n''</b> es el <b>coeficiente de extinción</b>, que mide cuánto se atenúa la onda dentro del material. De n² = ε salen ε' = n'² − n''² y ε'' = 2n'n''. A frecuencias ópticas solo queda la polarización electrónica y se cumple <span class="fi">ε<sub>∞</sub> = n²</span>.</p>
+
+  <svg viewBox="0 0 560 250" role="img" aria-label="Dispersión dieléctrica: ε' y ε'' frente a la frecuencia">
+    <line x1="60" y1="210" x2="540" y2="210" stroke="var(--ink)" stroke-width="1.5"/>
+    <line x1="60" y1="210" x2="60" y2="20" stroke="var(--ink)" stroke-width="1.5"/>
+    <text x="530" y="230" font-size="14" fill="var(--ink)">ν</text>
+    <text x="20" y="62" font-size="14" fill="var(--real)">ε'</text>
+    <text x="16" y="182" font-size="14" fill="var(--third)">ε''</text>
+    <path d="M60 60 H220 C240 60 245 112 270 112 H400 C420 112 428 150 450 150 H540" fill="none" stroke="var(--real)" stroke-width="3"/>
+    <path d="M60 205 H220 C232 205 236 160 245 160 C254 160 258 205 270 205 H405 C417 205 421 165 428 165 C435 165 439 205 450 205 H540" fill="none" stroke="var(--third)" stroke-width="3"/>
+    <line x1="245" y1="40" x2="245" y2="210" stroke="var(--ideal)" stroke-dasharray="5 4"/>
+    <line x1="428" y1="40" x2="428" y2="210" stroke="var(--ideal)" stroke-dasharray="5 4"/>
+    <text x="120" y="50" font-size="13" fill="var(--ink)">α<tspan baseline-shift="sub" font-size="10">i</tspan> + α<tspan baseline-shift="sub" font-size="10">e</tspan></text>
+    <text x="320" y="102" font-size="13" fill="var(--ink)">solo α<tspan baseline-shift="sub" font-size="10">e</tspan></text>
+    <text x="232" y="230" font-size="13" fill="var(--soft)">IR</text>
+    <text x="416" y="230" font-size="13" fill="var(--soft)">UV</text>
+    <text x="470" y="140" font-size="12" fill="var(--soft)">ε' → 1</text>
+  </svg>
+  <p style="font-size:14px;color:var(--soft);margin:0">Cada caída de ε' coincide con un pico de ε'' (absorción): en el IR, por los iones; en el UV, por los electrones.</p>
+
+  <h3>Reflectividad</h3>
+  <p>Con incidencia normal, la fracción de intensidad reflejada en la superficie es:</p>
+  <span class="f">R = <span class="frac"><span>(1 − n')² + n''²</span><span>(1 + n')² + n''²</span></span>     0 &lt; R &lt; 1</span>
+  <p>R crece cuando <b>n' se aleja de 1</b> (mucho contraste con el aire) y, sobre todo, cuando <b>n'' es grande</b>. Un material con n'' muy grande refleja casi todo: se comporta como un <b>espejo</b>. Si n'' ≈ 0 (material transparente), queda la fórmula de Callister R = [(n' − 1)/(n' + 1)]²: un vidrio con n' = 1,5 refleja un 4 %.</p>
+  <p>La luz que llega a un sólido se reparte entre <b>reflejada, absorbida y transmitida</b>: R + A + T = 1 (Callister). Según cuál predomine, el material es brillante, coloreado u opaco, o transparente.</p>
+
+  <div class="lab">
+    <h3>Simulación · reflectividad frente a n' y n''</h3>
+    <canvas id="cvR" height="300"></canvas>
+    <div class="ctrl">
+      <label>n' <input id="rN1" type="range" min="0.05" max="5" step="0.01" value="1.5"></label>
+      <label>n'' <input id="rN2" type="range" min="0" max="6" step="0.01" value="0"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>R(n') con el n'' elegido</span><span><i style="background:var(--ideal)"></i>R(n') con n'' = 0</span><span><i style="background:var(--third)"></i>R(n') con n'' = 3</span></div>
+    <div class="read" id="rR"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> ε'' y n'' son la <b>absorción</b>; n' es el índice de refracción. R = [(1 − n')² + n''²]/[(1 + n')² + n''²]: n'' grande → espejo. Cada caída de ε' con la frecuencia (IR: iones; UV: electrones) va acompañada de un pico de ε''.</div>
+  <details><summary>Completa la teoría: definiciones de examen</summary>
+    <ul>
+      <li><b>Polarizabilidad</b>: α<sub>e</sub> (electrónica, sigue al campo hasta el UV), α<sub>i</sub> (iónica, hasta el IR) y orientacional (dipolos permanentes, hasta las microondas).</li>
+      <li><b>Desfase temporal</b>: cuando el material ya no sigue al campo, la polarización va retrasada; esa componente desfasada es ε'' y supone disipación de energía (absorción).</li>
+      <li><b>Relaciones</b>: ε' = n'² − n''²; ε'' = 2n'n''. Con n'' = 0: ε = n'².</li>
+      <li><b>ε<sub>∞</sub> = n²</b>: la constante dieléctrica a alta frecuencia (solo electrónica) es el cuadrado del índice de refracción.</li>
+      <li><b>R + A + T = 1</b>. Transparente: T domina; translúcido: hay dispersión interna; opaco: T ≈ 0 (Callister).</li>
+      <li>Un dieléctrico transparente (n'' = 0) con n' grande refleja más: el diamante (n = 2,42) refleja un 17 % por cara y por eso brilla.</li>
+    </ul>
+  </details>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que ε'' «está asociada a la <b>adsorción</b>». Es <b>absorción</b> (de luz, de energía). Y en la frase «nos interesan materiales con n'' grande», la flecha señala n'' como «índice de refracción»: el índice de refracción es <b>n'</b>; n'' es el <b>coeficiente de extinción</b>.</div>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>ε = ε' + iε''; n = n' + in''; n² = ε; ε<sub>∞</sub> = n².</li><li>ε'' y n'' ↔ absorción; n' = índice de refracción.</li><li>ε' cae en el IR (se pierde α<sub>i</sub>) y en el UV (se pierde α<sub>e</sub>), con picos de ε'' en esas caídas.</li><li>R = [(1 − n')² + n''²]/[(1 + n')² + n''²]; vidrio 4 %, diamante 17 %.</li><li><mark class="ojo">⚠️ Trampa: n'' no es el índice de refracción; es el de extinción.</mark></li></ul></div>
+</section>
+
+<!-- 2 -->
+<section id="h2">
+  <h2><span class="num">2</span>Aislantes: transparencia, color y blancura</h2>
+  <p class="lead">Por qué el NaCl es incoloro, el CuSO₄·5H₂O azul y el TiO₂ en polvo blanquísimo.</p>
+  <p>En un aislante los electrones están ligados: cada transición electrónica (o vibración) se comporta como un <b>oscilador</b> con una frecuencia propia ω₀. Al barrer la frecuencia de la luz alrededor de una de esas resonancias, los apuntes distinguen cuatro zonas:</p>
+  <svg viewBox="0 0 560 300" role="img" aria-label="Absorción e índices n' y n'' alrededor de una resonancia de un aislante">
+    <line x1="60" y1="110" x2="540" y2="110" stroke="var(--ink)" stroke-width="1.2"/>
+    <line x1="60" y1="110" x2="60" y2="20" stroke="var(--ink)" stroke-width="1.2"/>
+    <text x="30" y="60" font-size="14" fill="var(--ink)">A</text>
+    <path d="M60 108 H190 C215 108 222 30 245 30 C268 30 275 108 300 108 H540" fill="none" stroke="var(--accent2)" stroke-width="2.5"/>
+    <line x1="60" y1="250" x2="540" y2="250" stroke="var(--ink)" stroke-width="1.2"/>
+    <line x1="60" y1="250" x2="60" y2="130" stroke="var(--ink)" stroke-width="1.2"/>
+    <text x="30" y="195" font-size="14" fill="var(--ink)">n</text>
+    <path d="M60 175 C120 172 170 150 205 140 C245 150 290 225 330 228 C380 230 410 190 540 180" fill="none" stroke="var(--real)" stroke-width="2.5"/>
+    <path d="M60 240 C150 238 190 220 245 165 C300 150 370 160 420 220 C460 240 500 244 540 245" fill="none" stroke="var(--third)" stroke-width="2.5" stroke-dasharray="7 3"/>
+    <text x="545" y="182" font-size="13" fill="var(--real)">n'</text>
+    <text x="545" y="248" font-size="13" fill="var(--third)">n''</text>
+    <circle cx="200" cy="141" r="4" fill="var(--accent)"/>
+    <text x="120" y="135" font-size="11" fill="var(--soft)">máximo de n'</text>
+    <line x1="190" y1="20" x2="190" y2="262" stroke="var(--ideal)" stroke-dasharray="4 4"/>
+    <line x1="300" y1="20" x2="300" y2="262" stroke="var(--ideal)" stroke-dasharray="4 4"/>
+    <line x1="420" y1="20" x2="420" y2="262" stroke="var(--ideal)" stroke-dasharray="4 4"/>
+    <text x="95" y="282" font-size="13" fill="var(--ink)">TRANSP.</text>
+    <text x="222" y="282" font-size="13" fill="var(--ink)">ABS.</text>
+    <text x="330" y="282" font-size="13" fill="var(--ink)">REFLEX.</text>
+    <text x="450" y="282" font-size="13" fill="var(--ink)">TRANSP.</text>
+    <text x="520" y="298" font-size="13" fill="var(--soft)">ν →</text>
+  </svg>
+  <ol>
+    <li><b>Por debajo de ω₀: transparente.</b> n'' ≈ 0 y n' va subiendo hasta un <b>máximo justo antes de la banda</b>; casi no hay reflexión.</li>
+    <li><b>En ω₀: absorción.</b> n'' es máximo (ε'' grande).</li>
+    <li><b>Algo por encima: reflexión.</b> n' baja (puede quedar por debajo de 1) y n'' aún es apreciable: R alta.</li>
+    <li><b>Muy por encima: otra vez transparente</b> (hasta la siguiente resonancia).</li>
+  </ol>
+  <p>El <b>color</b> de un aislante depende de en qué zona caiga el visible (1,63–3,26 eV, 760–380 nm):</p>
+  <table>
+    <tr><th>Sustancia</th><th>Transparente</th><th>Absorbe</th><th>Refleja</th><th>Aspecto</th></tr>
+    <tr><td><b>CuSO₄·5H₂O</b></td><td>IR</td><td>visible (rojo-naranja, transiciones d-d del Cu²⁺)</td><td>UV</td><td><b>azul</b>: vemos el complementario de lo absorbido</td></tr>
+    <tr><td><b>NaCl</b></td><td>visible</td><td>UV cercano</td><td>UV lejano</td><td><b>incoloro</b>: el visible cae en la zona transparente</td></tr>
+    <tr><td><b>TiO₂</b> (rutilo)</td><td>visible</td><td>UV, en el borde del visible</td><td>—</td><td><b>blanco</b> en polvo: n' máximo dentro del visible</td></tr>
+  </table>
+  <p><b>Por qué el TiO₂ es blanco.</b> Su absorción empieza justo en el borde del visible, así que en todo el visible está en la zona transparente pero <b>con n' máximo</b> (≈ 2,6–2,9). Cada grano transparente refleja mucho en cada cara (R ≈ 20–24 % por superficie, frente al 4 % del vidrio), y un polvo tiene muchísimas caras: la luz rebota en todas, sin color preferido, y el conjunto se ve <b>blanco intenso</b> (es el pigmento blanco de pinturas y papel). Si su R fuera aún mayor y dependiera de la longitud de onda, se vería <b>coloreado</b>; si n' fuera bajo (R baja), se vería <b>transparente</b>, como el polvo de vidrio mojado.</p>
+
+  <div class="lab">
+    <h3>Simulación · un oscilador (modelo de Lorentz): n', n'' y R alrededor de una banda</h3>
+    <canvas id="cvL" height="320"></canvas>
+    <div class="ctrl">
+      <label>ħω₀ de la banda (eV) <input id="lW" type="range" min="0.5" max="9" step="0.01" value="3.4"></label>
+      <label>Intensidad f <input id="lF" type="range" min="0.2" max="8" step="0.01" value="5"></label>
+      <label>Anchura ħγ (eV) <input id="lG" type="range" min="0.05" max="1.5" step="0.01" value="0.25"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>n'</span><span><i style="background:var(--third)"></i>n''</span><span><i style="background:var(--accent2);opacity:.5"></i>R (×5)</span><span><i style="background:var(--ok)"></i>franja visible</span></div>
+    <div class="read" id="lR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo: ε(ω) = 1 + f·ω₀²/(ω₀² − ω² − iγω), n = √ε. Es un modelo de una sola banda; los sólidos reales tienen varias. Pon la banda en ~3,4 eV con f alta: el visible queda en la zona transparente con n' alto (caso TiO₂). Pon la banda en ~2 eV: absorbe en el visible (caso coloreado).</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Alrededor de cada banda: transparente (n' sube) → absorbe (n'' máx.) → refleja → transparente. Coloreado = absorbe en el visible (se ve el complementario). Incoloro = el visible cae en la zona transparente. Blanco (TiO₂) = transparente pero con n' máximo: mucha reflexión en cada grano del polvo.</div>
+  <details><summary>Completa la teoría: color y blancura</summary>
+    <ul>
+      <li>El visible va de ~380 nm (3,26 eV, violeta) a ~760 nm (1,63 eV, rojo). E(eV) = 1239,8/λ(nm).</li>
+      <li><b>Color por absorción</b>: el ojo ve la mezcla de lo que no se absorbe (complementario). El CuSO₄·5H₂O absorbe en el rojo-naranja y se ve azul.</li>
+      <li><b>Dispersión normal</b>: en la zona transparente, n' aumenta con la frecuencia (el azul se refracta más que el rojo: arco iris, prisma).</li>
+      <li><b>Opacidad de polvos y cerámicas</b>: la luz se dispersa en límites de grano y poros; cuanto mayor el salto de n entre grano y medio, más blanco u opaco (Callister: por eso un vidrio molido se ve blanco y deja de verse al mojarlo con un líquido de n parecido).</li>
+      <li><b>TiO₂ rutilo</b>: n ≈ 2,6–2,9, gap ≈ 3,0 eV (absorbe por debajo de ~413 nm): pigmento blanco por excelencia.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Zonas: transparente → absorción → reflexión → transparente.</li><li>CuSO₄ azul (absorbe en el visible), NaCl incoloro (absorbe en el UV), TiO₂ blanco (n' máximo en el visible).</li><li>Se ve el color complementario del absorbido.</li><li>Blancura = muchas reflexiones en un polvo de n alto.</li><li><mark class="ojo">⚠️ Trampa: el TiO₂ no es blanco porque absorba; es porque refleja mucho sin absorber en el visible.</mark></li></ul></div>
+</section>
+
+<!-- 3 -->
+<section id="h3">
+  <h2><span class="num">3</span>Conductores: frecuencia de plasma y plasmón</h2>
+  <p class="lead">Los electrones libres oscilan todos juntos. Por debajo de una frecuencia crítica, la luz rebota en ellos: brillo metálico.</p>
+  <p>En un metal la nube de electrones libres, desplazada por el campo, tiende a <b>volver a su posición de equilibrio</b> y oscila con una frecuencia característica, la <b>frecuencia de plasma</b> ω<sub>p</sub>. Por la dualidad onda-partícula, esa oscilación colectiva está cuantizada: su cuanto es el <b>plasmón</b>. En el modelo de electrones libres (Drude):</p>
+  <span class="f">ε(ω) = 1 − <span class="frac"><span>ω<sub>p</sub>²</span><span>ω²</span></span>     ;     ω<sub>p</sub> = <span class="frac"><span>N e²</span><span>ε₀ m</span></span><sup>1/2</sup></span>
+  <p>con N = electrones libres por unidad de volumen y m su masa. De aquí:</p>
+  <ul>
+    <li><b>ω &lt; ω<sub>p</sub></b>: ε &lt; 0 → n = √ε es imaginario puro (n' ≈ 0, n'' grande) → <b>R ≈ 1</b>: el metal <b>refleja</b>. Es el brillo metálico.</li>
+    <li><b>ω &gt; ω<sub>p</sub></b>: ε &gt; 0 → n real → la luz <b>atraviesa</b> el metal (transparencia en el UV).</li>
+    <li>Además hay <b>absorción</b> en todo el intervalo, por la banda semillena (transiciones dentro de la banda) y el movimiento oscilatorio de los electrones.</li>
+  </ul>
+  <div class="grid2">
+  <svg viewBox="0 0 300 220" role="img" aria-label="ε frente a ω en el modelo de Drude">
+    <line x1="40" y1="110" x2="285" y2="110" stroke="var(--ink)" stroke-width="1.2"/>
+    <line x1="40" y1="205" x2="40" y2="15" stroke="var(--ink)" stroke-width="1.2"/>
+    <text x="275" y="128" font-size="13" fill="var(--ink)">ω</text>
+    <text x="22" y="25" font-size="13" fill="var(--ink)">ε</text>
+    <path d="M62 205 C80 150 92 120 105 110 C140 82 200 62 280 52" fill="none" stroke="var(--real)" stroke-width="3"/>
+    <line x1="40" y1="40" x2="285" y2="40" stroke="var(--ideal)" stroke-dasharray="4 4"/>
+    <text x="250" y="34" font-size="11" fill="var(--soft)">ε → 1</text>
+    <text x="96" y="128" font-size="12" fill="var(--accent2)">ω<tspan baseline-shift="sub" font-size="9">p</tspan></text>
+    <text x="50" y="160" font-size="11" fill="var(--soft)">ε &lt; 0</text>
+    <text x="45" y="190" font-size="11" fill="var(--ink)">REFLEJA</text>
+    <text x="150" y="100" font-size="11" fill="var(--ink)">TRANSPARENTE</text>
+  </svg>
+  <svg viewBox="0 0 300 220" role="img" aria-label="Posición de la frecuencia de plasma de ITO, Na y Fe en el espectro">
+    <line x1="15" y1="120" x2="290" y2="120" stroke="var(--ink)" stroke-width="1.5"/>
+    <g font-size="11" fill="var(--ink)" text-anchor="middle">
+      <text x="30" y="140">IR</text><text x="85" y="140">Vis</text><text x="140" y="140">UV cerc.</text><text x="195" y="140">UV lej.</text><text x="262" y="140">UV ext.</text>
+    </g>
+    <line x1="40" y1="60" x2="40" y2="125" stroke="var(--third)" stroke-width="2"/><text x="40" y="52" font-size="11" fill="var(--third)" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="8">p</tspan>(ITO)</text>
+    <line x1="190" y1="80" x2="190" y2="125" stroke="var(--real)" stroke-width="2"/><text x="190" y="72" font-size="11" fill="var(--real)" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="8">p</tspan>(Na)</text>
+    <line x1="262" y1="100" x2="262" y2="125" stroke="var(--ideal)" stroke-width="2"/><text x="262" y="94" font-size="11" fill="var(--ideal)" text-anchor="middle">ω<tspan baseline-shift="sub" font-size="8">p</tspan>(Fe)</text>
+    <text x="90" y="170" font-size="11" fill="var(--soft)" text-anchor="middle">Na: refleja ← | → transparente</text>
+    <text x="150" y="195" font-size="11" fill="var(--soft)" text-anchor="middle">ITO: refleja el IR, transparente en el visible</text>
+  </svg>
+  </div>
+  <p><b>Los tres ejemplos de los apuntes</b> (ω<sub>p</sub> ∝ √N): el <b>Na</b> tiene un electrón libre por átomo; su ħω<sub>p</sub> ≈ 5,9 eV (λ ≈ 210 nm) cae en el <b>UV lejano</b>: refleja el visible (brillo metálico) y se vuelve transparente para λ &lt; 210 nm. El <b>Fe</b> aporta <b>más portadores</b> → ω<sub>p</sub> más alta, en el <b>UV extremo</b> (~20 eV). El <b>ITO</b> (óxido de indio dopado con estaño) es un semiconductor degenerado con <b>muy pocos portadores</b> (~10²⁰–10²¹ cm⁻³) → ω<sub>p</sub> en el <b>infrarrojo</b>: refleja el IR pero es <b>transparente en el visible</b> y conduce. Por eso se usa como electrodo transparente en pantallas táctiles, células solares y ventanas que reflejan el calor.</p>
+
+  <div class="lab">
+    <h3>Simulación · reflectividad de un metal (Drude) según la densidad de electrones</h3>
+    <canvas id="cvP" height="300"></canvas>
+    <div class="ctrl">
+      <label>log₁₀ N (N en m⁻³) <input id="pN" type="range" min="25.5" max="29.5" step="0.01" value="28.4"></label>
+      <label>m*/m<sub>e</sub> <input id="pM" type="range" min="0.1" max="3" step="0.01" value="1"></label>
+      <label>Amortiguamiento ħγ (eV) <input id="pG" type="range" min="0.01" max="1" step="0.01" value="0.1"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>R(ħω)</span><span><i style="background:var(--ok)"></i>franja visible</span><span><i style="background:var(--accent2)"></i>ħω<sub>p</sub></span></div>
+    <div class="read" id="pR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo: ε = 1 − ω<sub>p</sub>²/(ω² + iγω), ω<sub>p</sub>² = Ne²/(ε₀m*). Na: N ≈ 2,54·10²⁸ m⁻³ (log N ≈ 28,4); Cu: 8,5·10²⁸ (28,93); ITO: ~10²⁷ (27). No incluye transiciones entre bandas (las que dan color al Cu y al Au).</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> ε = 1 − ω<sub>p</sub>²/ω². Por debajo de ω<sub>p</sub>, ε &lt; 0, n imaginario, R → 1 (refleja); por encima, transparente. ω<sub>p</sub> ∝ √N: muchos portadores → ω<sub>p</sub> en el UV (metales brillantes); pocos (ITO) → en el IR (transparente en el visible).</div>
+  <details><summary>Completa la teoría: plasmón y color de los metales</summary>
+    <ul>
+      <li><b>Plasmón</b>: cuanto de la oscilación colectiva del gas de electrones, de energía ħω<sub>p</sub>.</li>
+      <li><b>ω<sub>p</sub> ∝ N<sup>1/2</sup></b>: cuadruplicar N duplica ω<sub>p</sub>.</li>
+      <li>Para el Na, ħω<sub>p</sub> = 5,9 eV (λ<sub>p</sub> = 209 nm, en el UV); para el Cu (1 e⁻/átomo), 10,8 eV.</li>
+      <li><b>Color del Cu y del Au</b>: el modelo de electrones libres predice metales «plateados». El rojizo del Cu y el amarillo del Au se deben a transiciones desde la banda d llena que absorben la parte azul del visible (Callister: no se reemiten los fotones de longitud de onda corta).</li>
+      <li><b>ITO</b>: In₂O₃:Sn; conductor transparente (gap ancho, pocos portadores, ω<sub>p</sub> en el IR).</li>
+    </ul>
+  </details>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> ε = 1 − ω<sub>p</sub>²/ω (con ω sin elevar al cuadrado) y «frecuencia de plasma ∝ N». Lo correcto es <b>ε = 1 − ω<sub>p</sub>²/ω²</b> (si no, ni siquiera sale adimensional) y <b>ω<sub>p</sub> ∝ √N</b>, porque ω<sub>p</sub>² = Ne²/(ε₀m) (Smart y Moore). Lo cualitativo (más portadores → ω<sub>p</sub> más alta) sí es correcto.</div>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>ω<sub>p</sub> = frecuencia natural de oscilación de la nube electrónica; plasmón = su cuanto.</li><li>ε = 1 − ω<sub>p</sub>²/ω²: ω &lt; ω<sub>p</sub> refleja; ω &gt; ω<sub>p</sub> transparente.</li><li>ω<sub>p</sub> ∝ √N.</li><li>Na: ω<sub>p</sub> en el UV; Fe: más arriba; ITO: en el IR (electrodo transparente).</li><li><mark class="ojo">⚠️ Trampa: ω<sub>p</sub> va con la raíz de N, no con N.</mark></li></ul></div>
+</section>
+
+<!-- 4 -->
+<section id="h4">
+  <h2><span class="num">4</span>Luminiscencia y tubo fluorescente</h2>
+  <p class="lead">Un electrón excitado tiene que volver abajo. Si lo hace emitiendo luz, hay luminiscencia.</p>
+  <p>Tras excitar un electrón de E a E*, puede volver de tres formas:</p>
+  <div class="grid2">
+  <svg viewBox="0 0 300 200" role="img" aria-label="Emisión no radiativa, radiativa e inducida">
+    <line x1="20" y1="50" x2="280" y2="50" stroke="var(--ink)" stroke-width="2"/><text x="284" y="54" font-size="12" fill="var(--ink)">E*</text>
+    <line x1="20" y1="160" x2="280" y2="160" stroke="var(--ink)" stroke-width="2"/><text x="284" y="164" font-size="12" fill="var(--ink)">E</text>
+    <path d="M60 55 q8 10 0 20 q-8 10 0 20 q8 10 0 20 q-8 10 0 20 l0 20" fill="none" stroke="var(--ideal)" stroke-width="2"/>
+    <polygon points="55,150 65,150 60,158" fill="var(--ideal)"/>
+    <text x="35" y="185" font-size="11" fill="var(--ink)">1) fonón</text>
+    <line x1="150" y1="55" x2="150" y2="150" stroke="var(--accent2)" stroke-width="2.5"/><polygon points="144,148 156,148 150,158" fill="var(--accent2)"/>
+    <text x="158" y="110" font-size="12" fill="var(--accent2)">hν</text>
+    <text x="118" y="185" font-size="11" fill="var(--ink)">2) radiativa</text>
+    <line x1="240" y1="55" x2="240" y2="150" stroke="var(--accent2)" stroke-width="2.5"/><polygon points="234,148 246,148 240,158" fill="var(--accent2)"/>
+    <line x1="195" y1="95" x2="228" y2="95" stroke="var(--real)" stroke-width="2"/><polygon points="226,90 226,100 234,95" fill="var(--real)"/>
+    <text x="196" y="88" font-size="11" fill="var(--real)">hν</text>
+    <text x="246" y="110" font-size="11" fill="var(--accent2)">2 hν</text>
+    <text x="205" y="185" font-size="11" fill="var(--ink)">3) inducida</text>
+  </svg>
+  <div>
+    <p><b>1) Emisión no radiativa:</b> la energía se cede a la red como vibraciones (<b>fonones</b>, calor). No hay luz.</p>
+    <p><b>2) Emisión radiativa (espontánea):</b> el electrón cae al estado fundamental y emite un fotón hν = E* − E.</p>
+    <p><b>3) Emisión inducida (estimulada):</b> un fotón de la misma energía pasa junto al electrón excitado y lo obliga a caer; sale un fotón <b>idéntico</b> (misma frecuencia, fase y dirección): <b>luz coherente</b>. Es la base del láser.</p>
+  </div>
+  </div>
+  <p><b>Regla de selección de espín:</b> las transiciones con <b>ΔS = 0</b> están permitidas (rápidas); con <b>ΔS = ±1</b> están <b>prohibidas</b>: no es que no ocurran nunca, sino que son muy lentas (poco probables).</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que si no se cumple ΔS = 0 la transición es prohibida y «no se da». Prohibida no significa imposible: es <b>muy poco probable</b>, y por eso lenta. Si no ocurriera nunca, no existirían la fosforescencia ni el nivel metaestable del rubí (apartado 5).</div>
+  <h3>Tipos de luminiscencia (según cómo se excita)</h3>
+  <table>
+    <tr><th>Tipo</th><th>Fuente de la excitación</th><th>Ejemplo</th></tr>
+    <tr><td><b>Electroluminiscencia</b></td><td>descarga o corriente eléctrica</td><td>excitación del Hg en el tubo fluorescente; LED</td></tr>
+    <tr><td><b>Fotoluminiscencia</b></td><td>luz (fotones): <b>fluorescencia</b> (emisión casi inmediata, transición permitida) y <b>fosforescencia</b> (emisión retardada, porque la transición de emisión está prohibida por espín)</td><td>recubrimiento del tubo fluorescente; pinturas que brillan en la oscuridad</td></tr>
+    <tr><td><b>Catodoluminiscencia</b></td><td>un haz de electrones</td><td>pantallas de tubo de rayos catódicos</td></tr>
+    <tr><td><b>Quimioluminiscencia</b></td><td>la energía de una reacción química</td><td>barritas luminosas</td></tr>
+    <tr><td><b>Triboluminiscencia</b></td><td>romper o triturar la estructura cristalina</td><td>cristales de azúcar al machacarlos</td></tr>
+  </table>
+  <h3>Desplazamiento de Stokes</h3>
+  <div class="grid2">
+  <svg viewBox="0 0 300 190" role="img" aria-label="Desplazamiento de Stokes">
+    <line x1="30" y1="40" x2="150" y2="40" stroke="var(--ink)" stroke-width="2"/><text x="6" y="44" font-size="12" fill="var(--ink)">E₁*</text>
+    <line x1="140" y1="85" x2="270" y2="85" stroke="var(--ink)" stroke-width="2"/><text x="274" y="89" font-size="12" fill="var(--ink)">E₂*</text>
+    <line x1="30" y1="165" x2="270" y2="165" stroke="var(--ink)" stroke-width="2"/><text x="10" y="169" font-size="12" fill="var(--ink)">E</text>
+    <line x1="70" y1="160" x2="70" y2="48" stroke="var(--real)" stroke-width="2.5"/><polygon points="64,50 76,50 70,42" fill="var(--real)"/>
+    <text x="40" y="110" font-size="11" fill="var(--real)">hν abs</text>
+    <path d="M100 42 q10 8 20 0 q10 -8 20 0 q6 8 12 30" fill="none" stroke="var(--ideal)" stroke-width="2"/><text x="112" y="30" font-size="11" fill="var(--ideal)">fonón (calor)</text>
+    <line x1="200" y1="90" x2="200" y2="157" stroke="var(--accent2)" stroke-width="2.5"/><polygon points="194,155 206,155 200,163" fill="var(--accent2)"/>
+    <text x="208" y="130" font-size="11" fill="var(--accent2)">hν em &lt; hν abs</text>
+  </svg>
+  <div><p>En el tubo fluorescente se absorbe luz UV y se emite visible: hν(UV) &gt; hν(Vis). ¿Dónde está la energía que falta? El electrón excitado a E₁* cede parte de su energía a la red (fonones) y baja a E₂*; desde ahí emite. La <b>frecuencia emitida es menor que la absorbida</b>: es el <b>desplazamiento de Stokes</b>, y la diferencia se disipa como calor.</p></div>
+  </div>
+
+  <h3>El tubo fluorescente</h3>
+  <svg viewBox="0 0 560 210" role="img" aria-label="Esquema del tubo fluorescente con cebador y balasto">
+    <rect x="80" y="60" width="400" height="60" rx="8" fill="var(--hl)" stroke="var(--ink)" stroke-width="1.5"/>
+    <rect x="86" y="66" width="388" height="48" rx="6" fill="none" stroke="var(--accent)" stroke-dasharray="6 3"/>
+    <text x="230" y="95" font-size="14" fill="var(--ink)">Hg (g) + Ar</text>
+    <line x1="100" y1="75" x2="100" y2="105" stroke="var(--ink)" stroke-width="3"/><line x1="460" y1="75" x2="460" y2="105" stroke="var(--ink)" stroke-width="3"/>
+    <text x="300" y="52" font-size="11" fill="var(--accent)">recubrimiento: halofosfato 3Ca₃(PO₄)₂·CaF₂ dopado</text>
+    <path d="M100 75 V30 H250" fill="none" stroke="var(--ink)"/><rect x="250" y="20" width="60" height="20" fill="var(--card)" stroke="var(--ink)"/><text x="256" y="35" font-size="11" fill="var(--ink)">cebador</text><path d="M310 30 H460 V75" fill="none" stroke="var(--ink)"/>
+    <path d="M100 105 V170 H160" fill="none" stroke="var(--ink)"/>
+    <path d="M160 170 q8 -14 16 0 q8 -14 16 0 q8 -14 16 0 q8 -14 16 0" fill="none" stroke="var(--ink)" stroke-width="2"/><text x="160" y="195" font-size="11" fill="var(--ink)">balasto (bobina)</text>
+    <path d="M224 170 H330" fill="none" stroke="var(--ink)"/><line x1="330" y1="158" x2="330" y2="182" stroke="var(--ink)" stroke-width="2"/><line x1="338" y1="163" x2="338" y2="177" stroke="var(--ink)" stroke-width="2"/><text x="326" y="200" font-size="11" fill="var(--ink)">V</text>
+    <path d="M338 170 H460 V105" fill="none" stroke="var(--ink)"/>
+  </svg>
+  <ol>
+    <li><b>Electroluminiscencia:</b> una descarga eléctrica excita los átomos de Hg del gas: Hg → Hg*. Al volver, Hg* → Hg + hν emite sobre todo en el <b>UV</b> (la línea principal, a 254 nm).</li>
+    <li><b>Fotoluminiscencia:</b> ese UV lo absorben los dopantes del recubrimiento del vidrio (un halofosfato de calcio, 3Ca₃(PO₄)₂·CaF₂ = Ca₁₀(PO₄)₆F₂, una fluorapatita): dopantes → dopantes* → dopantes + hν(<b>visible</b>). Los dopantes son los que tienen las propiedades luminiscentes.</li>
+    <li><b>Cebador:</b> una ampollita con Ar y dos láminas metálicas (una bimetálica). Al dar tensión salta una pequeña descarga que calienta las láminas; se deforman, se tocan y cierran el circuito, y pasa corriente por los filamentos. Al tocarse se apaga la descarga, las láminas se enfrían y se separan: el circuito se abre de golpe.</li>
+    <li><b>Balasto:</b> una bobina (inductor) en serie. Por la <b>ley de Lenz</b> se opone a los cambios de corriente: cuando el cebador abre el circuito, crea un <b>pico de tensión</b> que enciende la descarga en el tubo. Ya encendido, el gas ionizado (plasma) conduce cada vez mejor (al subir I baja la resistencia del gas y sube aún más I: arco eléctrico); el balasto <b>limita la corriente</b> para que el tubo no se estropee.</li>
+  </ol>
+
+  <div class="lab">
+    <h3>Simulación · desplazamiento de Stokes y tiempo de vida</h3>
+    <canvas id="cvS" height="280"></canvas>
+    <div class="ctrl">
+      <label>λ de excitación (nm) <input id="sX" type="range" min="200" max="500" step="1" value="254"></label>
+      <label>Desplazamiento de Stokes (eV) <input id="sD" type="range" min="0" max="3" step="0.01" value="2.6"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>absorción</span><span><i style="background:var(--accent2)"></i>emisión</span><span><i style="background:var(--ok)"></i>franja visible</span></div>
+    <div class="read" id="sR"></div>
+    <canvas id="cvT" height="230"></canvas>
+    <div class="ctrl">
+      <label>log₁₀ τ (τ en s) <input id="sT" type="range" min="-9" max="1" step="0.1" value="-8"></label>
+    </div>
+    <div class="read" id="tR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Bandas gaussianas de 0,35 eV de anchura (orientativo). E(eV) = 1239,8/λ(nm). Decaimiento: I = I₀·e<sup>−t/τ</sup>; fluorescencia típica τ ~ ns; fosforescencia, de ms a s o más.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Tres vías de vuelta: fonones (sin luz), espontánea (luz) e inducida (luz coherente). ΔS = 0 permitida y rápida (fluorescencia); ΔS ≠ 0 prohibida y lenta (fosforescencia). Stokes: se emite a menor frecuencia que se absorbe; la diferencia se va como calor. Tubo: Hg excitado por descarga → UV → recubrimiento → visible.</div>
+  <details><summary>Completa la teoría: detalles del tubo y de los tipos</summary>
+    <ul>
+      <li><b>Fluorescencia frente a fosforescencia</b>: las dos son fotoluminiscencia; cambia el tiempo entre excitación y emisión (corto frente a largo) porque en la fosforescencia la emisión es prohibida por espín.</li>
+      <li>El Hg emite en el UV (254 nm = 4,88 eV), invisible: sin recubrimiento el tubo apenas daría luz útil.</li>
+      <li>Los halofosfatos clásicos se dopan con Sb³⁺ y Mn²⁺ (dos bandas que suman blanco); las lámparas «trifósforo» modernas usan tierras raras (Eu³⁺ rojo, Tb³⁺ verde, Eu²⁺ azul) (Smart y Moore).</li>
+      <li>Rendimiento energético máximo de un fósforo con Stokes: E<sub>em</sub>/E<sub>abs</sub> = λ<sub>abs</sub>/λ<sub>em</sub> (de 254 a 550 nm, como mucho un 46 %).</li>
+      <li>Lenz: la fem inducida en la bobina se opone a la variación del flujo magnético, es decir, a la variación de la corriente.</li>
+    </ul>
+  </details>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que el balasto crea una corriente contraria «para contrarrestar ese campo eléctrico». Lo que contrarresta la bobina es la <b>variación del flujo magnético</b> (y, con ello, la variación de la corriente): así limita la corriente y genera el pico de tensión del encendido. Y los dopantes del halofosfato clásico son Sb³⁺ y Mn²⁺; las tierras raras son las de los fósforos modernos.</div>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>No radiativa (fonón), radiativa (espontánea), inducida (coherente).</li><li>Electro-, foto- (fluo/fosfo), cátodo-, quimio- y triboluminiscencia.</li><li>Stokes: hν<sub>em</sub> &lt; hν<sub>abs</sub>; la diferencia, calor.</li><li>Tubo: Hg* emite UV → fósforo → visible; el cebador enciende; el balasto (Lenz) da el pico y limita I.</li><li><mark class="ojo">⚠️ Trampa: la fosforescencia es lenta porque su emisión está prohibida por espín, no porque absorba menos.</mark></li></ul></div>
+</section>
+
+<!-- 5 -->
+<section id="h5">
+  <h2><span class="num">5</span>Láseres de rubí y de Nd-YAG</h2>
+  <p class="lead">Acumular electrones arriba hasta que haya más que abajo, y dejar que un fotón arrastre a todos los demás.</p>
+  <p>Un <b>láser</b> (amplificación de luz por emisión estimulada de radiación) necesita tres cosas: un <b>medio activo</b> con un nivel excitado <b>metaestable</b> (de vida larga); un <b>bombeo</b> que consiga la <b>inversión de población</b> (más electrones en el nivel superior que en el inferior), y una <b>cavidad</b> con espejos que haga ir y venir los fotones para que cada uno induzca más emisiones. Los fotones inducidos tienen la misma energía, fase y dirección: luz <b>coherente</b>, monocromática y muy direccional.</p>
+  <h3>Láser de rubí (tres niveles)</h3>
+  <div class="grid2">
+  <svg viewBox="0 0 300 230" role="img" aria-label="Niveles del láser de rubí">
+    <line x1="30" y1="40" x2="120" y2="40" stroke="var(--ink)" stroke-width="2"/><line x1="30" y1="50" x2="120" y2="50" stroke="var(--ink)" stroke-width="2"/>
+    <text x="10" y="32" font-size="11" fill="var(--ink)">⁴T₂, ⁴T₁ (bandas de bombeo)</text>
+    <line x1="160" y1="95" x2="270" y2="95" stroke="var(--ink)" stroke-width="2"/><text x="190" y="88" font-size="11" fill="var(--ink)">²E (metaestable)</text>
+    <line x1="30" y1="200" x2="270" y2="200" stroke="var(--ink)" stroke-width="2"/><text x="100" y="220" font-size="11" fill="var(--ink)">⁴A₂ (fundamental)</text>
+    <line x1="60" y1="196" x2="60" y2="56" stroke="var(--real)" stroke-width="2.5"/><polygon points="54,58 66,58 60,48" fill="var(--real)"/><text x="14" y="130" font-size="11" fill="var(--real)">flash</text>
+    <path d="M122 45 q12 10 24 0 q12 -10 18 20 l6 26" fill="none" stroke="var(--ideal)" stroke-width="2"/><text x="125" y="70" font-size="10" fill="var(--ideal)">fonón</text>
+    <line x1="215" y1="100" x2="215" y2="192" stroke="var(--accent2)" stroke-width="3"/><polygon points="209,190 221,190 215,200" fill="var(--accent2)"/>
+    <text x="222" y="150" font-size="11" fill="var(--accent2)">694,3 nm</text>
+    <text x="222" y="165" font-size="10" fill="var(--soft)">ΔS ≠ 0</text>
+  </svg>
+  <div>
+    <p>El rubí es <b>α-Al₂O₃ (corindón) con un poco de Cr³⁺</b> que sustituye al Al³⁺ en sus huecos <b>octaédricos</b>. El campo octaédrico desdobla los niveles d del Cr³⁺ (d³). Una <b>lámpara de destello</b> (flash, muy potente) excita los electrones a unas bandas anchas (absorben verde y violeta: por eso el rubí es rojo). Desde ahí caen <b>sin emitir luz</b> (fonones) a un nivel <b>metaestable</b> de distinta multiplicidad de espín: la vuelta al fundamental está <b>prohibida por espín</b>, así que los electrones <b>se acumulan</b> hasta que hay inversión de población. Entonces un fotón espontáneo induce la caída de los demás: pulso rojo de <b>694,3 nm</b>.</p>
+    <p>Como el nivel inferior del láser es el <b>fundamental</b> (siempre muy poblado), hay que bombear más de la mitad de los iones: láser de <b>tres niveles</b>, que funciona a <b>pulsos</b>.</p>
+  </div>
+  </div>
+  <svg viewBox="0 0 560 120" role="img" aria-label="Montaje del láser de rubí con espejo y Q-switch">
+    <rect x="60" y="50" width="16" height="50" fill="var(--hl)" stroke="var(--ink)"/><text x="40" y="40" font-size="12" fill="var(--ink)">espejo</text>
+    <rect x="160" y="55" width="200" height="40" rx="8" fill="var(--hl)" stroke="var(--accent2)" stroke-width="2"/><text x="240" y="80" font-size="14" fill="var(--ink)">Rubí</text>
+    <g fill="var(--accent)"><circle cx="170" cy="45" r="3"/><circle cx="200" cy="45" r="3"/><circle cx="230" cy="45" r="3"/><circle cx="260" cy="45" r="3"/><circle cx="290" cy="45" r="3"/><circle cx="320" cy="45" r="3"/><circle cx="350" cy="45" r="3"/><circle cx="170" cy="105" r="3"/><circle cx="200" cy="105" r="3"/><circle cx="230" cy="105" r="3"/><circle cx="260" cy="105" r="3"/><circle cx="290" cy="105" r="3"/><circle cx="320" cy="105" r="3"/><circle cx="350" cy="105" r="3"/></g>
+    <text x="170" y="20" font-size="11" fill="var(--accent)">lámpara de destello (bombeo)</text>
+    <rect x="440" y="50" width="16" height="50" fill="var(--card)" stroke="var(--ink)" stroke-dasharray="4 3"/><text x="410" y="40" font-size="12" fill="var(--ink)">Q-switch</text>
+    <line x1="460" y1="75" x2="545" y2="75" stroke="var(--accent2)" stroke-width="3"/><polygon points="540,69 540,81 552,75" fill="var(--accent2)"/>
+  </svg>
+  <p><b>Q-switch:</b> un obturador al final de la cavidad. Mientras la intensidad es baja actúa como <b>espejo</b> (o bloquea la salida) y deja que la inversión crezca mucho; cuando la intensidad es alta se hace <b>transparente</b> y sale de golpe un pulso láser muy intenso.</p>
+  <h3>Láser de Nd-YAG (cuatro niveles)</h3>
+  <div class="grid2">
+  <svg viewBox="0 0 300 220" role="img" aria-label="Niveles del láser de Nd-YAG">
+    <line x1="30" y1="35" x2="120" y2="35" stroke="var(--ink)" stroke-width="2"/><text x="14" y="25" font-size="11" fill="var(--ink)">E₃ (bombeo)</text>
+    <line x1="150" y1="80" x2="270" y2="80" stroke="var(--ink)" stroke-width="2"/><text x="200" y="72" font-size="11" fill="var(--ink)">E₂ (metaestable)</text>
+    <line x1="150" y1="140" x2="270" y2="140" stroke="var(--ink)" stroke-width="2"/><text x="215" y="133" font-size="11" fill="var(--ink)">E₁ (casi vacío)</text>
+    <line x1="30" y1="200" x2="270" y2="200" stroke="var(--ink)" stroke-width="2"/><text x="100" y="216" font-size="11" fill="var(--ink)">E₀ (fundamental)</text>
+    <line x1="60" y1="196" x2="60" y2="42" stroke="var(--real)" stroke-width="2.5"/><polygon points="54,44 66,44 60,34" fill="var(--real)"/>
+    <path d="M122 38 q10 10 20 0 q8 -8 14 20 l4 16" fill="none" stroke="var(--ideal)" stroke-width="2"/>
+    <line x1="185" y1="84" x2="185" y2="134" stroke="var(--accent2)" stroke-width="3"/><polygon points="179,132 191,132 185,141" fill="var(--accent2)"/><text x="192" y="112" font-size="11" fill="var(--accent2)">1064 nm</text>
+    <line x1="245" y1="144" x2="245" y2="193" stroke="var(--ideal)" stroke-width="2" stroke-dasharray="4 3"/><polygon points="239,191 251,191 245,200" fill="var(--ideal)"/><text x="252" y="175" font-size="10" fill="var(--ideal)">rápida</text>
+  </svg>
+  <div>
+    <p>El medio activo es un granate de itrio y aluminio, Y₃Al₅O₁₂ (YAG), con Nd³⁺. La diferencia con el rubí es que la emisión láser no termina en el fundamental, sino en un nivel <b>E₁</b> que está por encima y que se vacía muy deprisa (esa última transición sí está permitida). E₁ está <b>siempre casi vacío</b>, así que basta con poner unos pocos electrones en E₂ para tener inversión: es <b>mucho más fácil</b> y el láser puede funcionar de forma <b>continua</b>. Emite en el IR, a <b>1064 nm</b>.</p>
+  </div>
+  </div>
+
+  <div class="lab">
+    <h3>Simulación · inversión de población: tres niveles frente a cuatro</h3>
+    <canvas id="cvLas" height="300"></canvas>
+    <div class="ctrl">
+      <label>Bombeo W/A (W = ritmo de bombeo; A = 1/τ del nivel metaestable) <input id="laW" type="range" min="0" max="10" step="0.01" value="1.5"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>tres niveles (rubí)</span><span><i style="background:var(--third)"></i>cuatro niveles (Nd-YAG)</span></div>
+    <div class="read" id="laR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo de ecuaciones de balance en estado estacionario, con el nivel de bombeo vaciándose al instante. Tres niveles: ΔN/N = (W − A)/(W + A). Cuatro niveles (E₁ vacío): ΔN/N = W/(W + A). Rubí: τ ≈ 3 ms → A ≈ 333 s⁻¹.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Láser = medio con nivel metaestable + bombeo (inversión de población) + cavidad con espejos → emisión inducida, luz coherente. Rubí (Al₂O₃:Cr³⁺, 694,3 nm): tres niveles, el inferior es el fundamental → hay que bombear más de la mitad → pulsos (Q-switch). Nd-YAG (1064 nm): cuatro niveles, el inferior se vacía solo → inversión fácil, continuo.</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Inversión de población</b>: N(superior) &gt; N(inferior). En equilibrio térmico (Boltzmann) nunca ocurre: hay que bombear.</li>
+      <li><b>Nivel metaestable</b>: su desexcitación está prohibida (por espín en el rubí), así que vive mucho (≈ 3 ms en el rubí) y los electrones se acumulan.</li>
+      <li>Un espejo es total y el otro parcial (o Q-switch): por ahí sale el haz.</li>
+      <li>Rubí: el Cr³⁺ ocupa huecos octaédricos del corindón; la emisión ²E → ⁴A₂ a 694,3 nm es la que da el láser y la fluorescencia roja.</li>
+      <li>Nd-YAG: Nd³⁺ en el granate Y₃Al₅O₁₂; 1064 nm (IR); se usa en cirugía, corte y soldadura.</li>
+    </ul>
+  </details>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que «al sustituir Al por Cr cambia el entorno a octaédrico». El Al³⁺ del corindón <b>ya está en un hueco octaédrico</b>; el Cr³⁺ ocupa ese mismo hueco, y lo nuevo es el <b>desdoblamiento del campo octaédrico sobre los orbitales d del Cr³⁺</b>. También pone «singlete» y «triplete»: eso es la nomenclatura de las moléculas orgánicas. En el Cr³⁺ (d³) el fundamental es un <b>cuartete</b> (⁴A₂) y el nivel metaestable un <b>doblete</b> (²E) (Smart y Moore). La idea es la misma: cambio de espín → transición prohibida → nivel de vida larga. Por último, el «0,5 %» de Cr₂O₃: los rubíes de láser llevan del orden del <b>0,05 %</b> de Cr³⁺ (Callister).</div>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Láser: metaestable + bombeo + cavidad → emisión inducida coherente.</li><li>Rubí: Al₂O₃:Cr³⁺ octaédrico, flash, ²E → ⁴A₂, 694,3 nm, tres niveles, pulsos.</li><li>Q-switch: espejo con I baja, transparente con I alta → pulso gigante.</li><li>Nd-YAG: cuatro niveles, E₁ vacío, inversión fácil, continuo, 1064 nm.</li><li><mark class="ojo">⚠️ Trampa: en tres niveles hay umbral (W &gt; A); en cuatro, cualquier bombeo invierte.</mark></li></ul></div>
+</section>
+
+<!-- 6 -->
+<section id="h6">
+  <h2><span class="num">6</span>Semiconductores: absorción, excitón y gap directo e indirecto</h2>
+  <p class="lead">El gap decide qué fotones se absorben y qué color tiene el sólido; el tipo de gap decide si puede emitir luz.</p>
+  <p>En un semiconductor la banda de valencia está llena y la de conducción vacía, separadas por el <b>gap</b> E<sub>g</sub>. Podemos medir el gap iluminando con luz de frecuencia creciente:</p>
+  <ul>
+    <li><b>ν &lt; ν<sub>gap</sub></b> (hν &lt; E<sub>g</sub>): el fotón no tiene energía para subir un electrón (caería en la banda prohibida): <b>transparente</b>.</li>
+    <li><b>ν ≥ ν<sub>gap</sub></b>: los electrones suben a la banda de conducción: <b>absorción</b>. λ<sub>corte</sub> (nm) = 1239,8 / E<sub>g</sub> (eV).</li>
+  </ul>
+  <div class="grid2">
+  <svg viewBox="0 0 300 200" role="img" aria-label="Espectro de absorción ideal y real de un semiconductor">
+    <line x1="30" y1="170" x2="140" y2="170" stroke="var(--ink)"/><line x1="30" y1="170" x2="30" y2="25" stroke="var(--ink)"/>
+    <text x="55" y="20" font-size="12" fill="var(--ink)">IDEAL</text><text x="14" y="40" font-size="12" fill="var(--ink)">A</text>
+    <path d="M30 168 H80 V60 H140" fill="none" stroke="var(--ideal)" stroke-width="2.5"/>
+    <text x="70" y="186" font-size="11" fill="var(--ink)">ν<tspan baseline-shift="sub" font-size="8">gap</tspan></text>
+    <line x1="170" y1="170" x2="290" y2="170" stroke="var(--ink)"/><line x1="170" y1="170" x2="170" y2="25" stroke="var(--ink)"/>
+    <text x="205" y="20" font-size="12" fill="var(--ink)">REAL</text><text x="154" y="40" font-size="12" fill="var(--ink)">A</text>
+    <path d="M170 168 C200 166 210 150 220 100 C226 60 232 45 238 55 C244 70 250 75 290 78" fill="none" stroke="var(--real)" stroke-width="2.5"/>
+    <line x1="248" y1="40" x2="248" y2="170" stroke="var(--ideal)" stroke-dasharray="4 3"/>
+    <text x="240" y="186" font-size="11" fill="var(--ink)">ν<tspan baseline-shift="sub" font-size="8">gap</tspan></text>
+    <text x="196" y="45" font-size="10" fill="var(--accent2)">excitón</text>
+  </svg>
+  <div>
+    <p><b>Lo ideal sería un escalón</b> en ν<sub>gap</sub>. <b>En la realidad</b> aparece un <b>pico por debajo</b> del gap: el electrón excitado deja en la banda de valencia un <b>hueco</b> positivo que lo atrae, y ambos forman un par ligado, el <b>excitón</b>, con algo menos de energía que E<sub>g</sub>. El electrón no llega «libre» a la banda de conducción, así que el borde no se ve limpio en el espectro. Por eso el gap se mide mejor con <b>experimentos de fotoconductividad</b>: el excitón es neutro y no conduce; la corriente solo aparece cuando los portadores quedan libres.</p>
+  </div>
+  </div>
+  <h3>Gap directo e indirecto</h3>
+  <p>Para pasar de una banda a otra absorbiendo o emitiendo un fotón se tienen que cumplir <b>ΔS = 0</b> y <b>Δk = 0</b> (el fotón casi no lleva momento cristalino). Si el <b>máximo de la banda de valencia</b> y el <b>mínimo de la de conducción</b> están en el <b>mismo k</b>, el gap es <b>directo</b> y la transición está permitida. Si están en k distintos, el gap es <b>indirecto</b>: hace falta además un <b>fonón</b> que aporte el momento, y la transición es mucho menos probable («prohibida»).</p>
+  <svg viewBox="0 0 560 210" role="img" aria-label="Diagramas E(k) de gap directo e indirecto">
+    <g>
+      <line x1="40" y1="190" x2="250" y2="190" stroke="var(--ink)"/><line x1="40" y1="190" x2="40" y2="20" stroke="var(--ink)"/>
+      <text x="80" y="18" font-size="13" fill="var(--ink)">GAP DIRECTO (= k)</text><text x="245" y="205" font-size="12" fill="var(--ink)">k</text><text x="25" y="30" font-size="12" fill="var(--ink)">E</text>
+      <path d="M40 80 C100 80 160 70 240 40" fill="none" stroke="var(--real)" stroke-width="2.5"/>
+      <path d="M40 130 C100 130 160 140 240 175" fill="none" stroke="var(--third)" stroke-width="2.5"/>
+      <line x1="44" y1="128" x2="44" y2="86" stroke="var(--accent2)" stroke-width="3"/><polygon points="38,88 50,88 44,80" fill="var(--accent2)"/>
+      <text x="52" y="110" font-size="11" fill="var(--accent2)">hν</text>
+      <text x="200" y="38" font-size="11" fill="var(--real)">B. cond.</text><text x="190" y="185" font-size="11" fill="var(--third)">B. val.</text>
+    </g>
+    <g transform="translate(290,0)">
+      <line x1="40" y1="190" x2="250" y2="190" stroke="var(--ink)"/><line x1="40" y1="190" x2="40" y2="20" stroke="var(--ink)"/>
+      <text x="60" y="18" font-size="13" fill="var(--ink)">GAP INDIRECTO (≠ k)</text><text x="245" y="205" font-size="12" fill="var(--ink)">k</text><text x="25" y="30" font-size="12" fill="var(--ink)">E</text>
+      <path d="M40 60 C80 70 110 95 150 95 C190 95 220 70 250 50" fill="none" stroke="var(--real)" stroke-width="2.5"/>
+      <path d="M40 130 C90 130 140 150 240 185" fill="none" stroke="var(--third)" stroke-width="2.5"/>
+      <line x1="44" y1="128" x2="146" y2="98" stroke="var(--accent2)" stroke-width="3"/><polygon points="140,94 148,102 152,96" fill="var(--accent2)"/>
+      <text x="70" y="140" font-size="11" fill="var(--accent2)">hν + fonón</text>
+    </g>
+  </svg>
+  <p><b>Directos:</b> GaAs (1,42 eV), InP, GaN, CdS, ZnSe. <b>Indirectos:</b> Si (1,12 eV), Ge, GaP. Un gap directo absorbe con fuerza justo a partir de E<sub>g</sub> y, sobre todo, puede <b>emitir luz</b> con eficacia (LED, láser); uno indirecto recombina sobre todo de forma no radiativa (calor).</p>
+  <p><b>Color de los semiconductores:</b> absorben todo lo que tiene hν ≥ E<sub>g</sub>. Si E<sub>g</sub> &gt; 3,26 eV, no absorben nada del visible: <b>incoloros</b> (ZnS, ZnO, GaN). Si E<sub>g</sub> &lt; 1,63 eV, lo absorben todo: <b>negros</b> con brillo (Si, GaAs). En medio, absorben la parte azul y dejan pasar el resto: <b>amarillos, naranjas o rojos</b> (CdS, 2,4 eV, amarillo; HgS, ~2,0 eV, rojo) (West).</p>
+
+  <div class="lab">
+    <h3>Simulación · borde de absorción y color de un semiconductor</h3>
+    <canvas id="cvG" height="300"></canvas>
+    <div class="ctrl">
+      <label>E<sub>g</sub> (eV) <input id="gE" type="range" min="0.5" max="4" step="0.01" value="2.42"></label>
+      <label>Tipo de gap <select id="gT"><option value="d">Directo: α ∝ (hν − Eg)^1/2</option><option value="i">Indirecto: α ∝ (hν − Eg)²</option></select></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>coeficiente de absorción (unidades relativas)</span><span><i style="background:var(--ok)"></i>franja visible</span></div>
+    <div class="read" id="gR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Formas del borde para transiciones directas e indirectas permitidas (sin excitón). Prueba Si 1,12 (indirecto), GaAs 1,42, CdS 2,42, ZnSe 2,70, GaN 3,40.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> hν &lt; E<sub>g</sub> transparente; hν ≥ E<sub>g</sub> absorbe; λ<sub>corte</sub> = 1239,8/E<sub>g</sub>. El excitón da un pico por debajo del gap (mejor medirlo por fotoconductividad). Gap directo (mismo k): transición permitida, emite luz. Indirecto: necesita fonón, no sirve para emitir.</div>
+  <details><summary>Completa la teoría: excitón, reglas y colores</summary>
+    <ul>
+      <li><b>Excitón</b>: par electrón-hueco ligado por atracción de Coulomb; energía algo menor que E<sub>g</sub>; es neutro (no conduce).</li>
+      <li><b>Reglas de selección</b> entre bandas: ΔS = 0 y Δk = 0 → gap directo.</li>
+      <li>λ<sub>corte</sub>: Si 1107 nm; GaAs 873 nm; CdS 512 nm; ZnSe 459 nm; GaN 365 nm.</li>
+      <li>Visible: 1,63–3,26 eV. E<sub>g</sub> &gt; 3,26: incoloro; &lt; 1,63: negro; entre medias: coloreado.</li>
+      <li>La fotoconductividad aparece a partir del gap verdadero, porque solo entonces hay portadores libres.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>hν ≥ E<sub>g</sub> → absorbe; λ<sub>corte</sub> = 1239,8/E<sub>g</sub>.</li><li>Real: pico de excitón bajo el gap → fotoconductividad.</li><li>Directo (= k): permitido, emite (GaAs). Indirecto (≠ k): fonón, no emite bien (Si).</li><li>Color: E<sub>g</sub> &gt; 3,26 incoloro; &lt; 1,63 negro; intermedio coloreado (CdS amarillo).</li><li><mark class="ojo">⚠️ Trampa: el pico del excitón está por DEBAJO del gap, no encima.</mark></li></ul></div>
+</section>
+
+<!-- 7 -->
+<section id="h7">
+  <h2><span class="num">7</span>Unión p-n: rectificador, LED, láser de semiconductor y célula fotovoltaica</h2>
+  <p class="lead">Al juntar un semiconductor p y uno n, sus niveles de Fermi se igualan y aparece una barrera. Según cómo la manejemos, tenemos un diodo, un LED, un láser o una célula solar.</p>
+  <p>En el tipo <b>p</b> el nivel de Fermi está cerca de la banda de valencia (faltan electrones); en el tipo <b>n</b>, cerca de la de conducción (sobran). Al <b>juntarlos</b>, los electrones del n pasan al p (y los huecos del p al n). La zona del n pegada a la unión se queda <b>cargada positivamente</b> (donadores ionizados) y la del p, <b>negativamente</b>: aparece una <b>zona de carga espacial</b> con un campo eléctrico interno. El proceso se para cuando los niveles de Fermi se <b>igualan</b>: las bandas del n bajan (se estabilizan) y las del p suben (se desestabilizan), con un escalón de altura ΔE₁ entre ambos lados.</p>
+  <svg viewBox="0 0 560 230" role="img" aria-label="Unión p-n en equilibrio, en polarización directa e inversa">
+    <g>
+      <text x="40" y="18" font-size="12" fill="var(--ink)">EQUILIBRIO</text>
+      <text x="20" y="40" font-size="11" fill="var(--ink)">p</text><text x="150" y="40" font-size="11" fill="var(--ink)">n</text>
+      <path d="M10 55 H70 C90 55 95 85 115 85 H175" fill="none" stroke="var(--real)" stroke-width="2.5"/>
+      <path d="M10 140 H70 C90 140 95 170 115 170 H175" fill="none" stroke="var(--third)" stroke-width="2.5"/>
+      <line x1="10" y1="100" x2="175" y2="100" stroke="var(--ink)" stroke-dasharray="5 4"/><text x="140" y="96" font-size="10" fill="var(--soft)">E<tspan baseline-shift="sub" font-size="8">F</tspan></text>
+      <line x1="125" y1="55" x2="125" y2="85" stroke="var(--accent2)"/><text x="130" y="70" font-size="11" fill="var(--accent2)">ΔE₁</text>
+    </g>
+    <g transform="translate(190,0)">
+      <text x="10" y="18" font-size="12" fill="var(--ink)">① DIRECTA (+ en p, − en n)</text>
+      <path d="M10 65 H70 C90 65 95 80 115 80 H175" fill="none" stroke="var(--real)" stroke-width="2.5"/>
+      <path d="M10 150 H70 C90 150 95 165 115 165 H175" fill="none" stroke="var(--third)" stroke-width="2.5"/>
+      <line x1="125" y1="65" x2="125" y2="80" stroke="var(--accent2)"/><text x="130" y="72" font-size="11" fill="var(--accent2)">ΔE₂</text>
+      <path d="M150 78 C120 60 90 50 60 60" fill="none" stroke="var(--ok)" stroke-width="2"/><polygon points="62,54 62,66 54,60" fill="var(--ok)"/>
+      <text x="60" y="110" font-size="11" fill="var(--ok)">e⁻ pasan: corriente</text>
+    </g>
+    <g transform="translate(380,0)">
+      <text x="10" y="18" font-size="12" fill="var(--ink)">② INVERSA (− en p, + en n)</text>
+      <path d="M10 45 H70 C90 45 95 95 115 95 H175" fill="none" stroke="var(--real)" stroke-width="2.5"/>
+      <path d="M10 130 H70 C90 130 95 180 115 180 H175" fill="none" stroke="var(--third)" stroke-width="2.5"/>
+      <line x1="125" y1="45" x2="125" y2="95" stroke="var(--accent2)"/><text x="130" y="72" font-size="11" fill="var(--accent2)">ΔE₃</text>
+      <text x="40" y="115" font-size="11" fill="var(--soft)">✗ los e⁻ no saltan</text>
+    </g>
+    <text x="10" y="215" font-size="12" fill="var(--soft)">Banda de conducción (arriba) y de valencia (abajo); ΔE₃ &gt; ΔE₁ &gt; ΔE₂.</text>
+  </svg>
+  <p><b>Polarización directa</b> (① : + al p, − al n): el escalón baja (ΔE₂ &lt; ΔE₁) y los electrones de la banda de conducción del n pasan a la del p: hay corriente. <b>Polarización inversa</b> (② : − al p, + al n): el escalón sube (ΔE₃ &gt; ΔE₁) y apenas pasa corriente.</p>
+  <h3>A) Rectificador</h3>
+  <p>Como solo conduce en un sentido, una unión p-n convierte la <b>corriente alterna en continua</b> (pulsante): en los semiperiodos en los que la tensión da la polaridad ① hay corriente; en los de polaridad ② no sale corriente. Con un semiconductor de <b>gap indirecto</b> (Si) la recombinación de los electrones que cruzan no emite luz: hay corriente pero no hν.</p>
+  <svg viewBox="0 0 560 150" role="img" aria-label="Señal de entrada alterna y salida rectificada">
+    <line x1="40" y1="10" x2="40" y2="140" stroke="var(--ink)"/><line x1="40" y1="140" x2="420" y2="140" stroke="var(--ink)"/><text x="22" y="20" font-size="13" fill="var(--ink)">I</text>
+    <path d="M40 45 C60 5 80 5 100 45 C120 85 140 85 160 45 C180 5 200 5 220 45 C240 85 260 85 280 45 C300 5 320 5 340 45 C360 85 380 85 400 45" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+    <line x1="40" y1="45" x2="410" y2="45" stroke="var(--ideal)" stroke-dasharray="3 3"/>
+    <path d="M40 120 C60 85 80 85 100 120 H160 C180 85 200 85 220 120 H280 C300 85 320 85 340 120 H400" fill="none" stroke="var(--accent2)" stroke-width="2.5"/>
+    <text x="430" y="50" font-size="13" fill="var(--ink)">ENTRADA</text><text x="430" y="122" font-size="13" fill="var(--ink)">SALIDA</text>
+  </svg>
+  <h3>B) LED (diodo emisor de luz)</h3>
+  <p>Con un semiconductor de <b>gap directo</b> (Δk = 0, transición permitida) y polarización directa, los electrones que pasan del n al p <b>recombinan con los huecos emitiendo un fotón</b> de energía ≈ E<sub>g</sub>. El color depende del gap: GaAs (1,42 eV) → IR, 873 nm; GaAsP → rojo; InGaN → azul.</p>
+  <h3>C) Láser de semiconductor</h3>
+  <svg viewBox="0 0 560 190" role="img" aria-label="Heteroestructura p-AlGaAs / p-GaAs / n-GaAs del láser de semiconductor">
+    <text x="40" y="20" font-size="12" fill="var(--ink)">p-Al<tspan baseline-shift="sub" font-size="9">x</tspan>Ga<tspan baseline-shift="sub" font-size="9">1−x</tspan>As</text><text x="210" y="20" font-size="12" fill="var(--ink)">p-GaAs</text><text x="380" y="20" font-size="12" fill="var(--ink)">n-GaAs</text>
+    <path d="M30 35 H150 C165 35 165 75 180 75 H330 C345 75 345 95 360 95 H520" fill="none" stroke="var(--real)" stroke-width="2.5"/>
+    <path d="M30 140 H150 C165 140 165 125 180 125 H330 C345 125 345 150 360 150 H520" fill="none" stroke="var(--third)" stroke-width="2.5"/>
+    <line x1="255" y1="80" x2="255" y2="118" stroke="var(--accent2)" stroke-width="3"/><polygon points="249,116 261,116 255,125" fill="var(--accent2)"/><text x="262" y="105" font-size="11" fill="var(--accent2)">hν (láser)</text>
+    <line x1="430" y1="75" x2="430" y2="95" stroke="var(--accent)"/><text x="436" y="88" font-size="11" fill="var(--accent)">ΔE pequeño (directa)</text>
+    <text x="40" y="180" font-size="11" fill="var(--soft)">El AlGaAs, de gap mayor, confina electrones y fotones en la capa de p-GaAs; las caras pulidas del cristal hacen de espejos.</text>
+  </svg>
+  <p>Una estructura p-p-n (p-Al<sub>x</sub>Ga<sub>1−x</sub>As / p-GaAs / n-GaAs) en polarización directa con mucha corriente inyecta tantos electrones en la capa central de p-GaAs que se llega a una <b>inversión de población</b>; un fotón espontáneo induce la recombinación de los demás y, con los espejos (caras del cristal), sale luz <b>coherente</b> (misma ν y fase). Hace falta un gap <b>directo</b>, como el del GaAs.</p>
+  <h3>D) Célula fotovoltaica</h3>
+  <div class="grid2">
+  <svg viewBox="0 0 300 200" role="img" aria-label="Célula fotovoltaica: separación del par electrón-hueco en la unión">
+    <text x="40" y="18" font-size="12" fill="var(--ink)">p</text><text x="240" y="18" font-size="12" fill="var(--ink)">n</text>
+    <path d="M20 40 H110 C140 40 150 100 180 100 H290" fill="none" stroke="var(--real)" stroke-width="2.5"/>
+    <path d="M20 130 H110 C140 130 150 185 180 185 H290" fill="none" stroke="var(--third)" stroke-width="2.5"/>
+    <line x1="145" y1="150" x2="145" y2="78" stroke="var(--accent2)" stroke-width="2"/><polygon points="139,80 151,80 145,71" fill="var(--accent2)"/>
+    <text x="100" y="120" font-size="11" fill="var(--accent2)">hν</text>
+    <path d="M150 72 C170 78 180 90 200 96" fill="none" stroke="var(--ok)" stroke-width="2"/><polygon points="198,90 202,100 208,94" fill="var(--ok)"/><text x="195" y="85" font-size="11" fill="var(--ok)">e⁻ → n</text>
+    <path d="M140 152 C120 145 110 135 90 132" fill="none" stroke="var(--accent)" stroke-width="2"/><polygon points="92,126 92,138 84,132" fill="var(--accent)"/><text x="40" y="160" font-size="11" fill="var(--accent)">hueco → p</text>
+  </svg>
+  <div><p>Si la luz crea un par electrón-hueco <b>lejos de la unión</b>, el electrón vuelve a caer al hueco (<b>recombinación</b>) y no se aprovecha. Si lo crea <b>en la zona de la unión</b>, el campo interno los separa: el electrón baja hacia el n (donde su energía es menor) y el hueco sube hacia el p. Al estar en sitios distintos <b>no pueden recombinar</b>, y esa separación de cargas da una <b>corriente eléctrica</b> por el circuito externo: la luz se convierte en electricidad.</p></div>
+  </div>
+
+  <div class="lab">
+    <h3>Simulación · curva I–V del diodo (rectificación) y color del LED</h3>
+    <canvas id="cvD" height="300"></canvas>
+    <div class="ctrl">
+      <label>Tensión aplicada V (V) <input id="dV" type="range" min="-1" max="0.8" step="0.005" value="0.6"></label>
+      <label>log₁₀ I₀ (I₀ en A) <input id="dI" type="range" min="-15" max="-6" step="0.1" value="-12"></label>
+      <label>Factor de idealidad n <input id="dN" type="range" min="1" max="2" step="0.01" value="1"></label>
+    </div>
+    <div class="read" id="dR"></div>
+    <div class="ctrl">
+      <label>Material del LED <select id="ledM"><option value="1.42">GaAs · 1,42 eV (directo)</option><option value="1.9">GaAsP · ~1,9 eV (directo)</option><option value="2.26">GaP · 2,26 eV (indirecto)</option><option value="2.7">ZnSe · 2,70 eV (directo)</option><option value="2.75">InGaN · ~2,75 eV (directo)</option><option value="3.4">GaN · 3,40 eV (directo)</option><option value="1.12">Si · 1,12 eV (indirecto)</option></select></label>
+    </div>
+    <div class="selout" id="ledR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Ecuación del diodo ideal: I = I₀[exp(eV/nkT) − 1], con kT = 0,0259 eV (300 K). En directa la corriente crece exponencialmente; en inversa se queda en −I₀ (prácticamente cero).</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Unión p-n: se igualan los E<sub>F</sub>, el n queda + y el p −, las bandas del p arriba. Directa (+ en p) baja la barrera → corriente; inversa la sube → nada: rectificador. Gap directo + directa → recombinación radiativa: LED (hν ≈ E<sub>g</sub>); con inversión y espejos: láser. Luz en la unión → el campo separa e⁻ (al n) y huecos (al p): célula fotovoltaica.</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li>En equilibrio <b>no hay corriente neta</b>: E<sub>F</sub> es plano a lo largo de toda la unión.</li>
+      <li>Zona de carga espacial: lado p negativo (aceptores ionizados), lado n positivo (donadores ionizados).</li>
+      <li>LED: color ≈ E<sub>g</sub>; λ(nm) = 1239,8/E<sub>g</sub>(eV). Necesita gap directo (o centros isoelectrónicos, como el GaP:N).</li>
+      <li>Láser de semiconductor: heteroestructura (AlGaAs/GaAs); el AlGaAs, de gap mayor y menor índice, confina portadores y luz.</li>
+      <li>Célula solar: los fotones con hν &lt; E<sub>g</sub> no se aprovechan; los de hν ≫ E<sub>g</sub> pierden el exceso como calor.</li>
+    </ul>
+  </details>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que en el láser de semiconductores «el gap tiene que ser indirecto». Es al revés: tiene que ser <b>directo</b> (la propia figura usa GaAs, de gap directo): en un gap indirecto la recombinación es casi toda no radiativa. Lo que sí es cierto es que, sin inversión de población, la emisión estimulada no gana a la absorción. Y en el apartado A parece que hace falta gap indirecto para rectificar: <b>toda unión p-n rectifica</b>; el gap indirecto solo hace que, además, no emita luz.</div>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Unión: E<sub>F</sub> igual, n +, p −, barrera ΔE₁.</li><li>Directa (+ al p): ΔE₂ &lt; ΔE₁, conduce. Inversa: ΔE₃ &gt; ΔE₁, no conduce.</li><li>Rectificador: alterna → continua.</li><li>LED: gap directo, hν ≈ E<sub>g</sub>. Láser: p-AlGaAs/p-GaAs/n-GaAs, inversión, coherente.</li><li><mark class="ojo">⚠️ Trampa: el láser de semiconductor exige gap DIRECTO.</mark></li></ul></div>
+</section>
+
+<!-- 8 -->
+<section id="h8">
+  <h2><span class="num">8</span>Fibra óptica</h2>
+  <p class="lead">Atrapar la luz dentro de un hilo de vidrio por reflexión total y perder lo menos posible por el camino.</p>
+  <p>Una fibra tiene un <b>núcleo</b> de índice n₁ rodeado de un <b>revestimiento</b> de índice n₂ <b>menor</b>. Al llegar a la frontera, el rayo se refracta según la <b>ley de Snell</b>:</p>
+  <span class="f">n₁ sen θ₁ = n₂ sen θ₂</span>
+  <p>Al pasar a un medio de índice menor el rayo se aleja de la normal. Si θ₂ = 90°, el ángulo de incidencia es el <b>ángulo crítico</b>:</p>
+  <span class="f">n₁ sen θ<sub>c</sub> = n₂ · 1   →   θ<sub>c</sub> = arc sen <span class="frac"><span>n₂</span><span>n₁</span></span>     (condición: n₁ &gt; n₂)</span>
+  <div class="grid2">
+  <svg viewBox="0 0 300 220" role="img" aria-label="Ley de Snell en la frontera núcleo-revestimiento">
+    <line x1="20" y1="110" x2="280" y2="110" stroke="var(--ink)" stroke-width="1.5"/>
+    <line x1="150" y1="20" x2="150" y2="200" stroke="var(--ideal)" stroke-dasharray="4 4"/>
+    <text x="25" y="100" font-size="12" fill="var(--ink)">n₂</text><text x="25" y="128" font-size="12" fill="var(--ink)">n₁</text>
+    <line x1="80" y1="190" x2="150" y2="110" stroke="var(--real)" stroke-width="2.5"/><text x="60" y="205" font-size="11" fill="var(--real)">incidente</text>
+    <line x1="150" y1="110" x2="260" y2="50" stroke="var(--accent2)" stroke-width="2.5"/><polygon points="255,46 262,56 266,46" fill="var(--accent2)"/><text x="215" y="40" font-size="11" fill="var(--accent2)">refractado</text>
+    <path d="M150 150 A40 40 0 0 1 124 140" fill="none" stroke="var(--real)"/><text x="122" y="168" font-size="11" fill="var(--real)">θ₁</text>
+    <path d="M150 70 A40 40 0 0 1 185 90" fill="none" stroke="var(--accent2)"/><text x="165" y="64" font-size="11" fill="var(--accent2)">θ₂</text>
+  </svg>
+  <table>
+    <tr><th>Ángulo de incidencia</th><th>Qué pasa</th></tr>
+    <tr><td>θ₁ &lt; θ<sub>c</sub></td><td>se <b>refracta</b> al revestimiento (n₂): se pierde luz</td></tr>
+    <tr><td>θ₁ = θ<sub>c</sub></td><td>el rayo sale rasante, a lo largo de la superficie del revestimiento</td></tr>
+    <tr><td>θ₁ &gt; θ<sub>c</sub></td><td><b>reflexión total</b>: vuelve al núcleo (n₁) sin pérdidas</td></tr>
+  </table>
+  </div>
+  <p>Los ángulos grandes se reflejan y los pequeños se refractan. Por eso la luz tiene que entrar en la fibra con poca inclinación respecto a su eje: el cono de aceptación lo da la <b>apertura numérica</b>, AN = sen θ<sub>máx</sub> = √(n₁² − n₂²) (con aire fuera).</p>
+  <h3>Pérdidas: absorción y dispersión de Rayleigh</h3>
+  <svg viewBox="0 0 560 220" role="img" aria-label="Absorción y dispersión de Rayleigh frente a la frecuencia">
+    <line x1="60" y1="190" x2="520" y2="190" stroke="var(--ink)"/><line x1="60" y1="190" x2="60" y2="20" stroke="var(--ink)"/>
+    <path d="M70 30 C150 80 250 150 500 185" fill="none" stroke="var(--ideal)" stroke-width="2.5"/>
+    <path d="M70 180 C200 175 330 140 500 30" fill="none" stroke="var(--accent)" stroke-width="2.5"/>
+    <text x="80" y="25" font-size="12" fill="var(--ideal)">absorción (vibraciones, IR)</text>
+    <text x="380" y="30" font-size="12" fill="var(--accent)">Rayleigh ∝ 1/λ⁴</text>
+    <text x="60" y="208" font-size="12" fill="var(--ink)">MW</text><text x="260" y="208" font-size="12" fill="var(--ink)">IR</text><text x="470" y="208" font-size="12" fill="var(--ink)">Vis, UV → ν</text>
+    <circle cx="300" cy="138" r="5" fill="var(--accent2)"/><text x="310" y="132" font-size="11" fill="var(--accent2)">mínimo de pérdidas (IR cercano)</text>
+  </svg>
+  <ul>
+    <li>Las pérdidas reducen la intensidad (<b>atenuación</b>) y con ella la información que llega.</li>
+    <li><b>Dispersión de Rayleigh</b> (por las heterogeneidades del vidrio, mucho más pequeñas que λ): ∝ 1/λ⁴, crece rápido al subir ν. Pasar de 850 a 1550 nm la reduce unas 11 veces.</li>
+    <li><b>Absorción</b>: a ν bajas (IR más lejano) por las vibraciones de la red Si–O; también por impurezas.</li>
+    <li>Por eso se trabaja en el <b>IR cercano</b> (≈ 1,3 y 1,55 µm), donde la suma es mínima, y con <b>sílice ultrapura</b>: los iones de hierro (los que dan el tono verde al vidrio de ventana) y los grupos OH⁻ tienen que estar en niveles de partes por mil millones.</li>
+  </ul>
+  <h3>Onda evanescente</h3>
+  <svg viewBox="0 0 560 120" role="img" aria-label="Fibra con reflexión total y onda evanescente en el revestimiento">
+    <rect x="20" y="20" width="520" height="80" fill="var(--hl)" stroke="var(--ink)"/>
+    <rect x="20" y="40" width="520" height="40" fill="var(--card)" stroke="var(--accent)"/>
+    <path d="M20 75 L90 45 L160 75 L230 45 L300 75 L370 45 L440 75 L510 45" fill="none" stroke="var(--accent2)" stroke-width="2"/>
+    <path d="M90 45 q5 -8 10 -12 M230 45 q5 -8 10 -12 M370 45 q5 -8 10 -12" fill="none" stroke="var(--accent2)" stroke-dasharray="2 2"/>
+    <text x="30" y="34" font-size="11" fill="var(--ink)">revestimiento (n₂)</text><text x="30" y="96" font-size="11" fill="var(--ink)">revestimiento (n₂)</text><text x="455" y="64" font-size="11" fill="var(--accent)">núcleo (n₁)</text>
+  </svg>
+  <p>Incluso con reflexión total, el campo electromagnético penetra un poco en el revestimiento y se amortigua exponencialmente (onda evanescente; ya lo predicen las ecuaciones de Maxwell). Si algo se acerca mucho a la fibra o la dobla, puede «robar» luz de esa onda: así funcionan los <b>sensores de fibra óptica</b> (por ejemplo, sistemas antirrobo) y así se puede <b>pinchar</b> una línea sin cortarla.</p>
+
+  <div class="lab">
+    <h3>Simulación · ley de Snell, ángulo crítico y reflexión total</h3>
+    <canvas id="cvF" height="300"></canvas>
+    <div class="ctrl">
+      <label>n₁ (núcleo) <input id="fN1" type="range" min="1" max="2.5" step="0.001" value="1.48"></label>
+      <label>n₂ (revestimiento) <input id="fN2" type="range" min="1" max="2.5" step="0.001" value="1.46"></label>
+      <label>θ₁ (°) <input id="fT" type="range" min="0" max="89.9" step="0.1" value="70"></label>
+    </div>
+    <div class="read" id="fR"></div>
+    <canvas id="cvAt" height="260"></canvas>
+    <div class="ctrl">
+      <label>λ de trabajo (nm) <input id="aL" type="range" min="600" max="1800" step="1" value="1550"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Rayleigh</span><span><i style="background:var(--ideal)"></i>absorción IR</span><span><i style="background:var(--third)"></i>total</span></div>
+    <div class="read" id="aR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo orientativo de atenuación de la sílice: Rayleigh 0,8/λ⁴ dB/km (λ en µm) + absorción IR 6·10¹¹·e<sup>−48/λ</sup> dB/km. Reproduce la forma y el mínimo cerca de 1,55 µm; no incluye el pico de los OH⁻.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> n₁ sen θ₁ = n₂ sen θ₂; θ<sub>c</sub> = arc sen(n₂/n₁), solo si n₁ &gt; n₂. θ₁ &gt; θ<sub>c</sub> → reflexión total (la luz sigue en el núcleo). Pérdidas: Rayleigh (∝ 1/λ⁴, a ν altas) y absorción (a ν bajas e impurezas) → IR cercano y sílice ultrapura. Onda evanescente → sensores.</div>
+  <details><summary>Completa la teoría: cifras y conceptos</summary>
+    <ul>
+      <li>Núcleo 1,48 y revestimiento 1,46: θ<sub>c</sub> = 80,6°; AN = 0,243 (cono de aceptación de 14° en aire).</li>
+      <li>Vidrio–aire (n = 1,50): θ<sub>c</sub> = 41,8°. Agua–aire: 48,8°. Diamante–aire: 24,4° (por eso brilla tanto: mucha reflexión total interna).</li>
+      <li>Fibras de índice escalonado y de índice gradual (Callister): en las de índice gradual los rayos que recorren más camino van por zonas de menor n (más rápidas) y llegan a la vez.</li>
+      <li>Rayleigh: (1550/850)⁴ ≈ 11; (1550/1310)⁴ ≈ 2.</li>
+    </ul>
+  </details>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «↑ν perdemos información por absorción; ↓ν perdemos información por dispersión de Rayleigh». Con su propia gráfica (y con Rayleigh ∝ 1/λ⁴) es al revés: <b>al subir ν crece la dispersión de Rayleigh</b>, y <b>a ν bajas (IR más lejano) domina la absorción</b> por vibraciones. La conclusión (trabajar en el IR cercano con sílice ultrapura) sí es correcta. La línea sobre el Fe³⁺ («2Fe³⁺ · 10¹⁰») no se lee bien; lo que se sabe es que el hierro debe quedar en niveles de partes por mil millones.</div>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Snell: n₁ sen θ₁ = n₂ sen θ₂.</li><li>θ<sub>c</sub> = arc sen(n₂/n₁), con n₁ &gt; n₂; θ₁ &gt; θ<sub>c</sub> → reflexión total.</li><li>Rayleigh ∝ 1/λ⁴ (ν altas); absorción (ν bajas, impurezas): mínimo en el IR cercano.</li><li>Onda evanescente: sensores, antirrobo, «pinchar».</li><li><mark class="ojo">⚠️ Trampa: el núcleo tiene MÁS índice que el revestimiento.</mark></li></ul></div>
+</section>
+
+<!-- Ejemplo -->
+<section id="ejemplo">
+  <h2><span class="num">✎</span>Ejemplo resuelto: el camino de la luz en una fibra con un LED de GaAs</h2>
+  <p class="lead">Un emisor, un medio y un detector: casi todo el tema en un problema.</p>
+  <p><b>Enunciado:</b> un LED de GaAs (E<sub>g</sub> = 1,42 eV, gap directo) se acopla a una fibra de sílice con núcleo n₁ = 1,48 y revestimiento n₂ = 1,46. a) ¿A qué longitud de onda emite? ¿Por qué no se hace el LED con Si? b) ¿Qué fracción de luz se refleja al entrar en la cara de la fibra desde el aire? c) Ángulo crítico y cono de aceptación. d) ¿Cuánto se reduce la dispersión de Rayleigh si se cambia a una fuente de 1550 nm? e) Al final, un detector de Si (E<sub>g</sub> = 1,12 eV): ¿sirve para las dos fuentes?</p>
+  <div class="step"><b class="n">1</b><div><b>a)</b> λ = 1239,8/1,42 = <b>873 nm</b> (IR cercano). El Si tiene gap <b>indirecto</b>: la recombinación necesita un fonón y es casi toda no radiativa; no sirve como emisor.</div></div>
+  <div class="step"><b class="n">2</b><div><b>b)</b> Sílice transparente (n'' ≈ 0): R = [(1,48 − 1)/(1,48 + 1)]² = (0,48/2,48)² = <b>0,0375 → 3,7 %</b>.</div></div>
+  <div class="step"><b class="n">3</b><div><b>c)</b> θ<sub>c</sub> = arc sen(1,46/1,48) = <b>80,6°</b> respecto a la normal de la frontera. AN = √(1,48² − 1,46²) = <b>0,243</b> → θ<sub>máx</sub> = arc sen 0,243 = <b>14,0°</b> respecto al eje de la fibra.</div></div>
+  <div class="step"><b class="n">4</b><div><b>d)</b> Rayleigh ∝ 1/λ⁴: (1550/873)⁴ = <b>9,9</b> veces menos dispersión. Por eso las comunicaciones de larga distancia usan 1,55 µm.</div></div>
+  <div class="step"><b class="n">5</b><div><b>e)</b> El Si absorbe si hν ≥ 1,12 eV, es decir, λ ≤ 1107 nm. A 873 nm (1,42 eV) <b>sí</b> detecta; a 1550 nm (0,80 eV) <b>no</b>: el fotón cae en el gap y el Si es transparente. Para 1550 nm hace falta un semiconductor de gap menor (Ge, InGaAs).</div></div>
+  <div class="key"><b>Qué te enseña.</b> 1) λ = 1239,8/E<sub>g</sub>; 2) emitir exige gap directo; 3) R depende de n' (y de n''); 4) reflexión total solo si n₁ &gt; n₂; 5) Rayleigh va con 1/λ⁴; 6) un detector solo «ve» fotones con hν ≥ E<sub>g</sub>.</div>
+</section>
+
+<!-- Simulacro -->
+<section id="simul">
+  <h2><span class="num">?</span>Simulacro del tema</h2>
+  <p class="lead">Diez preguntas al azar de las 80 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
+  <div id="quiz"></div>
+</section>
+
+<!-- Examen final -->
+<section id="exam">
+  <h2><span class="num">🎓</span>Examen final del Tema 9</h2>
+  <p class="lead">Como el de verdad: 24 preguntas (3 de cada apartado), 45 minutos y ninguna pista hasta que entregues. Después te doy la nota sobre 10, la explicación de cada pregunta y qué apartados repasar.</p>
+  <p style="font-size:15px;color:var(--soft)">Ten a mano calculadora. Datos útiles: E(eV) = 1239,8/λ(nm); kT = 0,0259 eV a 300 K. En los resultados numéricos puedes usar coma decimal.</p>
+  <div class="check" id="examen"></div>
+</section>
+
+</main>
+<footer>Material de estudio · Materiales (3.º de Química, UVa) · Tema 9 · 8 apartados, 80 preguntas, problemas resueltos (con el problema 5 del boletín de los Temas 7, 8 y 9) y examen final · basado en los apuntes del tema, con los huecos completados con Smart y Moore, West y Callister</footer>
+<script>
+"use strict";
+function fmtR(v){if(!isFinite(v))return String(v);if(v!==0&&Math.abs(v)<1e-3){var e=Math.floor(Math.log10(Math.abs(v)));return (+(v/Math.pow(10,e)).toPrecision(3)).toLocaleString('es-ES')+'·10<sup>'+e+'</sup>';}return (+v.toPrecision(4)).toLocaleString('es-ES',{maximumFractionDigits:6});}
+const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css = (()=>{ const m={}; return v => (v in m) ? m[v] : (m[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()); })(); /*movil-v2*/
+const $ = id => document.getElementById(id);
+const sci = (x,d=2) => { if(x===0||!isFinite(x)) return String(x); const e=Math.floor(Math.log10(Math.abs(x))); if(e>=-2&&e<5) return fmt(x, Math.max(0,Math.min(4,d+1-Math.max(e,0)))); return fmt(x/Math.pow(10,e),d)+'·10<sup>'+e+'</sup>'; };
+/* ---------- gráfica genérica ---------- */
+function setup(cv){ /*movil-v2*/ const r=window.devicePixelRatio||1, w=cv.clientWidth||cv._w||600, h=+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+  if(cv._w!==w||cv._h!==h||cv._r!==r){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); cv.style.height=h+'px'; cv._w=w; cv._h=h; cv._r=r; }
+  const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h); c.setLineDash([]); c.globalAlpha=1; return {c,w,h}; }
+function nice(span){ const p=Math.pow(10,Math.floor(Math.log10(span/5))); const m=span/5/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function plot(cv,o){
+  const {c,w,h}=setup(cv), L=62,Rt=18,T=16,B=46, W=w-L-Rt, H=h-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*W, Y=y=>T+(1-(y-o.ymin)/(o.ymax-o.ymin))*H;
+  c.font='13px Segoe UI, sans-serif'; c.fillStyle=css('--soft'); c.strokeStyle=css('--line'); c.lineWidth=1;
+  const sx=nice(o.xmax-o.xmin), sy=nice(o.ymax-o.ymin);
+  if(o.xcat) o.xcat.forEach((t,i)=>{const x=i+1;c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(t,X(x),T+H+18);});
+  else for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(fmt(x,sx<1?(sx<0.1?2:1):0),X(x),T+H+18);}
+  for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax+1e-9;y+=sy){c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+W,Y(y));c.stroke();c.textAlign='right';c.fillText(fmt(y,sy<1?(sy<0.1?2:1):0),L-8,Y(y)+4);}
+  c.strokeStyle=css('--ideal'); c.strokeRect(L,T,W,H);
+  if(o.ymin<0&&o.ymax>0){c.strokeStyle=css('--ideal');c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+W,Y(0));c.stroke();}
+  c.fillStyle=css('--ink'); c.textAlign='center'; c.fillText(o.xlabel,L+W/2,h-8);
+  c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillText(o.ylabel,0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,W,H); c.clip();
+  for(const b of (o.bands||[])){ c.fillStyle=b.color; c.globalAlpha=b.alpha||0.15; c.fillRect(X(b.x1),T,X(b.x2)-X(b.x1),H); c.globalAlpha=1; }
+  for(const s of o.series){ c.strokeStyle=s.color; c.lineWidth=s.width||2.5; c.setLineDash(s.dash||[]); c.beginPath(); let first=true;
+    for(const [x,y] of s.pts){ if(!isFinite(y)){first=true;continue;} if(first){c.moveTo(X(x),Y(y));first=false;} else c.lineTo(X(x),Y(y)); } c.stroke(); }
+  c.setLineDash([]);
+  for(const m of (o.marks||[])){ c.fillStyle=m.color; c.beginPath(); c.arc(X(m.x),Y(m.y),m.r||6,0,7); c.fill(); if(m.label){c.fillStyle=css('--ink');c.textAlign='left';c.fillText(m.label,X(m.x)+9,Y(m.y)-8);} }
+  for(const v of (o.vlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(X(v.x),T); c.lineTo(X(v.x),T+H); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,X(v.x)+6,T+16);} }
+  for(const v of (o.hlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(L,Y(v.y)); c.lineTo(L+W,Y(v.y)); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,L+6,Y(v.y)-5);} }
+  c.restore();
+}
+
+/* ---------- utilidades del tema ---------- */
+const HC=1239.84;
+const VIS={x1:1.63,x2:3.26};
+function csqrt(a,b){ const m=Math.hypot(a,b); return [Math.sqrt(Math.max(0,(m+a)/2)), (b<0?-1:1)*Math.sqrt(Math.max(0,(m-a)/2))]; }
+function refl(n1,n2){ return ((1-n1)*(1-n1)+n2*n2)/((1+n1)*(1+n1)+n2*n2); }
+function colorDe(l){ return l<380?'ultravioleta (invisible)':l<450?'violeta':l<495?'azul':l<570?'verde':l<590?'amarillo':l<620?'naranja':l<=760?'rojo':'infrarrojo (invisible)'; }
+
+/* ===================== 1. Reflectividad ===================== */
+(function(){
+  const cv=$('cvR'), s1=$('rN1'), s2=$('rN2'), rd=$('rR');
+  function draw(){ const a=+s1.value, b=+s2.value, xs=[]; for(let i=0;i<=300;i++) xs.push(0.05+i*(4.95/300));
+    plot(cv,{xmin:0,xmax:5,ymin:0,ymax:1,xlabel:"n' (índice de refracción)",ylabel:'R (fracción reflejada)',
+      series:[{pts:xs.map(x=>[x,refl(x,0)]),color:css('--ideal'),dash:[6,5]},{pts:xs.map(x=>[x,refl(x,3)]),color:css('--third'),dash:[3,3]},{pts:xs.map(x=>[x,refl(x,b)]),color:css('--real')}],
+      marks:[{x:a,y:refl(a,b),color:css('--accent2'),label:'R = '+fmt(100*refl(a,b),1)+' %'}],vlines:[{x:1,color:css('--ideal'),label:"n' = 1"}]});
+    const e1=a*a-b*b, e2=2*a*b, R=refl(a,b);
+    rd.innerHTML="n' = "+fmt(a,2)+", n'' = "+fmt(b,2)+" → <b>R = "+fmt(100*R,2)+' %</b> · ε\' = n\'² − n\'\'² = <b>'+fmt(e1,2)+"</b> · ε'' = 2n'n'' = <b>"+fmt(e2,2)+'</b>. '+
+      (b>=2&&R>0.6?'n\'\' grande: el material se comporta como un <b>espejo</b> (metal).':b<0.05?(Math.abs(a-1)<0.05?'Casi igual que el aire: no refleja nada.':'Material transparente: R = [(n\' − 1)/(n\' + 1)]².'):'Absorbe algo (n\'\' ≠ 0): parte de la luz que entra se atenúa.'); }
+  [s1,s2].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 2. Oscilador de Lorentz ===================== */
+(function(){
+  const cv=$('cvL'), sW=$('lW'), sF=$('lF'), sG=$('lG'), rd=$('lR');
+  function nAt(E,w0,f,g){ const D=Math.pow(w0*w0-E*E,2)+g*g*E*E, re=1+f*w0*w0*(w0*w0-E*E)/D, im=f*w0*w0*g*E/D; return csqrt(re,im); }
+  function draw(){ const w0=+sW.value, f=+sF.value, g=+sG.value, P=[];
+    for(let i=0;i<=600;i++){ const E=0.01+i*(10/600), n=nAt(E,w0,f,g); P.push([E,n[0],n[1],refl(n[0],n[1])]); }
+    const top=Math.min(8,Math.max(2,1.1*Math.max(...P.map(p=>Math.max(p[1],p[2],5*p[3])))));
+    plot(cv,{xmin:0,xmax:10,ymin:0,ymax:top,xlabel:'energía del fotón ħω (eV)',ylabel:"n', n''  y  5·R",bands:[{x1:VIS.x1,x2:VIS.x2,color:css('--ok'),alpha:0.12}],
+      series:[{pts:P.map(p=>[p[0],p[1]]),color:css('--real')},{pts:P.map(p=>[p[0],p[2]]),color:css('--third'),dash:[7,3]},{pts:P.map(p=>[p[0],5*p[3]]),color:css('--accent2'),width:1.5}],
+      vlines:[{x:w0,color:css('--ideal'),label:'ħω₀'}]});
+    const V=P.filter(p=>p[0]>=VIS.x1&&p[0]<=VIS.x2), kmax=Math.max(...V.map(p=>p[2])), Rm=V.reduce((s,p)=>s+p[3],0)/V.length, nm=Math.max(...V.map(p=>p[1]));
+    rd.innerHTML='En el visible: n\'\' máximo = <b>'+fmt(kmax,2)+'</b>, n\' máximo = <b>'+fmt(nm,2)+'</b>, R media = <b>'+fmt(100*Rm,1)+' %</b>. '+
+      (kmax>0.3?'Absorbe dentro del visible: el sólido se ve <b>coloreado</b> (el color complementario del absorbido) o negro si absorbe todo.':
+       (w0>VIS.x2&&nm>2.2?'No absorbe en el visible y tiene n\' alto: transparente en monocristal, pero <b>blanco</b> en polvo (caso TiO₂).':
+        w0<VIS.x1?'La banda está por debajo del visible: en el visible queda la zona de alta frecuencia (n\' bajo). Se ve transparente si R es baja.':'No absorbe en el visible y n\' es moderado: <b>incoloro y transparente</b> (caso NaCl).')); }
+  [sW,sF,sG].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 3. Drude ===================== */
+(function(){
+  const cv=$('cvP'), sN=$('pN'), sM=$('pM'), sG=$('pG'), rd=$('pR');
+  const e=1.602176634e-19, eps0=8.8541878128e-12, me=9.1093837e-31, hb=1.054571817e-34;
+  function draw(){ const N=Math.pow(10,+sN.value), m=+sM.value, g=+sG.value, wp=hb*Math.sqrt(N*e*e/(eps0*m*me))/e, xmax=Math.min(40,Math.max(5,2.5*wp)), P=[];
+    for(let i=1;i<=500;i++){ const E=i*xmax/500, d=E*E+g*g, n=csqrt(1-wp*wp/d, wp*wp*g/(E*d)); P.push([E,refl(n[0],n[1])]); }
+    plot(cv,{xmin:0,xmax,ymin:0,ymax:1.02,xlabel:'energía del fotón ħω (eV)',ylabel:'R',bands:[{x1:VIS.x1,x2:VIS.x2,color:css('--ok'),alpha:0.12}],
+      series:[{pts:P,color:css('--real')}],vlines:[{x:wp,color:css('--accent2'),label:'ħωp = '+fmt(wp,2)+' eV'}]});
+    const Rv=P.filter(p=>p[0]>=VIS.x1&&p[0]<=VIS.x2), Rm=Rv.length?Rv.reduce((s,p)=>s+p[1],0)/Rv.length:0, lp=HC/wp;
+    rd.innerHTML='N = '+sci(N,2)+' m⁻³ → <b>ħω<sub>p</sub> = '+fmt(wp,2)+' eV</b> (λ<sub>p</sub> = '+fmt(lp,0)+' nm, '+(lp<380?'en el UV':lp<=760?'en el visible':'en el IR')+'). R media en el visible: <b>'+fmt(100*Rm,1)+' %</b>. '+
+      (wp>VIS.x2?'Refleja todo el visible: <b>brillo metálico</b>; se vuelve transparente por encima de ħω<sub>p</sub>.':wp<VIS.x1?'Refleja el IR pero es <b>transparente en el visible</b>: conductor transparente (caso ITO).':'ω<sub>p</sub> cae dentro del visible: refleja una parte del espectro y deja pasar la otra.')+
+      ' Si cuadruplicas N, ħω<sub>p</sub> pasa a '+fmt(2*wp,2)+' eV (∝ √N).'; }
+  [sN,sM,sG].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 4. Stokes y tiempo de vida ===================== */
+(function(){
+  const cv=$('cvS'), sX=$('sX'), sD=$('sD'), rd=$('sR'), cT=$('cvT'), sT=$('sT'), rT=$('tR');
+  const gau=(E,E0)=>Math.exp(-Math.pow((E-E0)/0.35,2));
+  function draw(){ const lx=+sX.value, Ea=HC/lx, D=+sD.value, Ee=Math.max(0.5,Ea-D), le=HC/Ee, xs=[]; for(let i=0;i<=500;i++) xs.push(200+i*1.6);
+    plot(cv,{xmin:200,xmax:1000,ymin:0,ymax:1.1,xlabel:'λ (nm)',ylabel:'intensidad (normalizada)',bands:[{x1:380,x2:760,color:css('--ok'),alpha:0.1}],
+      series:[{pts:xs.map(l=>[l,gau(HC/l,Ea)]),color:css('--real')},{pts:xs.map(l=>[l,gau(HC/l,Ee)]),color:css('--accent2')}]});
+    rd.innerHTML='Absorbe a '+fmt(lx,0)+' nm (<b>'+fmt(Ea,2)+' eV</b>) y emite a <b>'+fmt(le,0)+' nm</b> ('+fmt(Ee,2)+' eV, '+colorDe(le)+'). Cada fotón pierde <b>'+fmt(Ea-Ee,2)+' eV</b> como calor: el rendimiento energético máximo es '+fmt(100*Ee/Ea,1)+' %.'+(lx<300&&le>=380&&le<=760?' Es lo que pasa en el tubo fluorescente: UV del Hg → visible.':''); }
+  function drawT(){ const tau=Math.pow(10,+sT.value), pts=[]; for(let i=0;i<=300;i++){ const t=i*5/300; pts.push([t,Math.exp(-t)]); }
+    plot(cT,{xmin:0,xmax:5,ymin:0,ymax:1.05,xlabel:'t / τ',ylabel:'I / I₀',series:[{pts,color:css('--real')}],marks:[{x:3,y:Math.exp(-3),color:css('--accent2'),label:'t = 3τ → 5 %'}]});
+    const u=tau<1e-6?fmt(tau*1e9,tau<1e-8?2:0)+' ns':tau<1e-3?fmt(tau*1e6,1)+' µs':tau<1?fmt(tau*1e3,1)+' ms':fmt(tau,1)+' s';
+    rT.innerHTML='τ = <b>'+u+'</b>: '+(tau<1e-6?'<b>fluorescencia</b> (transición permitida, ΔS = 0): la emisión se apaga en cuanto quitas la excitación.':tau>=1e-3?'<b>fosforescencia</b> (transición prohibida por espín): sigue brillando después de quitar la luz.':'zona intermedia.')+' A t = 3τ queda el 5 % de la intensidad.'; }
+  [sX,sD].forEach(s=>s.oninput=draw); sT.oninput=drawT; addEventListener('resize',()=>{draw();drawT();}); draw(); drawT();
+})();
+
+/* ===================== 5. Inversión de población ===================== */
+(function(){
+  const cv=$('cvLas'), sW=$('laW'), rd=$('laR');
+  function draw(){ const W=+sW.value, xs=[]; for(let i=0;i<=300;i++) xs.push(i*10/300);
+    const f3=x=>(x-1)/(x+1), f4=x=>x/(x+1);
+    plot(cv,{xmin:0,xmax:10,ymin:-1,ymax:1,xlabel:'bombeo W/A',ylabel:'inversión ΔN/N',series:[{pts:xs.map(x=>[x,f3(x)]),color:css('--real')},{pts:xs.map(x=>[x,f4(x)]),color:css('--third')}],
+      marks:[{x:W,y:f3(W),color:css('--real')},{x:W,y:f4(W),color:css('--third')}],vlines:[{x:1,color:css('--ideal'),label:'umbral 3 niveles'}]});
+    rd.innerHTML='Con W/A = '+fmt(W,2)+': tres niveles ΔN/N = <b>'+fmt(f3(W),3)+'</b> '+(W>1?'(hay inversión: puede haber láser)':'(<b>no</b> hay inversión: más población abajo)')+' · cuatro niveles ΔN/N = <b>'+fmt(f4(W),3)+'</b> (siempre positiva). Para el rubí (A ≈ 333 s⁻¹) el umbral es W ≈ 333 s⁻¹: por eso hace falta una lámpara de destello muy potente.'; }
+  sW.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 6. Borde de absorción ===================== */
+(function(){
+  const cv=$('cvG'), sE=$('gE'), sT=$('gT'), rd=$('gR');
+  function aspecto(Eg){ const l=HC/Eg; if(Eg>3.26) return 'no absorbe nada del visible: <b>incoloro</b> (blanco en polvo)';
+    if(Eg<1.63) return 'absorbe todo el visible: <b>negro</b> (con brillo)';
+    return 'absorbe el visible por debajo de '+fmt(l,0)+' nm y deja pasar el resto: se ve <b>'+(Eg>2.5?'amarillo pálido':Eg>2.3?'amarillo':Eg>2.1?'naranja':Eg>1.8?'rojo':'rojo oscuro o negro')+'</b>'; }
+  function draw(){ const Eg=+sE.value, t=sT.value, xs=[]; for(let i=0;i<=400;i++) xs.push(0.3+i*(4.5-0.3)/400);
+    const a=E=>E<Eg?0:(t==='d'?Math.sqrt(E-Eg):0.5*Math.pow(E-Eg,2));
+    plot(cv,{xmin:0.3,xmax:4.5,ymin:0,ymax:2,xlabel:'energía del fotón hν (eV)',ylabel:'α (relativo)',bands:[{x1:VIS.x1,x2:VIS.x2,color:css('--ok'),alpha:0.12}],series:[{pts:xs.map(E=>[E,a(E)]),color:css('--real')}],vlines:[{x:Eg,color:css('--accent2'),label:'Eg'}]});
+    rd.innerHTML='E<sub>g</sub> = '+fmt(Eg,2)+' eV → <b>λ<sub>corte</sub> = '+fmt(HC/Eg,0)+' nm</b>: transparente para λ &gt; '+fmt(HC/Eg,0)+' nm. Aspecto: '+aspecto(Eg)+'. '+
+      (t==='d'?'Gap directo: la absorción sube de golpe en E<sub>g</sub> y el material puede emitir luz (LED, láser).':'Gap indirecto: la absorción arranca suave (necesita fonones) y la emisión es muy poco eficaz.'); }
+  sE.oninput=draw; sT.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 7. Diodo y LED ===================== */
+(function(){
+  const cv=$('cvD'), sV=$('dV'), sI=$('dI'), sN=$('dN'), rd=$('dR'), sel=$('ledM'), out=$('ledR'), kT=0.02585;
+  function draw(){ const V=+sV.value, I0=Math.pow(10,+sI.value), n=+sN.value, I=v=>1000*I0*(Math.exp(v/(n*kT))-1), xs=[]; for(let i=0;i<=500;i++) xs.push(-1+i*1.8/500);
+    plot(cv,{xmin:-1,xmax:0.8,ymin:-5,ymax:50,xlabel:'V aplicada (V)',ylabel:'I (mA)',series:[{pts:xs.map(v=>[v,Math.min(60,I(v))]),color:css('--real')}],marks:[{x:V,y:Math.max(-5,Math.min(50,I(V))),color:css('--accent2')}]});
+    rd.innerHTML='V = '+fmt(V,3)+' V → I = <b>'+sci(I(V)/1000,3)+' A</b>. '+(V>0?'Polarización <b>directa</b>: la barrera baja en e·V y la corriente crece exponencialmente (×'+fmt(Math.exp(0.1/(n*kT)),1)+' cada 0,1 V).':V<0?'Polarización <b>inversa</b>: la barrera sube; solo pasa la pequeña corriente de saturación −I₀.':'Equilibrio: sin corriente neta.'); }
+  function led(){ const Eg=+sel.value, l=HC/Eg, ind=sel.options[sel.selectedIndex].text.indexOf('indirecto')>=0;
+    out.innerHTML='λ ≈ 1239,8/'+fmt(Eg,2)+' = <b>'+fmt(l,0)+' nm</b> → '+colorDe(l)+'. '+(ind?'<mark class="ojo">⚠️ Gap indirecto: emite muy mal (recombinación no radiativa). El GaP solo sirve como LED dopado con N (centros isoelectrónicos); el Si no sirve.</mark>':'Gap directo: recombinación radiativa eficaz, buen LED.'); }
+  [sV,sI,sN].forEach(s=>s.oninput=draw); sel.onchange=led; addEventListener('resize',draw); draw(); led();
+})();
+
+/* ===================== 8. Snell y atenuación ===================== */
+(function(){
+  const cv=$('cvF'), s1=$('fN1'), s2=$('fN2'), sT=$('fT'), rd=$('fR');
+  function draw(){ const {c,w,h}=setup(cv), n1=+s1.value, n2=+s2.value, th=+sT.value*Math.PI/180, cx=w/2, cy=h/2, L=Math.min(w/2,h/2)-20;
+    c.fillStyle=css('--hl'); c.fillRect(0,cy,w,h-cy);
+    c.strokeStyle=css('--ink'); c.lineWidth=1.5; c.beginPath(); c.moveTo(0,cy); c.lineTo(w,cy); c.stroke();
+    c.setLineDash([5,4]); c.strokeStyle=css('--ideal'); c.beginPath(); c.moveTo(cx,10); c.lineTo(cx,h-10); c.stroke(); c.setLineDash([]);
+    c.font='13px Segoe UI, sans-serif'; c.fillStyle=css('--ink'); c.textAlign='left'; c.fillText('n₂ = '+fmt(n2,3)+' (revestimiento)',10,cy-10); c.fillText('n₁ = '+fmt(n1,3)+' (núcleo)',10,cy+20);
+    const ray=(x0,y0,x1,y1,col,wd)=>{ c.strokeStyle=col; c.lineWidth=wd; c.beginPath(); c.moveTo(x0,y0); c.lineTo(x1,y1); c.stroke(); };
+    ray(cx-L*Math.sin(th),cy+L*Math.cos(th),cx,cy,css('--real'),3);
+    const s=n1*Math.sin(th)/n2, tc=n1>n2?Math.asin(n2/n1)*180/Math.PI:null;
+    if(s<=1){ const t2=Math.asin(s); ray(cx,cy,cx+L*Math.sin(t2),cy-L*Math.cos(t2),css('--accent2'),3); ray(cx,cy,cx+L*Math.sin(th),cy+L*Math.cos(th),css('--ideal'),1);
+      rd.innerHTML='sen θ₂ = n₁ sen θ₁ / n₂ = '+fmt(s,4)+' → <b>θ₂ = '+fmt(t2*180/Math.PI,2)+'°</b>: el rayo se <b>refracta</b> y sale al revestimiento (se pierde luz). '+(tc!==null?'Ángulo crítico θ<sub>c</sub> = '+fmt(tc,2)+'°.':'Como n₁ ≤ n₂, <b>nunca</b> habrá reflexión total.'); }
+    else { ray(cx,cy,cx+L*Math.sin(th),cy+L*Math.cos(th),css('--accent2'),3);
+      rd.innerHTML='n₁ sen θ₁ / n₂ = '+fmt(s,4)+' &gt; 1: <b>reflexión total</b> (θ₁ = '+fmt(+sT.value,1)+'° &gt; θ<sub>c</sub> = '+fmt(tc,2)+'°). La luz sigue en el núcleo. AN = √(n₁² − n₂²) = <b>'+fmt(Math.sqrt(n1*n1-n2*n2),4)+'</b>.'; } }
+  [s1,s2,sT].forEach(x=>x.oninput=draw); addEventListener('resize',draw); draw();
+})();
+(function(){
+  const cv=$('cvAt'), sL=$('aL'), rd=$('aR');
+  const ra=l=>0.8/Math.pow(l/1000,4), ir=l=>6e11*Math.exp(-48/(l/1000));
+  function draw(){ const L=+sL.value, xs=[]; for(let i=0;i<=400;i++) xs.push(600+i*3);
+    plot(cv,{xmin:600,xmax:1800,ymin:0,ymax:3,xlabel:'λ (nm)',ylabel:'atenuación (dB/km)',series:[{pts:xs.map(l=>[l,ra(l)]),color:css('--accent'),dash:[6,4]},{pts:xs.map(l=>[l,ir(l)]),color:css('--ideal'),dash:[3,3]},{pts:xs.map(l=>[l,ra(l)+ir(l)]),color:css('--third')}],vlines:[{x:L,color:css('--accent2'),label:fmt(L,0)+' nm'}]});
+    const a=ra(L)+ir(L), q=100*Math.pow(10,-a*50/10);
+    rd.innerHTML='A '+fmt(L,0)+' nm: Rayleigh '+fmt(ra(L),3)+' + absorción '+fmt(ir(L),3)+' = <b>'+fmt(a,3)+' dB/km</b>. Tras 50 km llega el <b>'+fmt(q,q<1?3:1)+' %</b> de la potencia. '+(L<1100?'Longitud de onda corta: manda la dispersión de Rayleigh (∝ 1/λ⁴).':L>1650?'Longitud de onda larga: manda la absorción por vibraciones de la red.':'Cerca del mínimo de pérdidas: la ventana de las telecomunicaciones.'); }
+  sL.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ---------- esquemas del problema 5 (boletín de los Temas 7, 8 y 9) ---------- */
+function esq(i,arriba,abajo,fArriba){
+  const x=i*140, yF=fArriba?24:56;
+  return '<g transform="translate('+x+',0)"><text x="'+(140*0+14)+'" y="12" font-size="12" font-weight="700" fill="var(--accent)">'+(i+1)+')</text>'+
+    '<path d="M6 20 H62 L70 62 H130" fill="none" stroke="var(--ink)" stroke-width="2"/>'+
+    '<line x1="6" y1="'+yF+'" x2="130" y2="'+yF+'" stroke="var(--ink)" stroke-dasharray="5 4"/>'+
+    '<text x="14" y="'+(fArriba?42:40)+'" font-size="12" fill="var(--ink)">'+arriba+'</text>'+
+    '<text x="80" y="80" font-size="12" fill="var(--ink)">'+abajo+'</text></g>';
+}
+const ESQ5='<svg viewBox="0 0 560 90" role="img" aria-label="Los cuatro esquemas de bandas del problema 5">'+esq(0,'GaAs','ZnSe',false)+esq(1,'ZnSe','GaAs',false)+esq(2,'GaAs','ZnSe',true)+esq(3,'ZnSe','GaAs',true)+'</svg>';
+
+/* ---------- contenido por apartado: pistas de examen, 10 preguntas, problemas ---------- */
+const mc=(q,o,k,e)=>({type:'mc',q,o,k,e}), num=(q,v,tol,unit,e,hint,abs)=>({type:'num',q,v,tol,unit,e,hint,abs});
+const T=s=>'<mark class="ojo">⚠️ Trampa: '+s+'</mark>';
+const EXTRA = {
+ h1:{
+  tips:`<li><b>Fórmulas:</b> ε = ε' + iε''; n = n' + in''; n² = ε → ε' = n'² − n''², ε'' = 2n'n''; ε<sub>∞</sub> = n²; R = [(1 − n')² + n''²]/[(1 + n')² + n''²].</li>
+   <li><b>Pregunta típica:</b> dibujar ε' y ε'' frente a ν y explicar las caídas (IR: polarización iónica; UV: electrónica) y los picos de ε'' (absorción).</li>
+   <li><b>Pregunta típica:</b> ¿qué hace falta para que un material sea un buen espejo? n'' grande.</li>
+   <li><b>Error típico:</b> llamar «índice de refracción» a n''. El índice es n'; n'' es el coeficiente de extinción.</li>
+   <li><b>Trampa:</b> un material transparente también refleja si n' ≠ 1 (vidrio 4 %, diamante 17 %).</li>`,
+  quiz:[
+   mc('¿Con qué fenómeno está relacionada la parte imaginaria ε\'\' de la constante dieléctrica?',['Con la absorción de energía de la onda por el material','Con la velocidad de la luz dentro del sólido transparente','Con la reflexión especular de una superficie pulida','Con la difracción de la luz por los planos de la red'],0,'ε\'\' recoge la parte de la polarización desfasada respecto al campo: energía disipada, es decir, absorción. '+T('es absorción, no «adsorción».')),
+   mc('¿Por qué cae ε\' al pasar del infrarrojo al visible?',['Porque los electrones dejan de seguir al campo eléctrico','Porque los iones, pesados, ya no siguen al campo y se pierde la polarización iónica','Porque aparecen portadores libres al iluminar','Porque se rompe el enlace iónico'],1,'En el IR los iones no pueden seguir oscilaciones tan rápidas: desaparece α<sub>i</sub>. La polarización electrónica sigue hasta el UV.'),
+   mc('En el índice de refracción complejo n = n\' + in\'\', ¿qué es n\'\'?',['El índice de refracción ordinario (c/v), que da el cambio de dirección del rayo al entrar','La constante dieléctrica estática del material, medida a frecuencias bajas o en continua','El coeficiente de extinción: mide la atenuación de la onda en el material','La reflectividad expresada en tanto por uno'],2,'n\' es el índice de refracción; n\'\' es el coeficiente de extinción (absorción). '+T('los apuntes lo señalan como índice de refracción.')),
+   mc('¿Qué relación se cumple a frecuencias ópticas?',['ε<sub>∞</sub> = n','ε<sub>∞</sub> = 1/n','ε<sub>∞</sub> = n²','ε<sub>∞</sub> = 2n'],2,'A frecuencias ópticas solo queda la polarización electrónica y ε<sub>∞</sub> = n² (relación de Maxwell).'),
+   mc('¿Qué tiene que pasar para que un material se comporte como un espejo casi perfecto?',['Que n\'\' sea muy grande','Que n\' valga exactamente 1 y n\'\' sea cero','Que el material sea transparente en el visible con n\' algo mayor que la unidad','Que ε\'\' se anule en todas las frecuencias del espectro'],0,'Con n\'\' grande, R = [(1 − n\')² + n\'\'²]/[(1 + n\')² + n\'\'²] → 1.'),
+   mc('Si en un material n\'\' = 0, ¿cuánto vale ε\'\'?',['Vale cero: no hay absorción','Vale n\'², igual que la parte real de ε','Vale 2n\', el doble del índice de refracción','Vale 1, como en el vacío'],0,'ε\'\' = 2n\'n\'\' = 0. Un material transparente no absorbe.'),
+   mc('¿Qué expresa R + A + T = 1?',['Que reflexión, absorción y transmisión se reparten toda la luz incidente','Que la reflectividad de cualquier sólido no puede superar el 33 %','Que un material transparente no puede reflejar nada de luz','Que la absorción y la reflexión son siempre iguales'],0,'La intensidad que llega se divide en reflejada, absorbida y transmitida (Callister).'),
+   mc('¿En qué región aparece el pico de ε\'\' debido a la polarización electrónica?',['En las microondas, por los dipolos','En el infrarrojo, por los iones','En el ultravioleta, por los electrones','En las ondas de radio, por los electrones libres'],2,'La nube electrónica sigue al campo hasta el UV; allí se queda retrasada y absorbe.'),
+   num('¿Qué porcentaje de luz refleja, con incidencia normal, la superficie del agua (n\' = 1,33, n\'\' = 0)?',2.006,0,'%','R = [(1,33 − 1)/(1,33 + 1)]² = (0,33/2,33)² = 0,0201 → 2,0 %.','Con n\'\' = 0, R = [(n\' − 1)/(n\' + 1)]². Pásalo a porcentaje.',0.05),
+   num('Un material tiene n\' = 2,0 y n\'\' = 1,0. ¿Qué porcentaje de luz refleja con incidencia normal?',20.0,0,'%','R = [(1 − 2)² + 1²]/[(1 + 2)² + 1²] = 2/10 = 0,20 → 20 %.','Usa la fórmula completa con n\'\': numerador (1 − n\')² + n\'\'², denominador (1 + n\')² + n\'\'².',0.2)
+  ],
+  probs:[
+   {t:'Reflectividad de dieléctricos transparentes',
+    enun:'Calcula la reflectividad con incidencia normal de a) un vidrio con n = 1,50 y b) un diamante con n = 2,42 (los dos transparentes en el visible). ¿Por qué brilla el diamante?',
+    steps:['Transparentes → n\'\' = 0 → R = [(n\' − 1)/(n\' + 1)]².',
+     'a) Vidrio: R = (0,50/2,50)² = <b>0,040 → 4,0 %</b>.',
+     'b) Diamante: R = (1,42/3,42)² = <b>0,172 → 17,2 %</b>, cuatro veces más que el vidrio.',
+     'Brilla porque refleja mucho en cada cara y, además, su ángulo crítico es pequeño (24,4°): la luz sufre reflexión total interna muchas veces antes de salir. '+T('ser transparente no impide reflejar: R depende de cuánto se aleja n\' de 1.')]},
+   {t:'Un metal: de n a ε y a R',
+    enun:'Un metal tiene, para cierta longitud de onda, n\' = 0,50 y n\'\' = 3,0. Calcula ε\', ε\'\' y la reflectividad.',
+    steps:['De n² = ε: ε\' = n\'² − n\'\'² = 0,25 − 9 = <b>−8,75</b>; ε\'\' = 2n\'n\'\' = 2·0,5·3 = <b>3,0</b>.',
+     'ε\' &lt; 0: estamos por debajo de la frecuencia de plasma (apartado 3).',
+     'R = [(1 − 0,5)² + 9]/[(1 + 0,5)² + 9] = 9,25/11,25 = <b>0,822 → 82,2 %</b>.',
+     'Con n\'\' grande el material se comporta como un espejo: es el brillo metálico.']},
+   {t:'Leer la curva de dispersión dieléctrica',
+    enun:'Explica la gráfica de los apuntes: ε\' frente a ν tiene una meseta α<sub>i</sub> + α<sub>e</sub>, una caída en el IR, otra meseta α<sub>e</sub> y otra caída en el UV; ε\'\' tiene dos picos.',
+    steps:['A frecuencias bajas se polarizan iones y nubes electrónicas: ε\' grande (α<sub>i</sub> + α<sub>e</sub>).',
+     'En el IR los iones ya no siguen al campo: la polarización iónica se «relaja» y ε\' baja a la meseta de α<sub>e</sub>. Justo ahí la polarización va desfasada → pico de ε\'\' (absorción IR).',
+     'En el UV tampoco la nube electrónica sigue al campo: ε\' cae hacia 1 y aparece el segundo pico de ε\'\' (absorción electrónica).',
+     'Al aumentar ν solo queda la polarización electrónica, por eso a frecuencias ópticas ε<sub>∞</sub> = n².']},
+   {t:'ε estática frente a ε óptica en el NaCl',
+    enun:'El NaCl tiene n = 1,54 en el visible y una constante dieléctrica estática de ≈ 5,9. Calcula ε<sub>∞</sub> y explica la diferencia.',
+    steps:['ε<sub>∞</sub> = n² = 1,54² = <b>2,37</b>.',
+     'La constante estática (≈ 5,9) es mucho mayor porque a baja frecuencia también contribuye la polarización <b>iónica</b> (Na⁺ y Cl⁻ se desplazan).',
+     'A frecuencias ópticas los iones no siguen al campo: solo queda α<sub>e</sub> y ε baja a n².']}
+  ]},
+ h2:{
+  tips:`<li><b>Las cuatro zonas</b> alrededor de una banda: transparente (n' sube) → absorción (n'' máx.) → reflexión → transparente.</li>
+   <li><b>Pregunta típica:</b> explicar por qué el CuSO₄ es azul, el NaCl incoloro y el TiO₂ blanco (tabla de los apuntes).</li>
+   <li><b>Fórmula:</b> E(eV) = 1239,8/λ(nm); visible 1,63–3,26 eV.</li>
+   <li><b>Error típico:</b> decir que el color es el de la luz absorbida: se ve el <b>complementario</b>.</li>
+   <li><b>Trampa:</b> el TiO₂ no absorbe en el visible; es blanco por reflexión (n' máximo) en un polvo con muchas caras.</li>`,
+  quiz:[
+   mc('Justo por debajo de una banda de absorción de un aislante, ¿cómo se comporta n\'?',['Se anula y la luz no puede propagarse en el sólido','Aumenta hasta un máximo, sin apenas absorción','Se hace negativo, como en un metal por debajo de ω<sub>p</sub>','Coincide con n\'\' en toda esa zona'],1,'En la zona transparente previa a la banda n\' crece con la frecuencia (dispersión normal) hasta un máximo.'),
+   mc('¿Por qué el NaCl es incoloro?',['Porque refleja por igual todo el visible','Porque su primera absorción está en el UV y el visible cae en la zona transparente','Porque absorbe por igual todas las longitudes de onda del visible y del IR','Porque tiene electrones libres que oscilan con la luz'],1,'El NaCl absorbe en el UV cercano y refleja en el UV lejano; en el visible es transparente.'),
+   mc('El CuSO₄·5H₂O se ve azul porque…',['absorbe en el rojo-naranja y vemos el complementario','refleja de forma selectiva solo el azul en su superficie','emite luz azul por fluorescencia cuando lo ilumina el sol','tiene un gap de 2,7 eV, igual que el ZnSe azulado'],0,'Las transiciones d-d del Cu²⁺ absorben en el rojo-naranja; vemos el complementario, azul. '+T('el color que ves no es el absorbido, sino su complementario.')),
+   mc('¿Por qué el TiO₂ en polvo es blanco?',['Porque absorbe todo el visible y después lo reemite todo como luz blanca','Porque tiene electrones libres y su ω<sub>p</sub> cae dentro del visible','Porque es transparente en el visible con n\' alto y cada grano refleja mucho','Porque es fosforescente y emite luz blanca durante un rato tras iluminarlo'],2,'No absorbe en el visible y su n\' (≈ 2,7) da mucha reflexión en cada cara; un polvo tiene muchísimas caras: blanco.'),
+   mc('Algo por encima de la frecuencia de una banda de absorción, ¿qué predomina?',['La transparencia total con n\' = 1 exacto','La emisión inducida','La reflexión de la luz','La fotoconductividad'],2,'Tras la banda, n\' baja y n\'\' aún es apreciable: zona de reflexión.'),
+   mc('¿Qué región del espectro corresponde al visible?',['De 1,63 a 3,26 eV (760–380 nm)','De 0,1 a 1 eV','De 4 a 10 eV, entre el UV cercano y el lejano','De 10 a 100 keV, en la zona de los rayos X'],0,'λ de 380 a 760 nm ↔ 3,26 a 1,63 eV, con E(eV) = 1239,8/λ(nm).'),
+   mc('Un vidrio molido se ve blanco, pero deja de verse al mojarlo con un líquido de índice parecido. ¿Por qué?',['Porque el líquido disuelve la superficie de los granos de vidrio y los deja lisos y pulidos','Porque desaparece el salto de n en las caras y ya no hay reflexión en ellas','Porque el líquido absorbe todo el visible','Porque el agua es fosforescente'],1,'La reflexión en cada cara depende del contraste de índices; si se iguala, no hay reflexión y el polvo se vuelve transparente.'),
+   mc('Si el TiO₂ tuviera una reflectividad mucho mayor que dependiera de λ, según los apuntes se vería…',['transparente, porque reflejaría hacia atrás todo lo que no transmite','coloreado','negro, porque absorbería todo lo que refleja','fosforescente en la oscuridad'],1,'Los apuntes: «si tuviese ↑R → color; ↓R → transparente».'),
+   num('La anatasa (TiO₂) tiene un gap de unos 3,2 eV. ¿A partir de qué longitud de onda (hacia el UV) empieza a absorber?',387.4,0.005,'nm','λ = 1239,8/3,2 = 387,4 nm: absorbe por debajo de ~388 nm, justo en el borde del visible.','λ(nm) = 1239,8/E(eV).'),
+   num('El rutilo tiene n\' ≈ 2,9 en el azul. ¿Qué porcentaje refleja cada cara de un grano con incidencia normal (n\'\' = 0)?',23.7,0.01,'%','R = (1,9/3,9)² = 0,237 → 23,7 % por cara: casi seis veces más que un vidrio.','Con n\'\' = 0: R = [(n\' − 1)/(n\' + 1)]².')
+  ],
+  probs:[
+   {t:'La tabla de los apuntes: CuSO₄, NaCl y TiO₂',
+    enun:'Según la región del espectro en la que cada uno es transparente, absorbe o refleja, explica el aspecto del CuSO₄·5H₂O (azul), del NaCl (incoloro) y del TiO₂ (polvo blanco).',
+    steps:['<b>CuSO₄·5H₂O</b>: transparente en el IR, <b>absorbe en el visible</b> (rojo-naranja, d-d del Cu²⁺) y refleja en el UV. Vemos el complementario de lo absorbido: <b>azul</b>.',
+     '<b>NaCl</b>: transparente en el <b>visible</b>, absorbe en el UV cercano y refleja en el UV lejano. Nada del visible se absorbe: <b>incoloro</b>.',
+     '<b>TiO₂</b>: absorbe en el UV justo en el borde del visible; en el visible está en la zona transparente <b>con n\' máximo</b>.',
+     'Un monocristal sería transparente, pero el polvo refleja en cada cara (R ≈ 20–24 %) muchas veces: <b>blanco</b>. '+T('no confundas «máxima reflectividad posible siendo transparente» con absorción.')]},
+   {t:'El TiO₂ como pigmento',
+    enun:'El rutilo tiene un gap de 3,0 eV y n ≈ 2,7. a) ¿A partir de qué λ absorbe? b) ¿Cuántas veces más refleja cada cara de un grano que el vidrio (n = 1,5)?',
+    steps:['a) λ = 1239,8/3,0 = <b>413 nm</b>: absorbe el UV y el violeta extremo; el resto del visible pasa.',
+     'b) R(TiO₂) = (1,7/3,7)² = <b>0,211</b>; R(vidrio) = (0,5/2,5)² = 0,040.',
+     'Cociente: 0,211/0,040 = <b>5,3 veces</b>. Con muchas caras, casi toda la luz vuelve: blanco opaco con muy poca cantidad de pigmento.',
+     'Además absorbe el UV: por eso se usa también en cremas solares.']},
+   {t:'Polvo blanco y polvo transparente',
+    enun:'¿Por qué la sal fina, el azúcar glas o el vidrio molido se ven blancos, aunque un cristal grande de cada uno sea transparente? ¿Qué pasa si se mojan con un líquido de índice parecido?',
+    steps:['Ninguno absorbe en el visible: cada grano es transparente.',
+     'Cada cara refleja una fracción R que depende del salto de índice (n\' frente al del aire). Con miles de caras, la luz se dispersa en todas direcciones y sale de vuelta sin color preferido: <b>blanco</b>.',
+     'Si se mojan con un líquido de n parecido, el salto de índice desaparece y las caras dejan de reflejar: el polvo se vuelve <b>transparente</b> (Callister).',
+     'Cuanto mayor el n del sólido (TiO₂), más blanco con menos material.']}
+  ]},
+ h3:{
+  tips:`<li><b>Fórmulas:</b> ε = 1 − ω<sub>p</sub>²/ω²; ω<sub>p</sub> = (Ne²/ε₀m)<sup>1/2</sup>.</li>
+   <li><b>Pregunta típica:</b> por qué los metales brillan (ω &lt; ω<sub>p</sub> → ε &lt; 0 → R ≈ 1) y por qué se vuelven transparentes en el UV.</li>
+   <li><b>Pregunta típica:</b> comparar Na, Fe e ITO según sus portadores.</li>
+   <li><b>Error típico:</b> escribir ω<sub>p</sub> ∝ N (es ∝ √N) o ε = 1 − ω<sub>p</sub>²/ω.</li>
+   <li><b>Trampa:</b> el ITO conduce y aun así es transparente en el visible, porque su ω<sub>p</sub> está en el IR.</li>`,
+  quiz:[
+   mc('¿Qué es un plasmón?',['Un electrón ligado a un hueco','El cuanto de la oscilación colectiva de los electrones libres','Una vibración cuantizada de los iones de la red cristalina','Un fotón que se ha quedado atrapado en una fibra óptica por reflexión total'],1,'La nube electrónica oscila con ω<sub>p</sub>; por la dualidad onda-partícula esa oscilación está cuantizada: plasmón. El par electrón-hueco ligado es el excitón; la vibración de la red, el fonón.'),
+   mc('Para luz de frecuencia ω &lt; ω<sub>p</sub>, un metal…',['refleja casi toda la luz','es transparente a esa luz','absorbe solo el infrarrojo','emite luz coherente por emisión inducida'],0,'ε &lt; 0 → n imaginario puro → R ≈ 1: brillo metálico.'),
+   mc('¿Cómo depende la frecuencia de plasma de la densidad de electrones libres N?',['ω<sub>p</sub> ∝ N','ω<sub>p</sub> ∝ N²','ω<sub>p</sub> ∝ √N','ω<sub>p</sub> ∝ 1/N'],2,'ω<sub>p</sub>² = Ne²/(ε₀m). '+T('los apuntes dicen «∝ N»: es ∝ √N.')),
+   mc('¿Por qué el ITO se usa como electrodo de pantallas táctiles?',['Porque es un aislante de gap muy pequeño que absorbe todo el visible','Porque tiene tantos electrones libres como el sodio metálico','Porque conduce y, al tener pocos portadores, su ω<sub>p</sub> está en el IR y es transparente en el visible','Porque es fosforescente'],2,'Pocos portadores → ω<sub>p</sub> en el IR: refleja el IR, deja pasar el visible y además conduce.'),
+   mc('El sodio metálico se vuelve transparente…',['en el ultravioleta, por encima de su ω<sub>p</sub> (≈ 5,9 eV)','en el infrarrojo lejano, por debajo de su ω<sub>p</sub>, donde ε es negativa','en el visible, que es justo donde está su frecuencia de plasma','nunca, porque un metal siempre refleja la luz incidente'],0,'Por encima de ħω<sub>p</sub> ≈ 5,9 eV (λ ≈ 210 nm) ε &gt; 0 y la luz se propaga.'),
+   mc('Comparado con el Na, el Fe tiene más portadores de carga. Por tanto, su ω<sub>p</sub>…',['es más baja, en el IR','es más alta, en el UV extremo','es la misma, porque no depende de N','desaparece, porque el hierro es ferromagnético'],1,'Más N → mayor ω<sub>p</sub> (∝ √N): más allá del UV cercano.'),
+   mc('¿Por qué el cobre es rojizo y no plateado?',['Porque su ω<sub>p</sub> cae justo en el rojo del visible','Porque refleja solo el rojo y absorbe todo lo demás','Porque transiciones desde la banda d absorben el azul','Porque siempre está recubierto de una capa de óxido rojo'],2,'El modelo de electrones libres no lo explica; son transiciones entre bandas (desde la d llena) las que absorben el azul.'),
+   mc('Para ω &gt; ω<sub>p</sub>, la constante dieléctrica de Drude…',['es negativa para cualquier frecuencia','es positiva y tiende a 1','es infinita','vale exactamente cero en todo el intervalo'],1,'ε = 1 − ω<sub>p</sub>²/ω² &gt; 0 y → 1 cuando ω ≫ ω<sub>p</sub>.'),
+   num('Calcula ħω<sub>p</sub> (en eV) del cobre con un electrón libre por átomo: N = 8,49·10²⁸ m⁻³ (e = 1,602·10⁻¹⁹ C; m = 9,109·10⁻³¹ kg; ε₀ = 8,854·10⁻¹² F/m; ħ = 1,0546·10⁻³⁴ J·s).',10.82,0.01,'eV','ω<sub>p</sub> = (Ne²/ε₀m)<sup>1/2</sup> = 1,644·10¹⁶ rad/s; ħω<sub>p</sub> = 1,733·10⁻¹⁸ J = 10,8 eV (λ ≈ 115 nm, UV).','Calcula ω<sub>p</sub> en rad/s, multiplica por ħ y divide entre e para pasar a eV.'),
+   num('Si la densidad de portadores de un conductor se multiplica por 9, ¿por cuánto se multiplica su frecuencia de plasma?',3,0.001,'','ω<sub>p</sub> ∝ √N → √9 = 3.','Recuerda que ω<sub>p</sub> va con la raíz cuadrada de N.')
+  ],
+  probs:[
+   {t:'Frecuencia de plasma del sodio',
+    enun:'El sodio (ρ = 0,97 g/cm³, M = 22,99 g/mol) aporta un electrón libre por átomo. Calcula N, ħω<sub>p</sub> y λ<sub>p</sub>. ¿En qué región es transparente?',
+    steps:['N = ρN<sub>A</sub>/M = (0,97·10⁶ g/m³ · 6,022·10²³)/22,99 = <b>2,54·10²⁸ m⁻³</b>.',
+     'ω<sub>p</sub> = (Ne²/ε₀m)<sup>1/2</sup> = 8,99·10¹⁵ rad/s → ħω<sub>p</sub> = <b>5,92 eV</b>.',
+     'λ<sub>p</sub> = 1239,8/5,92 = <b>209 nm</b> (UV).',
+     'Por debajo (visible, IR) ε &lt; 0: refleja y brilla. Por encima de 5,9 eV es <b>transparente</b>: en el UV lejano, para λ &lt; 210 nm.']},
+   {t:'¿Por qué el ITO es transparente?',
+    enun:'Un ITO tiene N ≈ 10²⁷ m⁻³. Con el modelo de electrones libres (m = m<sub>e</sub>), estima ħω<sub>p</sub> y λ<sub>p</sub>. ¿Qué hace con el visible y con el IR?',
+    steps:['ħω<sub>p</sub> ∝ √N: respecto al Na, √(10²⁷/2,54·10²⁸) = 0,198 → ħω<sub>p</sub> ≈ 5,92·0,198 = <b>1,17 eV</b>.',
+     'λ<sub>p</sub> = 1239,8/1,17 ≈ <b>1060 nm</b>, en el IR cercano.',
+     'Visible (1,63–3,26 eV) por encima de ħω<sub>p</sub>: ε &gt; 0 → <b>transparente</b>. IR por debajo: <b>refleja</b> (ventanas que guardan el calor).',
+     'Con la masa efectiva real y la polarización de fondo del óxido la cifra cambia algo, pero sigue en el IR. '+T('conducir no obliga a ser opaco: lo decide dónde cae ω<sub>p</sub>.')]},
+   {t:'Na, Fe e ITO en el espectro (apuntes)',
+    enun:'Los apuntes sitúan ω<sub>p</sub>(ITO) en el IR, ω<sub>p</sub>(Na) entre el UV cercano y el lejano y ω<sub>p</sub>(Fe) cerca de los RX. Justifícalo y di qué zonas reflejan y cuáles transmiten.',
+    steps:['ω<sub>p</sub> crece con √N. Orden de portadores: ITO (muy pocos) &lt; Na (1 e⁻/átomo) &lt; Fe (más).',
+     '<b>ITO</b>: refleja el IR; <b>transparente en el visible</b>; en el UV absorbe por encima de su gap (~3,5–4 eV).',
+     '<b>Na</b>: refleja IR y visible (brillo); transparente para λ &lt; 210 nm (UV lejano).',
+     '<b>Fe</b>: su ω<sub>p</sub> está en el UV extremo (~20 eV), no en los rayos X como sugiere el dibujo de los apuntes; refleja hasta ahí y solo transmite a energías más altas. En los tres hay además absorción (banda semillena).']}
+  ]},
+ h4:{
+  tips:`<li><b>Tres vías:</b> no radiativa (fonones), radiativa espontánea, inducida (coherente: misma ν, fase y dirección).</li>
+   <li><b>Pregunta típica:</b> diferencia entre fluorescencia y fosforescencia (tiempo; transición permitida frente a prohibida por espín).</li>
+   <li><b>Pregunta típica:</b> funcionamiento del tubo fluorescente (Hg → UV → recubrimiento → visible; cebador y balasto).</li>
+   <li><b>Fórmula:</b> pérdida por Stokes = hν<sub>abs</sub> − hν<sub>em</sub>; E(eV) = 1239,8/λ(nm).</li>
+   <li><b>Trampa:</b> el Hg emite en el UV; la luz visible la da el recubrimiento.</li>`,
+  quiz:[
+   mc('¿Qué caracteriza a la emisión inducida (estimulada)?',['El fotón emitido es idéntico al que la provoca: misma frecuencia, fase y dirección','La energía se cede a la red en forma de fonones, que calientan el sólido sin emitir luz','Se emite un fotón de menor energía que el absorbido','Ocurre sola, al azar, sin ningún fotón que la provoque, en cuanto el electrón se excita'],0,'Un fotón de la energía adecuada «obliga» a caer al electrón excitado: sale otro fotón igual. Luz coherente, base del láser.'),
+   mc('¿Qué diferencia a la fosforescencia de la fluorescencia?',['La fosforescencia necesita un haz de electrones de alta energía para poder excitarse','La fosforescencia emite más tarde porque su emisión está prohibida por espín','La fluorescencia solo ocurre en los metales, porque necesita muchos electrones libres','La fosforescencia emite a mayor frecuencia de la que absorbe'],1,'Las dos son fotoluminiscencia; en la fosforescencia la emisión es prohibida (ΔS ≠ 0) y por eso lenta. '+T('no es que absorba menos.')),
+   mc('En la catodoluminiscencia la excitación la produce…',['una reacción química exotérmica','la trituración de cristales','un haz de electrones','una descarga en un gas'],2,'Cátodo = electrones: pantallas de tubo de rayos catódicos.'),
+   mc('¿Qué es el desplazamiento de Stokes?',['Que la frecuencia emitida es mayor que la absorbida','Que la frecuencia emitida es menor que la absorbida; la diferencia se pierde como calor','Que el fotón emitido viaja más despacio dentro del fósforo que en el aire, por su índice de refracción alto','Que la emisión cambia de dirección'],1,'El electrón excitado cede energía a la red (fonones) antes de emitir: hν<sub>em</sub> &lt; hν<sub>abs</sub>.'),
+   mc('En un tubo fluorescente, ¿qué emiten los átomos de Hg excitados por la descarga?',['Luz blanca visible, la que vemos directamente','Rayos X blandos, por la alta tensión de la descarga','Sobre todo radiación ultravioleta','Infrarrojo, que es el calor que desprende el tubo'],2,'Hg* → Hg + hν(UV), sobre todo a 254 nm. '+T('la luz visible la produce el recubrimiento por fotoluminiscencia.')),
+   mc('¿Para qué sirve el balasto del tubo fluorescente?',['Para calentar el mercurio','Para dar el pico de tensión del encendido y limitar luego la corriente (ley de Lenz)','Para absorber el UV que se escapa del tubo y proteger a quien esté cerca','Para dopar el recubrimiento con tierras raras'],1,'Es una bobina en serie: se opone a los cambios de corriente, da el pico al abrirse el cebador y limita I con el arco encendido.'),
+   mc('¿Qué tipo de luminiscencia aparece al machacar cristales de azúcar?',['Quimioluminiscencia','Electroluminiscencia','Fotoluminiscencia','Triboluminiscencia'],3,'La energía viene de romper la estructura cristalina: triboluminiscencia.'),
+   mc('Según la regla de selección de espín, una transición con ΔS = ±1…',['está permitida y es muy rápida','está prohibida: es poco probable y lenta','no puede ocurrir nunca, en ninguna circunstancia y en ningún sólido','solo ocurre en los metales'],1,'Prohibida = muy poco probable, no imposible: por eso la fosforescencia dura mucho.'),
+   num('Un fósforo absorbe a 365 nm y emite a 450 nm. ¿Qué energía (en eV) pierde cada fotón como calor?',0.642,0.01,'eV','E<sub>abs</sub> = 1239,8/365 = 3,397 eV; E<sub>em</sub> = 1239,8/450 = 2,755 eV; diferencia = 0,642 eV.','Pasa cada λ a energía con E(eV) = 1239,8/λ(nm) y réstalas.'),
+   num('Una emisión decae como I = I₀e<sup>−t/τ</sup>. ¿Qué porcentaje de la intensidad inicial queda a t = 3τ?',4.98,0.01,'%','I/I₀ = e<sup>−3</sup> = 0,0498 → 4,98 %.','Sustituye t = 3τ: queda e elevado a −3.')
+  ],
+  probs:[
+   {t:'¿Dónde está la energía que falta? (apuntes)',
+    enun:'En el tubo fluorescente el Hg emite a 254 nm y el recubrimiento emite, por ejemplo, a 550 nm. ¿Qué energía tiene cada fotón? ¿Dónde está la energía que falta? ¿Qué rendimiento energético máximo tiene el fósforo?',
+    steps:['E(254 nm) = 1239,8/254 = <b>4,88 eV</b>; E(550 nm) = 1239,8/550 = <b>2,25 eV</b>.',
+     'Falta 4,88 − 2,25 = <b>2,63 eV</b> por fotón (un 54 %).',
+     'Se explica con el <b>desplazamiento de Stokes</b>: el dopante excitado cede parte de la energía a la red como fonones (calor) antes de emitir.',
+     'Rendimiento máximo (un fotón visible por fotón UV) = 2,25/4,88 = λ<sub>abs</sub>/λ<sub>em</sub> = <b>46 %</b>.']},
+   {t:'Clasificar luminiscencias',
+    enun:'Di qué tipo de luminiscencia hay en: a) un tubo de rayos catódicos; b) una barrita luminosa al doblarla; c) un reloj con agujas que brillan minutos después de apagar la luz; d) un LED; e) cristales de azúcar machacados; f) el Hg del tubo fluorescente.',
+    steps:['a) <b>Catodoluminiscencia</b> (haz de electrones).',
+     'b) <b>Quimioluminiscencia</b> (energía de una reacción).',
+     'c) <b>Fotoluminiscencia, fosforescencia</b>: emisión retardada porque la transición está prohibida por espín.',
+     'd) y f) <b>Electroluminiscencia</b> (corriente o descarga). e) <b>Triboluminiscencia</b>. '+T('fluorescencia y fosforescencia son las dos fotoluminiscencia; cambia el tiempo.')]},
+   {t:'Encendido del tubo: cebador y balasto paso a paso',
+    enun:'Explica qué ocurre desde que se da la tensión hasta que el tubo luce de forma estable.',
+    steps:['Al dar tensión salta una descarga en el Ar del <b>cebador</b>; calienta las láminas (una bimetálica), que se doblan, se tocan y cierran el circuito: pasa corriente y se calientan los filamentos.',
+     'Al tocarse, se apaga la descarga del cebador; las láminas se enfrían y se <b>separan</b>: el circuito se abre de golpe.',
+     'El <b>balasto</b> (bobina) se opone a ese corte brusco de corriente (ley de Lenz) y da un <b>pico de tensión</b> que enciende la descarga en el tubo.',
+     'Con el arco encendido el plasma conduce cada vez más (↑I → ↓R<sub>gas</sub> → ↑↑I); el balasto <b>limita la corriente</b> para que el tubo no se estropee.']}
+  ]},
+ h5:{
+  tips:`<li><b>Ingredientes del láser:</b> nivel metaestable + bombeo (inversión de población) + cavidad con espejos → emisión inducida coherente.</li>
+   <li><b>Pregunta típica:</b> comparar rubí (tres niveles, pulsos, 694,3 nm) y Nd-YAG (cuatro niveles, continuo, 1064 nm).</li>
+   <li><b>Pregunta típica:</b> qué hace el Q-switch y por qué el rubí necesita una lámpara de destello muy potente.</li>
+   <li><b>Error típico:</b> decir que el Cr³⁺ «pasa a octaédrico»: el hueco del Al³⁺ ya era octaédrico.</li>
+   <li><b>Trampa:</b> en tres niveles hay umbral (bombear más de la mitad); en cuatro, cualquier bombeo da inversión.</li>`,
+  quiz:[
+   mc('¿Qué es la inversión de población?',['Que haya más electrones en el nivel superior del láser que en el inferior','Que los electrones bajen todos a la vez al nivel fundamental','Que el espín de los electrones se invierta','Que la luz cambie de sentido en la cavidad'],0,'N(superior) &gt; N(inferior): nunca ocurre en equilibrio térmico; hay que bombear.'),
+   mc('¿Qué papel tiene el Cr³⁺ en el rubí?',['Ocupa huecos tetraédricos vacíos del corindón y lo vuelve conductor','Sustituye al Al³⁺ en huecos octaédricos y aporta los niveles d del láser','Sustituye al O²⁻ de la red y crea vacantes de oxígeno que dan el color rojo','Absorbe la luz roja de 694,3 nm'],1,'El Cr³⁺ ocupa el hueco octaédrico del Al³⁺; el campo octaédrico desdobla sus niveles d. '+T('el hueco ya era octaédrico: no «cambia» a octaédrico.')),
+   mc('¿Por qué el láser de rubí funciona a pulsos?',['Porque el Cr³⁺ se oxida a Cr⁶⁺ si funciona en continuo durante mucho tiempo y el cristal se vuelve amarillo','Porque es de tres niveles: el inferior es el fundamental y hay que bombear más de la mitad de los iones','Porque el corindón es opaco a la luz roja y solo deja salir la luz cuando se calienta mucho el cristal de rubí','Porque emite en el IR'],1,'Con el fundamental como nivel inferior, la inversión exige un bombeo enorme: se consigue a destellos.'),
+   mc('¿Qué ventaja tiene el Nd-YAG frente al rubí?',['Emite en el visible, en el verde, que el ojo ve mejor que el rojo del rubí','Es de cuatro niveles: el nivel inferior del láser se vacía solo','No necesita espejos porque la emisión es coherente desde el principio','Su medio activo es un metal y conduce el calor mucho mejor'],1,'El nivel inferior (E₁) está por encima del fundamental y se vacía muy deprisa: siempre casi vacío.'),
+   mc('¿Qué hace el Q-switch?',['Bombea los electrones al nivel superior con un destello de luz blanca','Libera de golpe la inversión acumulada','Enfría el cristal para que no se rompa con el calor del bombeo','Cambia la longitud de onda del láser del rojo al infrarrojo'],1,'Retiene la salida para acumular inversión y luego la libera de golpe.'),
+   mc('¿Por qué es metaestable el nivel ²E del Cr³⁺ en el rubí?',['Porque está por encima de las bandas de bombeo y recibe los electrones directamente desde el fundamental','Porque su vuelta al fundamental ⁴A₂ supone un cambio de espín: transición prohibida','Porque es un nivel de los iones O²⁻','Porque se vacía por fonones en picosegundos'],1,'²E → ⁴A₂ cambia la multiplicidad: prohibida por espín, vida de ~3 ms.'),
+   mc('¿Qué longitud de onda emite el láser de rubí?',['694,3 nm (rojo)','1064 nm (IR), como el Nd-YAG','254 nm (UV), como el Hg','532 nm (verde), como un puntero'],0,'Rubí: 694,3 nm. 1064 nm es el Nd-YAG; 254 nm, el Hg.'),
+   mc('¿Por qué la luz láser es coherente?',['Porque viene de la emisión inducida: cada fotón copia al que lo provoca','Porque el cristal de rubí filtra todos los colores y solo deja pasar el rojo intenso','Porque la lámpara de destello ya emite luz coherente','Porque los electrones emiten al azar y en todas direcciones'],0,'La emisión estimulada produce fotones idénticos; los espejos multiplican el proceso.'),
+   num('En un láser de tres niveles (modelo de balance), ΔN/N = (W − A)/(W + A). ¿Qué inversión, en %, se consigue con W = 3A?',50,0.001,'%','ΔN/N = (3 − 1)/(3 + 1) = 0,5 → 50 %.','Sustituye W = 3A: A se simplifica.'),
+   num('¿Qué energía, en eV, tiene un fotón del láser de Nd-YAG (λ = 1064 nm)?',1.165,0.005,'eV','E = 1239,8/1064 = 1,165 eV (IR).','E(eV) = 1239,8/λ(nm).')
+  ],
+  probs:[
+   {t:'Energía de un pulso de rubí',
+    enun:'Un láser de rubí emite a 694,3 nm un pulso de 1,0 J. ¿Qué energía tiene cada fotón? ¿Cuántos fotones lleva el pulso?',
+    steps:['E<sub>fotón</sub> = 1239,8/694,3 = <b>1,786 eV</b> = 1,786·1,602·10⁻¹⁹ = 2,861·10⁻¹⁹ J.',
+     'Número de fotones = 1,0/2,861·10⁻¹⁹ = <b>3,50·10¹⁸</b>.',
+     'Todos con la misma frecuencia, fase y dirección: luz coherente.']},
+   {t:'Tres niveles frente a cuatro',
+    enun:'Con el modelo de balance [tres niveles: ΔN/N = (W − A)/(W + A); cuatro niveles: ΔN/N = W/(W + A)], calcula la inversión para W = 2A en cada caso y explica la diferencia.',
+    steps:['Tres niveles: (2 − 1)/(2 + 1) = <b>0,333</b>.',
+     'Cuatro niveles: 2/(2 + 1) = <b>0,667</b>.',
+     'En tres niveles, por debajo de W = A la inversión es negativa (no hay láser): hay que vaciar más de la mitad del fundamental. En cuatro niveles el nivel inferior está vacío y cualquier bombeo invierte.',
+     'Por eso el rubí va a pulsos y el Nd-YAG puede ir en continuo. '+T('el umbral W = A es solo del sistema de tres niveles.')]},
+   {t:'El rubí paso a paso (apuntes)',
+    enun:'Describe el funcionamiento del láser de rubí: composición, bombeo, nivel metaestable, emisión y Q-switch. ¿Por qué es rojo el rubí?',
+    steps:['α-Al₂O₃ con un poco de Cr³⁺ en huecos octaédricos (sustituye al Al³⁺).',
+     'La lámpara de destello lleva los electrones a las bandas anchas ⁴T₂/⁴T₁ (absorben verde y violeta: el rubí deja pasar el rojo y se ve rojo).',
+     'Caen sin emitir (fonones) al nivel ²E, metaestable porque su vuelta al fundamental está prohibida por espín: se acumulan hasta invertir la población.',
+     'Un fotón espontáneo induce la caída de los demás: 694,3 nm coherente. El Q-switch retiene la salida y la libera de golpe: pulso gigante.']}
+  ]},
+ h6:{
+  tips:`<li><b>Fórmula:</b> λ<sub>corte</sub>(nm) = 1239,8/E<sub>g</sub>(eV); absorbe si hν ≥ E<sub>g</sub>.</li>
+   <li><b>Pregunta típica:</b> dibujar el espectro ideal (escalón) y el real (pico de excitón) y explicar por qué se usa la fotoconductividad.</li>
+   <li><b>Pregunta típica:</b> gap directo frente a indirecto con diagramas E(k); cuál sirve para LED.</li>
+   <li><b>Color:</b> E<sub>g</sub> &gt; 3,26 eV incoloro; &lt; 1,63 eV negro; entre medias, amarillo-naranja-rojo.</li>
+   <li><b>Trampa:</b> el excitón queda por debajo del gap y es neutro (no conduce).</li>`,
+  quiz:[
+   mc('¿Qué fotones absorbe un semiconductor de gap E<sub>g</sub> (transiciones banda a banda)?',['Los de hν ≥ E<sub>g</sub>','Solo los de hν exactamente igual a E<sub>g</sub>, ni uno más ni uno menos','Los de hν menor que E<sub>g</sub>','Solo los del infrarrojo lejano, que excitan fonones de la red'],0,'Por debajo del gap no hay estados a los que subir; a partir de E<sub>g</sub> sí.'),
+   mc('¿Qué es un excitón?',['Un electrón libre en la banda de conducción, lejos de cualquier hueco','Un par electrón-hueco ligado por atracción electrostática, con energía algo menor que E<sub>g</sub>','Un fonón de alta energía que se emite cuando el electrón vuelve a la banda de valencia del sólido','Un plasmón de superficie'],1,'El hueco positivo atrae al electrón excitado: par ligado, neutro, por debajo del gap.'),
+   mc('¿Por qué el gap se mide mejor por fotoconductividad que por absorción?',['Porque la absorción no depende de la frecuencia de la luz incidente, solo de su intensidad, y no permite ver el borde','Porque el excitón absorbe por debajo del gap pero no conduce; la corriente solo aparece con portadores libres','Porque los semiconductores no absorben luz','Porque la fotoconductividad mide directamente ω<sub>p</sub>, que coincide con el gap en todos los semiconductores intrínsecos'],1,'El pico excitónico enmascara el borde; la fotocorriente arranca en el gap verdadero.'),
+   mc('Un gap es directo cuando…',['el máximo de la banda de valencia y el mínimo de la de conducción están en el mismo k','el gap es menor que 1 eV y el semiconductor absorbe en todo el visible y en el IR cercano','la transición entre las dos bandas necesita absorber o emitir un fonón de la red cristalina','el semiconductor es de tipo n'],0,'Mismo k → Δk = 0 → transición permitida sin fonones.'),
+   mc('¿Cuál de estos semiconductores tiene gap indirecto?',['GaAs','Si','GaN','CdS'],1,'Si (y Ge, GaP) son indirectos; GaAs, GaN y CdS, directos.'),
+   mc('Un semiconductor con E<sub>g</sub> = 2,4 eV se ve…',['incoloro y transparente','negro con brillo metálico','amarillo: absorbe la parte azul del visible','azul'],2,'Absorbe λ &lt; 517 nm (azul y violeta) y deja pasar el resto: amarillo (caso CdS).'),
+   mc('¿Por qué un semiconductor de gap indirecto emite luz con muy poca eficacia?',['Porque su gap es siempre mayor de 4 eV y no hay luz visible','Porque la recombinación necesita un fonón y suele ser no radiativa','Porque no tiene huecos en la banda de valencia con los que recombinar','Porque refleja hacia dentro toda la luz que intenta emitir'],1,'Δk ≠ 0: hace falta un fonón; la vía no radiativa (calor) gana. '+T('el tamaño del gap no tiene que ver: lo que cuenta es si es directo.')),
+   mc('¿Qué reglas de selección deben cumplirse para una transición directa entre bandas?',['ΔS = ±1 y Δk = ±1','ΔS = 0 y Δk = 0','Solo ΔE = 0','Δn = ±1'],1,'Mismo espín y mismo k (el fotón apenas aporta momento).'),
+   num('¿Hasta qué longitud de onda (en nm) absorbe el germanio (E<sub>g</sub> = 0,66 eV)?',1878.5,0.005,'nm','λ = 1239,8/0,66 = 1878 nm: absorbe todo el visible y parte del IR (se ve negro).','λ(nm) = 1239,8/E<sub>g</sub>(eV).'),
+   num('Un semiconductor empieza a absorber a 620 nm. ¿Cuál es su gap, en eV?',2.0,0.005,'eV','E<sub>g</sub> = 1239,8/620 = 2,00 eV.','Despeja E = 1239,8/λ.')
+  ],
+  probs:[
+   {t:'Bordes de absorción y colores',
+    enun:'Calcula λ<sub>corte</sub> y predice el aspecto de: Si (1,12 eV), GaAs (1,42 eV), CdS (2,42 eV), ZnSe (2,70 eV) y GaN (3,40 eV).',
+    steps:['λ = 1239,8/E<sub>g</sub>: Si <b>1107 nm</b>; GaAs <b>873 nm</b>; CdS <b>512 nm</b>; ZnSe <b>459 nm</b>; GaN <b>365 nm</b>.',
+     'Si y GaAs absorben todo el visible (λ<sub>corte</sub> &gt; 760 nm): <b>negros</b> con brillo.',
+     'CdS absorbe por debajo de 512 nm: <b>amarillo-naranja</b>. ZnSe, por debajo de 459 nm: <b>amarillo pálido</b>.',
+     'GaN absorbe solo el UV: <b>incoloro</b>. '+T('no confundas el color que transmite con el que absorbe.')]},
+   {t:'Espectro ideal y real (apuntes)',
+    enun:'Dibuja la absorbancia frente a ν de un semiconductor ideal y la de uno real. ¿Qué es el pico que aparece? ¿Qué experimento propones para medir el gap?',
+    steps:['Ideal: A = 0 para ν &lt; ν<sub>gap</sub> (transparente) y escalón a partir de ν<sub>gap</sub> (absorción).',
+     'Real: aparece un pico <b>antes</b> de ν<sub>gap</sub>: el <b>excitón</b>, par electrón-hueco ligado por la atracción del hueco positivo.',
+     'Ese electrón no llega libre a la banda de conducción, así que el borde no se ve limpio a simple vista.',
+     'Se mide por <b>fotoconductividad</b>: la corriente solo aparece cuando hay portadores libres, es decir, en el gap verdadero.']},
+   {t:'Directo, indirecto y para qué sirve cada uno',
+    enun:'Dibuja E(k) de un gap directo y de uno indirecto. ¿Cuál elegirías para un LED y cuál puede servir para una célula solar o un rectificador?',
+    steps:['Directo: máximo de la BV y mínimo de la BC en el mismo k; la flecha del fotón es vertical. Indirecto: en k distintos; hace falta un fonón.',
+     'LED y láser: <b>directo</b> (GaAs, GaN, InGaN): recombinación radiativa eficaz.',
+     'Rectificador y célula solar: sirve también el <b>indirecto</b> (Si): no hace falta emitir luz, solo mover o separar cargas.',
+     'El Si absorbe peor cerca del gap (necesita fonones), por eso las células de Si son más gruesas que las de semiconductores directos.']}
+  ]},
+ h7:{
+  tips:`<li><b>Unión en equilibrio:</b> E<sub>F</sub> plano; bandas del p arriba y del n abajo; zona de carga espacial (p −, n +).</li>
+   <li><b>Pregunta típica:</b> dibujar la unión en equilibrio, en directa (+ al p) y en inversa, con ΔE₃ &gt; ΔE₁ &gt; ΔE₂.</li>
+   <li><b>Pregunta típica:</b> elegir el esquema correcto de una heterounión (problema 5 del boletín) y qué luz pasa por los dos semiconductores.</li>
+   <li><b>Dispositivos:</b> rectificador (cualquier gap), LED y láser (gap directo), célula solar (separación de cargas en la unión).</li>
+   <li><b>Trampa:</b> en el lado p el E<sub>F</sub> está cerca de la banda de valencia, y sus bandas quedan más altas que las del n.</li>`,
+  quiz:[
+   mc('Al formarse una unión p-n en equilibrio, ¿qué ocurre con los niveles de Fermi?',['Se igualan: E<sub>F</sub> es el mismo a ambos lados','El del p queda por encima del del n, por eso hay corriente','El del n queda por encima del del p, separados por ΔE₁','Desaparecen los dos por la recombinación de electrones y huecos'],0,'Pasan electrones del n al p hasta que E<sub>F</sub> es plano: no hay corriente neta.'),
+   mc('En la zona de carga espacial de una unión p-n, el lado n…',['queda cargado negativamente, porque recibe los electrones que salen del lado p','queda cargado positivamente (donadores ionizados)','queda neutro','queda metalizado'],1,'Los electrones del n pasan al p: el lado n se queda con los donadores ionizados (+) y el p con los aceptores ionizados (−).'),
+   mc('¿Qué es la polarización directa de un diodo?',['Conectar el polo + al lado p y el − al lado n: la barrera baja y pasa corriente','Conectar el polo + al lado n: la barrera sube','Iluminar la unión con luz de energía mayor que el gap para crear pares electrón-hueco','Calentar la unión hasta que los electrones de la banda de valencia saltan todo el gap'],0,'+ al p, − al n: ΔE₂ &lt; ΔE₁, los electrones del n pasan al p.'),
+   mc('¿Por qué un diodo rectifica la corriente alterna?',['Porque emite luz en cada semiperiodo y eso bloquea la corriente','Porque solo conduce en directa: deja pasar un sentido y bloquea el otro','Porque su gap es indirecto y la corriente solo va hacia el lado n','Porque almacena la carga durante medio ciclo y la devuelve entera en el otro medio'],1,'En los semiperiodos de polaridad inversa la barrera sube y no pasa corriente. '+T('rectifica cualquier unión p-n, no hace falta gap indirecto.')),
+   mc('¿Qué hace falta para que una unión p-n sea un LED eficaz?',['Gap directo y polarización directa','Gap indirecto y polarización inversa','Un metal en el lado p','Iluminarla con UV'],0,'Los electrones que cruzan recombinan radiativamente con los huecos: hν ≈ E<sub>g</sub>.'),
+   mc('En el láser de semiconductor p-AlGaAs / p-GaAs / n-GaAs, ¿qué tipo de gap necesita el medio activo?',['Indirecto, para que la transición sea prohibida','Directo, como el del GaAs, para que la recombinación emita luz','Un gap nulo, como en un semimetal','Un gap mayor de 5 eV'],1,'La recombinación tiene que ser radiativa: gap directo. '+T('los apuntes dicen «indirecto»; es un error.')),
+   mc('En una célula fotovoltaica, ¿por qué el par electrón-hueco creado en la unión no se recombina?',['Porque el electrón se queda atrapado en la banda de valencia','Porque el campo interno separa al electrón (hacia el n) y al hueco (hacia el p)','Porque el hueco desaparece al llenarse con un electrón que llega desde el circuito exterior','Porque la luz los vuelve a excitar una y otra vez y nunca les da tiempo a recombinarse'],1,'Al estar en sitios distintos no pueden recombinar: la separación de cargas da corriente.'),
+   mc('Con polarización inversa, la barrera entre el p y el n…',['baja (ΔE₂ &lt; ΔE₁) y los electrones pasan sin dificultad','no cambia, porque la barrera solo depende del dopaje','sube (ΔE₃ &gt; ΔE₁) y apenas pasa corriente','desaparece y el diodo se comporta como un metal'],2,'− al p, + al n: el escalón crece y los electrones no lo saltan.'),
+   num('¿A qué longitud de onda (en nm) emite un LED de GaAsP con E<sub>g</sub> = 1,9 eV?',652.5,0.005,'nm','λ = 1239,8/1,9 = 652,5 nm: rojo.','λ(nm) = 1239,8/E<sub>g</sub>(eV).'),
+   num('Diodo ideal a 300 K (kT = 0,02585 eV, n = 1), en directa: ¿por cuánto se multiplica la corriente si V aumenta 0,060 V?',10.18,0.01,'','I ∝ exp(eV/kT): exp(0,060/0,02585) = 10,2. Unos 60 mV por década.','Con I ≫ I₀, el cociente es exp(ΔV/kT) con ΔV en voltios y kT en eV.')
+  ],
+  probs:[
+   {t:'Problema 5 del boletín: heterounión p-ZnSe / n-GaAs',
+    enun:'¿Cuál de los siguientes esquemas representa una unión entre un semiconductor tipo p de ZnSe (gap 2,7 eV) y uno tipo n de GaAs (gap 1,4 eV) en el equilibrio? La línea de puntos es el nivel de Fermi. ¿Cuál de estas radiaciones pasa por los dos semiconductores sin ser absorbida? a) UV de 3,0 eV; b) verde de 2,4 eV; c) roja de 1,7 eV; d) IR de 1,1 eV.<br>'+ESQ5,
+    steps:['<b>Lo que suponemos:</b> el enunciado no dice qué banda es la línea continua. Suponemos que es el borde de la <b>banda de conducción</b> a cada lado (con un solo borde dibujado, es lo habitual para seguir a los electrones). '+T('con la banda de valencia saldría otro esquema (ver el último paso de la primera parte); pendiente de confirmar con el material de la UVa.'),
+     'En el equilibrio E<sub>F</sub> es plano y las bandas del lado <b>p</b> quedan <b>más altas</b> que las del n (el p se desestabiliza, el n se estabiliza). Como el p es el ZnSe, el ZnSe tiene que estar <b>arriba</b>: se descartan el 1 y el 3, sea cual sea la banda dibujada. En el equilibrio E<sub>F</sub> es plano y las bandas del lado <b>p</b> quedan <b>más altas</b> que las del n (el p se desestabiliza, el n se estabiliza). Como el p es el ZnSe, el ZnSe tiene que estar <b>arriba</b>: se descartan el 1 y el 3.',
+     'En el n-GaAs el E<sub>F</sub> está <b>pegado a su banda de conducción</b> (sobran electrones). En el p-ZnSe está cerca de su banda de valencia, es decir, muy por debajo de su banda de conducción (gap de 2,7 eV).',
+     'Por tanto la línea de puntos tiene que ir a la altura del borde bajo (el del GaAs), lejos del borde del ZnSe: es el <b>esquema 2</b>. El 4 pondría E<sub>F</sub> junto a la banda de conducción del ZnSe, como si el ZnSe fuera de tipo n. '+T('el lado p no es el de E<sub>F</sub> más alto: E<sub>F</sub> es el mismo; lo que queda más alto son sus bandas.'),
+     '<b>Si la línea fuera la banda de valencia</b>, el razonamiento se invierte: en el p-ZnSe E<sub>F</sub> está pegado a su banda de valencia (el borde alto), y en el n-GaAs, 1,4 eV por encima de la suya. Entonces la respuesta sería el <b>esquema 4</b>. <mark class="ojo">⚠️ Respuesta pendiente de confirmar con el material de la UVa: esquema 2 si la línea es la banda de conducción; esquema 4 si es la de valencia.</mark>',
+     'Segunda parte: un fotón atraviesa un semiconductor sin absorberse si hν &lt; E<sub>g</sub>. Para atravesar los dos tiene que ser hν &lt; 1,4 eV (el gap menor).',
+     '3,0 eV: lo absorben los dos. 2,4 eV: pasa el ZnSe pero lo absorbe el GaAs. 1,7 eV: también lo absorbe el GaAs. Solo <b>d) 1,1 eV</b> pasa por los dos.',
+     '<mark class="ojo">⚠️ Ojo con el enunciado: con λ = 1239,8/E, 3,0 eV son 413 nm (violeta en el límite del visible, más que UV) y 1,7 eV son 729 nm (rojo extremo). No cambia la respuesta.</mark>']},
+   {t:'Colores de LED',
+    enun:'¿A qué longitud de onda emiten LED de GaAs (1,42 eV), ZnSe (2,70 eV) y GaN (3,40 eV)? ¿Por qué no se fabrican LED de Si?',
+    steps:['λ = 1239,8/E<sub>g</sub>: GaAs <b>873 nm</b> (IR: mandos a distancia); ZnSe <b>459 nm</b> (azul); GaN <b>365 nm</b> (UV cercano).',
+     'Los LED blancos combinan un emisor azul o UV con un fósforo (fotoluminiscencia, apartado 4).',
+     'El Si tiene gap <b>indirecto</b>: la recombinación necesita un fonón y es casi toda no radiativa. Sirve para rectificar y para células solares, no para emitir.']},
+   {t:'Curva del diodo',
+    enun:'Un diodo ideal (n = 1) a 300 K tiene I₀ = 10⁻¹² A. Calcula I a V = 0,60 V. ¿Por cuánto se multiplica al subir 0,1 V? ¿Cuánto pasa en inversa a −1 V?',
+    steps:['I = I₀[exp(eV/kT) − 1] con kT = 0,02585 eV: exp(0,60/0,02585) = exp(23,21) = 1,20·10¹⁰ → I = <b>0,012 A</b> (12 mA).',
+     'Por cada 0,1 V: exp(0,1/0,02585) = <b>47,9</b> veces más.',
+     'En inversa: exp(−38,7) ≈ 0 → I ≈ −I₀ = <b>−10⁻¹² A</b>: prácticamente nada. Eso es rectificar.']},
+   {t:'Rectificador y célula solar (apuntes)',
+    enun:'Explica con los diagramas de bandas: a) por qué la salida de un rectificador solo tiene los semiperiodos positivos; b) cómo una unión iluminada da corriente.',
+    steps:['a) Semiperiodo con + en p (polaridad ①): la barrera baja (ΔE₂) y los electrones del n pasan al p → hay corriente. Semiperiodo con − en p (②): la barrera sube (ΔE₃) → no sale corriente. La salida es la señal recortada.',
+     'Con gap indirecto, los electrones que cruzan recombinan sin emitir: corriente sin luz.',
+     'b) Un fotón con hν ≥ E<sub>g</sub> que se absorbe en la unión crea un par e⁻–hueco; el campo interno lleva el e⁻ al n (energía menor) y el hueco al p.',
+     'Separados no pueden recombinar; esa separación de cargas impulsa una corriente por el circuito exterior. Si el par se crea lejos de la unión, recombina y se pierde.']}
+  ]},
+ h8:{
+  tips:`<li><b>Fórmulas:</b> n₁ sen θ₁ = n₂ sen θ₂; θ<sub>c</sub> = arc sen(n₂/n₁) (solo si n₁ &gt; n₂); AN = √(n₁² − n₂²).</li>
+   <li><b>Pregunta típica:</b> qué ocurre para θ₁ &lt; θ<sub>c</sub>, = θ<sub>c</sub> y &gt; θ<sub>c</sub>.</li>
+   <li><b>Pregunta típica:</b> por qué se trabaja en el IR cercano y con sílice ultrapura (Rayleigh ∝ 1/λ⁴ frente a absorción).</li>
+   <li><b>Concepto:</b> onda evanescente → sensores, antirrobo, pinchar líneas.</li>
+   <li><b>Trampa:</b> el núcleo tiene mayor índice que el revestimiento; si no, no hay reflexión total.</li>`,
+  quiz:[
+   mc('¿Qué condición hace falta para que haya reflexión total en la frontera núcleo-revestimiento?',['n₁ &gt; n₂ y θ₁ &gt; θ<sub>c</sub>','n₁ &lt; n₂ y θ₁ &lt; θ<sub>c</sub>','n₁ = n₂, con cualquier ángulo de incidencia','que el núcleo sea metálico'],0,'Solo pasando a un medio de menor índice y con ángulo mayor que el crítico. '+T('el núcleo tiene MÁS índice que el revestimiento.')),
+   mc('Si θ₁ = θ<sub>c</sub>, el rayo refractado…',['vuelve por el mismo camino','sale rasante, a lo largo de la superficie (θ₂ = 90°)','se absorbe por completo en el revestimiento, que se calienta','sale perpendicular a la frontera'],1,'Es la definición de ángulo crítico: θ₂ = 90°.'),
+   mc('¿Cómo depende la dispersión de Rayleigh de la longitud de onda?',['∝ λ: crece al aumentar λ','∝ 1/λ: baja de forma suave al subir λ','∝ 1/λ⁴: baja muy deprisa con λ','∝ λ²: crece rápido con λ'],2,'∝ 1/λ⁴: crece muy deprisa al bajar λ (subir ν).'),
+   mc('¿Por qué las fibras trabajan en el IR cercano (≈ 1,3–1,55 µm)?',['Porque allí la suma de Rayleigh y absorción es mínima','Porque el vidrio solo es transparente en el UV','Porque la luz IR viaja más rápido que la visible en el vacío','Porque los LED solo emiten en el IR'],0,'A λ cortas manda Rayleigh; a λ largas, la absorción por vibraciones: el mínimo cae en el IR cercano. '+T('los apuntes lo cuentan al revés (↑ν absorción, ↓ν Rayleigh).')),
+   mc('¿Qué es la onda evanescente?',['Un rayo que se refracta y escapa al revestimiento','Una oscilación colectiva de la nube electrónica','El campo que penetra un poco en el revestimiento y decae','Una impureza de Fe³⁺ que absorbe parte de la luz guiada por el núcleo'],2,'Aunque haya reflexión total, el campo entra algo en el medio 2; acercando algo se puede «robar» luz: sensores.'),
+   mc('¿Por qué se usa sílice ultrapura en las fibras?',['Porque las impurezas (Fe, OH⁻…) absorben luz y aumentan la atenuación','Porque la sílice impura conduce la electricidad','Porque así sube su índice de refracción','Porque la sílice pura es fosforescente'],0,'Iones como el Fe absorben (dan el tono verde del vidrio de ventana): deben estar en ppb.'),
+   mc('Al pasar un rayo de un medio de índice mayor a otro de índice menor…',['se acerca a la normal, como al entrar en el agua','se aleja de la normal','no cambia de dirección si la frontera es plana','se detiene en la frontera'],1,'n₁ sen θ₁ = n₂ sen θ₂ con n₂ &lt; n₁ → θ₂ &gt; θ₁.'),
+   mc('Si una fuente pasa de 1310 nm a 1550 nm, la dispersión de Rayleigh…',['aumenta unas 2 veces, porque λ es mayor','se reduce unas 2 veces','se reduce a la cuarta parte, porque va con λ⁴','no cambia'],1,'(1550/1310)⁴ = 1,96: unas 2 veces menor. '+T('el exponente 4 se aplica al cociente de λ, no al número de veces.')),
+   num('¿Cuál es el ángulo crítico (en grados) para la frontera agua–aire (n = 1,33 y 1,00)?',48.75,0.005,'°','θ<sub>c</sub> = arc sen(1,00/1,33) = 48,8°.','θ<sub>c</sub> = arc sen(n₂/n₁), con el medio de mayor índice como n₁.'),
+   num('Calcula la apertura numérica de una fibra con n₁ = 1,50 y n₂ = 1,47.',0.2985,0.01,'','AN = √(1,50² − 1,47²) = √0,0891 = 0,2985.','AN = √(n₁² − n₂²).')
+  ],
+  probs:[
+   {t:'Ángulo crítico y cono de aceptación',
+    enun:'Una fibra tiene núcleo n₁ = 1,48 y revestimiento n₂ = 1,46. Calcula θ<sub>c</sub>, la apertura numérica y el ángulo máximo de entrada desde el aire.',
+    steps:['θ<sub>c</sub> = arc sen(1,46/1,48) = arc sen 0,9865 = <b>80,6°</b> (medido desde la normal a la frontera).',
+     'AN = √(1,48² − 1,46²) = √0,0588 = <b>0,243</b>.',
+     'θ<sub>máx</sub> = arc sen 0,243 = <b>14,0°</b> respecto al eje: la luz que entra más inclinada se refracta al revestimiento y se pierde.',
+     T('θ<sub>c</sub> se mide respecto a la normal de la frontera, y el cono de aceptación respecto al eje de la fibra.')]},
+   {t:'Snell en una frontera vidrio–aire',
+    enun:'Un rayo va por un vidrio (n = 1,50) hacia el aire. a) Calcula θ<sub>c</sub>. b) ¿Con qué ángulo sale si incide a 30°? c) ¿Y si incide a 45°?',
+    steps:['a) θ<sub>c</sub> = arc sen(1/1,5) = <b>41,8°</b>.',
+     'b) 30° &lt; θ<sub>c</sub>: sen θ₂ = 1,5·sen 30° = 0,75 → θ₂ = <b>48,6°</b> (se aleja de la normal).',
+     'c) 45° &gt; θ<sub>c</sub>: 1,5·sen 45° = 1,06 &gt; 1 → no hay solución: <b>reflexión total</b>.']},
+   {t:'Pérdidas en una fibra',
+    enun:'a) ¿Cuántas veces disminuye la dispersión de Rayleigh al pasar de 850 a 1550 nm? b) Una fibra pierde 0,2 dB/km a 1550 nm: ¿qué fracción de potencia llega tras 50 km?',
+    steps:['a) Rayleigh ∝ 1/λ⁴: (1550/850)⁴ = <b>11,1</b> veces menos.',
+     'b) Pérdida total = 0,2·50 = 10 dB. P/P₀ = 10<sup>−10/10</sup> = <b>0,10</b>: llega el 10 %.',
+     'A λ más largas aumenta la absorción por vibraciones de la red: el mínimo práctico está en torno a 1,55 µm. '+T('Rayleigh domina a ν ALTAS (λ cortas), no a ν bajas.')]},
+   {t:'Onda evanescente y aplicaciones (apuntes)',
+    enun:'Explica qué es la onda evanescente y por qué permite hacer sensores de fibra, sistemas antirrobo o «pinchar» una línea telefónica.',
+    steps:['En la reflexión total el campo no se anula de golpe en la frontera: penetra un poco en el revestimiento y se amortigua exponencialmente (Maxwell).',
+     'Si se acerca otro medio de índice alto, se dobla la fibra o cambia el entorno, esa onda «se escapa» y la luz guiada disminuye (reflexión total frustrada).',
+     'Midiendo esa pérdida se detecta el cambio (sensores, antirrobo) o se extrae parte de la señal sin cortar la fibra (pinchar).']}
+  ]}
+};
+/* ---------- baraja las opciones de cada pregunta de test (la correcta cambia de letra) ---------- */
+/* reparto equilibrado: en cada apartado la correcta cae el mismo número de veces en cada letra (2/2/2/2 con 8 de test) */
+for(const id in EXTRA){ const mcs=EXTRA[id].quiz.filter(c=>c.type==='mc');
+  const slots=mcs.map((_,i)=>i%4).map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  mcs.forEach((c,i)=>{ const t=Math.min(slots[i],c.o.length-1);
+    const rest=c.o.map((_,j)=>j).filter(j=>j!==c.k).map(j=>[Math.random(),j]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    rest.splice(t,0,c.k); c.o=rest.map(j=>c.o[j]); c.k=t; }); }
+
+/* ---------- componentes ---------- */
+/* ---------- componentes ---------- */
+function mkQ(c,onRes){
+  const d=document.createElement('div'); d.className='qitem';
+  d.innerHTML='<p class="qq">'+c.q+'</p>'; const fb=document.createElement('div'); fb.className='cfb';
+  if(c.type==='mc'){
+    c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1; const ok=j===c.k;
+      if(ok){b.classList.add('ok');fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e;}
+      else{b.classList.add('no');d.querySelectorAll('.opt')[c.k].classList.add('ok');fb.className='cfb no';fb.innerHTML='✘ No es esa. '+c.e;}
+      onRes&&onRes(ok); };
+      d.appendChild(b); });
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+c.unit+'</span> <button class="go">Comprobar</button> <button class="go">Ver solución</button>';
+    const inp=row.children[0], bOk=row.children[2], bSol=row.children[3]; let tries=0;
+    const check=()=>{ const x=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
+      tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
+      if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa las unidades y vuelve a probar.');} };
+    bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
+    d.appendChild(row);
+  }
+  d.appendChild(fb); return d;
+}
+function mkQuiz(list,title){
+  const box=document.createElement('div'); box.className='check';
+  box.innerHTML='<div class="qhead"><h4>'+title+'</h4><span class="qscore"></span></div><div class="dots"></div><div class="qbody"></div><div class="pbar"><button>◂ Anterior</button><button>Siguiente ▸</button><button>Empezar de nuevo</button></div>';
+  const dots=box.querySelector('.dots'), body=box.querySelector('.qbody'), sc=box.querySelector('.qscore'), [bP,bN,bR]=box.querySelectorAll('.pbar button');
+  let items=[], res=[], cur=0;
+  function build(){ body.innerHTML=''; dots.innerHTML=''; res=list.map(()=>null);
+    items=list.map((c,i)=>{ const it=mkQ(c,ok=>{res[i]=ok;paint();}); body.appendChild(it);
+      const dt=document.createElement('button'); dt.className='dot'; dt.textContent=i+1; dt.onclick=()=>go(i); dots.appendChild(dt); return it; });
+    go(0); }
+  function paint(){ const a=res.filter(x=>x!==null).length, o=res.filter(x=>x===true).length;
+    sc.textContent='Aciertos: '+o+' / '+a+' respondidas de '+list.length;
+    [...dots.children].forEach((d,i)=>{d.className='dot'+(i===cur?' cur':'')+(res[i]===true?' ok':res[i]===false?' no':'');});
+    if(a===list.length) sc.textContent+=o===list.length?' · ¡Perfecto!':o>=list.length*0.7?' · ¡Bien!':' · Repasa este apartado'; }
+  function go(i){ cur=Math.max(0,Math.min(list.length-1,i)); items.forEach((it,j)=>it.style.display=j===cur?'block':'none'); bP.disabled=cur===0; bN.disabled=cur===list.length-1; paint(); }
+  bP.onclick=()=>go(cur-1); bN.onclick=()=>go(cur+1); bR.onclick=build; build(); return box;
+}
+function mkProbs(sec,probs){
+  const h2=sec.querySelector('h2'), head=document.createElement('div'); head.className='shead';
+  h2.parentNode.insertBefore(head,h2); head.appendChild(h2);
+  const btn=document.createElement('button'); btn.className='pbtn'; btn.textContent='📘 Problemas tipo examen ('+probs.length+')'; head.appendChild(btn);
+  const box=document.createElement('div'); box.className='prob'; head.after(box);
+  const tabs=document.createElement('div'); tabs.className='ptabs'; box.appendChild(tabs); const panes=[];
+  probs.forEach((p,k)=>{ const tb=document.createElement('button'); tb.textContent='Problema '+(k+1); tabs.appendChild(tb);
+    const pane=document.createElement('div'); pane.innerHTML='<h4>'+p.t+'</h4><p class="enun">'+p.enun+'</p><p style="font-size:15px;color:var(--soft);margin:0">Inténtalo primero en papel. Luego ve abriendo la solución paso a paso.</p>'+
+      p.steps.map((s,i)=>'<div class="pstep"><b class="n">'+(i+1)+'</b><div>'+s+'</div></div>').join('')+'<div class="pbar"><button>Siguiente paso ▸</button><button>Ver todo</button><button>Ocultar solución</button></div>';
+    box.appendChild(pane); panes.push([tb,pane]);
+    const st=[...pane.querySelectorAll('.pstep')], [bN,bA,bH]=pane.querySelectorAll('.pbar button'); let n=0;
+    const upd=()=>{st.forEach((x,i)=>x.classList.toggle('show',i<n)); bN.disabled=n>=st.length; bN.textContent=n>=st.length?'Solución completa ✓':'Siguiente paso ▸';};
+    bN.onclick=()=>{n=Math.min(n+1,st.length);upd();}; bA.onclick=()=>{n=st.length;upd();}; bH.onclick=()=>{n=0;upd();}; upd();
+    tb.onclick=()=>panes.forEach(([t,pn],j)=>{t.classList.toggle('on',j===k); pn.style.display=j===k?'block':'none';}); });
+  panes[0][0].onclick(); btn.onclick=()=>{box.classList.toggle('open'); btn.classList.toggle('on');};
+}
+for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
+  mkProbs(sec,e.probs);
+  const t=document.createElement('div'); t.className='exam'; t.innerHTML='<h4>🎯 Para el examen</h4><ul>'+e.tips+'</ul>'; sec.appendChild(t);
+  sec.appendChild(mkQuiz(e.quiz,'✓ Comprueba que lo has entendido · '+e.quiz.length+' preguntas')); }
+
+/* ---------- simulacro: 10 preguntas al azar de todo el tema ---------- */
+(function(){
+  const all=[].concat(...Object.values(EXTRA).map(e=>e.quiz)), host=document.getElementById('quiz');
+  function nuevo(){ const pick=all.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    host.innerHTML=''; host.appendChild(mkQuiz(pick,'Simulacro · 10 preguntas al azar')); }
+  document.getElementById('nuevoSim').onclick=nuevo; nuevo();
+})();
+
+/* ---------- examen final del tema ---------- */
+(function(){
+  const host=document.getElementById('examen'), MIN=45;
+  const NOMBRE={}; document.querySelectorAll('nav a').forEach(a=>NOMBRE[a.getAttribute('href').slice(1)]=a.textContent);
+  let timer=null;
+  function ok(c,a){ if(a==null||a==='') return false; if(c.type==='mc') return a===c.k;
+    const x=parseFloat(String(a).replace(/\s/g,'').replace(',','.')); return isFinite(x)&&Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol); }
+  function nuevo(){
+    clearInterval(timer);
+    let pick=[]; for(const id in EXTRA){ pick.push(...EXTRA[id].quiz.map(c=>[Math.random(),{id,c}]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])); }
+    pick=pick.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    host.innerHTML='<div class="exhead"><span class="extime" id="exTime"></span><button class="pbtn" id="exNew">🔀 Nuevo examen</button></div><div class="nota" id="exNota" style="display:none"></div>';
+    const items=pick.map((p,i)=>{
+      const d=document.createElement('div'); d.className='exq'; d.innerHTML='<p class="qq"><b>'+(i+1)+'.</b> '+p.c.q+'</p>'; let ans=null;
+      if(p.c.type==='mc') p.c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t;
+        b.onclick=()=>{ if(d.dataset.done)return; ans=j; d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; d.appendChild(b); });
+      else { const row=document.createElement('div'); row.className='numrow'; row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+p.c.unit+'</span>';
+        row.firstChild.oninput=e=>{ans=e.target.value;}; d.appendChild(row); }
+      host.appendChild(d); return {p,d,get:()=>ans};
+    });
+    const bar=document.createElement('div'); bar.className='pbar'; bar.innerHTML='<button class="go entregar">✅ Entregar examen</button>'; host.appendChild(bar);
+    let left=MIN*60; const tEl=document.getElementById('exTime');
+    const tick=()=>{ tEl.textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' · '+pick.length+' preguntas · sin pistas hasta entregar'; if(left--<=0) entregar(); };
+    tick(); timer=setInterval(tick,1000);
+    function entregar(){
+      clearInterval(timer); let n=0; const mal={};
+      items.forEach(({p,d,get})=>{ d.dataset.done=1; const a=get(), good=ok(p.c,a); if(good) n++; else mal[p.id]=(mal[p.id]||0)+1;
+        d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
+        if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
+        const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmtR(p.c.v)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        d.appendChild(fb); });
+      const nota=n/items.length*10, nb=document.getElementById('exNota');
+      const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');
+      nb.innerHTML='Nota: '+fmt(nota,1)+' / 10 <small>('+n+' de '+items.length+' correctas)</small><br><small>'+(nota>=9?'¡Sobresaliente! ':nota>=7?'¡Notable! ':nota>=5?'Aprobado, pero hay que afinar. ':'Suspenso: repasa antes de volver a intentarlo. ')+(rep.length?'Repasa: '+rep.join(' · ')+'.':'Sin fallos.')+'</small>';
+      nb.style.display='block'; bar.innerHTML=''; tEl.textContent='Examen corregido · abajo tienes la explicación de cada pregunta'; nb.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    bar.querySelector('button').onclick=()=>{ const sin=items.filter(x=>x.get()==null||x.get()==='').length; if(!sin||confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?')) entregar(); };
+    document.getElementById('exNew').onclick=nuevo;
+  }
+  nuevo();
+})();
+
+/* ---------- casillas para escribir un valor exacto en cada deslizador ---------- */
+document.querySelectorAll('.ctrl input[type=range]').forEach(r=>{
+  const n=document.createElement('input'); n.className='exact'; n.inputMode='decimal'; n.value=String(+r.value).replace('.',','); n.title='Escribe un valor exacto y pulsa Intro';
+  r.after(n);
+  const aplica=()=>{ let v=parseFloat(n.value.replace(/\s/g,'').replace(',','.')); if(!isFinite(v)){n.value=String(+r.value).replace('.',',');return;}
+    v=Math.min(+r.max,Math.max(+r.min,v)); r.value=v; r.oninput&&r.oninput(); n.value=String(+r.value).replace('.',','); };
+  n.onchange=aplica; n.onkeydown=e=>{if(e.key==='Enter')aplica();};
+  r.addEventListener('input',()=>{n.value=String(+r.value).replace('.',',');});
+  const sel=r.closest('.ctrl').querySelector('select'); if(sel) sel.addEventListener('change',()=>{n.value=String(+r.value).replace('.',',');});
+});
+</script>
+</body>
+</html>

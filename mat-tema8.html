@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materiales · Tema 8 · Propiedades magnéticas</title>
+<style>
+:root{
+  --bg:#f8f2fb; --card:#ffffff; --ink:#2b1636; --soft:#6b5876; --line:#ead9f2;
+  --accent:#8e24aa; --accent2:#0f766e; --ok:#15803d; --bad:#b91c1c; --hl:#f3e5f8;
+  --ideal:#64748b; --real:#8e24aa; --third:#0f766e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#3b0a4f 0%,#8e24aa 100%);color:#fff;padding:42px 20px 34px}
+header .wrap{max-width:980px;margin:0 auto}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.75}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.2}
+header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);opacity:.97;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+section h2{margin:0 0 4px;font-size:25px}
+section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.lead{color:var(--soft);margin:2px 0 14px}
+.key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{background:#faff3c;border-left:5px solid #d6c600;color:#1f2600;box-shadow:0 0 0 1px #e8de00 inset;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn *,mark.ojo *{color:#1f2600 !important}
+mark.ojo{background:#faff3c;color:#1f2600;padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:var(--bg);border-radius:12px;border:1px dashed var(--line)}
+.fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr} header h1{font-size:27px} section{padding:20px 16px}}
+.lab{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.lab h3{margin:0 0 8px;font-size:16px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;display:block;background:var(--card);border-radius:10px;border:1px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+.ctrl select,.ctrl button{font:inherit;font-size:15px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.out{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.read{font-size:15.5px;color:var(--soft);margin-top:8px;min-height:24px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.step{display:flex;gap:12px;margin:10px 0}
+.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.score{font-weight:700;font-size:18px;margin-top:10px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent2);color:var(--accent2);background:var(--card);cursor:pointer;white-space:nowrap}
+.pbtn:hover,.pbtn.on{background:var(--accent2);color:#fff}
+.prob{display:none;border:2px solid var(--accent2);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--card)}
+.prob.open{display:block}
+.prob h4{margin:0 0 6px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.prob .enun{font-weight:600;margin:0 0 10px}
+.prob .pstep{display:none;gap:12px;margin:10px 0}
+.prob .pstep.show{display:flex}
+.prob .pstep b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.prob .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prob .pbar button,.check button.go{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.check{border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:18px 0 4px;background:var(--bg)}
+.check h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.check p.qq{margin:0 0 8px;font-weight:600}
+.check .opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.check .opt.ok{background:#e9f7ee;border-color:var(--ok)} .check .opt.no{background:#fdecec;border-color:var(--bad)}
+.check .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check input.num{font:inherit;width:140px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.check .cfb{margin-top:8px;font-size:15px}
+.check .cfb.ok{color:var(--ok)} .check .cfb.no{color:var(--bad)}
+.check .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.check .qscore{font-size:14px;font-weight:700;color:var(--soft)}
+.check .dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.check .dot{font:inherit;font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--card);cursor:pointer;padding:0}
+.check .dot.cur{outline:2px solid var(--accent)} .check .dot.ok{background:#e9f7ee;border-color:var(--ok)} .check .dot.no{background:#fdecec;border-color:var(--bad)}
+.check .pbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.check .pbar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.check button:disabled,.prob button:disabled{opacity:.45;cursor:default}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ptabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent2);background:var(--card);color:var(--accent2);cursor:pointer}
+.ptabs button.on{background:var(--accent2);color:#fff}
+.exam{border-left:5px solid var(--accent);background:var(--hl);border-radius:10px;padding:12px 16px;margin:18px 0 4px}
+.exam h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.exam ul{margin:0;padding-left:20px} .exam li{margin:5px 0;font-size:15.5px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.extime{font-weight:700;color:var(--accent2)}
+.exq{border-top:1px solid var(--line);padding:12px 0}
+.check .opt.sel{border-color:var(--accent2);background:var(--hl);font-weight:600}
+.exq.ok{background:#f3fbf6} .exq.no{background:#fef6f6}
+.nota{font-size:24px;font-weight:800;color:var(--ink);background:var(--card);border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.nota small{font-size:15px;font-weight:500}
+.check button.entregar{font-weight:700;border-color:var(--accent);color:var(--accent)}
+input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);margin-left:6px}
+
+.rx{display:block;font-family:Consolas,"Cambria Math",monospace;font-size:15px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.selout{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15.5px;min-height:44px}
+.seg{flex-wrap:wrap} .seg button{margin:2px 0}
+h3{color:var(--accent2)}
+.res1{background:var(--hl);border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0} .res1 h4{margin:0 0 4px;color:var(--accent2);font-size:14px;text-transform:uppercase;letter-spacing:.06em} .res1 ul{margin:0;padding-left:20px} .res1 li{margin:3px 0;font-size:15.5px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+.fig{display:block;margin:12px auto;max-width:640px;width:100%}
+.fig text{font-family:"Segoe UI",system-ui,sans-serif;font-size:13px;fill:var(--ink)}
+.cap{font-size:14px;color:var(--soft);text-align:center;margin:-4px 0 12px}
+
+/* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.lab,.card,.box,.exam,.key,.tip,.warn,details{min-width:0;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+svg{height:auto}
+.ctrl label{flex-wrap:wrap;max-width:100%;min-width:0}
+.ctrl input[type=range]{flex:1 1 120px;min-width:100px;max-width:100%}
+.ctrl select{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f,.rx,.fi,code,pre{white-space:normal;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+canvas{touch-action:pan-y}
+@media (max-width:640px){
+  html{scroll-behavior:auto}
+  body{font-size:16px}
+  .lab{padding:10px}
+  .ctrl{gap:10px 14px}
+  input.exact{width:64px}
+}
+</style>
+<script>/*movil-resize*/(function(){var add=window.addEventListener.bind(window),w=innerWidth;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var g=f;f=function(e){if(innerWidth!==w)g(e);};}return add(t,f,o);};add('resize',function(){setTimeout(function(){w=innerWidth;},0);});})();</script>
+
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">3.º de Química · Universidad de Valladolid · Material interactivo</div>
+  <h1>Materiales · Tema 8 · Propiedades magnéticas</h1>
+  <p>Diamagnetismo, paramagnetismo, ferro-, antiferro- y ferrimagnetismo; leyes de Curie y de Curie-Weiss; el momento magnético; superconductores; superintercambio en los monóxidos; histéresis y corrientes de Foucault; espinelas, granates, perovskitas, magnetoplumbita e imanes permanentes. Con simulaciones, todos los ejercicios de los apuntes resueltos y examen final.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#h1">1 · Tipos y magnitudes</a>
+  <a href="#h2">2 · Curie y momento μ</a>
+  <a href="#h3">3 · Superconductores</a>
+  <a href="#h4">4 · Monóxidos</a>
+  <a href="#h5">5 · Histéresis</a>
+  <a href="#h6">6 · Espinelas</a>
+  <a href="#h7">7 · Granates e imanes</a>
+  <a href="#ejemplo">Ejemplo</a>
+  <a href="#simul">Simulacro</a>
+  <a href="#exam">🎓 Examen final</a>
+</div></nav>
+
+<main>
+
+<!-- 1 -->
+<section id="h1">
+  <h2><span class="num">1</span>Tipos de comportamiento magnético y magnitudes</h2>
+  <p class="lead">Todo depende de dos preguntas: ¿hay electrones desapareados? y, si los hay, ¿sus momentos están desordenados u ordenados?</p>
+  <p>Cada electrón desapareado se comporta como un pequeño imán (tiene un <b>momento magnético</b>). Según cómo estén los electrones y sus momentos, un sólido puede ser:</p>
+  <ul>
+    <li><b>Diamagnético:</b> todos los electrones están <b>apareados</b>. No hay momentos permanentes; el campo externo induce un momento muy débil que se le <b>opone</b>. Lo tienen todas las sustancias, pero solo se ve cuando no hay nada más.</li>
+    <li><b>Paramagnético:</b> hay electrones <b>desapareados</b>, pero sus momentos están <b>desordenados</b> (orientados al azar por la agitación térmica). Un campo los alinea un poco a su favor.</li>
+    <li>Si los momentos se <b>ordenan</b> espontáneamente (por interacción entre ellos):
+      <ul>
+        <li>↑↑↑↑ <b>ferromagnético</b>: todos paralelos;</li>
+        <li>↑↓↑↓ <b>antiferromagnético</b>: antiparalelos e iguales, se anulan;</li>
+        <li>↑↑↑↓ (o ↑↓ con momentos distintos) <b>ferrimagnético</b>: antiparalelos pero <b>desiguales</b>, queda un momento neto.</li>
+      </ul></li>
+  </ul>
+  <svg class="fig" viewBox="0 0 640 150" role="img" aria-label="Ordenaciones de espines">
+    <defs><marker id="ar" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--accent)"/></marker>
+    <marker id="ar2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" style="fill:var(--accent2)"/></marker></defs>
+    <g style="stroke:var(--accent);stroke-width:3" marker-end="url(#ar)">
+      <line x1="20" y1="80" x2="34" y2="50" marker-end="url(#ar)"/><line x1="55" y1="55" x2="45" y2="88" marker-end="url(#ar)"/><line x1="70" y1="70" x2="100" y2="62" marker-end="url(#ar)"/><line x1="125" y1="50" x2="112" y2="84" marker-end="url(#ar)"/>
+      <line x1="185" y1="88" x2="185" y2="50" marker-end="url(#ar)"/><line x1="215" y1="88" x2="215" y2="50" marker-end="url(#ar)"/><line x1="245" y1="88" x2="245" y2="50" marker-end="url(#ar)"/><line x1="275" y1="88" x2="275" y2="50" marker-end="url(#ar)"/>
+      <line x1="345" y1="88" x2="345" y2="50" marker-end="url(#ar)"/><line x1="375" y1="50" x2="375" y2="88" marker-end="url(#ar)"/><line x1="405" y1="88" x2="405" y2="50" marker-end="url(#ar)"/><line x1="435" y1="50" x2="435" y2="88" marker-end="url(#ar)"/>
+      <line x1="505" y1="92" x2="505" y2="44" marker-end="url(#ar)"/><line x1="565" y1="92" x2="565" y2="44" marker-end="url(#ar)"/></g>
+    <g style="stroke:var(--accent2);stroke-width:3"><line x1="535" y1="56" x2="535" y2="80" marker-end="url(#ar2)"/><line x1="595" y1="56" x2="595" y2="80" marker-end="url(#ar2)"/></g>
+    <text x="35" y="125">paramagnético</text><text x="190" y="125">ferromagnético</text><text x="335" y="125">antiferromagnético</text><text x="505" y="125">ferrimagnético</text>
+    <text x="40" y="142" style="fill:var(--soft)">desordenados</text><text x="200" y="142" style="fill:var(--soft)">μ neto grande</text><text x="355" y="142" style="fill:var(--soft)">μ neto = 0</text><text x="495" y="142" style="fill:var(--soft)">μ neto = diferencia</text>
+  </svg>
+
+  <h3>Magnitudes: la analogía con los dieléctricos</h3>
+  <p>Los apuntes ponen en paralelo la polarización eléctrica (Tema 7) y la magnetización. Todo se construye igual:</p>
+  <table>
+    <tr><th>Eléctrico</th><th>Magnético</th><th>Qué es</th></tr>
+    <tr><td>P = ε₀χ<sub>e</sub>E</td><td><b>M = χH</b></td><td>respuesta del material: polarización P / <b>magnetización M</b> (momento por unidad de volumen, A/m); χ es la <b>susceptibilidad</b> (adimensional en el SI)</td></tr>
+    <tr><td>D = εE</td><td><b>B = μH</b></td><td>D, desplazamiento eléctrico / <b>B, inducción magnética</b> o densidad de flujo (T); μ, <b>permeabilidad</b></td></tr>
+    <tr><td>D = ε₀E + P</td><td><b>B = μ₀H + μ₀M</b></td><td>campo «del vacío» + contribución del material</td></tr>
+    <tr><td>D = ε₀E(1 + χ<sub>e</sub>)</td><td><b>B = μ₀H(1 + χ)</b></td><td>sustituyendo M = χH</td></tr>
+    <tr><td>ε/ε₀ = 1 + χ<sub>e</sub> = ε<sub>r</sub> = K</td><td><b>μ/μ₀ = 1 + χ = μ<sub>r</sub></b></td><td>permitividad / <b>permeabilidad relativa</b></td></tr>
+  </table>
+  <span class="f">B = μ₀(H + M) = μ₀H(1 + χ) ;   μ<sub>r</sub> = 1 + χ ;   μ₀ = 4π·10<sup>−7</sup> T·m/A</span>
+  <p>H es el <b>campo magnético aplicado</b> (A/m), lo que imponemos con una bobina; B es lo que hay realmente dentro del material. Por tanto:</p>
+  <ul>
+    <li><b>Diamagnético:</b> χ &lt; 0 y pequeña (~ −10<sup>−5</sup>) → <b>B &lt; μ₀H</b>: el material «expulsa» un poco las líneas de campo y es <b>repelido</b> por un imán.</li>
+    <li><b>Paramagnético:</b> χ &gt; 0 y pequeña (10<sup>−5</sup>–10<sup>−1</sup>; en compuestos de metales de transición, 10<sup>−3</sup>–10<sup>−1</sup>) → <b>B &gt; μ₀H</b>: concentra las líneas y es <b>atraído</b> débilmente.</li>
+    <li><b>Ferromagnético:</b> χ &gt; 0 y <b>enorme</b> (10<sup>3</sup> o más) y además depende de H (no es una constante).</li>
+    <li><b>Antiferromagnético:</b> χ &gt; 0 y pequeña.</li>
+  </ul>
+  <svg class="fig" viewBox="0 0 640 170" role="img" aria-label="Líneas de campo en un material diamagnético y en uno paramagnético">
+    <g style="fill:none;stroke:var(--ideal);stroke-width:1.4">
+      <path d="M10,30 H110 C140,30 140,22 160,22 C180,22 180,30 210,30 H300"/><path d="M10,55 H105 C125,55 130,50 160,50 C190,50 195,55 215,55 H300"/>
+      <path d="M10,85 H300"/><path d="M10,115 H105 C125,115 130,120 160,120 C190,120 195,115 215,115 H300"/><path d="M10,140 H110 C140,140 140,148 160,148 C180,148 180,140 210,140 H300"/>
+      <path d="M340,25 H420 C440,25 445,45 480,45 C515,45 520,25 540,25 H630"/><path d="M340,55 H425 C445,55 455,68 480,68 C505,68 515,55 535,55 H630"/>
+      <path d="M340,85 H630"/><path d="M340,115 H425 C445,115 455,102 480,102 C505,102 515,115 535,115 H630"/><path d="M340,145 H420 C440,145 445,125 480,125 C515,125 520,145 540,145 H630"/></g>
+    <circle cx="160" cy="85" r="48" style="fill:var(--hl);fill-opacity:.55;stroke:var(--accent);stroke-width:2"/>
+    <circle cx="480" cy="85" r="48" style="fill:var(--hl);fill-opacity:.55;stroke:var(--accent2);stroke-width:2"/>
+    <text x="95" y="166">diamagnético (χ &lt; 0)</text><text x="410" y="166">paramagnético (χ &gt; 0)</text><text x="270" y="20" style="fill:var(--soft)">H →</text>
+  </svg>
+  <p class="cap">Como en la figura de apoyo del tema («diamag»): el diamagnético aparta las líneas de campo (menos densidad dentro); el paramagnético las atrae hacia su interior.</p>
+
+  <h3>Tabla de susceptibilidades (material de apoyo «diamag», tabla 9.1)</h3>
+  <table>
+    <tr><th>Comportamiento</th><th>χ típica</th><th>Al subir T, χ…</th><th>¿Depende de H?</th></tr>
+    <tr><td>Diamagnetismo</td><td>−8·10<sup>−6</sup> (Cu); −1 (superconductores)</td><td>no cambia</td><td>no</td></tr>
+    <tr><td>Paramagnetismo</td><td>10<sup>−3</sup>–10<sup>−1</sup> (compuestos de metales de transición)</td><td>disminuye</td><td>no</td></tr>
+    <tr><td>Paramagnetismo de Pauli</td><td>8,3·10<sup>−4</sup> (Mn)</td><td>no cambia</td><td>sí</td></tr>
+    <tr><td>Ferromagnetismo</td><td>5·10<sup>3</sup> (Fe)</td><td>disminuye</td><td>sí</td></tr>
+    <tr><td>Antiferromagnetismo</td><td>0–10<sup>−2</sup></td><td>aumenta (hasta T<sub>N</sub>)</td><td>(sí)</td></tr>
+  </table>
+  <p>El <b>paramagnetismo de Pauli</b> es el de los <b>metales</b>: solo los electrones cerca del nivel de Fermi pueden girar su espín, así que es débil y casi no depende de T. El «sí» de la columna «¿Depende de H?» es lo que da la tabla 9.1 del libro; a los campos habituales la χ de Pauli apenas cambia con H.</p>
+
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que con un imán «levita el material [diamagnético] a T. a.» y que para levitar basta con χ &lt; 0 y «↑H». Matices: la fuerza sobre un diamagnético es proporcional a χ y al <b>gradiente</b> del campo (a B·dB/dz), no al campo en sí; en un campo uniforme no hay fuerza. Como |χ| ~ 10<sup>−5</sup>, un diamagnético normal solo levita con campos muy intensos y muy inhomogéneos (se ha hecho levitar agua y hasta una rana con electroimanes de unos 16 T). Con un imán corriente solo levitan los muy diamagnéticos (grafito pirolítico, bismuto) y, sobre todo, los <b>superconductores</b> (χ = −1, apartado 3).</div>
+
+  <div class="lab">
+    <h3>Simulación · magnetización y campo dentro del material</h3>
+    <canvas id="cvMag" height="300"></canvas>
+    <div class="ctrl">
+      <label>Material <select id="mgM"><option value="cu">Cobre (dia, χ = −8·10⁻⁶)</option><option value="sc">Superconductor (χ = −1)</option><option value="pa" selected>Sal paramagnética (χ = 10⁻³)</option><option value="pauli">Mn metálico (Pauli, χ = 8,3·10⁻⁴)</option><option value="fe">Hierro (ferro, χ inicial = 5·10³)</option></select></label>
+      <label>H aplicado (kA/m) <input id="mgH" type="range" min="0" max="100" step="0.1" value="40"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>M frente a H (material elegido)</span><span id="mgRef" style="display:none"><i style="background:var(--ideal)"></i>M = H (referencia, χ = 1; solo con el superconductor)</span></div>
+    <div class="read" id="mgR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Para el hierro se usa un modelo de saturación M = M<sub>s</sub>·tanh(χH/M<sub>s</sub>) con M<sub>s</sub> ≈ 1,7·10<sup>6</sup> A/m: la χ «constante» solo vale a campos bajos. El superconductor se dibuja solo hasta su campo crítico (aquí, 50 kA/m, orientativo).</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> e⁻ apareados → <b>dia</b> (χ &lt; 0, pequeña). e⁻ desapareados desordenados → <b>para</b> (χ &gt; 0, pequeña). Ordenados: <b>ferro</b> ↑↑ (χ enorme), <b>antiferro</b> ↑↓ (χ pequeña), <b>ferri</b> ↑↓ desiguales (neto ≠ 0). <b>B = μ₀H(1 + χ)</b>, μ<sub>r</sub> = 1 + χ.</div>
+  <details><summary>Completa la teoría: definiciones y detalles de examen</summary>
+    <ul>
+      <li><b>H</b> (A/m): campo aplicado. <b>M</b> (A/m): momento magnético por unidad de volumen. <b>B</b> (T = Wb/m²): inducción, «densidad de líneas de fuerza».</li>
+      <li><b>χ</b> en el SI (volúmica) es adimensional. En muchos libros de química se da la χ molar en unidades cgs (cm³/mol); el análisis de Curie del apartado 2 usa esas unidades.</li>
+      <li>El diamagnetismo es <b>universal</b> (lo tienen todos los átomos, porque todos tienen pares de electrones) y no depende de T.</li>
+      <li>La diferencia entre dia y para se ve en una <b>balanza de Gouy</b>: el diamagnético pesa menos con el campo encendido (es expulsado) y el paramagnético pesa más (es atraído).</li>
+      <li>Ferro, antiferro y ferri son estados <b>cooperativos</b>: aparecen por interacción entre momentos vecinos y desaparecen al calentar (T<sub>C</sub> o T<sub>N</sub>; apartado 2).</li>
+      <li>Un ferromagnético no tiene una χ única: depende del campo y de la historia del material (histéresis, apartado 5).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Dia: e⁻ apareados, χ ≈ −10⁻⁵, B &lt; μ₀H, repelido.</li><li>Para: e⁻ desapareados al azar, χ &gt; 0 pequeña, atraído.</li><li>Ferro ↑↑↑, antiferro ↑↓↑↓, ferri ↑↑↑↓: orden cooperativo.</li><li>M = χH; B = μ₀(H + M) = μ₀H(1 + χ); μ<sub>r</sub> = 1 + χ.</li><li><mark class="ojo">⚠️ Trampa: para levitar no basta un campo grande; hace falta χ &lt; 0 y un gradiente fuerte.</mark></li></ul></div>
+</section>
+
+<!-- 2 -->
+<section id="h2">
+  <h2><span class="num">2</span>Dependencia con la temperatura: Curie, Curie-Weiss y el momento magnético</h2>
+  <p class="lead">El calor desordena los momentos: así se reconoce cada tipo de material y se mide cuántos electrones desapareados tiene.</p>
+  <h3>Ley de Curie y ley de Curie-Weiss</h3>
+  <p>En un <b>paramagnético ideal</b> los momentos no interaccionan entre sí; el campo los intenta alinear y la agitación térmica los desordena. Resultado, la <b>ley de Curie</b>:</p>
+  <span class="f">χ = <span class="frac"><span>C</span><span>T</span></span>   (paramagnético ideal)  ;   χ = <span class="frac"><span>C</span><span>T − θ</span></span>   (Curie-Weiss)</span>
+  <p>C es la <b>constante de Curie</b> (proporcional a μ²). Si los momentos interaccionan, se usa la <b>ley de Curie-Weiss</b>, con la <b>constante de Weiss θ</b>:</p>
+  <ul>
+    <li><b>θ &gt; 0</b>: los vecinos tienden a ponerse <b>paralelos</b> (interacción ferromagnética). θ ≈ T<sub>C</sub>, la <b>temperatura de Curie</b>: por debajo, el material es ferromagnético; por encima, paramagnético.</li>
+    <li><b>θ &lt; 0</b>: los vecinos tienden a ponerse <b>antiparalelos</b> (antiferromagnética). El orden aparece por debajo de la <b>temperatura de Néel, T<sub>N</sub></b>; |θ| es del orden de T<sub>N</sub> (en la práctica, a menudo bastante mayor).</li>
+    <li><b>θ = 0</b>: paramagnético ideal (Curie).</li>
+  </ul>
+  <p>Representando <b>1/χ frente a T</b> se obtienen rectas de pendiente 1/C que cortan el eje T en θ: en el origen (para), a la derecha (ferro) o a la izquierda (antiferro).</p>
+  <svg class="fig" viewBox="0 0 640 220" role="img" aria-label="1/chi frente a T para para, ferro y antiferro">
+    <g style="stroke:var(--soft);stroke-width:1.5;fill:none"><path d="M60,195 H620"/><path d="M200,195 V15"/></g>
+    <text x="606" y="214">T</text><text x="168" y="22">1/χ</text>
+    <line x1="200" y1="195" x2="370" y2="30" style="stroke:var(--real);stroke-width:2.5"/>
+    <line x1="330" y1="195" x2="500" y2="30" style="stroke:var(--third);stroke-width:2.5"/>
+    <line x1="90" y1="195" x2="260" y2="30" style="stroke:var(--ideal);stroke-width:2.5;stroke-dasharray:6 4"/>
+    <text x="300" y="60" style="fill:var(--real)">para (θ = 0)</text><text x="440" y="110" style="fill:var(--third)">ferro: θ ≈ T<tspan baseline-shift="sub" font-size="10">C</tspan> &gt; 0</text><text x="60" y="110" style="fill:var(--ideal)">antiferro: θ &lt; 0</text>
+    <text x="320" y="213">θ</text><text x="62" y="213">θ (&lt; 0)</text>
+  </svg>
+  <p class="cap">Solo es válido en la zona <b>paramagnética</b> (por encima de T<sub>C</sub> o de T<sub>N</sub>).</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «para un ferromagnético χ = C/(T − θ)». La ley de Curie-Weiss describe al ferromagnético <b>solo por encima de T<sub>C</sub></b>, cuando ya se ha vuelto paramagnético. Por debajo de T<sub>C</sub> la χ es enorme, depende del campo y de la historia (histéresis) y no sigue ninguna ley sencilla. Lo mismo para el antiferromagnético con θ &lt; 0: la ley vale por encima de T<sub>N</sub>.</div>
+  <h3>χ frente a T</h3>
+  <ul>
+    <li><b>Ferro:</b> χ muy grande a baja T; cae al calentar y en T<sub>C</sub> pasa a la zona paramagnética (↑T, ↓χ).</li>
+    <li><b>Antiferro:</b> χ <b>aumenta</b> con T hasta un <b>máximo en T<sub>N</sub></b> (al calentar se rompe el orden antiparalelo y los momentos responden mejor) y después disminuye siguiendo Curie-Weiss.</li>
+  </ul>
+  <p><b>T<sub>N</sub></b> = temperatura a partir de la cual un antiferromagnético pierde el orden antiparalelo de sus espines y se vuelve paramagnético.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que en T<sub>N</sub> «los materiales antiferromagnéticos pierden la ordenación de los dominios». Lo que se pierde es el <b>orden antiparalelo de largo alcance de los espines</b> (de los momentos atómicos). Los <b>dominios</b> son otra cosa: regiones de un ferro- o ferrimagnético con la magnetización en la misma dirección (apartado 5).</div>
+
+  <h3>El momento magnético μ</h3>
+  <p>El momento de un ion tiene contribución de espín (S) y orbital (L). En magnetones de Bohr (μ<sub>B</sub> = 9,274·10<sup>−24</sup> J/T):</p>
+  <span class="f">μ = √[g²S(S + 1) + L(L + 1)]   →   (L ≈ 0)   μ<sub>s</sub> = g√[S(S + 1)] = √[n(n + 2)]</span>
+  <p>con g ≈ 2 (factor giromagnético del electrón) y S = n·½ (n = número de e⁻ desapareados). En los sólidos con metales de la primera serie el campo cristalino «apaga» casi del todo el momento orbital, por eso la <b>1.ª aproximación</b> L(L+1) ≈ 0 funciona bien: es el <b>momento de solo espín</b>.</p>
+  <p>Los apuntes hacen una <b>2.ª aproximación</b>, S(S + 1) ≈ S², y llegan a <b>μ = gS = 2·n·½ = n</b>: el momento en μ<sub>B</sub> es igual al número de electrones desapareados. Es la regla que se usa en las ferritas y granates (apartados 6 y 7).</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> μ = √(g²S²) = gS como si fuera una simple aproximación de la fórmula anterior. Son dos magnitudes distintas: <b>μ<sub>ef</sub> = g√[S(S+1)] = √[n(n+2)]</b> es el momento <b>efectivo</b> que se mide en un <b>paramagnético</b> (ley de Curie); <b>μ<sub>sat</sub> = gS = n</b> es el momento <b>de saturación</b> de un ion cuyos espines están <b>ordenados</b> (ferro- y ferrimagnéticos a 0 K). Para Fe³⁺ (n = 5): 5,92 μ<sub>B</sub> en un paramagnético y 5 μ<sub>B</sub> en una ferrita. Usa √[n(n+2)] con datos de Curie y n en los recuentos de ferritas.</div>
+  <p>Relación práctica con la constante de Curie (χ molar en cm³/mol, unidades cgs): <b>C ≈ μ<sub>ef</sub>²/8</b>, es decir <b>μ<sub>ef</sub> ≈ 2,828√C = 2,828√(χ(T − θ))</b>. ↑μ → ↑M.</p>
+  <table>
+    <tr><th>n (e⁻ desapareados)</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+    <tr><td>μ<sub>ef</sub> = √[n(n+2)] (μ<sub>B</sub>)</td><td>1,73</td><td>2,83</td><td>3,87</td><td>4,90</td><td>5,92</td></tr>
+    <tr><td>μ<sub>sat</sub> = n (μ<sub>B</sub>)</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td></tr>
+    <tr><td>C ≈ μ<sub>ef</sub>²/8 (cm³·K·mol⁻¹)</td><td>0,375</td><td>1,00</td><td>1,875</td><td>3,00</td><td>4,375</td></tr>
+  </table>
+
+  <div class="lab">
+    <h3>Simulación · ley de Curie-Weiss (1/χ y χ frente a T)</h3>
+    <canvas id="cvCW" height="320"></canvas>
+    <div class="ctrl">
+      <label>Vista <select id="cwV"><option value="inv">1/χ frente a T</option><option value="chi">χ frente a T</option></select></label>
+      <label>e⁻ desapareados n <input id="cwN" type="range" min="1" max="7" step="1" value="5"></label>
+      <label>θ (K) <input id="cwT" type="range" min="-400" max="400" step="1" value="-100"></label>
+      <label>T de lectura (K) <input id="cwX" type="range" min="1" max="800" step="1" value="300"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>material elegido (Curie-Weiss)</span><span><i style="background:var(--ideal)"></i>paramagnético ideal con la misma C (θ = 0)</span></div>
+    <div class="read" id="cwR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">C = n(n+2)/8 cm³·K/mol (solo espín). La recta solo se dibuja en la zona paramagnética: T &gt; θ si θ &gt; 0 (por debajo, ferromagnético) y, si θ &lt; 0, se supone T<sub>N</sub> ≈ |θ|/3 (orientativo; en los óxidos reales la relación varía).</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Para: χ = C/T. Con interacciones: χ = C/(T − θ), válida solo en la zona paramagnética. θ &gt; 0 → ferro (θ ≈ T<sub>C</sub>); θ &lt; 0 → antiferro. Antiferro: χ máxima en T<sub>N</sub>. μ<sub>ef</sub> = √[n(n+2)] (paramagnético) ; μ<sub>sat</sub> = n (ordenado).</div>
+  <details><summary>Completa la teoría: lo que más se pregunta</summary>
+    <ul>
+      <li><b>Cómo obtener C y θ:</b> recta 1/χ = T/C − θ/C → pendiente 1/C; corte con el eje T (1/χ = 0) en T = θ.</li>
+      <li><b>Cómo obtener n:</b> μ<sub>ef</sub> = 2,828√C y se compara con √[n(n+2)].</li>
+      <li><b>Momento orbital:</b> si no está apagado (p. ej., Co²⁺ de alto espín, S = 3/2, L = 3), μ = √[4S(S+1) + L(L+1)] = 5,20 μ<sub>B</sub>, por encima del solo espín (3,87). En los lantánidos (orbitales f internos) el orbital no se apaga.</li>
+      <li><b>Valores de referencia:</b> T<sub>C</sub>(Fe) ≈ 1043 K (770 °C); T<sub>C</sub>(Ni) ≈ 630 K; T<sub>C</sub>(Co) ≈ 1390 K.</li>
+      <li><b>Por qué la χ del antiferro sube con T por debajo de T<sub>N</sub>:</b> el orden antiparalelo «bloquea» los momentos; al calentar se debilita y el campo los orienta mejor.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Curie: χ = C/T. Curie-Weiss: χ = C/(T − θ).</li><li>1/χ frente a T: pendiente 1/C; corte en θ (0 para, + ferro, − antiferro).</li><li>Ferro: ↑T ↓χ; paramagnético por encima de T<sub>C</sub>. Antiferro: máximo de χ en T<sub>N</sub>.</li><li>μ<sub>ef</sub> = √[n(n+2)] ≈ 2,828√C; μ<sub>sat</sub> = n.</li><li><mark class="ojo">⚠️ Trampa: Curie-Weiss no vale por debajo de T<sub>C</sub>.</mark></li></ul></div>
+</section>
+
+<!-- 3 -->
+<section id="h3">
+  <h2><span class="num">3</span>Superconductores: el diamagnético perfecto</h2>
+  <p class="lead">Por debajo de su temperatura crítica, un superconductor no deja entrar el campo magnético: B = 0 dentro.</p>
+  <p>Un superconductor tiene resistencia nula por debajo de su <b>temperatura crítica T<sub>c</sub></b> (Tema 7). Además expulsa el campo magnético de su interior (<b>efecto Meissner</b>). Partiendo de la ecuación del apartado 1:</p>
+  <span class="f">B = μ₀H + μ₀χH = μ₀H(1 + χ) = 0 ;  μ₀ ≠ 0, H ≠ 0  →  1 + χ = 0  →  <b>χ = −1</b></span>
+  <p>Es un <b>diamagnético perfecto</b>: por eso un imán levita sobre un superconductor enfriado (el superconductor «repele» todas las líneas de campo).</p>
+  <h3>Tipo 1 y tipo 2</h3>
+  <svg class="fig" viewBox="0 0 640 210" role="img" aria-label="Diagramas H-T de superconductores de tipo 1 y tipo 2">
+    <g style="stroke:var(--soft);stroke-width:1.5;fill:none"><path d="M50,180 H290 M50,180 V20"/><path d="M370,180 H610 M370,180 V20"/></g>
+    <path d="M50,60 Q160,70 220,180" style="fill:var(--hl);stroke:var(--real);stroke-width:2.5"/>
+    <path d="M370,45 Q490,55 540,180" style="fill:none;stroke:var(--third);stroke-width:2.5"/>
+    <path d="M370,95 Q470,105 540,180" style="fill:none;stroke:var(--real);stroke-width:2.5"/>
+    <text x="30" y="64">H<tspan baseline-shift="sub" font-size="10">c</tspan></text><text x="70" y="150">superconductor</text><text x="190" y="80">normal</text><text x="214" y="198">T<tspan baseline-shift="sub" font-size="10">c</tspan></text><text x="282" y="198">T</text><text x="38" y="20">H</text>
+    <text x="342" y="49">H<tspan baseline-shift="sub" font-size="10">c2</tspan></text><text x="342" y="99">H<tspan baseline-shift="sub" font-size="10">c1</tspan></text><text x="420" y="85" style="fill:var(--third)">mixto (vórtices)</text><text x="385" y="160">superconductor</text><text x="535" y="80">normal</text><text x="534" y="198">T<tspan baseline-shift="sub" font-size="10">c</tspan></text><text x="602" y="198">T</text>
+    <text x="120" y="206" style="fill:var(--soft)">Tipo 1</text><text x="460" y="206" style="fill:var(--soft)">Tipo 2</text>
+  </svg>
+  <ul>
+    <li><b>Tipo 1</b> (metales puros: Pb, Hg, Sn, Al…): una sola curva crítica H<sub>c</sub>(T). Por debajo, expulsión total del campo; por encima, estado normal. H<sub>c</sub> es pequeño (centésimas de tesla), así que no sirven para imanes.</li>
+    <li><b>Tipo 2</b> (aleaciones y compuestos: Nb–Ti, Nb₃Sn, YBa₂Cu₃O₇…): dos campos críticos. Por debajo de H<sub>c1</sub>, expulsión total; entre H<sub>c1</sub> y H<sub>c2</sub>, <b>estado mixto o de vórtices</b>: el campo «traspasa» el material por tubos de flujo (vórtices) rodeados de material superconductor; por encima de H<sub>c2</sub>, normal. H<sub>c2</sub> puede ser de decenas de tesla: son los de las bobinas superconductoras (resonancia magnética, RMN).</li>
+  </ul>
+  <p>La curva crítica se describe bien con la relación empírica:</p>
+  <span class="f">H<sub>c</sub>(T) ≈ H<sub>c</sub>(0)·[1 − (T/T<sub>c</sub>)²]</span>
+  <table>
+    <tr><th>Tipo 1</th><th>T<sub>c</sub> (K)</th><th>B<sub>c</sub>(0) = μ₀H<sub>c</sub>(0) (T)</th></tr>
+    <tr><td>Al</td><td>1,18</td><td>0,0105</td></tr>
+    <tr><td>Sn</td><td>3,72</td><td>0,0305</td></tr>
+    <tr><td>Hg</td><td>4,15</td><td>0,0411</td></tr>
+    <tr><td>Pb</td><td>7,19</td><td>0,0803</td></tr>
+  </table>
+  <p style="font-size:14px;color:var(--soft)">Valores de Callister (tabla de temperaturas y campos críticos de superconductores).</p>
+
+  <div class="lab">
+    <h3>Simulación · diagrama H–T de un superconductor de tipo 1</h3>
+    <canvas id="cvSC" height="320"></canvas>
+    <div class="ctrl">
+      <label>Metal <select id="scM"><option value="Al">Al</option><option value="Sn">Sn</option><option value="Hg">Hg</option><option value="Pb" selected>Pb</option></select></label>
+      <label>T (K) <input id="scT" type="range" min="0" max="8" step="0.01" value="4.2"></label>
+      <label>B aplicado (mT) <input id="scB" type="range" min="0" max="90" step="0.1" value="30"></label>
+    </div>
+    <div class="read" id="scR"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Superconductor: B = 0 dentro → <b>χ = −1</b>, diamagnético perfecto (Meissner) → levitación. Tipo 1: un H<sub>c</sub>, pequeño. Tipo 2: H<sub>c1</sub> y H<sub>c2</sub>; entre ambos, vórtices por los que pasa el campo. H<sub>c</sub>(T) = H<sub>c</sub>(0)[1 − (T/T<sub>c</sub>)²].</div>
+  <details><summary>Completa la teoría: matices de examen</summary>
+    <ul>
+      <li>El efecto Meissner es más que «resistencia cero»: un conductor perfecto conservaría el campo que tuviera dentro; el superconductor lo <b>expulsa</b> también si se enfría con el campo puesto.</li>
+      <li>El campo no se anula de golpe en la superficie: penetra una capa muy fina (longitud de penetración, del orden de decenas de nm).</li>
+      <li>Superar H<sub>c</sub> (o la corriente crítica, que crea su propio campo) destruye la superconductividad aunque T &lt; T<sub>c</sub>.</li>
+      <li>Los superconductores de alta T<sub>c</sub> (cupratos como YBa₂Cu₃O₇, T<sub>c</sub> ≈ 92 K) son de tipo 2 y se enfrían con N₂ líquido (77 K).</li>
+      <li>La explicación microscópica de los clásicos es la teoría BCS (pares de Cooper), vista en el Tema 7.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>B = 0 → 1 + χ = 0 → χ = −1.</li><li>Tipo 1: metales puros, un campo crítico pequeño.</li><li>Tipo 2: H<sub>c1</sub> &lt; H &lt; H<sub>c2</sub> estado mixto (vórtices); bobinas de RMN.</li><li>H<sub>c</sub>(T) = H<sub>c</sub>(0)[1 − (T/T<sub>c</sub>)²].</li><li><mark class="ojo">⚠️ Trampa: en el estado mixto el campo SÍ entra (por los vórtices).</mark></li></ul></div>
+</section>
+
+<!-- 4 -->
+<section id="h4">
+  <h2><span class="num">4</span>Monóxidos de metales de transición y superintercambio</h2>
+  <p class="lead">TiO conduce como un metal y MnO es un aislante antiferromagnético: todo depende de lo compactos que sean los orbitales d.</p>
+  <p>Los monóxidos MO de la primera serie de transición tienen estructura tipo NaCl, pero sus propiedades cambian a lo largo de la serie:</p>
+  <table>
+    <tr><th>TiO</th><th>VO</th><th>CrO</th><th>MnO</th><th>FeO</th><th>CoO</th><th>NiO</th></tr>
+    <tr><td colspan="2">orbitales d <b>más difusos</b>: se solapan y forman bandas anchas → conductores metálicos</td><td>no es estable</td><td colspan="4">orbitales d <b>más compactos</b> (localizados) → aislantes <b>antiferromagnéticos</b></td></tr>
+  </table>
+  <p>Al avanzar en la serie aumenta la <b>carga nuclear efectiva Z*</b>: los orbitales d se contraen, se hacen más localizados y dejan de solaparse entre metales vecinos. Los electrones d se quedan en sus iones (desapareados) y la única forma que tienen de «comunicarse» es a través del oxígeno: el <b>superintercambio</b>.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que TiO, VO (y CrO) son «diamagnéticos». TiO y VO son <b>conductores metálicos</b>: sus orbitales d (t<sub>2g</sub>) se solapan y forman una banda parcialmente llena (West). Sus electrones están en una banda deslocalizada, no en iones aislados, así que no siguen la ley de Curie; su respuesta magnética es débil y casi independiente de T (paramagnetismo de Pauli, como el Mn de la tabla del apartado 1). Lo importante de la comparación es esto: <b>al principio, metálicos y sin orden magnético; al final, aislantes antiferromagnéticos.</b></div>
+
+  <h3>El mecanismo de superintercambio (MnO)</h3>
+  <p>Mn²⁺ es d⁵ de alto espín (5 e⁻ desapareados). En la cadena lineal Mn–O–Mn (180°), un orbital d del Mn²⁺ con un electrón solapa con un orbital p lleno del O²⁻:</p>
+  <svg class="fig" viewBox="0 0 640 150" role="img" aria-label="Superintercambio Mn-O-Mn">
+    <ellipse cx="110" cy="70" rx="70" ry="30" style="fill:var(--hl);stroke:var(--real);stroke-width:2"/>
+    <ellipse cx="270" cy="70" rx="55" ry="26" style="fill:var(--card);stroke:var(--third);stroke-width:2"/>
+    <ellipse cx="370" cy="70" rx="55" ry="26" style="fill:var(--card);stroke:var(--third);stroke-width:2"/>
+    <ellipse cx="530" cy="70" rx="70" ry="30" style="fill:var(--hl);stroke:var(--real);stroke-width:2"/>
+    <text x="80" y="76" style="font-size:22px;fill:var(--real)">↑</text><text x="250" y="78" style="font-size:22px;fill:var(--third)">↓</text><text x="350" y="78" style="font-size:22px;fill:var(--third)">↑</text><text x="545" y="76" style="font-size:22px;fill:var(--real)">↓</text>
+    <text x="90" y="125">Mn²⁺ (d)</text><text x="290" y="125">O²⁻ (p, lleno ↑↓)</text><text x="500" y="125">Mn²⁺ (d)</text>
+    <text x="150" y="25" style="fill:var(--soft)">solapamiento: espín opuesto (Pauli)</text><text x="380" y="25" style="fill:var(--soft)">el otro e⁻ del O, hacia el otro Mn</text>
+  </svg>
+  <ol>
+    <li>El electrón p del oxígeno que solapa con el Mn de la izquierda debe tener espín <b>opuesto</b> al del Mn (exclusión de Pauli en el enlace parcialmente covalente).</li>
+    <li>El otro electrón del mismo orbital p (que tiene espín contrario, porque el orbital p está lleno) apunta hacia el Mn de la derecha y, por la misma razón, obliga a ese Mn a tener espín <b>opuesto</b> a él.</li>
+    <li>Resultado: los dos Mn²⁺ quedan con espines <b>antiparalelos</b> aunque estén lejos (unos 4,4 Å) y sin contacto directo: <b>antiferromagnetismo</b>.</li>
+  </ol>
+  <p>En la estructura NaCl, los Mn²⁺ forman planos (111) con espines paralelos dentro de cada plano y antiparalelos entre planos vecinos. Por debajo de T<sub>N</sub> esto se ve por difracción de neutrones (que «ven» los espines): la celda magnética tiene arista doble que la cristalográfica.</p>
+
+  <div class="lab">
+    <h3>Simulación · susceptibilidad de un monóxido antiferromagnético</h3>
+    <canvas id="cvAF" height="320"></canvas>
+    <div class="ctrl">
+      <label>Óxido <select id="afO"><option value="Mn" selected>MnO (Mn²⁺ d⁵)</option><option value="Fe">FeO (Fe²⁺ d⁶)</option><option value="Co">CoO (Co²⁺ d⁷)</option><option value="Ni">NiO (Ni²⁺ d⁸)</option></select></label>
+      <label>T de lectura (K) <input id="afT" type="range" min="5" max="800" step="1" value="300"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>χ (forma cualitativa por debajo de T<sub>N</sub>; Curie-Weiss por encima)</span><span><i style="background:var(--third)"></i>T<sub>N</sub></span></div>
+    <div class="read" id="afR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">T<sub>N</sub> y θ aproximados de la bibliografía (varían algo según la fuente): MnO ≈ 120 K y −610 K; FeO ≈ 198 K y −570 K; CoO ≈ 291 K y −330 K; NiO ≈ 525 K y ≈ −2000 K. C de solo espín. La forma por debajo de T<sub>N</sub> es solo orientativa (muestra en polvo).</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> ↑Z* a lo largo de la serie → orbitales d más compactos → electrones localizados. TiO, VO: bandas anchas, metálicos. MnO–NiO: aislantes antiferromagnéticos por <b>superintercambio</b> M–O–M a 180°: el O²⁻ obliga a los dos metales a tener espines opuestos (Pauli).</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Superintercambio</b> = interacción magnética entre dos cationes a través de un anión intermedio (O²⁻), no por contacto directo. A 180° suele ser antiferromagnética.</li>
+      <li>El mismo mecanismo explica las ferritas (apartado 6): el acoplamiento A–O–B es antiferromagnético y el más fuerte.</li>
+      <li>Al calentar por encima de T<sub>N</sub>, la agitación térmica rompe el orden antiparalelo: el óxido pasa a paramagnético (Curie-Weiss con θ &lt; 0).</li>
+      <li>|θ| suele ser mayor que T<sub>N</sub> (en MnO, unas 5 veces) porque hay interacciones con vecinos más lejanos que compiten.</li>
+      <li>NiO, con el T<sub>N</sub> más alto de la serie, es antiferromagnético a temperatura ambiente; MnO, FeO y CoO (T<sub>N</sub> ≈ 291 K, justo por debajo) no: son paramagnéticos a 298 K.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>TiO, VO: metálicos (solapamiento d–d). CrO: inestable.</li><li>MnO, FeO, CoO, NiO: aislantes antiferromagnéticos.</li><li>Causa: ↑Z* → orbitales más compactos → localizados → superintercambio.</li><li>Mn↑–O(↓↑)–Mn↓: Pauli fuerza el antiparalelo.</li><li><mark class="ojo">⚠️ Trampa: TiO y VO no son «diamagnéticos» en sentido estricto: son metálicos.</mark></li></ul></div>
+</section>
+
+<!-- 5 -->
+<section id="h5">
+  <h2><span class="num">5</span>Ferromagnéticos: dominios, histéresis y corrientes de Foucault</h2>
+  <p class="lead">Un ferromagnético recuerda el campo que ha sufrido. Cuánto recuerda y cuánto cuesta borrarlo decide si sirve para un imán o para un transformador.</p>
+  <h3>Dominios y ciclo de histéresis</h3>
+  <p>Un ferromagnético por debajo de T<sub>C</sub> está dividido en <b>dominios</b>: regiones donde todos los momentos son paralelos, pero con distinta orientación de un dominio a otro (así se reduce la energía del campo que sale del material). Sin campo, la magnetización total puede ser nula. Al aplicar H, crecen los dominios orientados a favor (las paredes se desplazan) y al final giran los demás: se llega a la <b>saturación, M<sub>s</sub></b>.</p>
+  <p>Si después se quita el campo, las paredes no vuelven del todo: queda una <b>magnetización remanente M<sub>R</sub></b> (el «magnetismo residual»). Para anularla hay que aplicar un campo opuesto, el <b>campo coercitivo H<sub>c</sub></b>. Recorriendo H entre +H<sub>máx</sub> y −H<sub>máx</sub> se obtiene el <b>ciclo de histéresis</b>. Los ferroeléctricos (Tema 7) tienen un ciclo análogo P–E.</p>
+  <svg class="fig" viewBox="0 0 640 230" role="img" aria-label="Ciclos de histéresis blando y duro">
+    <g style="stroke:var(--soft);stroke-width:1.3;fill:none"><path d="M20,115 H300 M160,15 V215"/><path d="M340,115 H620 M480,15 V215"/></g>
+    <path d="M60,175 C120,170 150,60 175,45 L270,40 M260,55 C200,60 170,170 145,185 L50,190" style="fill:none;stroke:var(--real);stroke-width:2.5"/>
+    <path d="M360,185 L410,185 C420,185 425,50 440,45 L600,40 M600,45 L550,45 C540,45 535,185 520,185 L360,190" style="fill:none;stroke:var(--third);stroke-width:2.5"/>
+    <text x="164" y="28">M</text><text x="290" y="132">H</text><text x="165" y="70" style="fill:var(--real)">M<tspan baseline-shift="sub" font-size="10">R</tspan></text><text x="128" y="132" style="fill:var(--real)">−H<tspan baseline-shift="sub" font-size="10">c</tspan></text><text x="240" y="32" style="fill:var(--real)">M<tspan baseline-shift="sub" font-size="10">s</tspan></text>
+    <text x="484" y="28">M</text><text x="610" y="132">H</text><text x="485" y="60" style="fill:var(--third)">M<tspan baseline-shift="sub" font-size="10">R</tspan></text><text x="392" y="132" style="fill:var(--third)">−H<tspan baseline-shift="sub" font-size="10">c</tspan></text>
+    <text x="70" y="222" style="fill:var(--soft)">BLANDO: estrecho, H<tspan baseline-shift="sub" font-size="9">c</tspan> pequeño</text><text x="380" y="222" style="fill:var(--soft)">DURO: ancho, H<tspan baseline-shift="sub" font-size="9">c</tspan> y M<tspan baseline-shift="sub" font-size="9">R</tspan> grandes</text>
+  </svg>
+  <table>
+    <tr><th></th><th>Blando</th><th>Duro</th></tr>
+    <tr><td>Área del ciclo (A)</td><td>pequeña → pocas pérdidas</td><td>grande</td></tr>
+    <tr><td>H<sub>c</sub></td><td>pequeño: se imanta y desimanta con facilidad (las paredes de dominio se mueven fácilmente)</td><td>grande: cuesta desimantarlo</td></tr>
+    <tr><td>M<sub>R</sub></td><td>menor</td><td>mayor</td></tr>
+    <tr><td>Usos</td><td>núcleos de transformadores, motores y electroimanes; cabezas lectoras</td><td>imanes permanentes; almacenamiento de información (cintas, discos)</td></tr>
+    <tr><td>Ejemplos</td><td>Fe–Si, permalloy (Fe–Ni), ferritas blandas (Mn–Zn, Ni–Zn)</td><td>BaFe₁₂O₁₉, SmCo₅, Nd₂Fe₁₄B, alnico</td></tr>
+  </table>
+  <p>El <b>área del ciclo</b> es la energía disipada como calor en cada vuelta, por unidad de volumen: W = ∮H dB (J/m³). La potencia perdida es <b>P = W·f·V</b>. Cosas que «sujetan» las paredes de dominio (impurezas, bordes de grano, precipitados, tensiones) aumentan H<sub>c</sub> y endurecen el material.</p>
+
+  <h3>Corrientes de Foucault (de Eddy)</h3>
+  <p>En corriente <b>alterna</b> el flujo dentro del núcleo cambia continuamente y, por la ley de Faraday, induce en el propio material unas corrientes circulares: las <b>corrientes de Foucault</b> (o de Eddy). Disipan energía por efecto Joule, Q = I²R. Su potencia, en una chapa de espesor d:</p>
+  <span class="f">P<sub>Foucault</sub> ≈ <span class="frac"><span>π² B<sub>máx</sub>² d² f²</span><span>6 ρ</span></span>   (W/m³)</span>
+  <p>Crecen con el cuadrado de la frecuencia y del espesor y bajan con la <b>resistividad ρ</b>: ↑R → ↓corrientes → ↓pérdidas. Por eso los núcleos se hacen de <b>chapas finas aisladas</b> de Fe–Si (el Si sube ρ) y, a frecuencias altas, de <b>ferritas</b>, que son aislantes.</p>
+  <p><b>El transformador</b> cambia la tensión con distinto número de espiras en el primario y en el secundario. Su núcleo debe tener pocas pérdidas de calor: <b>material BLANDO</b> (↓A → ↓pérdidas por histéresis) y <b>poco conductor</b> (↑R → ↓corrientes de Foucault).</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «Corrientes Foucault: I ∝ A» y «queremos un material DURO pero que sea conductor para que tenga ↓R → ↑corrientes de Eddy ↑pérdidas». Son dos errores. 1) Las pérdidas proporcionales al <b>área del ciclo</b> son las de <b>histéresis</b>; las de Foucault son otra cosa: corrientes inducidas por el flujo variable, que dependen de ρ, de f² y del espesor, no del área. 2) Nunca se buscan pérdidas: para un núcleo se quiere un material <b>blando y poco conductor</b>, como dice bien la página de los imanes permanentes de los mismos apuntes. Los materiales duros se usan para imanes, que no trabajan en un ciclo de alterna.</div>
+
+  <div class="lab">
+    <h3>Simulación · ciclo de histéresis y pérdidas de un núcleo</h3>
+    <canvas id="cvHys" height="330"></canvas>
+    <div class="ctrl">
+      <label>M<sub>s</sub> (10⁶ A/m) <input id="hyS" type="range" min="0.2" max="2" step="0.01" value="1.6"></label>
+      <label>M<sub>R</sub>/M<sub>s</sub> <input id="hyR" type="range" min="0.05" max="0.95" step="0.01" value="0.6"></label>
+      <label>log₁₀ H<sub>c</sub> (H<sub>c</sub> en A/m) <input id="hyC" type="range" min="0" max="6" step="0.01" value="1.7"></label>
+      <label>Frecuencia (Hz) <input id="hyF" type="range" min="1" max="1000" step="1" value="50"></label>
+      <label>Núcleo para Foucault <select id="hyN"><option value="lam">Chapa Fe–Si 0,35 mm (ρ = 4,7·10⁻⁷ Ω·m)</option><option value="mac">Hierro macizo 10 mm (ρ ≈ 1·10⁻⁷ Ω·m)</option><option value="fer">Ferrita 5 mm (ρ ≈ 1 Ω·m)</option></select></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>rama descendente</span><span><i style="background:var(--third)"></i>rama ascendente</span></div>
+    <div class="read" id="hyR2"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo: M = M<sub>s</sub>·tanh[(H ± H<sub>c</sub>)/a] con a elegido para que M(0) = M<sub>R</sub>. W = μ₀∮H dM. Foucault con B<sub>máx</sub> = 1 T (chapa y macizo) o 0,3 T (ferrita). Valores orientativos.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> M<sub>s</sub> (saturación), M<sub>R</sub> (remanencia), H<sub>c</sub> (coercitivo). <b>Blando</b>: ciclo estrecho, H<sub>c</sub> pequeño, pocas pérdidas → transformadores. <b>Duro</b>: ciclo ancho, H<sub>c</sub> y M<sub>R</sub> grandes → imanes. Pérdidas: histéresis ∝ área·f; Foucault ∝ d²f²/ρ.</div>
+  <details><summary>Completa la teoría: lo examinable</summary>
+    <ul>
+      <li><b>Por qué hay dominios:</b> un monodominio crea un gran campo exterior (mucha energía magnetostática); al dividirse en dominios esa energía baja, a cambio de crear paredes.</li>
+      <li><b>Curva de primera imanación:</b> del estado desimantado a la saturación: primero se desplazan las paredes (reversible y luego irreversible) y al final giran los momentos.</li>
+      <li><b>Producto energético (BH)<sub>máx</sub></b>: mayor rectángulo que cabe en el 2.º cuadrante del ciclo B–H. Es la medida de la calidad de un imán permanente; el Nd–Fe–B tiene el más alto de los comerciales.</li>
+      <li>Por encima de T<sub>C</sub> desaparece el ferromagnetismo: un imán calentado por encima de T<sub>C</sub> y enfriado sin campo queda desimantado.</li>
+      <li>Fe₃O₄ es ferrimagnético pero conduce bastante (salto de electrones Fe²⁺/Fe³⁺ en las posiciones octaédricas, Tema 7): no sirve para núcleos de alta frecuencia; las ferritas de Ni–Zn o Mn–Zn sí.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Dominios → el campo los orienta → saturación M<sub>s</sub>.</li><li>Al quitar H queda M<sub>R</sub>; para anularla, −H<sub>c</sub>.</li><li>Blando (↓A, ↓H<sub>c</sub>): transformadores. Duro: imanes y memoria.</li><li>Foucault: corrientes inducidas en alterna; ↓ con ↑ρ y chapas finas; ferritas a alta f.</li><li><mark class="ojo">⚠️ Trampa: el núcleo de un transformador debe ser BLANDO y poco conductor.</mark></li></ul></div>
+</section>
+
+<!-- 6 -->
+<section id="h6">
+  <h2><span class="num">6</span>Espinelas (ferritas): ferrimagnetismo por recuento de espines</h2>
+  <p class="lead">Dos tipos de huecos, tetraédricos y octaédricos, con los espines en sentidos opuestos: el momento neto es la diferencia.</p>
+  <h3>Estructura y distribución de cationes</h3>
+  <p>Las espinelas son AB₂O₄: los O²⁻ forman un empaquetamiento cúbico compacto; por cada AB₂O₄, <b>un catión ocupa un hueco tetraédrico (Td)</b> y <b>dos ocupan huecos octaédricos (Oh)</b>. Cuando B = Fe³⁺ se llaman <b>ferritas</b> (MFe₂O₄).</p>
+  <table>
+    <tr><th>Tipo</th><th>Td</th><th>Oh</th><th>Fórmula</th></tr>
+    <tr><td><b>Normal</b> (γ = 0)</td><td>A</td><td>B, B</td><td>[A]<sup>Td</sup>[B₂]<sup>Oh</sup>O₄</td></tr>
+    <tr><td><b>Inversa</b> (γ = 1)</td><td>B</td><td>A, B</td><td>[B]<sup>Td</sup>[A B]<sup>Oh</sup>O₄</td></tr>
+    <tr><td><b>Intermedia</b> (0 &lt; γ &lt; 1)</td><td>B<sub>γ</sub>A<sub>1−γ</sub></td><td>B<sub>2−γ</sub>A<sub>γ</sub></td><td>[B<sub>γ</sub>A<sub>1−γ</sub>]<sup>Td</sup>[B<sub>2−γ</sub>A<sub>γ</sub>]<sup>Oh</sup>O₄</td></tr>
+  </table>
+  <p><b>γ = grado de inversión</b>: fracción de A que está en huecos octaédricos.</p>
+  <h3>La regla del momento: μ = μ<sub>Oh</sub> − μ<sub>Td</sub></h3>
+  <p>El superintercambio Td–O–Oh es antiferromagnético y el más fuerte de la estructura: todos los momentos de los huecos <b>Oh</b> se alinean en el <b>mismo sentido</b> (y misma dirección) y todos los de los <b>Td</b> en el <b>sentido contrario</b>. Con μ = n.º de e⁻ desapareados (μ<sub>sat</sub> = n, apartado 2):</p>
+  <span class="f">μ = [(2 − γ)n<sub>B</sub> + γ n<sub>A</sub>]<sup>Oh</sup> − [γ n<sub>B</sub> + (1 − γ)n<sub>A</sub>]<sup>Td</sup>   (μ<sub>B</sub> por fórmula)</span>
+  <svg class="fig" viewBox="0 0 640 150" role="img" aria-label="Recuento de espines en una ferrita inversa">
+    <rect x="30" y="20" width="180" height="110" rx="12" style="fill:var(--hl);stroke:var(--line)"/><rect x="250" y="20" width="360" height="110" rx="12" style="fill:var(--hl);stroke:var(--line)"/>
+    <text x="70" y="42">Td (1 por fórmula)</text><text x="350" y="42">Oh (2 por fórmula)</text>
+    <text x="95" y="95" style="font-size:34px;fill:var(--third)">↓</text><text x="78" y="120" style="fill:var(--third)">Fe³⁺: 5</text>
+    <text x="330" y="95" style="font-size:34px;fill:var(--real)">↑</text><text x="310" y="120" style="fill:var(--real)">A²⁺: n<tspan baseline-shift="sub" font-size="10">A</tspan></text>
+    <text x="490" y="95" style="font-size:34px;fill:var(--real)">↑</text><text x="470" y="120" style="fill:var(--real)">Fe³⁺: 5</text>
+  </svg>
+  <p class="cap">Ferrita inversa Fe³⁺[A²⁺Fe³⁺]O₄: los dos Fe³⁺ se cancelan y μ = n<sub>A</sub>.</p>
+
+  <h3>Alto y bajo espín (recordatorio de campo cristalino)</h3>
+  <p>En Oh el campo cristalino desdobla los d en t<sub>2g</sub> (abajo) y e<sub>g</sub> (arriba). Si el desdoblamiento es pequeño (<b>campo débil</b>, como el del O²⁻), los electrones ocupan primero todos los orbitales: <b>alto espín</b>. Si es grande (campo fuerte), se aparean en t<sub>2g</sub>: <b>bajo espín</b>. En las ferritas el óxido es de campo débil y en Td el desdoblamiento es aún menor: <b>todo es de alto espín</b>. Fe²⁺ d⁶ → 4 e⁻ desapareados; Fe³⁺ d⁵ → 5; Ni²⁺ d⁸ → 2 (siempre, en Oh); Mn²⁺ d⁵ → 5; Co²⁺ d⁷ → 3; Cu²⁺ d⁹ → 1; Mg²⁺ y Zn²⁺ → 0.</p>
+  <p><b>¿Normal o inversa?</b> Fe³⁺ y Mn²⁺ (d⁵) no ganan energía de estabilización en ningún hueco, así que deciden los demás. Ni²⁺ (d⁸) y Cr³⁺ prefieren mucho el Oh → NiFe₂O₄ es inversa. Zn²⁺ (d¹⁰) prefiere el Td (enlaces sp³ con algo de covalencia) → ZnFe₂O₄ es normal. Valores típicos de γ (West): Fe₃O₄, CoFe₂O₄, NiFe₂O₄, CuFe₂O₄ ≈ 1; MgFe₂O₄ ≈ 0,9; MnFe₂O₄ ≈ 0,2; ZnFe₂O₄ = 0.</p>
+
+  <h3>Los ejemplos de los apuntes</h3>
+  <ul>
+    <li><b>Fe₃O₄ (magnetita)</b> = Fe²⁺Fe³⁺₂O₄. Con A = Fe²⁺ (4) y B = Fe³⁺ (5): μ = [(2−γ)·5 + 4γ] − [5γ + 4(1−γ)] = 6 − 2γ. Es <b>inversa</b> (γ = 1): <b>μ = 4 μ<sub>B</sub></b> (experimental ≈ 4,1).</li>
+    <li><b>NiFe₂O₄</b>: normal → |10 − 2| = 8 (ferri); inversa Fe[NiFe]O₄ → 7 − 5 = <b>2 μ<sub>B</sub></b> (ferri). Es inversa.</li>
+    <li><b>MgFe₂O₄</b>: inversa Fe[MgFe]O₄ → 5 − 5 = 0 (momentos compensados); intermedia → μ = 10(1 − γ), ferri siempre.</li>
+    <li><b>MnFe₂O₄</b>: Mn²⁺ y Fe³⁺ son ambos d⁵ → μ = 5 μ<sub>B</sub> sea cual sea γ (normal: 10 − 5; inversa: 10 − 5).</li>
+  </ul>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «Fe²⁺Fe³⁺O₄ … ABO₄» para la magnetita. La fórmula es <b>Fe²⁺Fe³⁺₂O₄</b> (AB₂O₄: un Fe²⁺ y dos Fe³⁺). Y para MgFe₂O₄ <b>normal</b> pone «Ferro (solo van en un sentido)». Con todos los iones magnéticos en Oh no hay subred Td que los alinee: queda solo la interacción Oh–O–Oh, que es débil y antiferromagnética, así que esa espinela sería <b>antiferromagnética</b> (a muy baja T), igual que el ZnFe₂O₄ del problema 4. Que todos los Fe estén en huecos del mismo tipo no los hace paralelos.</div>
+
+  <div class="lab">
+    <h3>Simulación · momento de una ferrita MFe₂O₄ frente al grado de inversión</h3>
+    <canvas id="cvSp" height="320"></canvas>
+    <div class="ctrl">
+      <label>Catión A²⁺ <select id="spA"><option value="Mg">Mg²⁺ (0 e⁻ desap.)</option><option value="Mn">Mn²⁺ d⁵ (5)</option><option value="Fe">Fe²⁺ d⁶ (4)</option><option value="Co">Co²⁺ d⁷ (3)</option><option value="Ni" selected>Ni²⁺ d⁸ (2)</option><option value="Cu">Cu²⁺ d⁹ (1)</option><option value="Zn">Zn²⁺ d¹⁰ (0)</option></select></label>
+      <label>Grado de inversión γ <input id="spG" type="range" min="0" max="1" step="0.01" value="1"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>μ<sub>Oh</sub></span><span><i style="background:var(--third)"></i>μ<sub>Td</sub></span><span><i style="background:var(--ideal)"></i>μ neto = μ<sub>Oh</sub> − μ<sub>Td</sub></span></div>
+    <div class="read" id="spR"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> AB₂O₄: 1 Td + 2 Oh. Normal [A][B₂]; inversa [B][AB]; intermedia con γ. Espines Oh ↑, Td ↓ → <b>μ = μ<sub>Oh</sub> − μ<sub>Td</sub></b>, con μ = n (alto espín). Ferrita inversa: μ = n<sub>A</sub>. Fe₃O₄ 4, NiFe₂O₄ 2, MnFe₂O₄ 5 (no depende de γ), MgFe₂O₄ 10(1 − γ).</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Magnetización de saturación:</b> M<sub>s</sub> = (n.º de fórmulas por celda)·μ·μ<sub>B</sub>/V<sub>celda</sub>. La celda de espinela tiene <b>8 fórmulas</b> AB₂O₄ (32 O²⁻). Fe₃O₄ (a = 0,839 nm): M<sub>s</sub> = 8·4·9,274·10⁻²⁴/(0,839·10⁻⁹)³ = 5,0·10⁵ A/m (ejemplo de Callister).</li>
+      <li><b>Por qué γ depende de la temperatura:</b> el desorden de cationes entre Td y Oh aumenta al calentar; si se enfría rápido (temple) se «congela» la distribución de alta T. En MgFe₂O₄ eso cambia μ = 10(1−γ).</li>
+      <li><b>ZnFe₂O₄</b> (normal): Zn²⁺ (d¹⁰, 0 e⁻) en Td y los dos Fe³⁺ en Oh: sin subred Td magnética, el acoplamiento Oh–Oh débil es antiferromagnético → antiferromagnético con T<sub>N</sub> muy baja (unos 10 K).</li>
+      <li><b>Ferritas mixtas</b> (Mn–Zn, Ni–Zn): el Zn²⁺ va a Td y obliga a pasar Fe³⁺ a Oh, con lo que el momento neto sube al principio (Td pierde momento).</li>
+      <li>Magnetita: el salto de electrones entre Fe²⁺ y Fe³⁺ octaédricos la hace semiconductora (bastante conductora), a diferencia de las ferritas de Ni o Mg.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Espinela AB₂O₄: 1 Td + 2 Oh por fórmula; ferrita si B = Fe³⁺.</li><li>Oh ↑, Td ↓ (superintercambio Td–O–Oh): μ = μ<sub>Oh</sub> − μ<sub>Td</sub>.</li><li>Alto espín siempre: Fe³⁺ 5, Fe²⁺ 4, Co²⁺ 3, Ni²⁺ 2, Cu²⁺ 1.</li><li>Inversa → μ = n<sub>A</sub>. MnFe₂O₄ = 5 siempre.</li><li><mark class="ojo">⚠️ Trampa: Fe₃O₄ = Fe²⁺Fe³⁺₂O₄, inversa, 4 μ<sub>B</sub> (no 14 ni 0).</mark></li></ul></div>
+</section>
+
+<!-- 7 -->
+<section id="h7">
+  <h2><span class="num">7</span>Granates, perovskitas, magnetoplumbita e imanes permanentes</h2>
+  <p class="lead">El mismo recuento de espines, con tres subredes (granates) o con iones de valencia mixta (perovskitas), y su uso en imanes.</p>
+  <h3>Granates: A₃B₂X₃O₁₂</h3>
+  <p>En los granates magnéticos, <b>A = tierra rara</b> (Y, Gd…) y <b>B, X = Fe³⁺</b>: por ejemplo, Gd₃Fe₅O₁₂ (GdIG) o Y₃Fe₅O₁₂ (YIG). Hay tres subredes:</p>
+  <table>
+    <tr><th>Subred</th><th>Por fórmula</th><th>Hueco</th><th>Sentido del momento</th></tr>
+    <tr><td>A (tierra rara)</td><td>3</td><td>dodecaédrico (coordinación 8)</td><td>igual que B</td></tr>
+    <tr><td>B (Fe³⁺)</td><td>2</td><td>octaédrico</td><td>igual que A</td></tr>
+    <tr><td>X (Fe³⁺)</td><td>3</td><td>tetraédrico</td><td>contrario a A y B</td></tr>
+  </table>
+  <span class="f">μ = 3n<sub>A</sub> + 2n<sub>B</sub> − 3n<sub>X</sub> = 3n<sub>A</sub> + 2·5 − 3·5 = <b>3n<sub>A</sub> − 5</b></span>
+  <p><b>Gd₃Fe₅O₁₂:</b> Gd³⁺ es f⁷; los orbitales f son internos y apenas se desdoblan, así que tiene 7 e⁻ desapareados → μ = 3·7 − 5 = <b>16 μ<sub>B</sub></b>. <b>Y₃Fe₅O₁₂:</b> Y³⁺ no tiene electrones desapareados → μ = |0 − 5| = <b>5 μ<sub>B</sub></b> (lo da solo el hierro).</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que la tierra rara A ocupa posiciones octaédricas («A: Oh»). En el granate la tierra rara, que es grande, está en huecos <b>dodecaédricos</b> (coordinación 8, un cubo distorsionado); los octaédricos son los de los 2 Fe³⁺ (B) y los tetraédricos, los de los 3 Fe³⁺ (X). El recuento de los apuntes (A y B en un sentido, X en el contrario) sí es correcto.</div>
+  <h3>La temperatura de compensación</h3>
+  <p>Al calentar, la subred de la tierra rara pierde su orden mucho antes que las del hierro: el Gd está acoplado débilmente (solo a través de los Fe), mientras que el acoplamiento Fe–O–Fe es fuerte. Su contribución 3n<sub>A</sub> «efectiva» baja rápido; cuando iguala a la del hierro (3n<sub>A</sub> = 5 en el recuento) el momento neto se anula: es la <b>temperatura de compensación T<sub>comp</sub></b> (≈ 290 K en el GdIG). Por encima domina el hierro (el momento cambia de sentido respecto a la red del Gd, el «μ &lt; 0» de los apuntes) hasta que en <b>T<sub>C</sub></b> (≈ 560 K) desaparece todo el orden.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que la ordenación se pierde empezando «por los más voluminosos (A)». La razón no es el tamaño: la subred de la tierra rara se desordena antes porque su <b>interacción de canje es mucho más débil</b> (los momentos 4f están muy internos y solo se acoplan a través del hierro). Y, como en el apartado 2, lo que se pierde es el orden de los <b>espines</b> de cada subred, no «de los dominios».</div>
+
+  <div class="lab">
+    <h3>Simulación · momento de un granate frente a T (modelo de dos subredes)</h3>
+    <canvas id="cvGa" height="320"></canvas>
+    <div class="ctrl">
+      <label>Tierra rara <select id="gaA"><option value="Gd" selected>Gd³⁺ (f⁷, 7 e⁻)</option><option value="Tb">Tb³⁺ (f⁸, 6 e⁻)</option><option value="Dy">Dy³⁺ (f⁹, 5 e⁻)</option><option value="Y">Y³⁺ (0 e⁻)</option></select></label>
+      <label>Rapidez del desorden de la tierra rara T₀ (K) <input id="gaT" type="range" min="20" max="300" step="1" value="182"></label>
+      <label>T de lectura (K) <input id="gaX" type="range" min="0" max="600" step="1" value="150"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>μ neto (con signo)</span><span><i style="background:var(--third)"></i>subred de la tierra rara 3n<sub>A</sub>(T)</span><span><i style="background:var(--ideal)"></i>hierro neto 5(T)</span></div>
+    <div class="read" id="gaR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo cualitativo: hierro neto = 5·[1 − (T/T<sub>C</sub>)²]<sup>1/2</sup> con T<sub>C</sub> = 560 K; tierra rara = 3n·e<sup>−T/T₀</sup>. Con Gd y T₀ = 182 K sale T<sub>comp</sub> ≈ 290 K, como el GdIG real. Solo espín (en Tb y Dy el momento orbital no se apaga y el real es mayor).</p>
+  </div>
+
+  <h3>Perovskitas ABO₃: manganitas de valencia mixta</h3>
+  <p>LaMnO₃ (Mn³⁺) y AMnO₃ con A²⁺ = Ca, Sr, Ba (Mn⁴⁺) son por separado antiferromagnéticos. Si se mezclan, x LaMnO₃ + (1 − x) AMnO₃ → <b>[La<sub>x</sub>A<sub>1−x</sub>][Mn³⁺<sub>x</sub>Mn⁴⁺<sub>1−x</sub>]O₃</b>: cada A²⁺ que sustituye a un La³⁺ convierte un Mn³⁺ en Mn⁴⁺. Con la proporción adecuada (en torno a un 30 % de Mn⁴⁺, p. ej. La<sub>0,7</sub>Sr<sub>0,3</sub>MnO₃) el electrón e<sub>g</sub> salta de Mn³⁺ a Mn⁴⁺ y solo puede hacerlo si los espines de los dos iones son paralelos (<b>doble canje</b>): el material es <b>ferromagnético</b> y metálico, con <b>magnetorresistencia colosal</b> (su resistencia cae mucho en un campo).</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «PEROVSKITAS ABO₃ → ferromagnéticos» como regla general. Solo lo son algunas, como estas manganitas de <b>valencia mixta</b>; los extremos LaMnO₃ y CaMnO₃ son antiferromagnéticos, y muchas perovskitas (BaTiO₃, CaTiO₃) ni siquiera son magnéticas. Además, en la bibliografía se suele escribir La<sub>1−x</sub>A<sub>x</sub>MnO₃ con x = fracción de A²⁺ (= fracción de Mn⁴⁺); los apuntes usan la x al revés (x = fracción de La): cuidado al leer otros libros.</div>
+
+  <h3>Magnetoplumbita: PbFe₁₂O₁₉ y BaFe₁₂O₁₉</h3>
+  <p>Óxidos hexagonales; el de bario, <b>BaFe₁₂O₁₉</b> (ferrita de bario, tipo M; en los apuntes «BAM»), es el imán cerámico más usado. De los <b>12 Fe³⁺</b> (d⁵, 5 e⁻) de cada fórmula, <b>8</b> tienen el momento en un sentido y <b>4</b> en el contrario:</p>
+  <span class="f">μ = 8·5 − 4·5 = <b>20 μ<sub>B</sub></b> por fórmula</span>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «de los 12 e⁻ de Fe, 8 van a tener…». Son <b>12 iones Fe³⁺</b>, no 12 electrones; cada ion aporta 5 μ<sub>B</sub>, de ahí el 8·5 − 4·5.</div>
+
+  <h3>Imanes permanentes y otras aplicaciones</h3>
+  <ul>
+    <li><b>Imanes permanentes</b> (materiales <b>duros</b>, ferro- o ferrimagnéticos): ferrita de bario BaFe₁₂O₁₉ (barata, aislante), <b>SmCo₅</b> (aguanta bien la temperatura) y <b>Nd₂Fe₁₄B</b> (el de mayor (BH)<sub>máx</sub>: motores, auriculares, discos duros). Gran anisotropía magnetocristalina → H<sub>c</sub> enorme.</li>
+    <li><b>Almacenamiento de información</b>: materiales duros (cintas y discos con partículas de γ-Fe₂O₃, CrO₂, ferritas de bario).</li>
+    <li><b>Transformación de corriente</b> (transformadores): materiales <b>blandos</b> y poco conductores (apartado 5).</li>
+  </ul>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «Nd₂Fe₄B». La fórmula del imán de neodimio es <b>Nd₂Fe₁₄B</b>. Y la lista «imanes permanentes · almacenamiento · transformadores» son aplicaciones de los ferromagnéticos en general: el transformador lleva un material <b>blando</b>, justo lo contrario de un imán permanente.</div>
+
+  <div class="key"><b>Idea clave.</b> Granate A₃B₂X₃O₁₂: μ = 3n<sub>A</sub> + 2n<sub>B</sub> − 3n<sub>X</sub> = 3n<sub>A</sub> − 5 (GdIG 16, YIG 5); T<sub>comp</sub>: la subred de la tierra rara se desordena antes. Manganitas La/A²⁺: Mn³⁺/Mn⁴⁺, doble canje → ferro. BaFe₁₂O₁₉: 8·5 − 4·5 = 20 μ<sub>B</sub>. Imanes: duros (BaFe₁₂O₁₉, SmCo₅, Nd₂Fe₁₄B).</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>YIG</b> (Y₃Fe₅O₁₂): aislante con pérdidas muy bajas; se usa en dispositivos de microondas.</li>
+      <li><b>Valencia media del Mn</b> en [La<sub>x</sub>A<sub>1−x</sub>]MnO₃: 3x + 4(1 − x) = 4 − x (con la x de los apuntes). Para La<sub>0,7</sub>Sr<sub>0,3</sub>MnO₃: 3,3.</li>
+      <li><b>Doble canje</b> (Zener) frente a <b>superintercambio</b>: en el doble canje un electrón se mueve de verdad entre dos iones de distinta valencia (favorece el ferro y la conducción); en el superintercambio no hay transferencia neta (suele dar antiferro y aislante).</li>
+      <li>En el recuento de granates con tierras raras pesadas (Tb, Dy…) el momento real es mayor que el de solo espín porque el orbital f no se apaga; el patrón «3n<sub>A</sub> − 5» es la idea, no el número exacto.</li>
+      <li>La ferrita de bario es barata, aislante (sin Foucault) y muy resistente a la corrosión: imanes de nevera, altavoces, motores pequeños.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Granate: A (dodecaédrico) y B (Oh) en un sentido, X (Td) en el otro: μ = 3n<sub>A</sub> − 5.</li><li>GdIG: 16 μ<sub>B</sub>; T<sub>comp</sub> ≈ 290 K; T<sub>C</sub> ≈ 560 K.</li><li>La<sub>x</sub>A<sub>1−x</sub>MnO₃: Mn³⁺/Mn⁴⁺ → doble canje → ferro, magnetorresistencia colosal.</li><li>BaFe₁₂O₁₉: 20 μ<sub>B</sub>; imanes: SmCo₅, Nd₂Fe₁₄B.</li><li><mark class="ojo">⚠️ Trampa: Nd₂Fe₁₄B (no Nd₂Fe₄B); 12 iones Fe³⁺, no 12 e⁻.</mark></li></ul></div>
+</section>
+
+<!-- Ejemplo -->
+<section id="ejemplo">
+  <h2><span class="num">✎</span>Ejemplo resuelto: elegir el núcleo de un transformador de alta frecuencia</h2>
+  <p class="lead">Momento magnético, magnetización de saturación, pérdidas y conductividad: todo el tema en una decisión.</p>
+  <p><b>Enunciado:</b> para el núcleo de un transformador que trabaja a 100 kHz se dudan tres materiales: hierro dulce macizo, magnetita Fe₃O₄ y ferrita de níquel NiFe₂O₄. a) Calcula el momento por fórmula de las dos ferritas sabiendo que son espinelas inversas. b) Calcula M<sub>s</sub> de la NiFe₂O₄ (a = 0,834 nm, 8 fórmulas por celda). c) Discute qué material elegirías. d) Si se calentara el núcleo por encima de su T<sub>C</sub>, ¿qué ley seguiría su susceptibilidad?</p>
+  <div class="step"><b class="n">1</b><div><b>a) Momentos.</b> Inversa: Fe³⁺ en Td (↓5) y [A²⁺Fe³⁺] en Oh (↑). Fe₃O₄: A = Fe²⁺ d⁶ alto espín = 4 → μ = (4 + 5) − 5 = <b>4 μ<sub>B</sub></b>. NiFe₂O₄: Ni²⁺ d⁸ = 2 → μ = (2 + 5) − 5 = <b>2 μ<sub>B</sub></b>.</div></div>
+  <div class="step"><b class="n">2</b><div><b>b) Saturación.</b> M<sub>s</sub> = 8·2·μ<sub>B</sub>/a³ = 16·9,274·10⁻²⁴ / (0,834·10⁻⁹)³ = 1,484·10⁻²²/5,80·10⁻²⁸ = <b>2,56·10⁵ A/m</b> (μ₀M<sub>s</sub> ≈ 0,32 T). La magnetita, con 4 μ<sub>B</sub>, llega a unos 5,0·10⁵ A/m.</div></div>
+  <div class="step"><b class="n">3</b><div><b>c) Pérdidas.</b> A 100 kHz las corrientes de Foucault (∝ f²/ρ) mandan. Hierro macizo: ρ ~ 10⁻⁷ Ω·m → pérdidas enormes. Magnetita: ferrimagnética pero conduce bastante (salto Fe²⁺/Fe³⁺ en Oh) → también pierde. NiFe₂O₄: <b>aislante</b> (no hay iones del mismo elemento con dos valencias en Oh) y <b>blanda</b> → pocas pérdidas por Foucault y por histéresis. <b>Se elige la ferrita de níquel</b> (en la práctica, Ni–Zn), aunque su M<sub>s</sub> sea menor.</div></div>
+  <div class="step"><b class="n">4</b><div><b>d) Por encima de T<sub>C</sub></b> la ferrita pasa a paramagnética y su χ sigue una ley tipo <b>Curie-Weiss</b>, χ = C/(T − θ). (En los ferrimagnéticos la curva 1/χ es algo curva cerca de T<sub>C</sub> y solo es recta a T altas.)</div></div>
+  <div class="key"><b>Qué te enseña.</b> 1) Primero el recuento de espines (μ = μ<sub>Oh</sub> − μ<sub>Td</sub>); 2) M<sub>s</sub> = Z·μ·μ<sub>B</sub>/V; 3) a alta frecuencia importa más ser aislante que tener mucha M<sub>s</sub>; 4) blando para núcleos, duro para imanes; 5) por encima de T<sub>C</sub>, comportamiento paramagnético.</div>
+</section>
+
+<!-- Simulacro -->
+<section id="simul">
+  <h2><span class="num">?</span>Simulacro del tema</h2>
+  <p class="lead">Diez preguntas al azar de las 70 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
+  <div id="quiz"></div>
+</section>
+
+<!-- Examen final -->
+<section id="exam">
+  <h2><span class="num">🎓</span>Examen final del Tema 8</h2>
+  <p class="lead">Como el de verdad: 21 preguntas (3 de cada apartado), 45 minutos y ninguna pista hasta que entregues. Después te doy la nota sobre 10, la explicación de cada pregunta y qué apartados repasar.</p>
+  <p style="font-size:15px;color:var(--soft)">Ten a mano papel y calculadora. μ<sub>B</sub> = 9,274·10⁻²⁴ J/T; μ₀ = 4π·10⁻⁷ T·m/A. En los resultados numéricos puedes usar coma decimal.</p>
+  <div class="check" id="examen"></div>
+</section>
+
+</main>
+<footer>Material de estudio · Materiales (UVa) · Tema 8 completo · 7 apartados, 70 preguntas, problemas resueltos (con todos los ejemplos de los apuntes y el problema 4 del boletín de los Temas 7, 8 y 9) y examen final · basado en los apuntes del tema, con los huecos completados con West, Smart y Moore y Callister</footer>
+<script>
+"use strict";
+function fmtR(v){if(!isFinite(v))return String(v);if(v!==0&&Math.abs(v)<1e-3){var e=Math.floor(Math.log10(Math.abs(v)));return (+(v/Math.pow(10,e)).toPrecision(3)).toLocaleString('es-ES')+'·10<sup>'+e+'</sup>';}return (+v.toPrecision(4)).toLocaleString('es-ES',{maximumFractionDigits:6});}
+const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css = (()=>{ const m={}; return v => (v in m) ? m[v] : (m[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()); })(); /*movil-v2*/
+const $ = id => document.getElementById(id);
+const sci = (x,d=2) => { if(x===0||!isFinite(x)) return String(x); const e=Math.floor(Math.log10(Math.abs(x))); if(e>=-2&&e<5) return fmt(x, Math.max(0,Math.min(4,d+1-Math.max(e,0)))); return fmt(x/Math.pow(10,e),d)+'·10<sup>'+e+'</sup>'; };
+/* ---------- gráfica genérica ---------- */
+function setup(cv){ /*movil-v2*/ const r=window.devicePixelRatio||1, w=cv.clientWidth||cv._w||600, h=+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+  if(cv._w!==w||cv._h!==h||cv._r!==r){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); cv.style.height=h+'px'; cv._w=w; cv._h=h; cv._r=r; }
+  const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h); c.setLineDash([]); c.globalAlpha=1; return {c,w,h}; }
+function nice(span){ const p=Math.pow(10,Math.floor(Math.log10(span/5))); const m=span/5/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function plot(cv,o){
+  const {c,w,h}=setup(cv), L=62,Rt=18,T=16,B=46, W=w-L-Rt, H=h-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*W, Y=y=>T+(1-(y-o.ymin)/(o.ymax-o.ymin))*H;
+  c.font='13px Segoe UI, sans-serif'; c.fillStyle=css('--soft'); c.strokeStyle=css('--line'); c.lineWidth=1;
+  const sx=nice(o.xmax-o.xmin), sy=nice(o.ymax-o.ymin);
+  if(o.xcat) o.xcat.forEach((t,i)=>{const x=i+1;c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(t,X(x),T+H+18);});
+  else for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(fmt(x,sx<1?(sx<0.1?2:1):0),X(x),T+H+18);}
+  for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax+1e-9;y+=sy){c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+W,Y(y));c.stroke();c.textAlign='right';c.fillText(o.yfmt?o.yfmt(y):fmt(y,sy<1?(sy<0.1?(sy<0.01?3:2):1):0),L-8,Y(y)+4);}
+  c.strokeStyle=css('--ideal'); c.strokeRect(L,T,W,H);
+  if(o.ymin<0&&o.ymax>0){c.strokeStyle=css('--ideal');c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+W,Y(0));c.stroke();}
+  if(o.xmin<0&&o.xmax>0){c.strokeStyle=css('--ideal');c.beginPath();c.moveTo(X(0),T);c.lineTo(X(0),T+H);c.stroke();}
+  c.fillStyle=css('--ink'); c.textAlign='center'; c.fillText(o.xlabel,L+W/2,h-8);
+  c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillText(o.ylabel,0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,W,H); c.clip();
+  for(const b of (o.bands||[])){ c.fillStyle=b.color; c.globalAlpha=b.alpha||0.15; c.fillRect(X(b.x1),T,X(b.x2)-X(b.x1),H); c.globalAlpha=1; }
+  for(const s of o.series){ c.strokeStyle=s.color; c.lineWidth=s.width||2.5; c.setLineDash(s.dash||[]); c.beginPath(); let first=true;
+    for(const [x,y] of s.pts){ if(!isFinite(y)){first=true;continue;} if(first){c.moveTo(X(x),Y(y));first=false;} else c.lineTo(X(x),Y(y)); } c.stroke(); }
+  c.setLineDash([]);
+  for(const m of (o.marks||[])){ c.fillStyle=m.color; c.beginPath(); c.arc(X(m.x),Y(m.y),m.r||6,0,7); c.fill(); if(m.label){c.fillStyle=css('--ink');c.textAlign='left';c.fillText(m.label,X(m.x)+9,Y(m.y)-8);} }
+  for(const v of (o.vlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(X(v.x),T); c.lineTo(X(v.x),T+H); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,X(v.x)+6,T+16);} }
+  for(const v of (o.hlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(L,Y(v.y)); c.lineTo(L+W,Y(v.y)); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,L+6,Y(v.y)-5);} }
+  c.restore();
+}
+const MU0=4e-7*Math.PI, MUB=9.274e-24;
+
+/* ===================== 1. M frente a H ===================== */
+(function(){
+  const cv=$('cvMag'), sM=$('mgM'), sH=$('mgH'), rd=$('mgR');
+  const MAT={cu:{n:'cobre',chi:-8e-6},sc:{n:'superconductor',chi:-1},pa:{n:'sal paramagnética',chi:1e-3},pauli:{n:'Mn metálico',chi:8.3e-4},fe:{n:'hierro',chi:5e3}};
+  const Ms=1.7e6, Hcsc=50e3;
+  const Mof=(k,H)=>{ if(k==='fe') return Ms*Math.tanh(5e3*H/Ms); if(k==='sc') return H<=Hcsc?-H:NaN; return MAT[k].chi*H; };
+  function draw(){ const k=sM.value, Hk=+sH.value, H=Hk*1e3, xs=[]; for(let i=0;i<=200;i++) xs.push(i*0.5);
+    const pts=xs.map(x=>[x,Mof(k,x*1e3)/1e3]); let ymin,ymax;
+    if(k==='fe'){ymin=0;ymax=1800;} else if(k==='sc'){ymin=-100;ymax=100;} else {const m=Math.abs(MAT[k].chi)*100; ymin=MAT[k].chi<0?-m*1.1:0; ymax=MAT[k].chi<0?m*0.2:m*1.1;}
+    $('mgRef').style.display=(k==='sc')?'':'none';
+    const ref=(k==='sc')?[{pts:xs.map(x=>[x,x]),color:css('--ideal'),dash:[6,5]}]:[];
+    plot(cv,{xmin:0,xmax:100,ymin,ymax,xlabel:'H (kA/m)',ylabel:'M (kA/m)',yfmt:(Math.abs(ymax)<1?(y=>fmt(y,4)):null),series:[{pts,color:css('--real')}].concat(ref),vlines:[{x:Hk,color:css('--accent2'),label:'H = '+fmt(Hk,1)+' kA/m'}]});
+    const M=Mof(k,H), B=isFinite(M)?MU0*(H+M):MU0*H, B0=MU0*H, chiEf=H>0&&isFinite(M)?M/H:MAT[k].chi;
+    rd.innerHTML='Con H = '+fmt(Hk,1)+' kA/m, μ₀H = <b>'+fmt(B0*1e3,3)+' mT</b>. '+(isFinite(M)?'M = '+fmtR(M)+' A/m; B = μ₀(H + M) = <b>'+fmt(B*1e3,3)+' mT</b>; χ efectiva = M/H = '+fmtR(chiEf)+'; μ<sub>r</sub> = '+fmtR(1+chiEf)+'. ':'Se ha superado el campo crítico: el superconductor pasa al estado normal. ')+
+      (k==='cu'?'B &lt; μ₀H, pero la diferencia es de millonésimas: el cobre es repelido muy débilmente.':k==='sc'?(isFinite(M)?'M = −H → B = 0: diamagnetismo perfecto.':''):k==='fe'?'B ≫ μ₀H. Fíjate en que la χ efectiva cae al saturarse: en un ferro χ no es constante.':'B apenas supera a μ₀H: atracción débil.'); }
+  sH.oninput=draw; sM.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 2. Curie-Weiss ===================== */
+(function(){
+  const cv=$('cvCW'), sV=$('cwV'), sN=$('cwN'), sT=$('cwT'), sX=$('cwX'), rd=$('cwR');
+  function draw(){ const v=sV.value, n=+sN.value, th=+sT.value, Tx=+sX.value, C=n*(n+2)/8, mu=Math.sqrt(n*(n+2));
+    const Tlow=th>0?th:(th<0?Math.abs(th)/3:0), xs=[]; for(let i=1;i<=800;i++) xs.push(i);
+    const cw=T=>T>Tlow+0.5?C/(T-th):NaN, cu=T=>C/T;
+    let series, ymin=0, ymax;
+    if(v==='inv'){ series=[{pts:xs.map(T=>[T,isFinite(cw(T))?1/cw(T):NaN]),color:css('--real')},{pts:xs.map(T=>[T,1/cu(T)]),color:css('--ideal'),dash:[6,5]}]; ymax=Math.max(50,(800-th)/C)*1.05; }
+    else { series=[{pts:xs.map(T=>[T,cw(T)]),color:css('--real')},{pts:xs.map(T=>[T,cu(T)]),color:css('--ideal'),dash:[6,5]}]; ymax=Math.min(C/20*3, 0.5); }
+    const vl=[{x:Tx,color:css('--accent2'),label:'T = '+Tx+' K'}]; if(th>0) vl.push({x:th,color:css('--third'),label:'T_C ≈ θ'}); if(th<0) vl.push({x:Tlow,color:css('--third'),label:'T_N'});
+    plot(cv,{xmin:0,xmax:800,ymin,ymax,xlabel:'T (K)',ylabel:v==='inv'?'1/χ (mol/cm³)':'χ (cm³/mol)',series,vlines:vl});
+    const x=cw(Tx);
+    rd.innerHTML='n = '+n+' → μ<sub>ef</sub> = √[n(n+2)] = <b>'+fmt(mu,2)+' μ<sub>B</sub></b>, C = '+fmt(C,3)+' cm³·K/mol. '+(isFinite(x)?'A '+Tx+' K: χ = C/(T − θ) = '+fmt(C,3)+'/('+Tx+' − ('+String(th).replace('-','−')+')) = <b>'+fmtR(x)+' cm³/mol</b> (ideal: '+fmtR(C/Tx)+'). ':'A '+Tx+' K el material está <b>ordenado</b> ('+(th>0?'ferromagnético':'antiferromagnético')+'): Curie-Weiss no vale. ')+
+      (th>0?'θ &gt; 0: interacción ferromagnética; la recta 1/χ corta el eje T a la derecha.':th<0?'θ &lt; 0: interacción antiferromagnética; la recta corta el eje T en θ negativo (extrapolación).':'θ = 0: paramagnético ideal (ley de Curie).'); }
+  [sN,sT,sX].forEach(s=>s.oninput=draw); sV.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 3. Superconductor tipo 1 ===================== */
+(function(){
+  const cv=$('cvSC'), sM=$('scM'), sT=$('scT'), sB=$('scB'), rd=$('scR');
+  const D={Al:[1.18,10.5],Sn:[3.72,30.5],Hg:[4.15,41.1],Pb:[7.19,80.3]};
+  function draw(){ const [Tc,B0]=D[sM.value], T=+sT.value, B=+sB.value, xs=[]; for(let i=0;i<=300;i++) xs.push(Tc*i/300);
+    const Bc=t=>t<Tc?B0*(1-(t/Tc)*(t/Tc)):0, bc=Bc(T), sup=T<Tc&&B<bc;
+    plot(cv,{xmin:0,xmax:8,ymin:0,ymax:90,xlabel:'T (K)',ylabel:'B aplicado (mT)',series:[{pts:xs.map(t=>[t,Bc(t)]).concat([[Tc,0]]),color:css('--real')}],
+      bands:[{x1:0,x2:Tc,color:css('--hl'),alpha:0.5}],marks:[{x:T,y:B,color:sup?css('--ok'):css('--accent2'),label:sup?'superconductor':'normal'}]});
+    rd.innerHTML=sM.value+': T<sub>c</sub> = '+fmt(Tc,2)+' K, B<sub>c</sub>(0) = '+fmt(B0,1)+' mT. A '+fmt(T,2)+' K: B<sub>c</sub> = '+fmt(B0,1)+'·[1 − ('+fmt(T,2)+'/'+fmt(Tc,2)+')²] = <b>'+fmt(bc,2)+' mT</b>. Con '+fmt(B,1)+' mT el metal está en estado <b>'+(sup?'superconductor (B = 0 dentro, χ = −1)':'normal')+'</b>.'+(T>=Tc?' Estás por encima de T<sub>c</sub>: ningún campo, por pequeño que sea, lo hace superconductor.':''); }
+  [sT,sB].forEach(s=>s.oninput=draw); sM.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 4. Antiferro χ(T) ===================== */
+(function(){
+  const cv=$('cvAF'), sO=$('afO'), sT=$('afT'), rd=$('afR');
+  const D={Mn:{n:5,TN:120,th:-610,f:'MnO'},Fe:{n:4,TN:198,th:-570,f:'FeO'},Co:{n:3,TN:291,th:-330,f:'CoO'},Ni:{n:2,TN:525,th:-2000,f:'NiO'}};
+  function draw(){ const d=D[sO.value], C=d.n*(d.n+2)/8, cN=C/(d.TN-d.th), T=+sT.value, xs=[]; for(let i=1;i<=800;i++) xs.push(i);
+    const chi=t=>t>=d.TN?C/(t-d.th):cN*(2/3+(t/d.TN)*(t/d.TN)/3);
+    const ymax=cN*1.25;
+    plot(cv,{xmin:0,xmax:800,ymin:0,ymax,xlabel:'T (K)',ylabel:'χ (cm³/mol)',series:[{pts:xs.map(t=>[t,chi(t)]),color:css('--real')}],vlines:[{x:d.TN,color:css('--third'),label:'T_N ≈ '+d.TN+' K'},{x:T,color:css('--accent2')}],marks:[{x:T,y:chi(T),color:css('--accent2')}]});
+    rd.innerHTML=d.f+': '+d.n+' e⁻ desapareados, C = '+fmt(C,3)+' cm³·K/mol, θ ≈ '+String(d.th).replace('-','−')+' K, T<sub>N</sub> ≈ '+d.TN+' K (|θ|/T<sub>N</sub> ≈ '+fmt(Math.abs(d.th)/d.TN,1)+'). A '+T+' K: χ ≈ <b>'+fmtR(chi(T))+' cm³/mol</b>, '+(T>=d.TN?'<b>paramagnético</b> (Curie-Weiss con θ &lt; 0).':'<b>antiferromagnético</b>: el orden antiparalelo por superintercambio reduce χ.')+' A 298 K el '+d.f+' es '+(298<d.TN?'antiferromagnético.':'paramagnético.'); }
+  sT.oninput=draw; sO.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 5. Histéresis ===================== */
+(function(){
+  const cv=$('cvHys'), sS=$('hyS'), sR=$('hyR'), sC=$('hyC'), sF=$('hyF'), sN=$('hyN'), rd=$('hyR2');
+  const N={lam:{B:1.0,d:0.35e-3,rho:4.7e-7,t:'chapa de Fe–Si de 0,35 mm'},mac:{B:1.0,d:10e-3,rho:1e-7,t:'hierro macizo de 10 mm'},fer:{B:0.3,d:5e-3,rho:1,t:'ferrita de 5 mm'}};
+  function draw(){ const Ms=+sS.value*1e6, r=+sR.value, Hc=Math.pow(10,+sC.value), f=+sF.value, nu=N[sN.value];
+    const a=Hc/Math.atanh(r), Hm=Hc+4*a, n=600, dn=[], up=[]; let W=0;
+    for(let i=0;i<=n;i++){ const H=-Hm+2*Hm*i/n, md=Ms*Math.tanh((H+Hc)/a), mu=Ms*Math.tanh((H-Hc)/a); dn.push([H/1e3,md/1e6]); up.push([H/1e3,mu/1e6]); if(i>0) W+=MU0*(md-mu)*(2*Hm/n); }
+    plot(cv,{xmin:-Hm/1e3,xmax:Hm/1e3,ymin:-2.1,ymax:2.1,xlabel:'H (kA/m)',ylabel:'M (10⁶ A/m)',series:[{pts:dn,color:css('--real')},{pts:up,color:css('--third')}],
+      marks:[{x:0,y:r*Ms/1e6,color:css('--accent'),label:'M_R'},{x:-Hc/1e3,y:0,color:css('--accent2'),label:'−H_c'}]});
+    const Ph=W*f, Pe=Math.PI*Math.PI*nu.B*nu.B*nu.d*nu.d*f*f/(6*nu.rho);
+    rd.innerHTML='H<sub>c</sub> = '+fmtR(Hc)+' A/m · M<sub>R</sub> = '+fmtR(r*Ms)+' A/m → material <b>'+(Hc<1e3?'blando':Hc<1e4?'intermedio':'duro')+'</b>. Energía por ciclo (área): W = <b>'+fmtR(W)+' J/m³</b>; a '+f+' Hz, pérdidas por histéresis = <b>'+fmtR(Ph)+' W/m³</b>. Corrientes de Foucault en '+nu.t+': ≈ <b>'+fmtR(Pe)+' W/m³</b>. '+
+      (Hc<1e3?'Sirve para un núcleo si además es poco conductor.':'Con este ciclo tan ancho, en alterna se calentaría mucho: es material para imanes, no para transformadores.'); }
+  [sS,sR,sC,sF].forEach(s=>s.oninput=draw); sN.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 6. Espinelas ===================== */
+const SPN={Mg:[0,'Mg²⁺',0.9],Mn:[5,'Mn²⁺',0.2],Fe:[4,'Fe²⁺',1],Co:[3,'Co²⁺',1],Ni:[2,'Ni²⁺',1],Cu:[1,'Cu²⁺',1],Zn:[0,'Zn²⁺',0]};
+const muSp=(nA,g,nB=5)=>({oh:(2-g)*nB+g*nA, td:g*nB+(1-g)*nA});
+(function(){
+  const cv=$('cvSp'), sA=$('spA'), sG=$('spG'), rd=$('spR');
+  function draw(){ const [nA,name,gr]=SPN[sA.value], g=+sG.value, xs=[]; for(let i=0;i<=100;i++) xs.push(i/100);
+    plot(cv,{xmin:0,xmax:1,ymin:0,ymax:11,xlabel:'grado de inversión γ',ylabel:'μ (μB por fórmula)',
+      series:[{pts:xs.map(x=>[x,muSp(nA,x).oh]),color:css('--real')},{pts:xs.map(x=>[x,muSp(nA,x).td]),color:css('--third')},{pts:xs.map(x=>[x,Math.abs(muSp(nA,x).oh-muSp(nA,x).td)]),color:css('--ideal'),width:3.5}],
+      vlines:[{x:g,color:css('--accent2'),label:'γ = '+fmt(g,2)},{x:gr,color:css('--ok'),label:'real ≈ '+fmt(gr,1)}]});
+    const m=muSp(nA,g), net=m.oh-m.td;
+    rd.innerHTML='['+(g>0?'Fe<sub>'+fmt(g,2)+'</sub>':'')+(g<1?name+'<sub>'+fmt(1-g,2)+'</sub>':'')+']<sup>Td</sup>['+(2-g>0?'Fe<sub>'+fmt(2-g,2)+'</sub>':'')+(g>0?name+'<sub>'+fmt(g,2)+'</sub>':'')+']<sup>Oh</sup>O₄ → μ<sub>Oh</sub> = '+fmt(m.oh,2)+', μ<sub>Td</sub> = '+fmt(m.td,2)+' → <b>μ = '+fmt(Math.abs(net),2)+' μ<sub>B</sub></b>. '+
+      (nA===5?'Como A²⁺ y Fe³⁺ tienen los dos 5 e⁻, μ = 5 para cualquier γ: el momento no depende de la distribución (ni de la temperatura).':nA===0&&g<0.005?'Todo el momento está en Oh: sin subred Td magnética, el acoplamiento Oh–Oh (débil) es antiferromagnético → antiferro, como ZnFe₂O₄.':nA===0?'μ = 10(1 − γ): depende del grado de inversión y por tanto del tratamiento térmico.':'Fórmula general: μ = 2n<sub>B</sub> − n<sub>A</sub> + 2γ(n<sub>A</sub> − n<sub>B</sub>) = '+fmt(10-nA,0)+' '+(nA-5<0?'−':'+')+' '+fmt(Math.abs(2*(nA-5)),0)+'γ.'); }
+  sG.oninput=draw; sA.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 7. Granate μ(T) ===================== */
+(function(){
+  const cv=$('cvGa'), sA=$('gaA'), sT=$('gaT'), sX=$('gaX'), rd=$('gaR'), TC=560;
+  const NA={Gd:7,Tb:6,Dy:5,Y:0};
+  function draw(){ const n=NA[sA.value], T0=+sT.value, Tx=+sX.value, xs=[]; for(let i=0;i<=600;i++) xs.push(i);
+    const fe=t=>t<TC?5*Math.sqrt(1-(t/TC)*(t/TC)):0, re=t=>t<TC?3*n*Math.exp(-t/T0):0, net=t=>re(t)-fe(t);
+    let tc=null; for(let i=1;i<TC;i++){ if(net(i-1)*net(i)<0){tc=i;break;} }
+    const vl=[{x:Tx,color:css('--accent2')},{x:TC,color:css('--ideal'),label:'T_C'}]; if(tc) vl.push({x:tc,color:css('--ok'),label:'T_comp ≈ '+tc+' K'});
+    plot(cv,{xmin:0,xmax:600,ymin:-8,ymax:22,xlabel:'T (K)',ylabel:'μ (μB por fórmula)',series:[{pts:xs.map(t=>[t,net(t)]),color:css('--real'),width:3},{pts:xs.map(t=>[t,re(t)]),color:css('--third'),dash:[6,4]},{pts:xs.map(t=>[t,fe(t)]),color:css('--ideal'),dash:[6,4]}],vlines:vl});
+    rd.innerHTML='A 0 K: μ = 3·'+n+' − 5 = <b>'+(3*n-5)+' μ<sub>B</sub></b>'+(n===0?' (en valor absoluto 5: solo el hierro)':'')+'. A '+Tx+' K: μ ≈ <b>'+fmt(net(Tx),2)+' μ<sub>B</sub></b>. '+(tc?'Temperatura de compensación ≈ <b>'+tc+' K</b>: ahí las dos contribuciones se igualan y el momento neto es cero; por encima manda el hierro (μ cambia de signo) hasta T<sub>C</sub> = '+TC+' K.':'Sin compensación: '+(n===0?'no hay subred magnética de tierra rara.':'prueba con un desorden más lento o más rápido.')); }
+  [sT,sX].forEach(s=>s.oninput=draw); sA.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ---------- contenido por apartado: pistas de examen, 10 preguntas, problemas ---------- */
+const mc=(q,o,k,e)=>({type:'mc',q,o,k,e}), num=(q,v,tol,unit,e,hint,abs)=>({type:'num',q,v,tol,unit,e,hint,abs});
+const EXTRA = {
+ h1:{
+  tips:`<li><b>Pregunta típica:</b> clasificar un material por el signo y el tamaño de χ y por cómo cambia con T (tabla de susceptibilidades).</li>
+   <li><b>Fórmulas:</b> M = χH; B = μ₀(H + M) = μ₀H(1 + χ); μ<sub>r</sub> = μ/μ₀ = 1 + χ. Analogía: P = ε₀χE ↔ M = χH; D = εE ↔ B = μH.</li>
+   <li><b>Ordenaciones:</b> ↑↑↑↑ ferro, ↑↓↑↓ antiferro, ↑↑↑↓ ferri (momento neto ≠ 0).</li>
+   <li><b>Error típico:</b> decir que el antiferromagnético tiene χ &lt; 0. Es positiva y pequeña: el que tiene χ &lt; 0 es el diamagnético.</li>
+   <li><mark class="ojo"><b>Trampa:</b> el paramagnetismo de Pauli (metales) no depende de T; el de iones con e⁻ desapareados sí (Curie).</mark></li>`,
+  quiz:[
+   mc('¿Qué condición electrónica da lugar a un comportamiento diamagnético?',['Que cada electrón del sólido esté apareado','Que haya electrones desapareados con momentos colocados al azar','Que los momentos estén ordenados en sentidos alternos','Que los momentos de dos subredes sean distintos y opuestos'],0,'Diamagnético = sin momentos permanentes: todos los electrones apareados. El campo solo induce un momento débil que se opone.'),
+   mc('En un material antiferromagnético por debajo de T<sub>N</sub>, los momentos están…',['orientados al azar por la agitación térmica','paralelos entre sí, sumándose en un momento neto grande','antiparalelos e iguales, de modo que se anulan entre sí','antiparalelos pero distintos, con un momento neto'],2,'↑↓↑↓ con momentos iguales: momento neto nulo. Si fueran distintos sería ferrimagnético.'),
+   mc('¿Cuál es la relación correcta entre B, H y χ?',['B = μ₀H(1 + χ)','B = μ₀χ/H','B = H/(μ₀(1 + χ))','B = μ₀H − χ'],0,'B = μ₀H + μ₀M y M = χH → B = μ₀H(1 + χ). Por eso μ<sub>r</sub> = 1 + χ.'),
+   mc('Dentro de un material diamagnético sometido a un campo H…',['la inducción es algo mayor que en el vacío porque concentra las líneas de campo','B es ligeramente menor que μ₀H, porque χ es negativa','B se anula por completo en el interior del material','B no cambia respecto al vacío porque χ vale exactamente 0'],1,'χ &lt; 0 y pequeña → B = μ₀H(1 + χ) &lt; μ₀H. Solo los superconductores llegan a B = 0 (χ = −1).'),
+   mc('Según la tabla de susceptibilidades, ¿qué comportamiento tiene una χ que AUMENTA al subir T (hasta cierta temperatura)?',['Diamagnético','Ferromagnético por debajo de su temperatura de Curie','Paramagnético que sigue la ley de Curie','Antiferromagnético'],3,'El antiferro tiene χ creciente con T hasta T<sub>N</sub>: al calentar se debilita el orden antiparalelo. El para y el ferro bajan con T; el dia no cambia.'),
+   mc('¿Qué caracteriza al paramagnetismo de Pauli de un metal como el Mn?',['Tiene χ negativa, como el cobre o los superconductores','Es muy intenso, como el de un ferromagnético','Sigue la ley de Curie, χ = C/T, igual que una sal de Fe³⁺','Es débil y prácticamente no depende de la temperatura del metal'],3,'Solo los electrones cerca del nivel de Fermi pueden girar su espín: χ ≈ 8·10⁻⁴ y casi constante con T. <mark class="ojo">No confundir con el paramagnetismo de Curie de iones aislados.</mark>'),
+   mc('¿En qué se distingue un ferrimagnético de un antiferromagnético?',['En el ferri los momentos son paralelos y en el antiferro están desordenados','En el ferri los momentos opuestos son desiguales y queda un momento neto','El ferri tiene χ negativa, mientras que el antiferro la tiene positiva','No se distinguen: son nombres distintos para el mismo tipo de orden'],1,'Los dos tienen subredes antiparalelas; en el ferri no se compensan (↑↑↑↓ o momentos de distinto tamaño) y queda magnetización neta, como en las ferritas.'),
+   mc('Una muestra pesa menos en una balanza de Gouy al encender el electroimán. ¿Qué es?',['Paramagnética','Ferromagnética','Diamagnética','Antiferromagnética'],2,'Al ser expulsada del campo, la muestra parece pesar menos: χ &lt; 0, diamagnética. Las que tienen χ &gt; 0 son atraídas y pesan más.'),
+   num('Un material paramagnético (χ = 2,0·10⁻³) se coloca en un campo H = 5,0·10⁴ A/m. ¿Cuánto vale B en su interior, en teslas?',0.0630,0.01,'T','B = μ₀H(1 + χ) = 4π·10⁻⁷·5,0·10⁴·1,002 = 0,0630 T. La magnetización es M = χH = 100 A/m: casi no se nota frente a H.','Usa B = μ₀H(1 + χ) con μ₀ = 4π·10⁻⁷ T·m/A.'),
+   num('Un hierro con χ = 5·10³ (valor de la tabla) está en un campo H = 100 A/m. ¿Cuánto vale B, en teslas?',0.628,0.01,'T','B = μ₀H(1 + χ) = 4π·10⁻⁷·100·5001 = 0,628 T, unas 5000 veces más que en el vacío (1,26·10⁻⁴ T). M = χH = 5·10⁵ A/m.','B = μ₀H(1 + χ); con χ tan grande, 1 + χ ≈ χ.')
+  ],
+  probs:[
+   {t:'Analogía eléctrico–magnético (apuntes)',
+    enun:'Partiendo de M = χH y B = μ₀H + μ₀M, deduce B = μH y la permeabilidad relativa. Escribe las ecuaciones equivalentes de un dieléctrico.',
+    steps:['Sustituimos M = χH en B = μ₀H + μ₀M: <span class="fi">B = μ₀H + μ₀χH = μ₀H(1 + χ)</span>.',
+     'Comparando con B = μH: <b>μ = μ₀(1 + χ)</b> → <b>μ<sub>r</sub> = μ/μ₀ = 1 + χ</b>.',
+     'Dieléctrico: P = ε₀χ<sub>e</sub>E; D = ε₀E + P = ε₀E(1 + χ<sub>e</sub>) = εE → ε<sub>r</sub> = ε/ε₀ = 1 + χ<sub>e</sub> = K.',
+     'Correspondencias: E ↔ H, P ↔ M, D ↔ B, ε ↔ μ, χ<sub>e</sub> ↔ χ.']},
+   {t:'Clasificar materiales por su susceptibilidad',
+    enun:'Clasifica: a) χ = −1,0·10⁻⁵, constante con T; b) χ = 2·10⁻³ a 300 K y 3·10⁻³ a 200 K; c) χ ≈ 8·10⁻⁴ constante, en un metal; d) χ ≈ 10³, que depende del campo aplicado; e) χ = 5·10⁻⁴ a 50 K que sube hasta 8·10⁻⁴ a 150 K y luego baja.',
+    steps:['a) χ &lt; 0, pequeña e independiente de T: <b>diamagnético</b>.',
+     'b) χ &gt; 0 pequeña y χ·T ≈ constante (0,6 en los dos casos): <b>paramagnético de Curie</b>.',
+     'c) Metal, χ pequeña y constante: <b>paramagnetismo de Pauli</b>.',
+     'd) χ enorme y dependiente de H: <b>ferromagnético</b> (o ferrimagnético).',
+     'e) χ pequeña con un máximo: <b>antiferromagnético</b> con T<sub>N</sub> ≈ 150 K. <mark class="ojo">El máximo de χ(T) es la huella del antiferro.</mark>']},
+   {t:'Campo dentro del cobre',
+    enun:'Calcula M y B dentro de un trozo de cobre (χ = −8·10⁻⁶) en un campo H = 1,0·10⁵ A/m y compáralo con el vacío.',
+    steps:['M = χH = −8·10⁻⁶·1,0·10⁵ = <b>−0,8 A/m</b> (opuesta al campo).',
+     'Vacío: μ₀H = 4π·10⁻⁷·10⁵ = <b>0,12566 T</b>.',
+     'Cobre: B = μ₀H(1 + χ) = 0,12566·(1 − 8·10⁻⁶) → la diferencia es μ₀M ≈ <b>−1,0·10⁻⁶ T</b>.',
+     'El cobre reduce B en una millonésima de tesla: es repelido, pero tan débilmente que no levita con un imán corriente.']},
+   {t:'Líneas de campo (figura de apoyo «diamag»)',
+    enun:'En la figura de apoyo hay dos esferas en un campo uniforme: en la (a) las líneas se separan dentro de la esfera y la rodean; en la (b) se curvan hacia la esfera y se juntan dentro. ¿Cuál es diamagnética y cuál paramagnética? Relaciónalo con B y μ₀H.',
+    steps:['La densidad de líneas dentro representa B.',
+     '(a): menos líneas dentro → B &lt; μ₀H → χ &lt; 0 → <b>diamagnética</b>; el campo «la esquiva».',
+     '(b): más líneas dentro → B &gt; μ₀H → χ &gt; 0 → <b>paramagnética</b>; concentra el flujo.',
+     'Un superconductor sería el caso extremo de (a): ninguna línea dentro (B = 0, χ = −1).']}
+  ]},
+ h2:{
+  tips:`<li><b>Leyes:</b> Curie χ = C/T (para ideal); Curie-Weiss χ = C/(T − θ) (con interacciones, solo en la zona paramagnética).</li>
+   <li><b>Gráfica 1/χ–T:</b> pendiente 1/C; corte con el eje en θ: 0 (para), + (ferro, θ ≈ T<sub>C</sub>), − (antiferro).</li>
+   <li><b>Momento:</b> μ<sub>ef</sub> = √[n(n+2)] μ<sub>B</sub> = 2,828√C (C en cm³·K/mol); μ<sub>sat</sub> = gS = n.</li>
+   <li><b>Error típico:</b> aplicar Curie-Weiss por debajo de T<sub>C</sub> o de T<sub>N</sub>.</li>
+   <li><mark class="ojo"><b>Trampa:</b> 5,92 μ<sub>B</sub> (paramagnético) y 5 μ<sub>B</sub> (ferrita) para el mismo Fe³⁺: son μ<sub>ef</sub> y μ<sub>sat</sub>.</mark></li>`,
+  quiz:[
+   mc('¿Qué ley sigue la susceptibilidad de un paramagnético ideal, sin interacciones entre sus momentos?',['χ = C·T','χ = C/(T − θ) con θ grande y positiva','χ = C/T','χ = −1 a cualquier temperatura'],2,'Ley de Curie: χ = C/T. Al calentar, la agitación térmica desordena los momentos y χ baja.'),
+   mc('En la ley de Curie-Weiss, un valor θ &lt; 0 indica…',['interacciones antiferromagnéticas entre momentos vecinos','interacciones ferromagnéticas entre los momentos','que el material es un paramagnético ideal sin interacciones','que el material es diamagnético a cualquier temperatura'],0,'θ negativa: los vecinos tienden a ser antiparalelos; la recta 1/χ–T corta el eje en T negativa.'),
+   mc('¿En qué intervalo es válida la ley de Curie-Weiss para un ferromagnético?',['Solo por debajo de su temperatura de Curie','A cualquier temperatura, sin restricción','Solo por encima de T<sub>C</sub>, en la zona paramagnética','Solo exactamente en T<sub>C</sub>'],2,'<mark class="ojo">Por debajo de T<sub>C</sub> el ferro tiene χ enorme y dependiente del campo: Curie-Weiss no vale.</mark> Por encima ya es paramagnético.'),
+   mc('¿Cómo varía la χ de un antiferromagnético al calentarlo desde 0 K?',['Disminuye siempre, como la de un paramagnético','Aumenta hasta un máximo en T<sub>N</sub> y luego disminuye','Se mantiene constante hasta T<sub>N</sub> y luego se anula','Cambia de signo en T<sub>N</sub> y se vuelve negativa'],1,'Por debajo de T<sub>N</sub>, el orden antiparalelo frena la respuesta; al calentar se debilita y χ sube. Por encima, Curie-Weiss: baja.'),
+   mc('¿Por qué en los iones de la primera serie de transición funciona bien el momento de «solo espín»?',['Porque el campo cristalino apaga casi del todo el momento orbital','Porque el factor g del electrón vale exactamente 1','Porque en un sólido los electrones siempre se aparean','Porque el espín no contribuye y todo es momento orbital'],0,'Los orbitales 3d están expuestos al campo de los ligandos y L queda casi bloqueado: L(L+1) ≈ 0 y μ ≈ √[n(n+2)].'),
+   mc('Según la segunda aproximación de los apuntes, μ = gS. ¿Qué valor da para un ion con 3 e⁻ desapareados?',['1,5 μ<sub>B</sub>','3,87 μ<sub>B</sub>','6 μ<sub>B</sub>','3 μ<sub>B</sub>'],3,'S = 3·½ = 1,5 y g ≈ 2 → μ = 3 μ<sub>B</sub> = n. Es el momento de saturación; el efectivo de un paramagnético sería √15 = 3,87.'),
+   mc('Al representar 1/χ frente a T se obtiene una recta. ¿Qué da su pendiente?',['La constante de Weiss θ','La inversa de la constante de Curie, 1/C','El número de electrones desapareados directamente','La temperatura de Néel del material'],1,'1/χ = (T − θ)/C = T/C − θ/C → pendiente 1/C; el corte con el eje T da θ.'),
+   mc('Un ferromagnético se calienta por encima de su T<sub>C</sub>. ¿Qué le ocurre?',['Se vuelve diamagnético con χ negativa','Mantiene la imanación porque es permanente','Se convierte en superconductor','Pasa a paramagnético: sus momentos se desordenan por la agitación térmica'],3,'La agitación térmica vence a la interacción de canje: los momentos se desordenan y el material sigue Curie-Weiss.'),
+   num('¿Cuál es el momento efectivo de solo espín (en μ<sub>B</sub>) de un ion Fe³⁺ de alto espín en un compuesto paramagnético?',5.92,0.01,'μB','Fe³⁺ d⁵ alto espín: n = 5 → μ<sub>ef</sub> = √[n(n+2)] = √35 = 5,92 μ<sub>B</sub>. <mark class="ojo">No 5: eso sería el momento de saturación (ordenado).</mark>','Usa μ = √[n(n+2)] con n = e⁻ desapareados.'),
+   num('Un compuesto sigue la ley de Curie-Weiss con χ = 0,0120 cm³/mol a 300 K y 0,00857 cm³/mol a 400 K. ¿Cuánto vale θ, en K?',50,0,'K','1/χ = 83,3 y 116,7 mol/cm³. Pendiente = 33,3/100 = 0,333 → C = 3,0. θ = T − C/χ = 300 − 250 = 50 K (interacción ferromagnética).','Calcula 1/χ en los dos puntos, saca la pendiente (1/C) y luego θ = T − C/χ.',2)
+  ],
+  probs:[
+   {t:'Ajuste de Curie-Weiss y número de electrones',
+    enun:'Una sal de un metal de transición tiene χ = 0,0250; 0,01364 y 0,009375 cm³/mol a 100, 200 y 300 K. Calcula C, θ y el número de electrones desapareados.',
+    steps:['1/χ = 40,0; 73,3; 106,7 mol/cm³.',
+     'Pendiente = (106,7 − 40,0)/(300 − 100) = 0,3333 → <b>C = 3,00 cm³·K/mol</b>.',
+     'θ = T − C/χ = 100 − 3,00/0,0250 = 100 − 120 = <b>−20 K</b>: débil interacción antiferromagnética.',
+     'μ<sub>ef</sub> = 2,828√3,00 = <b>4,90 μ<sub>B</sub></b> = √[n(n+2)] con n = 4 → <b>4 e⁻ desapareados</b> (p. ej., Fe²⁺ d⁶ alto espín o Mn³⁺ d⁴).']},
+   {t:'Las dos aproximaciones del momento (apuntes)',
+    enun:'Partiendo de μ = √[g²S(S+1) + L(L+1)], obtén la fórmula de solo espín y la regla «μ = n» de los apuntes. Compara las dos para n = 1 y n = 5.',
+    steps:['1.ª aproximación: L(L+1) ≈ 0 (momento orbital apagado) → μ = g√[S(S+1)].',
+     'Con g = 2 y S = n/2: μ = 2√[(n/2)(n/2 + 1)] = <b>√[n(n+2)]</b>.',
+     '2.ª aproximación: S(S+1) ≈ S² → μ = gS = 2·n·½ = <b>n</b>.',
+     'n = 1: 1,73 frente a 1 (la aproximación es mala). n = 5: 5,92 frente a 5. <mark class="ojo">√[n(n+2)] es el momento efectivo de un paramagnético; n es el de saturación de espines ordenados.</mark>']},
+   {t:'Contribución orbital: Co²⁺ de alto espín',
+    enun:'Calcula el momento de solo espín y el de espín más orbital de un Co²⁺ de alto espín (d⁷, S = 3/2, L = 3). ¿Cuál se parece más a los valores experimentales, que suelen estar entre 4,3 y 5,2 μ<sub>B</sub>?',
+    steps:['Solo espín: n = 3 → μ = √15 = <b>3,87 μ<sub>B</sub></b>.',
+     'Espín + orbital: μ = √[4S(S+1) + L(L+1)] = √[4·3,75 + 12] = √27 = <b>5,20 μ<sub>B</sub></b>.',
+     'Los valores experimentales están entre los dos: el campo cristalino apaga el orbital solo en parte.',
+     'Conclusión: en Co²⁺ (y Fe²⁺) el momento orbital no está del todo apagado; en Mn²⁺ y Fe³⁺ (d⁵, L = 0) el solo espín es casi exacto.']},
+   {t:'Interpretar curvas χ(T)',
+    enun:'Tres muestras dan: A, χ muy grande a baja T que cae y, por encima de 630 K, 1/χ es una recta que corta el eje en +630 K; B, χ con un máximo a 120 K y 1/χ que extrapola a −600 K; C, 1/χ recta que pasa por el origen. Clasifícalas.',
+    steps:['A: χ enorme por debajo y θ ≈ +630 K → <b>ferromagnético</b> con T<sub>C</sub> ≈ 630 K (como el Ni).',
+     'B: máximo de χ y θ &lt; 0 → <b>antiferromagnético</b>, T<sub>N</sub> ≈ 120 K, θ ≈ −600 K (como el MnO).',
+     'C: θ = 0 → <b>paramagnético ideal</b> (ley de Curie).',
+     '<mark class="ojo">Para A y B la recta solo se usa por encima de T<sub>C</sub> o T<sub>N</sub>.</mark>']}
+  ]},
+ h3:{
+  tips:`<li><b>Deducción (cae):</b> B = μ₀H(1 + χ) = 0 con μ₀ ≠ 0 y H ≠ 0 → χ = −1: diamagnético perfecto.</li>
+   <li><b>Tipo 1:</b> un campo crítico H<sub>c</sub> pequeño (metales puros). <b>Tipo 2:</b> H<sub>c1</sub> y H<sub>c2</sub>; entre ambos, vórtices.</li>
+   <li><b>Fórmula:</b> H<sub>c</sub>(T) = H<sub>c</sub>(0)[1 − (T/T<sub>c</sub>)²].</li>
+   <li><b>Error típico:</b> pensar que basta con T &lt; T<sub>c</sub>: también hay que estar por debajo del campo crítico.</li>
+   <li><mark class="ojo"><b>Trampa:</b> en el estado mixto (tipo 2) el campo entra parcialmente por los vórtices.</mark></li>`,
+  quiz:[
+   mc('¿Qué susceptibilidad tiene un superconductor por debajo de T<sub>c</sub> y del campo crítico?',['χ = −1','χ ≈ −10⁻⁵','χ = 0','χ ≈ +10³'],0,'B = 0 dentro → 1 + χ = 0 → χ = −1: diamagnético perfecto.'),
+   mc('¿Qué es el efecto Meissner?',['La caída a cero de la resistencia eléctrica al enfriar el material','La expulsión del campo magnético del interior del superconductor','El aumento de T<sub>c</sub> al aplicar un campo magnético externo','La formación de dominios ferromagnéticos en el superconductor'],1,'El superconductor expulsa el campo aunque se enfríe con el campo puesto: no es solo un conductor perfecto.'),
+   mc('Entre H<sub>c1</sub> y H<sub>c2</sub>, un superconductor de tipo 2…',['está en estado normal, sin superconductividad en el material','expulsa el campo por completo, como uno de tipo 1','deja pasar el campo por vórtices rodeados de zonas superconductoras','se convierte en un material ferromagnético muy duro'],2,'Estado mixto: tubos de flujo (vórtices) atraviesan el material. <mark class="ojo">El campo entra, pero sigue habiendo superconductividad.</mark>'),
+   mc('¿Qué tipo de superconductor se usa en las bobinas de los equipos de resonancia magnética?',['Tipo 1 (Pb, Hg)','Diamagnéticos corrientes','Ferromagnéticos blandos','Tipo 2, como el Nb–Ti'],3,'Los de tipo 2 aguantan campos H<sub>c2</sub> de muchos teslas; los de tipo 1 pierden la superconductividad con centésimas de tesla.'),
+   mc('¿Por qué un imán levita sobre un superconductor enfriado?',['Porque el superconductor tiene χ = −1 y repele por completo las líneas de campo','Porque el superconductor se imanta en el mismo sentido que el imán','Porque el aire frío que rodea al superconductor empuja al imán hacia arriba','Porque las corrientes de Foucault calientan el imán y lo hacen flotar'],0,'Al expulsar el campo, el superconductor repele al imán: diamagnetismo perfecto.'),
+   mc('Un plomo a 4,2 K está superconductor con un campo pequeño. Si se aumenta el campo poco a poco…',['sigue superconductor con cualquier campo, porque está por debajo de T<sub>c</sub>','pasa al estado normal al superar el campo crítico a esa temperatura','pasa al estado mixto de vórtices, como cualquier superconductor','se vuelve ferromagnético y conserva una imanación remanente'],1,'El Pb es de tipo 1: al superar B<sub>c</sub>(4,2 K) ≈ 53 mT pasa directamente al estado normal.'),
+   mc('Según H<sub>c</sub>(T) = H<sub>c</sub>(0)[1 − (T/T<sub>c</sub>)²], ¿cuánto vale el campo crítico a T = T<sub>c</sub>/2?',['La mitad de H<sub>c</sub>(0)','Una cuarta parte de H<sub>c</sub>(0)','Tres cuartos de H<sub>c</sub>(0)','El doble de H<sub>c</sub>(0)'],2,'1 − (½)² = ¾ → H<sub>c</sub> = 0,75·H<sub>c</sub>(0). La curva es una parábola, no una recta.'),
+   mc('¿Cuál de estos materiales es un superconductor de tipo 1?',['YBa₂Cu₃O₇','Nb₃Sn','Una aleación de niobio y titanio','Mercurio'],3,'Los de tipo 1 son, sobre todo, metales puros (Hg, Pb, Sn, Al). Cupratos, Nb₃Sn y Nb–Ti son de tipo 2.'),
+   num('El plomo tiene T<sub>c</sub> = 7,19 K y B<sub>c</sub>(0) = 0,0803 T. ¿Cuál es su campo crítico a 4,2 K (helio líquido), en teslas?',0.0529,0.01,'T','B<sub>c</sub> = 0,0803·[1 − (4,2/7,19)²] = 0,0803·0,659 = 0,0529 T (53 mT).','Usa B<sub>c</sub>(T) = B<sub>c</sub>(0)[1 − (T/T<sub>c</sub>)²].'),
+   num('El estaño tiene T<sub>c</sub> = 3,72 K y B<sub>c</sub>(0) = 0,0305 T. ¿Por debajo de qué temperatura (K) es superconductor en un campo de 0,0200 T?',2.18,0.01,'K','0,0200 = 0,0305·[1 − (T/3,72)²] → (T/3,72)² = 0,344 → T = 3,72·√0,344 = 2,18 K.','Despeja T = T<sub>c</sub>·√(1 − B/B<sub>c</sub>(0)).')
+  ],
+  probs:[
+   {t:'Diamagnético perfecto (apuntes)',
+    enun:'Demuestra que la susceptibilidad de un superconductor es χ = −1 y explica por qué un imán levita sobre él.',
+    steps:['En el estado superconductor B = 0 en el interior (efecto Meissner).',
+     'B = μ₀H + μ₀χH = μ₀H(1 + χ) = 0. Como μ₀ ≠ 0 y H ≠ 0 → <b>1 + χ = 0 → χ = −1</b>.',
+     'M = χH = −H: el material crea una magnetización exactamente opuesta al campo.',
+     'Un diamagnético es repelido por un imán; con χ = −1 la repulsión es lo bastante grande para compensar el peso: <b>levitación</b>.']},
+   {t:'Campos críticos del Hg y del Pb',
+    enun:'a) ¿Cuál es B<sub>c</sub> del mercurio (T<sub>c</sub> = 4,15 K; B<sub>c</sub>(0) = 0,0411 T) a 2,0 K? b) ¿Hasta qué temperatura sigue siendo superconductor el plomo (T<sub>c</sub> = 7,19 K; B<sub>c</sub>(0) = 0,0803 T) en un campo de 0,050 T?',
+    steps:['a) B<sub>c</sub> = 0,0411·[1 − (2,0/4,15)²] = 0,0411·0,768 = <b>0,0316 T</b>.',
+     'b) 0,050 = 0,0803·[1 − (T/7,19)²] → (T/7,19)² = 1 − 0,623 = 0,377.',
+     'T = 7,19·√0,377 = <b>4,42 K</b>. Por encima de 4,42 K, ese campo destruye la superconductividad.',
+     '<mark class="ojo">Los campos críticos de tipo 1 son de centésimas de tesla: inútiles para bobinas de imanes.</mark>']},
+   {t:'Tipo 1 frente a tipo 2',
+    enun:'Dibuja los diagramas H–T de los superconductores de tipo 1 y 2, nombra las regiones y explica qué pasa con el campo en cada una.',
+    steps:['Tipo 1: una curva H<sub>c</sub>(T) que va de H<sub>c</sub>(0) a T<sub>c</sub>. Debajo, <b>superconductor</b> (B = 0); encima, <b>normal</b>.',
+     'Tipo 2: dos curvas, H<sub>c1</sub>(T) &lt; H<sub>c2</sub>(T), que se juntan en T<sub>c</sub>.',
+     'Por debajo de H<sub>c1</sub>: expulsión total. Entre H<sub>c1</sub> y H<sub>c2</sub>: <b>estado mixto</b>, el campo «traspasa» por vórtices. Por encima de H<sub>c2</sub>: normal.',
+     'Ejemplos: tipo 1, Pb, Hg, Sn; tipo 2, Nb–Ti, Nb₃Sn, YBa₂Cu₃O₇.']},
+   {t:'¿Puede levitar el agua?',
+    enun:'La fuerza por unidad de volumen sobre un material de susceptibilidad χ en un campo vertical es F/V = (χ/μ₀)·B·dB/dz. ¿Qué valor de B·dB/dz hace falta para que levite el agua (χ = −9,0·10⁻⁶; ρ = 1000 kg/m³)?',
+    steps:['Equilibrio: |χ|/μ₀ · B·dB/dz = ρg.',
+     'B·dB/dz = μ₀ρg/|χ| = 4π·10⁻⁷·1000·9,81 / 9,0·10⁻⁶.',
+     '= <b>1,37·10³ T²/m</b>. Con un imán de nevera (B ~ 0,1 T, dB/dz ~ 10 T/m) se llega a ~1 T²/m: mil veces menos.',
+     'Por eso los diamagnéticos corrientes solo levitan en electroimanes de más de 10 T, mientras que un superconductor (χ = −1) levita con un imán normal.']}
+  ]},
+ h4:{
+  tips:`<li><b>Tendencia (pregunta clásica):</b> TiO, VO metálicos (orbitales d difusos, bandas anchas) → MnO, FeO, CoO, NiO aislantes antiferromagnéticos (↑Z*, orbitales compactos, electrones localizados).</li>
+   <li><b>Superintercambio:</b> M–O–M a 180°; el O²⁻ (orbital p lleno ↑↓) obliga a los dos metales a tener espines opuestos (Pauli).</li>
+   <li><b>Por encima de T<sub>N</sub>:</b> paramagnéticos con Curie-Weiss y θ &lt; 0.</li>
+   <li><b>Error típico:</b> pensar que los Mn²⁺ interaccionan directamente: están lejos; la interacción pasa por el oxígeno.</li>
+   <li><mark class="ojo"><b>Trampa:</b> a 298 K solo el NiO (T<sub>N</sub> ≈ 525 K) está ordenado; MnO, FeO y CoO son paramagnéticos.</mark></li>`,
+  quiz:[
+   mc('¿Por qué TiO y VO conducen como metales?',['Porque sus orbitales d son difusos, se solapan y forman bandas anchas','Porque contienen muchas vacantes de oxígeno que actúan como portadores','Porque sus electrones d están localizados en cada ion metálico','Porque son superconductores a temperatura ambiente'],0,'Al principio de la serie Z* es menor y los orbitales d más extendidos: se solapan entre metales vecinos y forman una banda parcialmente llena.'),
+   mc('¿Qué tipo de orden magnético tienen MnO, FeO, CoO y NiO a baja temperatura?',['Ferromagnético','Antiferromagnético','Ferrimagnético','Diamagnético perfecto'],1,'Son aislantes antiferromagnéticos por superintercambio a través del O²⁻.'),
+   mc('¿Qué efecto tiene el aumento de Z* a lo largo de la serie TiO → NiO?',['Los orbitales d se expanden y aumentan el solapamiento entre metales','Los orbitales se hacen más compactos y localizados, favoreciendo el superintercambio','Desaparecen los electrones desapareados de los iones','Los óxidos pasan de antiferromagnéticos a ferromagnéticos'],1,'Más Z* → orbitales d contraídos → no se forman bandas anchas → electrones localizados que interaccionan a través del O.'),
+   mc('En el superintercambio Mn²⁺–O²⁻–Mn²⁺ a 180°, ¿qué papel tiene el oxígeno?',['No interviene: los dos Mn²⁺ se tocan y sus espines se emparejan directamente','Cede un electrón a cada Mn²⁺ y los convierte en Mn⁺','Su orbital p lleno (↑↓) acopla los espines de los dos Mn²⁺ en sentidos opuestos','Aporta un momento magnético propio paralelo al de los Mn²⁺'],2,'Cada electrón del orbital p solapa con un Mn y, por Pauli, tiene espín opuesto al de ese Mn; como los dos electrones p son opuestos, los Mn quedan antiparalelos.'),
+   mc('¿Qué técnica permite ver directamente la ordenación antiferromagnética del MnO?',['La difracción de rayos X convencional','La espectroscopia infrarroja','La valoración redox','La difracción de neutrones'],3,'Los neutrones tienen momento magnético y «ven» los espines: aparecen reflexiones de una celda magnética de arista doble.'),
+   mc('Por encima de T<sub>N</sub>, la susceptibilidad del NiO…',['sigue la ley de Curie-Weiss con θ negativa','se hace negativa, como la de un diamagnético','sigue la ley de Curie con θ = 0','crece sin límite al subir la temperatura'],0,'Por encima de T<sub>N</sub> el óxido es paramagnético; las interacciones antiferromagnéticas dan θ &lt; 0.'),
+   mc('¿Cuál de estos monóxidos es antiferromagnético a temperatura ambiente?',['MnO','FeO','NiO','TiO'],2,'Solo el NiO tiene T<sub>N</sub> (≈ 525 K) por encima de 298 K. <mark class="ojo">MnO (≈ 120 K), FeO (≈ 198 K) y CoO (≈ 291 K) son paramagnéticos a 298 K.</mark>'),
+   mc('¿Qué distingue el superintercambio del canje directo?',['El superintercambio solo se da en metales conductores','El superintercambio no depende del solapamiento de orbitales','El superintercambio siempre produce orden ferromagnético','La interacción entre los cationes pasa a través de un anión intermedio'],3,'Superintercambio = acoplamiento entre dos cationes por medio de un anión (O²⁻) que solapa con los dos.'),
+   num('El FeO tiene C = 3,00 cm³·K/mol y θ ≈ −570 K. ¿Cuánto vale su χ molar a 400 K (por encima de T<sub>N</sub>), en cm³/mol?',0.003093,0.01,'cm³/mol','χ = C/(T − θ) = 3,00/(400 + 570) = 3,09·10⁻³ cm³/mol. <mark class="ojo">Cuidado con el signo: T − θ = 400 − (−570) = 970.</mark>','Curie-Weiss: χ = C/(T − θ) con θ negativa.'),
+   num('¿Cuál es el momento efectivo de solo espín del Ni²⁺ del NiO, en μ<sub>B</sub>?',2.83,0.01,'μB','Ni²⁺ d⁸ en Oh: t<sub>2g</sub>⁶e<sub>g</sub>² → n = 2 → μ<sub>ef</sub> = √8 = 2,83 μ<sub>B</sub>.','Cuenta los e⁻ desapareados de un d⁸ octaédrico y usa √[n(n+2)].')
+  ],
+  probs:[
+   {t:'De metálico a antiferromagnético (apuntes)',
+    enun:'Explica por qué TiO y VO son conductores metálicos y MnO, FeO, CoO y NiO son aislantes antiferromagnéticos.',
+    steps:['Todos tienen estructura NaCl, con los metales en huecos octaédricos; los t<sub>2g</sub> apuntan hacia los metales vecinos.',
+     'TiO, VO: Z* pequeña → orbitales d extendidos → se solapan → <b>banda t<sub>2g</sub> ancha y semillena</b> → metálicos.',
+     'Al avanzar, ↑Z* → orbitales más <b>compactos y localizados</b>: el solapamiento d–d es pequeño y los electrones se quedan en cada ion.',
+     'Esos electrones desapareados localizados interaccionan a través del O²⁻ (<b>superintercambio</b>) → antiferro. <mark class="ojo">En los apuntes se llama «diamagnéticos» a TiO y VO: son metálicos.</mark>']},
+   {t:'El mecanismo de superintercambio',
+    enun:'Explica con un esquema por qué dos Mn²⁺ separados por un O²⁻ en línea (180°) quedan con espines antiparalelos.',
+    steps:['Mn²⁺: d⁵ alto espín, 5 e⁻ desapareados. O²⁻: orbital 2p lleno (↑↓) apuntando a los dos Mn.',
+     'El electrón p que solapa con el Mn₁ debe tener espín opuesto al del Mn₁ (Pauli en el enlace parcialmente covalente).',
+     'El otro electrón p, de espín contrario, solapa con el Mn₂ y le impone, por la misma razón, un espín opuesto al suyo.',
+     'Resultado: Mn₁ ↑ … O (↓↑) … Mn₂ ↓ → <b>antiparalelos</b>: antiferromagnetismo sin contacto directo entre los Mn.']},
+   {t:'Curie-Weiss del MnO',
+    enun:'El MnO, por encima de su T<sub>N</sub>, tiene χ = 4,808·10⁻³ cm³/mol a 300 K y 3,941·10⁻³ cm³/mol a 500 K. Calcula C, θ y μ<sub>ef</sub>, y comprueba si encaja con Mn²⁺.',
+    steps:['1/χ = 208,0 y 253,7 mol/cm³ → pendiente = 45,7/200 = 0,2286 → <b>C = 4,375 cm³·K/mol</b>.',
+     'θ = T − C/χ = 300 − 4,375/4,808·10⁻³ = 300 − 910 = <b>−610 K</b> (antiferromagnético).',
+     'μ<sub>ef</sub> = 2,828√4,375 = <b>5,92 μ<sub>B</sub></b> → n = 5: Mn²⁺ d⁵ de alto espín. ✔',
+     '|θ| (610 K) es unas 5 veces T<sub>N</sub> (≈ 120 K): hay interacciones con vecinos más lejanos que compiten.']},
+   {t:'¿Ordenado o no a temperatura ambiente?',
+    enun:'Con T<sub>N</sub> ≈ 120 K (MnO), 198 K (FeO), 291 K (CoO) y 525 K (NiO), di qué óxidos son antiferromagnéticos a 25 °C y qué ley sigue la χ de los demás.',
+    steps:['25 °C = 298 K.',
+     'Solo el <b>NiO</b> tiene T<sub>N</sub> &gt; 298 K: es antiferromagnético a temperatura ambiente.',
+     'MnO, FeO y CoO están por encima de su T<sub>N</sub>: <b>paramagnéticos</b>, con χ = C/(T − θ) y θ &lt; 0.',
+     '<mark class="ojo">El CoO está justo por encima (291 K): basta enfriarlo un poco para ordenarlo.</mark>']}
+  ]},
+ h5:{
+  tips:`<li><b>Ciclo de histéresis:</b> M<sub>s</sub> (saturación), M<sub>R</sub> (remanencia), H<sub>c</sub> (coercitivo); área = energía perdida por ciclo y volumen.</li>
+   <li><b>Blando</b> (↓A, ↓H<sub>c</sub>, paredes móviles): transformadores, motores. <b>Duro</b> (↑H<sub>c</sub>, ↑M<sub>R</sub>): imanes, almacenamiento.</li>
+   <li><b>Foucault:</b> corrientes inducidas en alterna; P ∝ B²d²f²/ρ. Soluciones: chapas finas aisladas, Fe–Si, ferritas.</li>
+   <li><b>Error típico:</b> confundir pérdidas por histéresis (∝ área·f) con pérdidas por Foucault (∝ f²/ρ).</li>
+   <li><mark class="ojo"><b>Trampa:</b> el núcleo de un transformador debe ser blando y poco conductor; nunca duro ni buen conductor.</mark></li>`,
+  quiz:[
+   mc('¿Qué es el campo coercitivo H<sub>c</sub>?',['El campo inverso que anula la magnetización','La magnetización que queda al quitar el campo','La magnetización máxima que alcanza el material','La temperatura a la que el material deja de ser ferromagnético'],0,'H<sub>c</sub> = campo inverso necesario para llevar M a cero. La magnetización que queda sin campo es M<sub>R</sub>.'),
+   mc('¿Qué representa el área encerrada por el ciclo de histéresis?',['La magnetización de saturación del material','La energía disipada por ciclo y volumen','La resistividad eléctrica del núcleo','El número de dominios del material'],1,'W = ∮H dB (J/m³ por ciclo). La potencia perdida es W·f·V.'),
+   mc('¿Qué material elegirías para el núcleo de un transformador de 50 Hz?',['Un ferromagnético duro, con un campo coercitivo muy grande y mucha remanencia','Chapas de Fe–Si: blando y resistivo','Un imán permanente de Nd₂Fe₁₄B, el más potente','Un diamagnético como el cobre puro, de muy baja resistividad'],1,'Blando → poca histéresis; resistivo y en chapas finas → pocas corrientes de Foucault. <mark class="ojo">Nunca un material duro.</mark>'),
+   mc('Las corrientes de Foucault en un núcleo disminuyen si…',['se aumenta la frecuencia de trabajo del transformador','se usa un núcleo macizo y más grueso en lugar de chapas','aumenta ρ o el núcleo se lamina en chapas finas','se usa un material con mayor área de ciclo'],2,'P ∝ B²d²f²/ρ: baja con ρ grande y espesor d pequeño. El área del ciclo afecta a la histéresis, no a Foucault.'),
+   mc('Un material tiene H<sub>c</sub> ≈ 10⁶ A/m y una remanencia elevada. Es…',['un material blando para transformadores','un diamagnético de susceptibilidad negativa','un paramagnético que sigue la ley de Curie','un material duro para imanes permanentes'],3,'Coercitivo enorme → cuesta mucho desimantarlo → duro: imanes permanentes (SmCo₅, Nd–Fe–B).'),
+   mc('¿Por qué un ferromagnético desimantado puede tener magnetización total nula por debajo de T<sub>C</sub>?',['Porque sus dominios apuntan en direcciones distintas','Porque por debajo de T<sub>C</sub> los momentos están desordenados','Porque sus electrones están apareados','Porque su susceptibilidad es negativa'],0,'Dentro de cada dominio los momentos son paralelos, pero los dominios apuntan en direcciones distintas y se compensan.'),
+   mc('Al imantar un ferromagnético, ¿qué ocurre primero a campos bajos?',['Los momentos giran a la vez hacia el campo','El material pasa a paramagnético','Se mueven las paredes de dominio','Se forman vórtices de flujo, como en un superconductor'],2,'A campo bajo se mueven las paredes de dominio (crecen los favorables); a campo alto giran los momentos hasta saturar.'),
+   mc('¿Por qué las ferritas se prefieren a las chapas de Fe–Si a frecuencias de cientos de kHz?',['Porque tienen una magnetización de saturación mucho mayor','Porque son diamagnéticas y no se calientan','Porque son materiales duros con mucha remanencia','Porque son aislantes: casi sin Foucault'],3,'Su ρ es millones de veces mayor que la del Fe–Si. Su M<sub>s</sub> es menor, pero a alta frecuencia mandan las pérdidas.'),
+   num('Un núcleo de 0,002 m³ tiene un ciclo con un área de 250 J/m³ y trabaja a 50 Hz. ¿Cuál es la potencia perdida por histéresis, en W?',25,0.01,'W','P = W·f·V = 250·50·0,002 = 25 W.','Multiplica la energía por ciclo y volumen por la frecuencia y por el volumen.'),
+   num('Estima las pérdidas por Foucault (W/m³) en chapas de 0,50 mm con B<sub>máx</sub> = 1,2 T, f = 50 Hz y ρ = 5,0·10⁻⁷ Ω·m, usando P = π²B²d²f²/(6ρ).',2961,0.02,'W/m³','P = π²·1,2²·(5,0·10⁻⁴)²·50²/(6·5,0·10⁻⁷) = 2,96·10³ W/m³.','Pon d en metros (5,0·10⁻⁴ m) y eleva B, d y f al cuadrado.')
+  ],
+  probs:[
+   {t:'Leer un ciclo de histéresis (apuntes)',
+    enun:'Dibuja el ciclo de un ferromagnético, señala M<sub>s</sub>, M<sub>R</sub> y H<sub>c</sub> y compara un material blando con uno duro.',
+    steps:['Desde el estado desimantado, M sube con H (curva de primera imanación) hasta <b>M<sub>s</sub></b>.',
+     'Al bajar H a cero queda <b>M<sub>R</sub></b> (remanencia, «magnetismo residual»).',
+     'Para anular M hace falta −<b>H<sub>c</sub></b> (campo coercitivo). Siguiendo hasta −H<sub>máx</sub> y volviendo se cierra el ciclo.',
+     'Blando: ciclo estrecho (↓A, ↓H<sub>c</sub>, ↓M<sub>R</sub>), las paredes se mueven con facilidad. Duro: ciclo ancho y alto (M<sub>R</sub> blando &lt; M<sub>R</sub> duro).']},
+   {t:'Pérdidas por histéresis',
+    enun:'El núcleo de un transformador de 60 Hz tiene 0,005 m³ y su ciclo encierra 150 J/m³. a) Potencia perdida por histéresis. b) ¿Y si se usara un material con un ciclo 20 veces más ancho?',
+    steps:['a) P = W·f·V = 150·60·0,005 = <b>45 W</b>.',
+     'b) Con un ciclo de 20 veces más área: 20·45 = <b>900 W</b>, todo convertido en calor.',
+     'Por eso los núcleos se hacen con materiales <b>blandos</b>.',
+     'A esto hay que sumar las pérdidas por Foucault, que dependen de ρ y del espesor, no del área.']},
+   {t:'Chapas frente a núcleo macizo',
+    enun:'Compara las pérdidas por Foucault a 50 Hz y 1 T de: a) chapas de Fe–Si de 0,35 mm (ρ = 4,7·10⁻⁷ Ω·m); b) hierro macizo de 10 mm (ρ ≈ 1,0·10⁻⁷ Ω·m).',
+    steps:['P = π²B²d²f²/(6ρ).',
+     'a) π²·1·(3,5·10⁻⁴)²·2500/(6·4,7·10⁻⁷) = <b>1,07·10³ W/m³</b> (unos 0,14 W/kg).',
+     'b) π²·1·(1,0·10⁻²)²·2500/(6·1,0·10⁻⁷) = <b>4,1·10⁶ W/m³</b>.',
+     'El macizo pierde unas 3800 veces más: (10/0,35)² ≈ 816 por el espesor y 4,7 por la resistividad. Por eso se lamina y se añade Si.']},
+   {t:'El error de los apuntes sobre Foucault',
+    enun:'Los apuntes dicen: «queremos un material DURO pero que sea conductor para que tenga ↓R → ↑corrientes de Eddy ↑pérdidas». Corrige la frase y justifica qué material hace falta en un núcleo de alterna.',
+    steps:['En alterna se pierde energía de dos formas: <b>histéresis</b> (∝ área del ciclo × f) y <b>Foucault</b> (corrientes inducidas, ∝ f²d²/ρ).',
+     'Para reducir la histéresis: material <b>blando</b> (ciclo estrecho).',
+     'Para reducir Foucault: <b>poco conductor</b> (↑R) y en chapas finas aisladas.',
+     '<mark class="ojo">Frase corregida: «queremos un material BLANDO y poco conductor, con ↑R → ↓corrientes de Eddy → ↓pérdidas».</mark> Los materiales duros son para imanes.']}
+  ]},
+ h6:{
+  tips:`<li><b>Fórmula (cae seguro):</b> μ = [(2−γ)n<sub>B</sub> + γn<sub>A</sub>]<sup>Oh</sup> − [γn<sub>B</sub> + (1−γ)n<sub>A</sub>]<sup>Td</sup>.</li>
+   <li><b>Recuento de e⁻ (alto espín):</b> Fe³⁺ 5, Mn²⁺ 5, Fe²⁺ 4, Co²⁺ 3, Ni²⁺ 2, Cu²⁺ 1, Mg²⁺ y Zn²⁺ 0.</li>
+   <li><b>Resultados:</b> Fe₃O₄ 4; NiFe₂O₄ 2; CoFe₂O₄ 3; MnFe₂O₄ 5 (sin depender de γ); MgFe₂O₄ 10(1 − γ); ZnFe₂O₄ antiferro.</li>
+   <li><b>Problema 4 del boletín:</b> ZnFe₂O₄, MgFe₂O₄ y MnFe₂O₄ (resuelto abajo).</li>
+   <li><mark class="ojo"><b>Trampa:</b> los Td restan; en la inversa los dos Fe³⁺ se cancelan y μ = n<sub>A</sub>.</mark></li>`,
+  quiz:[
+   mc('En una espinela inversa AB₂O₄, los huecos tetraédricos los ocupan…',['los cationes A de cada una de las fórmulas','la mitad de los cationes B','los aniones óxido de la red compacta','los dos cationes B'],1,'Inversa: [B]<sup>Td</sup>[A B]<sup>Oh</sup>O₄. Un B en Td y el otro B junto con A en Oh.'),
+   mc('¿Por qué en las ferritas el momento neto es μ<sub>Oh</sub> − μ<sub>Td</sub>?',['Porque el superintercambio Td–O–Oh las acopla antiparalelas','Porque los iones en Td son siempre diamagnéticos','Porque los momentos Oh son de bajo espín y los Td de alto espín','Porque los iones de Td no tienen electrones d'],0,'Todos los Oh en un sentido y todos los Td en el contrario por el acoplamiento antiferromagnético Td–O–Oh.'),
+   mc('¿Cuál es el momento magnético de la magnetita Fe₃O₄ (inversa)?',['14 μ<sub>B</sub>','0 μ<sub>B</sub>','4 μ<sub>B</sub>','6 μ<sub>B</sub>'],2,'Fe³⁺[Fe²⁺Fe³⁺]O₄: Oh = 4 + 5, Td = 5 → 4 μ<sub>B</sub>. <mark class="ojo">14 sería sumar todo; 6 sería la normal.</mark>'),
+   mc('¿Por qué el momento de MnFe₂O₄ no depende del grado de inversión?',['Porque el Mn²⁺ no tiene electrones desapareados y no contribuye','Porque el MnFe₂O₄ es siempre una espinela normal pura','Porque Mn²⁺ y Fe³⁺ son ambos d⁵','Porque los iones Mn²⁺ ocupan huecos dodecaédricos'],2,'Intercambiar un Mn²⁺ (5) por un Fe³⁺ (5) entre Td y Oh no cambia nada: μ = 10 − 5 = 5 siempre.'),
+   mc('¿Qué tipo de espinela es ZnFe₂O₄ y qué comportamiento magnético tiene?',['Inversa y ferrimagnética, con 5 μ<sub>B</sub> por fórmula','Normal y antiferromagnética','Inversa, con los momentos compensados y diamagnética','Normal y ferromagnética, con 10 μ<sub>B</sub> por fórmula'],1,'Zn²⁺ (d¹⁰) prefiere Td. Sin subred Td magnética, el acoplamiento Oh–O–Oh (débil, antiparalelo) da antiferro a muy baja T.'),
+   mc('¿Por qué NiFe₂O₄ es una espinela inversa?',['Porque el Ni²⁺ es muy grande y no cabe en los huecos tetraédricos','Porque el Fe³⁺ tiene una fuerte preferencia por los huecos octaédricos','Porque el Ni²⁺ no tiene electrones desapareados','Por la gran preferencia octaédrica del Ni²⁺ (d⁸)'],3,'Ni²⁺ d⁸ tiene una gran preferencia octaédrica; Fe³⁺ (d⁵) no tiene preferencia y va a Td.'),
+   mc('Para MgFe₂O₄ intermedia, el momento por fórmula vale…',['10(1 − γ) μ<sub>B</sub>','5 μ<sub>B</sub> sea cual sea γ','10γ μ<sub>B</sub>','0 μ<sub>B</sub> sea cual sea γ'],0,'Oh: (2 − γ)·5; Td: γ·5 → μ = 10 − 10γ. Depende de γ, que depende del tratamiento térmico.'),
+   mc('¿Qué describe el grado de inversión γ de una espinela?',['La fracción de oxígenos que faltan en la red','El número de electrones desapareados del catión A','El cociente entre los radios de A y B','La fracción de A en huecos octaédricos'],3,'γ = 0 normal (A en Td); γ = 1 inversa (todo A en Oh).'),
+   num('Una MgFe₂O₄ templada tiene un grado de inversión γ = 0,75. ¿Cuál es su momento por fórmula, en μ<sub>B</sub>?',2.5,0.01,'μB','Oh: (2 − 0,75)·5 = 6,25; Td: 0,75·5 = 3,75 → μ = 2,5 μ<sub>B</sub> (= 10(1 − 0,75)).','Mg²⁺ no aporta; cuenta solo los Fe³⁺ en Oh y en Td.'),
+   num('CoFe₂O₄ es inversa (Co²⁺ d⁷ de alto espín) y su celda cúbica (8 fórmulas) tiene a = 0,838 nm. Calcula M<sub>s</sub> en unidades de 10⁵ A/m.',3.78,0.02,'·10⁵ A/m','μ = n(Co²⁺) = 3 μ<sub>B</sub>. M<sub>s</sub> = 8·3·9,274·10⁻²⁴/(0,838·10⁻⁹)³ = 3,78·10⁵ A/m.','Primero μ por fórmula (inversa: μ = n<sub>A</sub>); luego M<sub>s</sub> = 8·μ·μ<sub>B</sub>/a³.')
+  ],
+  probs:[
+   {t:'Magnetita y la fórmula general (apuntes)',
+    enun:'Escribe el momento de Fe₃O₄ en función del grado de inversión γ y calcula su valor como normal y como inversa. ¿Cuál es la real?',
+    steps:['Fe₃O₄ = Fe²⁺Fe³⁺₂O₄: A = Fe²⁺ (d⁶ alto espín, n<sub>A</sub> = 4); B = Fe³⁺ (d⁵, n<sub>B</sub> = 5). En Td también alto espín.',
+     'μ = [(2 − γ)·5 + γ·4] − [γ·5 + (1 − γ)·4] = <b>6 − 2γ</b>.',
+     'Normal (γ = 0): 6 μ<sub>B</sub>. Inversa (γ = 1): <b>4 μ<sub>B</sub></b>.',
+     'Experimentalmente ≈ 4,1 μ<sub>B</sub>: es <b>inversa</b>. <mark class="ojo">En los apuntes pone «Fe²⁺Fe³⁺O₄ … ABO₄»: es Fe²⁺Fe³⁺₂O₄ (AB₂O₄).</mark>']},
+   {t:'NiFe₂O₄ normal o inversa (apuntes)',
+    enun:'Calcula el momento de NiFe₂O₄ si fuera normal y si fuera inversa, y di cuál es la real.',
+    steps:['Ni²⁺ d⁸: 2 e⁻ desapareados (siempre, en Oh). Fe³⁺ d⁵: 5.',
+     'Normal [Ni]<sup>Td</sup>[Fe₂]<sup>Oh</sup>: μ = 10 − 2 = <b>8 μ<sub>B</sub></b> (ferri).',
+     'Inversa [Fe]<sup>Td</sup>[NiFe]<sup>Oh</sup>: μ = (2 + 5) − 5 = <b>2 μ<sub>B</sub></b> (ferri).',
+     'El Ni²⁺ prefiere mucho el Oh: es <b>inversa</b>, μ ≈ 2 μ<sub>B</sub> (experimental ≈ 2,3).']},
+   {t:'MgFe₂O₄ normal, inversa e intermedia (apuntes)',
+    enun:'Analiza el comportamiento magnético de MgFe₂O₄ normal, inversa e intermedia.',
+    steps:['Mg²⁺: 0 e⁻; Fe³⁺: 5.',
+     'Normal [Mg][Fe₂]O₄: todo el momento en Oh, sin subred Td magnética → el acoplamiento Oh–Oh, débil y antiparalelo, da <b>antiferro</b> (como ZnFe₂O₄). <mark class="ojo">En los apuntes pone «ferro (solo van en un sentido)»: no es correcto.</mark>',
+     'Inversa [Fe][MgFe]O₄: 5 − 5 = <b>0</b> (momentos compensados).',
+     'Intermedia: μ = 10(1 − γ) ≠ 0 → <b>ferrimagnética siempre</b>. La real tiene γ ≈ 0,9 → ≈ 1 μ<sub>B</sub>.']},
+   {t:'MnFe₂O₄ (apuntes)',
+    enun:'Calcula el momento de MnFe₂O₄ normal e inversa. ¿Qué tiene de especial?',
+    steps:['Mn²⁺ d⁵ y Fe³⁺ d⁵: los dos con 5 e⁻.',
+     'Normal [Mn][Fe₂]O₄: 10 − 5 = <b>5 μ<sub>B</sub></b> (ferri).',
+     'Inversa [Fe][MnFe]O₄: 10 − 5 = <b>5 μ<sub>B</sub></b> (ferri).',
+     'Para cualquier γ: μ = 5. La real tiene γ ≈ 0,2 y μ ≈ 4,6–5 μ<sub>B</sub>.']},
+   {t:'Problema 4 del boletín (Temas 7, 8 y 9)',
+    enun:'Justificar el comportamiento magnético de las siguientes espinelas: ZnFe₂O₄ (antiferromagnético), MgFe₂O₄ (ferrimagnético y su momento magnético depende de la temperatura), MnFe₂O₄ (ferrimagnético y su momento magnético es independiente de la temperatura).',
+    steps:['<b>ZnFe₂O₄:</b> Zn²⁺ (d¹⁰, 0 e⁻) prefiere Td → espinela <b>normal</b> [Zn]<sup>Td</sup>[Fe₂]<sup>Oh</sup>O₄. No hay momentos en Td que acoplen a los Oh; solo queda la interacción Fe(Oh)–O–Fe(Oh), débil y antiferromagnética → <b>antiferromagnético</b> (T<sub>N</sub> muy baja, unos 10 K).',
+     '<b>MgFe₂O₄:</b> Mg²⁺ no tiene preferencia fuerte y la espinela es <b>parcialmente inversa</b> (γ ≈ 0,9): μ = 10(1 − γ) ≠ 0 → <b>ferrimagnética</b>.',
+     'El grado de inversión depende de la temperatura a la que se equilibra la distribución de cationes (y de la velocidad de enfriamiento): al cambiar γ cambia μ = 10(1 − γ). Por eso <b>su momento depende de la temperatura</b> (del tratamiento térmico).',
+     '<b>MnFe₂O₄:</b> Mn²⁺ y Fe³⁺ son ambos d⁵ (5 e⁻). Tengan la distribución que tengan, μ = [5(2 − γ) + 5γ] − [5γ + 5(1 − γ)] = 10 − 5 = <b>5 μ<sub>B</sub></b>: ferrimagnética y su momento <b>no depende de γ</b> ni, por tanto, de la temperatura.']},
+   {t:'Magnetización de saturación de Fe₃O₄',
+    enun:'Calcula M<sub>s</sub> de la magnetita (inversa, 8 fórmulas por celda, a = 0,839 nm) y el valor de μ₀M<sub>s</sub>.',
+    steps:['μ por fórmula = 4 μ<sub>B</sub> (problema 1).',
+     'Momento por celda = 8·4·9,274·10⁻²⁴ = 2,968·10⁻²² A·m².',
+     'V = (0,839·10⁻⁹)³ = 5,906·10⁻²⁸ m³ → <b>M<sub>s</sub> = 5,0·10⁵ A/m</b>.',
+     'μ₀M<sub>s</sub> = 4π·10⁻⁷·5,0·10⁵ ≈ <b>0,63 T</b> (ejemplo de Callister).']}
+  ]},
+ h7:{
+  tips:`<li><b>Granate A₃B₂X₃O₁₂:</b> A (tierra rara, dodecaédrico) y B (Fe³⁺, Oh) en un sentido; X (Fe³⁺, Td) en el otro → μ = 3n<sub>A</sub> − 5.</li>
+   <li><b>GdIG:</b> 16 μ<sub>B</sub>; YIG: 5 μ<sub>B</sub>; T<sub>comp</sub>: la subred de la tierra rara (acoplada débilmente) se desordena antes.</li>
+   <li><b>BaFe₁₂O₁₉:</b> 8·5 − 4·5 = 20 μ<sub>B</sub>; imán cerámico. Imanes de tierras raras: SmCo₅, Nd₂Fe₁₄B.</li>
+   <li><b>Manganitas:</b> [La<sub>x</sub>A<sub>1−x</sub>][Mn³⁺<sub>x</sub>Mn⁴⁺<sub>1−x</sub>]O₃: doble canje → ferro y magnetorresistencia colosal.</li>
+   <li><mark class="ojo"><b>Trampa:</b> la tierra rara del granate NO está en Oh (está en huecos dodecaédricos) y es Nd₂Fe₁₄B, no Nd₂Fe₄B.</mark></li>`,
+  quiz:[
+   mc('En un granate A₃Fe₅O₁₂, ¿qué subred tiene el momento en sentido contrario al de las otras dos?',['La de la tierra rara A, la más grande','La de los 2 Fe³⁺ octaédricos','La de los 3 Fe³⁺ tetraédricos','La de los iones óxido'],2,'A y B (Oh) en un sentido; X (Td) en el contrario: μ = 3n<sub>A</sub> + 2n<sub>B</sub> − 3n<sub>X</sub>.'),
+   mc('¿Cuál es el momento por fórmula de Gd₃Fe₅O₁₂ a 0 K?',['21 μ<sub>B</sub> (solo el Gd)','16 μ<sub>B</sub>','5 μ<sub>B</sub> (solo el Fe)','26 μ<sub>B</sub> (todo sumado)'],1,'Gd³⁺ f⁷: 7 e⁻ → 3·7 + 2·5 − 3·5 = 16 μ<sub>B</sub>.'),
+   mc('¿Qué ocurre en la temperatura de compensación de un granate de gadolinio?',['El momento neto se anula','Desaparece todo el orden magnético del material','El material pasa a ser superconductor','Los Fe³⁺ pasan de alto a bajo espín'],0,'La subred del Gd se desordena antes; en T<sub>comp</sub> su contribución iguala la neta del hierro y μ = 0. <mark class="ojo">No es T<sub>C</sub>: por encima sigue habiendo orden.</mark>'),
+   mc('¿Por qué la subred de la tierra rara de un granate pierde su orden antes que las del hierro?',['Porque los iones de tierra rara son los más voluminosos de la estructura','Porque su canje con el Fe es mucho más débil','Porque los iones de tierra rara no tienen electrones desapareados','Porque ocupan huecos octaédricos con campo cristalino muy fuerte'],1,'<mark class="ojo">No es por el tamaño, como dicen los apuntes:</mark> los electrones 4f están apantallados y el canje R–Fe es débil.'),
+   mc('¿Cuál es el momento por fórmula de BaFe₁₂O₁₉?',['60 μ<sub>B</sub> (12 × 5)','12 μ<sub>B</sub>','20 μ<sub>B</sub>','40 μ<sub>B</sub> (8 × 5)'],2,'12 Fe³⁺ (5 e⁻ cada uno): 8 en un sentido y 4 en el contrario → (8 − 4)·5 = 20 μ<sub>B</sub>.'),
+   mc('¿Qué hace ferromagnética a una manganita La<sub>0,7</sub>Sr<sub>0,3</sub>MnO₃?',['El superintercambio Mn³⁺–O–Mn³⁺ a 180°','Que el Sr²⁺ aporte un momento magnético grande','La ausencia total de Mn⁴⁺ en la estructura','El doble canje entre Mn³⁺ y Mn⁴⁺'],3,'La valencia mixta Mn³⁺/Mn⁴⁺ permite el salto de electrones, que exige espines paralelos: ferro y conducción metálica.'),
+   mc('¿Cuál de estos es el imán permanente con mayor producto energético entre los comerciales?',['Nd₂Fe₁₄B','Hierro dulce','Permalloy (Fe–Ni)','Una ferrita de Ni–Zn'],0,'El Nd–Fe–B es el imán comercial más potente. Hierro dulce, permalloy y ferritas de Ni–Zn son blandos.'),
+   mc('¿Qué momento tiene el granate de itrio Y₃Fe₅O₁₂?',['15 μ<sub>B</sub>','0 μ<sub>B</sub>','10 μ<sub>B</sub>','5 μ<sub>B</sub>'],3,'Y³⁺ no tiene electrones desapareados: μ = |2·5 − 3·5| = 5 μ<sub>B</sub>, todo del hierro.'),
+   num('Calcula el momento de solo espín (regla μ = 3n<sub>A</sub> − 5) de Tb₃Fe₅O₁₂ a 0 K, con Tb³⁺ f⁸ (6 e⁻ desapareados), en μ<sub>B</sub>.',13,0,'μB','μ = 3·6 − 5 = 13 μ<sub>B</sub>. (El real es mayor porque en los lantánidos el momento orbital no se apaga.)','Aplica μ = 3n<sub>A</sub> + 2·5 − 3·5.',0.01),
+   num('¿Cuál es el estado de oxidación medio del Mn en La<sub>0,67</sub>Ca<sub>0,33</sub>MnO₃?',3.33,0,'','Electroneutralidad: 0,67·3 + 0,33·2 + x = 6 → x = 3,33 (un 33 % de Mn⁴⁺).','La + Ca + Mn = carga de 3 O²⁻ (6).',0.04)
+  ],
+  probs:[
+   {t:'Granates de Gd y de Y (apuntes)',
+    enun:'Deduce la expresión del momento de un granate A₃B₂X₃O₁₂ (B, X = Fe³⁺) y aplícala a Gd₃Fe₅O₁₂ y a Y₃Fe₅O₁₂.',
+    steps:['A (3, dodecaédrico) y B (2, Oh) en el mismo sentido; X (3, Td) en el contrario: <span class="fi">μ = 3n<sub>A</sub> + 2n<sub>B</sub> − 3n<sub>X</sub></span>.',
+     'Fe³⁺ d⁵ → n<sub>B</sub> = n<sub>X</sub> = 5 → μ = 3n<sub>A</sub> + 10 − 15 = <b>3n<sub>A</sub> − 5</b>.',
+     'Gd³⁺ f⁷ (los f no se desdoblan: 7 e⁻) → μ = 21 − 5 = <b>16 μ<sub>B</sub></b>.',
+     'Y³⁺ (0 e⁻) → μ = |−5| = <b>5 μ<sub>B</sub></b>. <mark class="ojo">En los apuntes pone que A está en Oh: está en huecos dodecaédricos.</mark>']},
+   {t:'La curva μ(T) del GdIG (apuntes)',
+    enun:'Explica la forma de μ(T) del Gd₃Fe₅O₁₂: 16 μ<sub>B</sub> a 0 K, cero a ≈ 290 K, cambio de signo y cero definitivo a ≈ 560 K.',
+    steps:['A 0 K: μ = 3n<sub>Gd</sub> − 5 = 16 μ<sub>B</sub>, dominado por el Gd.',
+     'Al calentar, la subred del Gd (canje débil) se desordena mucho antes que las del Fe: su contribución «3n<sub>A</sub>» baja rápido.',
+     'Cuando 3n<sub>A</sub>(T) = 5: μ = 0 → <b>T<sub>comp</sub> ≈ 290 K</b>. Por encima domina el Fe (μ cambia de signo, «μ &lt; 0»).',
+     'Al seguir calentando se desordenan también las subredes del Fe y μ → 0 en <b>T<sub>C</sub> ≈ 560 K</b>. <mark class="ojo">La causa es el canje débil del Gd, no su tamaño.</mark>']},
+   {t:'Magnetoplumbita BaFe₁₂O₁₉ (apuntes)',
+    enun:'Calcula el momento por fórmula de BaFe₁₂O₁₉ e indica para qué se usa y por qué.',
+    steps:['Ba²⁺: sin electrones desapareados. 12 Fe³⁺ d⁵ (5 e⁻ cada uno).',
+     '8 Fe³⁺ con el momento en un sentido y 4 en el contrario.',
+     'μ = 8·5 − 4·5 = <b>20 μ<sub>B</sub></b> por fórmula (ferrimagnético).',
+     'Es un material <b>duro</b> (gran anisotropía, H<sub>c</sub> alto), barato y aislante: imanes cerámicos (altavoces, motores, imanes de nevera) y almacenamiento.']},
+   {t:'Manganitas de valencia mixta (apuntes)',
+    enun:'Se prepara una perovskita mezclando 0,7 LaMnO₃ y 0,3 SrMnO₃. Escribe su fórmula, calcula la fracción de Mn⁴⁺ y la valencia media del Mn y explica su magnetismo.',
+    steps:['Con la notación de los apuntes (x = 0,7 de La): [La<sub>0,7</sub>Sr<sub>0,3</sub>][Mn³⁺<sub>0,7</sub>Mn⁴⁺<sub>0,3</sub>]O₃.',
+     'Fracción de Mn⁴⁺ = 1 − x = <b>0,30</b>; valencia media = 3·0,7 + 4·0,3 = <b>3,3</b>.',
+     'El electrón e<sub>g</sub> del Mn³⁺ (d⁴) salta al Mn⁴⁺ (d³) solo si sus espines son paralelos (<b>doble canje</b>) → <b>ferromagnético</b> y conductor.',
+     'Por separado, LaMnO₃ y SrMnO₃ son antiferromagnéticos. <mark class="ojo">«Perovskita = ferromagnético» no es una regla general.</mark>']},
+   {t:'Elegir material para cada aplicación',
+    enun:'Elige entre Nd₂Fe₁₄B, BaFe₁₂O₁₉, chapa de Fe–Si, ferrita de Ni–Zn y SmCo₅ para: a) motor de coche eléctrico (imán muy potente); b) imán de nevera barato; c) transformador de red de 50 Hz; d) transformador de 500 kHz; e) imán que trabaja a 250 °C.',
+    steps:['a) <b>Nd₂Fe₁₄B</b>: el mayor (BH)<sub>máx</sub>.',
+     'b) <b>BaFe₁₂O₁₉</b>: duro, barato y aislante.',
+     'c) <b>Chapa de Fe–Si</b>: blanda, M<sub>s</sub> alta; el Si y el laminado reducen Foucault.',
+     'd) <b>Ferrita de Ni–Zn</b>: blanda y aislante (a alta f mandan las pérdidas por Foucault). e) <b>SmCo₅</b>: imán de tierras raras que conserva mejor sus propiedades a alta temperatura.']}
+  ]}
+};
+/* ---------- baraja las opciones de cada pregunta de test (la correcta cambia de letra) ---------- */
+/* reparto equilibrado: en cada apartado la correcta cae el mismo número de veces en cada letra (2/2/2/2 con 8 de test) */
+for(const id in EXTRA){ const mcs=EXTRA[id].quiz.filter(c=>c.type==='mc');
+  const slots=mcs.map((_,i)=>i%4).map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  mcs.forEach((c,i)=>{ const t=Math.min(slots[i],c.o.length-1);
+    const rest=c.o.map((_,j)=>j).filter(j=>j!==c.k).map(j=>[Math.random(),j]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    rest.splice(t,0,c.k); c.o=rest.map(j=>c.o[j]); c.k=t; }); }
+
+/* ---------- componentes ---------- */
+/* ---------- componentes ---------- */
+function mkQ(c,onRes){
+  const d=document.createElement('div'); d.className='qitem';
+  d.innerHTML='<p class="qq">'+c.q+'</p>'; const fb=document.createElement('div'); fb.className='cfb';
+  if(c.type==='mc'){
+    c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1; const ok=j===c.k;
+      if(ok){b.classList.add('ok');fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e;}
+      else{b.classList.add('no');d.querySelectorAll('.opt')[c.k].classList.add('ok');fb.className='cfb no';fb.innerHTML='✘ No es esa. '+c.e;}
+      onRes&&onRes(ok); };
+      d.appendChild(b); });
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+c.unit+'</span> <button class="go">Comprobar</button> <button class="go">Ver solución</button>';
+    const inp=row.children[0], bOk=row.children[2], bSol=row.children[3]; let tries=0;
+    const check=()=>{ const x=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
+      tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
+      if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa las unidades y vuelve a probar.');} };
+    bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
+    d.appendChild(row);
+  }
+  d.appendChild(fb); return d;
+}
+function mkQuiz(list,title){
+  const box=document.createElement('div'); box.className='check';
+  box.innerHTML='<div class="qhead"><h4>'+title+'</h4><span class="qscore"></span></div><div class="dots"></div><div class="qbody"></div><div class="pbar"><button>◂ Anterior</button><button>Siguiente ▸</button><button>Empezar de nuevo</button></div>';
+  const dots=box.querySelector('.dots'), body=box.querySelector('.qbody'), sc=box.querySelector('.qscore'), [bP,bN,bR]=box.querySelectorAll('.pbar button');
+  let items=[], res=[], cur=0;
+  function build(){ body.innerHTML=''; dots.innerHTML=''; res=list.map(()=>null);
+    items=list.map((c,i)=>{ const it=mkQ(c,ok=>{res[i]=ok;paint();}); body.appendChild(it);
+      const dt=document.createElement('button'); dt.className='dot'; dt.textContent=i+1; dt.onclick=()=>go(i); dots.appendChild(dt); return it; });
+    go(0); }
+  function paint(){ const a=res.filter(x=>x!==null).length, o=res.filter(x=>x===true).length;
+    sc.textContent='Aciertos: '+o+' / '+a+' respondidas de '+list.length;
+    [...dots.children].forEach((d,i)=>{d.className='dot'+(i===cur?' cur':'')+(res[i]===true?' ok':res[i]===false?' no':'');});
+    if(a===list.length) sc.textContent+=o===list.length?' · ¡Perfecto!':o>=list.length*0.7?' · ¡Bien!':' · Repasa este apartado'; }
+  function go(i){ cur=Math.max(0,Math.min(list.length-1,i)); items.forEach((it,j)=>it.style.display=j===cur?'block':'none'); bP.disabled=cur===0; bN.disabled=cur===list.length-1; paint(); }
+  bP.onclick=()=>go(cur-1); bN.onclick=()=>go(cur+1); bR.onclick=build; build(); return box;
+}
+function mkProbs(sec,probs){
+  const h2=sec.querySelector('h2'), head=document.createElement('div'); head.className='shead';
+  h2.parentNode.insertBefore(head,h2); head.appendChild(h2);
+  const btn=document.createElement('button'); btn.className='pbtn'; btn.textContent='📘 Problemas tipo examen ('+probs.length+')'; head.appendChild(btn);
+  const box=document.createElement('div'); box.className='prob'; head.after(box);
+  const tabs=document.createElement('div'); tabs.className='ptabs'; box.appendChild(tabs); const panes=[];
+  probs.forEach((p,k)=>{ const tb=document.createElement('button'); tb.textContent='Problema '+(k+1); tabs.appendChild(tb);
+    const pane=document.createElement('div'); pane.innerHTML='<h4>'+p.t+'</h4><p class="enun">'+p.enun+'</p><p style="font-size:15px;color:var(--soft);margin:0">Inténtalo primero en papel. Luego ve abriendo la solución paso a paso.</p>'+
+      p.steps.map((s,i)=>'<div class="pstep"><b class="n">'+(i+1)+'</b><div>'+s+'</div></div>').join('')+'<div class="pbar"><button>Siguiente paso ▸</button><button>Ver todo</button><button>Ocultar solución</button></div>';
+    box.appendChild(pane); panes.push([tb,pane]);
+    const st=[...pane.querySelectorAll('.pstep')], [bN,bA,bH]=pane.querySelectorAll('.pbar button'); let n=0;
+    const upd=()=>{st.forEach((x,i)=>x.classList.toggle('show',i<n)); bN.disabled=n>=st.length; bN.textContent=n>=st.length?'Solución completa ✓':'Siguiente paso ▸';};
+    bN.onclick=()=>{n=Math.min(n+1,st.length);upd();}; bA.onclick=()=>{n=st.length;upd();}; bH.onclick=()=>{n=0;upd();}; upd();
+    tb.onclick=()=>panes.forEach(([t,pn],j)=>{t.classList.toggle('on',j===k); pn.style.display=j===k?'block':'none';}); });
+  panes[0][0].onclick(); btn.onclick=()=>{box.classList.toggle('open'); btn.classList.toggle('on');};
+}
+for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
+  mkProbs(sec,e.probs);
+  const t=document.createElement('div'); t.className='exam'; t.innerHTML='<h4>🎯 Para el examen</h4><ul>'+e.tips+'</ul>'; sec.appendChild(t);
+  sec.appendChild(mkQuiz(e.quiz,'✓ Comprueba que lo has entendido · '+e.quiz.length+' preguntas')); }
+
+/* ---------- simulacro: 10 preguntas al azar de todo el tema ---------- */
+(function(){
+  const all=[].concat(...Object.values(EXTRA).map(e=>e.quiz)), host=document.getElementById('quiz');
+  function nuevo(){ const pick=all.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    host.innerHTML=''; host.appendChild(mkQuiz(pick,'Simulacro · 10 preguntas al azar')); }
+  document.getElementById('nuevoSim').onclick=nuevo; nuevo();
+})();
+
+/* ---------- examen final del tema ---------- */
+(function(){
+  const host=document.getElementById('examen'), MIN=45;
+  const NOMBRE={}; document.querySelectorAll('nav a').forEach(a=>NOMBRE[a.getAttribute('href').slice(1)]=a.textContent);
+  let timer=null;
+  function ok(c,a){ if(a==null||a==='') return false; if(c.type==='mc') return a===c.k;
+    const x=parseFloat(String(a).replace(/\s/g,'').replace(',','.')); return isFinite(x)&&Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol); }
+  function nuevo(){
+    clearInterval(timer);
+    let pick=[]; for(const id in EXTRA){ pick.push(...EXTRA[id].quiz.map(c=>[Math.random(),{id,c}]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])); }
+    pick=pick.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    host.innerHTML='<div class="exhead"><span class="extime" id="exTime"></span><button class="pbtn" id="exNew">🔀 Nuevo examen</button></div><div class="nota" id="exNota" style="display:none"></div>';
+    const items=pick.map((p,i)=>{
+      const d=document.createElement('div'); d.className='exq'; d.innerHTML='<p class="qq"><b>'+(i+1)+'.</b> '+p.c.q+'</p>'; let ans=null;
+      if(p.c.type==='mc') p.c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t;
+        b.onclick=()=>{ if(d.dataset.done)return; ans=j; d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; d.appendChild(b); });
+      else { const row=document.createElement('div'); row.className='numrow'; row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+p.c.unit+'</span>';
+        row.firstChild.oninput=e=>{ans=e.target.value;}; d.appendChild(row); }
+      host.appendChild(d); return {p,d,get:()=>ans};
+    });
+    const bar=document.createElement('div'); bar.className='pbar'; bar.innerHTML='<button class="go entregar">✅ Entregar examen</button>'; host.appendChild(bar);
+    let left=MIN*60; const tEl=document.getElementById('exTime');
+    const tick=()=>{ tEl.textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' · '+pick.length+' preguntas · sin pistas hasta entregar'; if(left--<=0) entregar(); };
+    tick(); timer=setInterval(tick,1000);
+    function entregar(){
+      clearInterval(timer); let n=0; const mal={};
+      items.forEach(({p,d,get})=>{ d.dataset.done=1; const a=get(), good=ok(p.c,a); if(good) n++; else mal[p.id]=(mal[p.id]||0)+1;
+        d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
+        if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
+        const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmtR(p.c.v)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        d.appendChild(fb); });
+      const nota=n/items.length*10, nb=document.getElementById('exNota');
+      const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');
+      nb.innerHTML='Nota: '+fmt(nota,1)+' / 10 <small>('+n+' de '+items.length+' correctas)</small><br><small>'+(nota>=9?'¡Sobresaliente! ':nota>=7?'¡Notable! ':nota>=5?'Aprobado, pero hay que afinar. ':'Suspenso: repasa antes de volver a intentarlo. ')+(rep.length?'Repasa: '+rep.join(' · ')+'.':'Sin fallos.')+'</small>';
+      nb.style.display='block'; bar.innerHTML=''; tEl.textContent='Examen corregido · abajo tienes la explicación de cada pregunta'; nb.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    bar.querySelector('button').onclick=()=>{ const sin=items.filter(x=>x.get()==null||x.get()==='').length; if(!sin||confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?')) entregar(); };
+    document.getElementById('exNew').onclick=nuevo;
+  }
+  nuevo();
+})();
+
+/* ---------- casillas para escribir un valor exacto en cada deslizador ---------- */
+document.querySelectorAll('.ctrl input[type=range]').forEach(r=>{
+  const n=document.createElement('input'); n.className='exact'; n.inputMode='decimal'; n.value=String(+r.value).replace('.',','); n.title='Escribe un valor exacto y pulsa Intro';
+  r.after(n);
+  const aplica=()=>{ let v=parseFloat(n.value.replace(/\s/g,'').replace(',','.')); if(!isFinite(v)){n.value=String(+r.value).replace('.',',');return;}
+    v=Math.min(+r.max,Math.max(+r.min,v)); r.value=v; r.oninput&&r.oninput(); n.value=String(+r.value).replace('.',','); };
+  n.onchange=aplica; n.onkeydown=e=>{if(e.key==='Enter')aplica();};
+  r.addEventListener('input',()=>{n.value=String(+r.value).replace('.',',');});
+  const sel=r.closest('.ctrl').querySelector('select'); if(sel) sel.addEventListener('change',()=>{n.value=String(+r.value).replace('.',',');});
+});
+</script>
+</body>
+</html>

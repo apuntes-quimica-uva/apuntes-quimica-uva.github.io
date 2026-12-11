@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materiales · Tema 4 · Síntesis de sólidos</title>
+<style>
+:root{
+  --bg:#f8f2fb; --card:#ffffff; --ink:#2b1636; --soft:#6b5876; --line:#ead9f2;
+  --accent:#8e24aa; --accent2:#0f766e; --ok:#15803d; --bad:#b91c1c; --hl:#f3e5f8;
+  --ideal:#64748b; --real:#8e24aa; --third:#0f766e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#3b0a4f 0%,#8e24aa 100%);color:#fff;padding:42px 20px 34px}
+header .wrap{max-width:980px;margin:0 auto}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.75}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.2}
+header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:#fff}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+section h2{margin:0 0 4px;font-size:25px}
+section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.lead{color:var(--soft);margin:2px 0 14px}
+.key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{background:#faff3c;border-left:5px solid #d6c600;color:#1f2600;box-shadow:0 0 0 1px #e8de00 inset;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn *,mark.ojo *{color:#1f2600 !important}
+mark.ojo{background:#faff3c;color:#1f2600;padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:var(--bg);border-radius:12px;border:1px dashed var(--line)}
+.fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr} header h1{font-size:27px} section{padding:20px 16px}}
+.lab{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.lab h3{margin:0 0 8px;font-size:16px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;display:block;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+.ctrl select,.ctrl button{font:inherit;font-size:15px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.out{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.read{font-size:15.5px;color:var(--soft);margin-top:8px;min-height:24px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.step{display:flex;gap:12px;margin:10px 0}
+.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.score{font-weight:700;font-size:18px;margin-top:10px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent2);color:var(--accent2);background:#fff;cursor:pointer;white-space:nowrap}
+.pbtn:hover,.pbtn.on{background:var(--accent2);color:#fff}
+.prob{display:none;border:2px solid var(--accent2);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--bg)}
+.prob.open{display:block}
+.prob h4{margin:0 0 6px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.prob .enun{font-weight:600;margin:0 0 10px}
+.prob .pstep{display:none;gap:12px;margin:10px 0}
+.prob .pstep.show{display:flex}
+.prob .pstep b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.prob .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prob .pbar button,.check button.go{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check{border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:18px 0 4px;background:var(--bg)}
+.check h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.check p.qq{margin:0 0 8px;font-weight:600}
+.check .opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check .opt.ok{background:#e9f7ee;border-color:var(--ok)} .check .opt.no{background:#fdecec;border-color:var(--bad)}
+.check .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check input.num{font:inherit;width:140px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.check .cfb{margin-top:8px;font-size:15px}
+.check .cfb.ok{color:var(--ok)} .check .cfb.no{color:var(--bad)}
+.check .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.check .qscore{font-size:14px;font-weight:700;color:var(--soft)}
+.check .dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.check .dot{font:inherit;font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.check .dot.cur{outline:2px solid var(--accent)} .check .dot.ok{background:#e9f7ee;border-color:var(--ok)} .check .dot.no{background:#fdecec;border-color:var(--bad)}
+.check .pbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.check .pbar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check button:disabled,.prob button:disabled{opacity:.45;cursor:default}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ptabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent2);background:#fff;color:var(--accent2);cursor:pointer}
+.ptabs button.on{background:var(--accent2);color:#fff}
+.exam{border-left:5px solid var(--accent);background:var(--hl);border-radius:10px;padding:12px 16px;margin:18px 0 4px}
+.exam h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.exam ul{margin:0;padding-left:20px} .exam li{margin:5px 0;font-size:15.5px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.extime{font-weight:700;color:var(--accent2)}
+.exq{border-top:1px solid var(--line);padding:12px 0}
+.check .opt.sel{border-color:var(--accent2);background:var(--hl);font-weight:600}
+.exq.ok{background:#f3fbf6} .exq.no{background:#fef6f6}
+.nota{font-size:24px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.nota small{font-size:15px;font-weight:500}
+.check button.entregar{font-weight:700;border-color:var(--accent);color:var(--accent)}
+input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);margin-left:6px}
+
+.rx{display:block;font-family:Consolas,"Cambria Math",monospace;font-size:15px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.selout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15.5px;min-height:44px}
+.seg{flex-wrap:wrap} .seg button{margin:2px 0}
+h3{color:var(--accent2)}
+.res1{background:var(--hl);border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0} .res1 h4{margin:0 0 4px;color:var(--accent2);font-size:14px;text-transform:uppercase;letter-spacing:.06em} .res1 ul{margin:0;padding-left:20px} .res1 li{margin:3px 0;font-size:15.5px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+.fig{display:block;margin:12px auto;background:#fff;border:1px solid var(--line);border-radius:12px}
+.app{background:#fff;border:1px solid var(--line);border-left:4px solid var(--third);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0;font-size:15.5px}
+.app h4{margin:0 0 4px;color:var(--third);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+
+/* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.lab,.card,.box,.exam,.key,.tip,.warn,details{min-width:0;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+svg{height:auto}
+.ctrl label{flex-wrap:wrap;max-width:100%;min-width:0}
+.ctrl input[type=range]{flex:1 1 120px;min-width:100px;max-width:100%}
+.ctrl select{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f,.rx,.fi,code,pre{white-space:normal;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+canvas{touch-action:pan-y}
+@media (max-width:640px){
+  html{scroll-behavior:auto}
+  body{font-size:16px}
+  .lab{padding:10px}
+  .ctrl{gap:10px 14px}
+  input.exact{width:64px}
+}
+</style>
+<script>/*movil-resize*/(function(){var add=window.addEventListener.bind(window),w=innerWidth;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var g=f;f=function(e){if(innerWidth!==w)g(e);};}return add(t,f,o);};add('resize',function(){setTimeout(function(){w=innerWidth;},0);});})();</script>
+
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">3.º de Química · Universidad de Valladolid · Material interactivo</div>
+  <h1>Materiales · Tema 4 · Síntesis de sólidos</h1>
+  <p>Cómo se fabrica un sólido: el método cerámico (nucleación y crecimiento, espinela, topotaxia y epitaxia), la química suave (sol-gel y precursores), la síntesis hidrotermal, el transporte en fase vapor, los métodos electroquímicos (deposición catódica, deposición sin corriente y oxidación anódica) y la deposición química de vapor, con la síntesis de los cerámicos no óxidos. Con simulaciones, problemas resueltos y examen final.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#h1">1 · Método cerámico</a>
+  <a href="#h2">2 · Sol-gel y precursor</a>
+  <a href="#h3">3 · Hidrotermal</a>
+  <a href="#h4">4 · Transporte en vapor</a>
+  <a href="#h5">5 · Electroquímicos</a>
+  <a href="#h6">6 · CVD y no óxidos</a>
+  <a href="#ejemplo">Ejemplo</a>
+  <a href="#simul">Simulacro</a>
+  <a href="#exam">🎓 Examen final</a>
+</div></nav>
+
+<main>
+
+<!-- 1 -->
+<section id="h1">
+  <h2><span class="num">1</span>Método cerámico: nucleación y crecimiento</h2>
+  <p class="lead">La receta clásica: moler los reactivos sólidos, mezclarlos y calentarlos mucho tiempo a temperatura alta. Funciona, pero es lenta porque todo tiene que pasar por difusión en estado sólido.</p>
+  <p>En el <b>método cerámico</b> (reacción en estado sólido) se parte de sólidos en polvo: óxidos, o sales que se descomponen al calentarlas en óxidos muy reactivos (carbonatos, nitratos, oxalatos). Los pasos son: <b>pesar</b> en proporción estequiométrica, <b>triturar y mezclar</b> (mortero de ágata, a menudo con acetona), <b>prensar en pastillas</b> para aumentar el contacto entre granos, <b>calentar</b> (muchas veces entre 1000 y 1500 °C, horas o días) y <b>volver a moler y calentar</b> varias veces hasta que la reacción se completa. De ahí la frase de los apuntes: «triturar y subir la temperatura».</p>
+  <span class="rx">BaCO₃(s) + TiO₂(s) → BaTiO₃(s) + CO₂(g)          MgO(s) + Al₂O₃(s) → MgAl₂O₄(s)  (espinela)</span>
+  <p>¿Por qué tan lento? Porque los iones tienen que <b>atravesar el producto</b> que se va formando entre los granos. La reacción tiene dos etapas: la <b>nucleación</b> del producto en la superficie de contacto y su <b>crecimiento</b>.</p>
+
+  <h3>Nucleación</h3>
+  <p>Formar un núcleo esférico de producto de radio r tiene dos contribuciones a la energía libre:</p>
+  <ul>
+    <li><b>Término de volumen</b> (formación del producto, estable): <b>negativo, favorable</b>. Es proporcional al volumen del núcleo, <span class="fi">ΔG<sub>v</sub> ∝ <sup>4</sup>⁄<sub>3</sub>πr³</span>, es decir, a r³.</li>
+    <li><b>Término de superficie</b> (crear la interfase núcleo–matriz): <b>positivo, desfavorable</b>. Es proporcional a la superficie, <span class="fi">ΔG<sub>s</sub> ∝ 4πr²</span>, es decir, a r².</li>
+  </ul>
+  <span class="f">ΔG(r) = 4πr²·γ − <sup>4</sup>⁄<sub>3</sub>πr³·ΔG<sub>v</sub>   →   r* = 2γ/ΔG<sub>v</sub>  ,  ΔG* = 16πγ³ / (3ΔG<sub>v</sub>²)</span>
+  <p>con γ la energía de la interfase (J/m²) y ΔG<sub>v</sub> el valor absoluto de la energía libre de formación del producto por unidad de volumen (J/m³). Para r pequeño manda r² (la curva sube); para r grande manda r³ (la curva baja). El máximo está en el <b>radio crítico</b> r* (r<sub>c</sub> en los apuntes), y su altura ΔG* es la <b>barrera de nucleación</b>.</p>
+  <ul>
+    <li><b>r &lt; r*</b>: añadir átomos hace subir G → el embrión <b>se redisuelve</b> («la partícula se desintegra»).</li>
+    <li><b>r &gt; r*</b>: añadir átomos hace bajar G → el núcleo <b>prospera</b> y empieza el crecimiento.</li>
+  </ul>
+
+  <div class="lab">
+    <h3>Simulación · ΔG frente a r y radio crítico</h3>
+    <canvas id="cvNuc" height="300"></canvas>
+    <div class="ctrl">
+      <label>γ (J/m²) <input id="nucG" type="range" min="0.05" max="2" step="0.01" value="0.5"></label>
+      <label>ΔG<sub>v</sub> (×10⁸ J/m³) <input id="nucV" type="range" min="0.5" max="10" step="0.05" value="2.5"></label>
+      <label>r del embrión (nm) <input id="nucR" type="range" min="0.1" max="20" step="0.05" value="3"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--third)"></i>superficie (+4πr²γ)</span><span><i style="background:var(--ideal)"></i>volumen (−⁴⁄₃πr³ΔG<sub>v</sub>)</span><span><i style="background:var(--real)"></i>ΔG total</span></div>
+    <div class="read" id="nucR2"></div>
+  </div>
+
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «r &gt; r<sub>c</sub> → ΔG<sub>v</sub> &gt; ΔG<sub>s</sub>». No es exacto: lo que decide si el núcleo crece es la <b>pendiente</b> de ΔG(r), no qué término es mayor. Entre r* y 1,5·r* el término de superficie todavía es mayor que el de volumen (ΔG total &gt; 0) y, sin embargo, el núcleo ya crece porque cada átomo que se añade baja G. ΔG se hace negativo solo a partir de r = 3γ/ΔG<sub>v</sub> = 1,5·r* (Callister; Smart y Moore).</div>
+
+  <h3>Crecimiento: la espinela MgAl₂O₄</h3>
+  <p>Tras la nucleación, entre los granos de MgO y de Al₂O₃ queda una capa de producto. Para que siga creciendo, los cationes tienen que <b>difundir a través de la espinela</b> (los óxidos, grandes, casi no se mueven). Según el <b>mecanismo de Wagner</b> (West), 3 Mg²⁺ van hacia el Al₂O₃ por cada 2 Al³⁺ que van hacia el MgO (así se conserva la carga):</p>
+  <span class="rx">interfase MgO/espinela:   2 Al³⁺ − 3 Mg²⁺ + 4 MgO → MgAl₂O₄</span>
+  <span class="rx">interfase espinela/Al₂O₃:   3 Mg²⁺ − 2 Al³⁺ + 4 Al₂O₃ → 3 MgAl₂O₄</span>
+  <p>Por eso la espinela crece <b>tres veces más</b> hacia el lado del Al₂O₃ que hacia el del MgO (relación 1 : 3). Como el camino de difusión se alarga a medida que crece la capa, la velocidad baja con el tiempo: <b>ley parabólica</b>, <span class="fi">x² = k·t</span>. Para duplicar el espesor hace falta cuatro veces más tiempo.</p>
+  <svg class="fig" viewBox="0 0 640 170" width="640" role="img" aria-label="Par de difusión MgO, espinela y Al2O3 con flujos de Mg2+ y Al3+">
+    <rect x="20" y="30" width="190" height="90" style="fill:var(--hl);stroke:var(--accent)"/>
+    <rect x="210" y="30" width="60" height="90" style="fill:#fff;stroke:var(--accent2)"/>
+    <rect x="270" y="30" width="180" height="90" style="fill:#fff;stroke:var(--accent2)"/>
+    <rect x="450" y="30" width="170" height="90" style="fill:var(--hl);stroke:var(--accent)"/>
+    <line x1="270" y1="22" x2="270" y2="130" style="stroke:var(--ink);stroke-dasharray:5 4"/>
+    <text x="115" y="80" text-anchor="middle" style="fill:var(--ink);font-size:17px">MgO</text>
+    <text x="330" y="65" text-anchor="middle" style="fill:var(--accent2);font-size:15px">MgAl₂O₄</text>
+    <text x="535" y="80" text-anchor="middle" style="fill:var(--ink);font-size:17px">Al₂O₃</text>
+    <text x="240" y="145" text-anchor="middle" style="fill:var(--soft);font-size:13px">1 parte</text>
+    <text x="360" y="145" text-anchor="middle" style="fill:var(--soft);font-size:13px">3 partes</text>
+    <text x="270" y="162" text-anchor="middle" style="fill:var(--soft);font-size:12px">interfase inicial</text>
+    <line x1="220" y1="90" x2="430" y2="90" style="stroke:var(--accent);stroke-width:2"/><polygon points="430,85 442,90 430,95" style="fill:var(--accent)"/>
+    <text x="330" y="84" text-anchor="middle" style="fill:var(--accent);font-size:13px">3 Mg²⁺ →</text>
+    <line x1="440" y1="108" x2="230" y2="108" style="stroke:var(--third);stroke-width:2"/><polygon points="230,103 218,108 230,113" style="fill:var(--third)"/>
+    <text x="330" y="104" text-anchor="middle" style="fill:var(--third);font-size:13px">← 2 Al³⁺</text>
+    <text x="115" y="22" text-anchor="middle" style="fill:var(--soft);font-size:12px">O²⁻ en ccp (ABC)</text>
+    <text x="535" y="22" text-anchor="middle" style="fill:var(--soft);font-size:12px">O²⁻ en hcp (ABAB)</text>
+  </svg>
+
+  <div class="lab">
+    <h3>Simulación · crecimiento parabólico de la espinela</h3>
+    <canvas id="cvSpi" height="260"></canvas>
+    <canvas id="cvSpiB" height="110" style="margin-top:8px"></canvas>
+    <div class="ctrl">
+      <label>k (µm²/h) <input id="spiK" type="range" min="1" max="100" step="0.5" value="25"></label>
+      <label>tiempo t (h) <input id="spiT" type="range" min="0" max="100" step="0.5" value="16"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>espesor total x = √(kt)</span><span><i style="background:var(--third)"></i>hacia el Al₂O₃ (¾x)</span><span><i style="background:var(--ideal)"></i>hacia el MgO (¼x)</span></div>
+    <div class="read" id="spiR"></div>
+  </div>
+
+  <h3>Topotaxia y epitaxia</h3>
+  <p>La nucleación es más fácil cuando la estructura del producto <b>se parece</b> a la del reactivo, porque la interfase puede ser <b>coherente</b> (los planos de átomos continúan a través de ella) y γ es pequeña. En la espinela los óxidos forman un empaquetamiento cúbico compacto (ABC), igual que en el MgO (sal gema); en el Al₂O₃ (corindón) son hexagonales compactos (ABAB).</p>
+  <ul>
+    <li><b>Topotaxia:</b> la relación de orientación entre reactivo y producto se extiende por <b>todo el volumen</b> del cristal (relación tridimensional). En la interfase MgO/espinela el subretículo de óxidos ccp sigue igual a ambos lados: ABC ABC.</li>
+    <li><b>Epitaxia:</b> la coincidencia estructural se da solo en la <b>superficie de contacto</b> (relación bidimensional). En la interfase espinela/Al₂O₃ se pasa de ccp a hcp: ABC | ABAB, y solo encajan los planos compactos de la interfase.</li>
+  </ul>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> «Topotaxia: ABC ABC; Epitaxia: ABC ABAB». Eso es el <b>ejemplo de la espinela</b>, no la definición general: la topotaxia es una relación de orientación en todo el cristal y la epitaxia, solo en la interfase (West). En ambos casos las interfases son coherentes, como dicen los apuntes.</div>
+
+  <div class="key"><b>Idea clave.</b> Método cerámico = moler + mezclar + prensar + calentar mucho + repetir. La barrera es doble: <b>nucleación</b> (ΔG(r) con máximo en r* = 2γ/ΔG<sub>v</sub>) y <b>crecimiento</b> por difusión a través del producto (x² = kt). En la espinela MgAl₂O₄ crece 1 : 3 (lado MgO : lado Al₂O₃). Interfases coherentes (topotaxia, epitaxia) bajan γ y facilitan la nucleación.</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Por qué se muele y se prensa:</b> la velocidad depende del área de contacto entre granos y de la distancia de difusión. Granos más finos y pastillas compactas → más contacto, caminos más cortos.</li>
+      <li><b>Por qué se vuelve a moler:</b> la capa de producto separa a los reactivos y frena la reacción (x² = kt); al moler se rompe esa capa y se ponen en contacto superficies frescas.</li>
+      <li><b>Temperatura:</b> como orientación, la reacción empieza a ser apreciable hacia los <b>dos tercios de la temperatura de fusión</b> (en K) del reactivo (regla de Tammann, West). La difusión es activada: D = D₀·e<sup>−Q/RT</sup>.</li>
+      <li><b>Reactivos «activos»:</b> un carbonato o un oxalato que se descompone durante el calentamiento da un óxido muy fino y reactivo.</li>
+      <li><b>Inconvenientes:</b> lento, temperaturas altas (gasto energético, pérdida de componentes volátiles como Li₂O o Na₂O), productos a veces poco homogéneos, granos grandes y no se pueden obtener fases metaestables (solo las estables a alta T).</li>
+      <li><b>Espinela AB₂O₄:</b> óxidos en ccp; en la normal, A ocupa 1/8 de los huecos tetraédricos y B, la mitad de los octaédricos (MgAl₂O₄).</li>
+      <li><b>Mecanismo de Wagner:</b> contradifusión de cationes (3 Mg²⁺ ⇄ 2 Al³⁺) a través de la espinela; la marca de la interfase inicial queda a ¼ del espesor desde el MgO.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Moler, mezclar, prensar, calentar (1000–1500 °C), volver a moler.</li><li>ΔG(r) = 4πr²γ − ⁴⁄₃πr³ΔG<sub>v</sub>; r* = 2γ/ΔG<sub>v</sub>; ΔG* = 16πγ³/(3ΔG<sub>v</sub>²).</li><li>r &lt; r* se redisuelve; r &gt; r* crece.</li><li>Espinela: 3 Mg²⁺ → y ← 2 Al³⁺; crece 1 : 3; x² = kt.</li><li>Topotaxia: relación en todo el volumen; epitaxia: solo en la interfase.</li><li><mark class="ojo">⚠️ Trampa: ΔG se hace negativo en 1,5r*, no en r*.</mark></li></ul></div>
+</section>
+
+<!-- 2 -->
+<section id="h2">
+  <h2><span class="num">2</span>Química suave: método sol-gel y método del precursor</h2>
+  <p class="lead">Si el problema del método cerámico es la distancia de difusión, la solución es mezclar los componentes a escala molecular desde el principio. Así se reacciona a temperaturas mucho más bajas.</p>
+
+  <h3>Método sol-gel</h3>
+  <ul>
+    <li><b>Sol:</b> sistema coloidal en el que partículas <b>sólidas</b> (1–1000 nm) están dispersas en un <b>líquido</b>.</li>
+    <li><b>Gel:</b> sistema coloidal en el que el sólido forma una <b>red tridimensional continua</b> que atrapa al líquido en sus poros (el líquido queda disperso en el sólido).</li>
+  </ul>
+  <p>Se parte normalmente de un <b>alcóxido</b> metálico, M(OR)<sub>n</sub>, como el tetraetoxisilano (TEOS, Si(OC₂H₅)₄), disuelto en alcohol. Ocurren dos reacciones:</p>
+  <span class="rx">1) Hidrólisis:      Si(OR)₄ + H₂O → Si(OR)₃OH + R–OH</span>
+  <span class="rx">2) Condensación:   2 Si(OR)₃OH → (RO)₃Si–O–Si(OR)₃ + H₂O     (también: ≡Si–OH + RO–Si≡ → ≡Si–O–Si≡ + ROH)</span>
+  <span class="rx">Global (completa):  Si(OR)₄ + 2 H₂O → SiO₂ + 4 ROH</span>
+  <p>Las uniones Si–O–Si van creciendo: primero se forma el <b>sol</b>, luego la red ocupa todo el volumen y se forma el <b>gel</b>. Después se <b>envejece</b>, se <b>seca</b> (secado normal → <b>xerogel</b>, que se contrae mucho; secado supercrítico → <b>aerogel</b>, muy poroso y ligero) y se <b>calcina</b> para eliminar los restos orgánicos y densificar el óxido.</p>
+  <svg class="fig" viewBox="0 0 660 120" width="660" role="img" aria-label="Etapas del método sol-gel">
+    <g style="font-size:13px">
+      <rect x="8" y="30" width="110" height="52" rx="10" style="fill:var(--hl);stroke:var(--accent)"/><text x="63" y="52" text-anchor="middle" style="fill:var(--ink)">alcóxido</text><text x="63" y="70" text-anchor="middle" style="fill:var(--soft)">+ H₂O + ROH</text>
+      <rect x="140" y="30" width="100" height="52" rx="10" style="fill:var(--hl);stroke:var(--accent)"/><text x="190" y="52" text-anchor="middle" style="fill:var(--ink)">sol</text><text x="190" y="70" text-anchor="middle" style="fill:var(--soft)">hidról. + cond.</text>
+      <rect x="262" y="30" width="100" height="52" rx="10" style="fill:var(--hl);stroke:var(--accent)"/><text x="312" y="52" text-anchor="middle" style="fill:var(--ink)">gel</text><text x="312" y="70" text-anchor="middle" style="fill:var(--soft)">red continua</text>
+      <rect x="384" y="10" width="120" height="40" rx="10" style="fill:#fff;stroke:var(--accent2)"/><text x="444" y="35" text-anchor="middle" style="fill:var(--ink)">xerogel (secado)</text>
+      <rect x="384" y="62" width="120" height="40" rx="10" style="fill:#fff;stroke:var(--accent2)"/><text x="444" y="87" text-anchor="middle" style="fill:var(--ink)">aerogel (supercr.)</text>
+      <rect x="528" y="30" width="124" height="52" rx="10" style="fill:var(--hl);stroke:var(--accent)"/><text x="590" y="52" text-anchor="middle" style="fill:var(--ink)">óxido denso</text><text x="590" y="70" text-anchor="middle" style="fill:var(--soft)">calcinación</text>
+    </g>
+    <g style="stroke:var(--soft);stroke-width:1.5"><line x1="118" y1="56" x2="138" y2="56"/><line x1="240" y1="56" x2="260" y2="56"/><line x1="362" y1="50" x2="382" y2="32"/><line x1="362" y1="62" x2="382" y2="80"/><line x1="504" y1="30" x2="526" y2="50"/><line x1="504" y1="82" x2="526" y2="62"/></g>
+  </svg>
+  <p><b>Ventajas:</b> mezcla a escala molecular (muy homogénea), alta pureza, temperaturas bajas, control de la porosidad y posibilidad de hacer <b>recubrimientos</b>, fibras, monolitos y polvos muy finos. <b>Inconvenientes:</b> alcóxidos caros y sensibles a la humedad, gran contracción al secar (grietas) y restos de carbono si se calcina mal.</p>
+
+  <h3>Método del precursor</h3>
+  <p>Se prepara un <b>único compuesto sólido</b> que ya contiene los cationes del producto <b>en la proporción exacta</b> y mezclados a <b>nivel atómico</b> (los apuntes: «un sólido se dispersa en otro a nivel atómico»). Al calentarlo, se descompone y da el óxido mixto directamente, a temperatura relativamente baja, porque las distancias de difusión son de una celda unidad.</p>
+  <span class="rx">ZnFe₂(C₂O₄)₃·6H₂O → ZnFe₂O₄ + 4 CO + 2 CO₂ + 6 H₂O      (oxalato mixto → ferrita de cinc, West)</span>
+  <span class="rx">(NH₄)₂Mg(CrO₄)₂·6H₂O → MgCr₂O₄ + N₂ + 10 H₂O      (Cr(VI) se reduce a Cr(III) y N(−III) se oxida a N₂)</span>
+  <p>Para fijar varios metales en un mismo compuesto se usan <b>ligandos quelatantes</b>, como el <b>oxalato</b> o el <b>catecolato</b> que aparece en los apuntes: el anión del catecol (1,2-dihidroxibenceno, «cat»), que se une al metal por los dos oxígenos y forma complejos de estequiometría bien definida.</p>
+  <svg class="fig" viewBox="0 0 300 110" width="300" role="img" aria-label="Catecol, 1,2-dihidroxibenceno">
+    <polygon points="90,20 125,40 125,80 90,100 55,80 55,40" style="fill:none;stroke:var(--ink);stroke-width:2"/>
+    <polygon points="90,30 116,45 116,75 90,90 64,75 64,45" style="fill:none;stroke:var(--ink);stroke-width:1;stroke-dasharray:3 3"/>
+    <line x1="125" y1="40" x2="155" y2="25" style="stroke:var(--ink);stroke-width:2"/><text x="158" y="28" style="fill:var(--ink);font-size:15px">OH</text>
+    <line x1="125" y1="80" x2="155" y2="95" style="stroke:var(--ink);stroke-width:2"/><text x="158" y="100" style="fill:var(--ink);font-size:15px">OH</text>
+    <text x="200" y="58" style="fill:var(--accent2);font-size:14px">− 2 H⁺ →</text><text x="200" y="78" style="fill:var(--accent2);font-size:14px">catecolato</text>
+  </svg>
+  <p><b>Limitación:</b> no siempre existe un precursor con la estequiometría deseada, y cada producto necesita su propio precursor.</p>
+
+  <div class="lab">
+    <h3>Simulación · ¿cuánto tarda la difusión según la escala de mezcla?</h3>
+    <canvas id="cvDif" height="300"></canvas>
+    <div class="ctrl">
+      <label>log₁₀(x / m), distancia de difusión <input id="difX" type="range" min="-9" max="-4" step="0.05" value="-5"></label>
+      <label>log₁₀(D / cm²·s⁻¹) <input id="difD" type="range" min="-16" max="-8" step="0.1" value="-12"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>t ≈ x²/D</span><span><i style="background:var(--third)"></i>1 h, 1 día, 1 año</span></div>
+    <div class="read" id="difR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Estimación de orden de magnitud: t ≈ x²/D (la distancia media de difusión crece como √(Dt)). Granos de un polvo cerámico: 1–10 µm; precursor o gel: escala de nanómetros.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Sol = sólido disperso en líquido; gel = red sólida que atrapa al líquido. Sol-gel: hidrólisis + condensación de alcóxidos → gel → secado → calcinación. Precursor: un único compuesto con los cationes en la proporción exacta que se descompone al óxido. Ambos acortan la distancia de difusión (t ∝ x²) y permiten trabajar a temperaturas mucho más bajas.</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Catálisis:</b> en medio ácido la hidrólisis es rápida y la condensación da cadenas poco ramificadas (geles densos); en medio básico se forman agregados muy ramificados y partículas (sílice de Stöber).</li>
+      <li><b>Relación H₂O/Si:</b> la estequiometría global pide 2 mol de agua por mol de TEOS; con menos agua la hidrólisis queda incompleta.</li>
+      <li><b>Xerogel frente a aerogel:</b> al evaporar el disolvente, la tensión superficial del líquido en los poros contrae y agrieta el gel (xerogel). En el secado supercrítico no hay interfase líquido–vapor y la red se conserva (aerogel, porosidad &gt; 90 %).</li>
+      <li><b>Rendimiento cerámico:</b> masa de óxido / masa de alcóxido; con TEOS es solo del 28,8 %: se pierde mucha masa (y volumen) en forma de alcohol y agua.</li>
+      <li><b>Precursor:</b> el oxalato o el hidróxido mixto se obtiene por <b>coprecipitación</b> de una disolución con los cationes en la proporción deseada; también sirven sales dobles (cromatos amónicos para cromitas) o complejos con ligandos quelatantes.</li>
+      <li><b>Comparación:</b> cerámico (granos de µm, días a 1000–1500 °C) frente a química suave (escala molecular, horas a temperaturas menores, fases metaestables posibles).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Sol: sólido en líquido. Gel: líquido atrapado en red sólida.</li><li>Hidrólisis Si(OR)₄ + H₂O → Si(OR)₃OH + ROH; condensación → Si–O–Si + H₂O.</li><li>Global: Si(OR)₄ + 2H₂O → SiO₂ + 4ROH.</li><li>Xerogel (secado normal) / aerogel (supercrítico).</li><li>Precursor: cationes en un solo compuesto, a nivel atómico (oxalato, catecolato…).</li><li><mark class="ojo">⚠️ Trampa: t ∝ x²: 1000 veces menos distancia → 10⁶ veces menos tiempo.</mark></li></ul></div>
+</section>
+
+<!-- 3 -->
+<section id="h3">
+  <h2><span class="num">3</span>Síntesis hidrotermal</h2>
+  <p class="lead">Agua caliente en un recipiente cerrado: a temperaturas por encima de 100 °C y a presión, el agua disuelve sustancias que en condiciones normales son insolubles y las vuelve a cristalizar.</p>
+  <p>La reacción se hace en un <b>autoclave</b> (bomba de acero, a menudo con un vaso interior de teflón, que solo aguanta hasta unos 250 °C), con agua y los reactivos, a veces con un <b>mineralizador</b> (NaOH, Na₂CO₃, NH₄F…) que aumenta la solubilidad. Al calentar el recipiente cerrado, la presión la fija la propia agua: es la <b>presión autógena</b>.</p>
+  <p>Por encima del <b>punto crítico</b> del agua (<b>374 °C y 22,1 MPa ≈ 221 bar</b>) no hay diferencia entre líquido y vapor: es un <b>fluido supercrítico</b>. Como dicen los apuntes, «se coge lo bueno del líquido y del vapor»: se comporta como un <b>gas</b> en que se expande y ocupa todo el recipiente (baja viscosidad, difunde rápido), y como un <b>líquido</b> en que <b>disuelve</b> (densidad alta, disolvente).</p>
+  <svg class="fig" viewBox="0 0 520 190" width="520" role="img" aria-label="Autoclave hidrotermal con gradiente de temperatura para crecer cuarzo">
+    <rect x="40" y="20" width="120" height="160" rx="14" style="fill:var(--hl);stroke:var(--ink);stroke-width:2"/>
+    <rect x="52" y="60" width="96" height="110" rx="6" style="fill:#fff;stroke:var(--accent)"/>
+    <rect x="58" y="140" width="84" height="24" style="fill:var(--line)"/><text x="100" y="157" text-anchor="middle" style="fill:var(--ink);font-size:12px">nutriente</text>
+    <line x1="100" y1="70" x2="100" y2="100" style="stroke:var(--ink)"/><polygon points="92,100 108,100 100,116" style="fill:var(--accent2)"/><text x="100" y="128" text-anchor="middle" style="fill:var(--accent2);font-size:12px">semilla</text>
+    <text x="190" y="80" style="fill:var(--ink);font-size:14px">zona superior, más fría: cristaliza sobre la semilla</text>
+    <text x="190" y="155" style="fill:var(--ink);font-size:14px">zona inferior, más caliente: se disuelve el nutriente</text>
+    <text x="190" y="118" style="fill:var(--soft);font-size:13px">la convección sube la disolución saturada</text>
+    <text x="100" y="45" text-anchor="middle" style="fill:var(--soft);font-size:12px">cierre</text>
+  </svg>
+  <p><b>Ejemplos:</b> monocristales de <b>cuarzo</b> (osciladores piezoeléctricos): el SiO₂ se disuelve en disolución básica en la zona caliente y cristaliza sobre semillas en la zona más fría (West); <b>zeolitas</b> y otros sólidos microporosos; óxidos finamente cristalinos. Sirve para obtener fases que no son estables a alta temperatura, o que funden de forma incongruente.</p>
+
+  <h3>«La gráfica se usa para saber la presión»</h3>
+  <p>Mientras en el autoclave conviven líquido y vapor, la presión es la <b>presión de vapor del agua</b> a esa temperatura. Pero el líquido se dilata al calentar, así que lo que pase depende de cuánto se llene el recipiente. La densidad media es ρ̄ = m<sub>agua</sub>/V<sub>autoclave</sub> (≈ fracción de llenado en g/cm³):</p>
+  <ul>
+    <li>Si <b>ρ̄ &gt; 0,322 g/cm³</b> (densidad crítica; llenado &gt; 32 %), el líquido se dilata hasta <b>llenar todo el recipiente</b> antes de llegar a 374 °C. A partir de ahí ya no hay vapor y la presión <b>sube muchísimo</b> con muy poco calentamiento: es la situación peligrosa.</li>
+    <li>Si <b>ρ̄ &lt; 0,322 g/cm³</b>, el líquido se evapora del todo antes del punto crítico y luego la presión sube como la de un gas.</li>
+  </ul>
+  <p>Las gráficas de presión frente a temperatura para distintos porcentajes de llenado (West) sirven precisamente para <b>saber qué presión se alcanzará</b> y no pasar del límite del autoclave.</p>
+
+  <div class="lab">
+    <h3>Simulación · curva de presión de vapor del agua y grado de llenado</h3>
+    <canvas id="cvH2O" height="300"></canvas>
+    <div class="ctrl">
+      <label>T (°C) <input id="h2oT" type="range" min="100" max="373.9" step="0.5" value="250"></label>
+      <label>llenado (%) <input id="h2oF" type="range" min="5" max="95" step="1" value="60"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>presión de vapor (líquido + vapor)</span><span><i style="background:var(--third)"></i>T a la que desaparece una fase</span><span><i style="background:var(--ideal)"></i>punto crítico</span></div>
+    <div class="read" id="h2oR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Curvas de saturación: ecuaciones auxiliares de Wagner y Pruss (IAPWS). Se toma ρ̄ ≈ llenado × 1 g/cm³. Fuera de la curva (una sola fase) la presión ya no se puede leer aquí: sube de forma muy brusca.</p>
+  </div>
+
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que la síntesis hidrotermal usa agua supercrítica. No siempre: muchísimas síntesis hidrotermales (zeolitas, la mayoría de los óxidos) se hacen <b>por debajo</b> del punto crítico, entre 100 y 374 °C, con agua líquida a la presión de vapor. El agua supercrítica es el caso extremo (West; Smart y Moore).</div>
+
+  <div class="key"><b>Idea clave.</b> Hidrotermal = agua a T &gt; 100 °C en recipiente cerrado (autoclave), presión autógena. El agua caliente a presión (y aún más la supercrítica, &gt; 374 °C y 22,1 MPa) disuelve lo insoluble y lo recristaliza. El grado de llenado decide si el recipiente acaba lleno de líquido (llenado &gt; 32 %: la presión se dispara) o de vapor.</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Punto crítico del agua:</b> T<sub>c</sub> = 374 °C (647 K), p<sub>c</sub> = 22,1 MPa (221 bar), ρ<sub>c</sub> = 0,322 g/cm³.</li>
+      <li><b>Propiedades del agua caliente a presión:</b> baja la constante dieléctrica y la viscosidad, sube el producto iónico: disuelve mejor óxidos y silicatos.</li>
+      <li><b>Mineralizador:</b> base o sal que forma especies solubles con el sólido (p. ej., silicatos en NaOH para el cuarzo).</li>
+      <li><b>Crecimiento de cuarzo:</b> gradiente de temperatura; el nutriente abajo (más caliente, más soluble) y las semillas arriba (más frías). La solubilidad del SiO₂ en medio básico aumenta con T.</li>
+      <li><b>Ventajas:</b> temperaturas moderadas, cristales de alta calidad, fases metaestables (zeolitas) e hidratadas. <b>Inconvenientes:</b> equipo a presión (seguridad), no se ve lo que pasa dentro, tiempos largos.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Autoclave cerrado, agua a T &gt; 100 °C, presión autógena, mineralizador.</li><li>Supercrítico: &gt; 374 °C y 22,1 MPa; expande como gas, disuelve como líquido.</li><li>Cuarzo: se disuelve abajo (caliente), cristaliza arriba (frío).</li><li>Llenado &gt; 32 % → se llena de líquido antes de T<sub>c</sub> → presión disparada.</li><li><mark class="ojo">⚠️ Trampa: hidrotermal no exige agua supercrítica.</mark></li></ul></div>
+</section>
+
+<!-- 4 -->
+<section id="h4">
+  <h2><span class="num">4</span>Métodos de transporte en fase vapor</h2>
+  <p class="lead">Un sólido que no es volátil se puede «llevar» de un sitio a otro convirtiéndolo, de forma reversible, en un compuesto gaseoso. Al pasar por el gas, se queda atrás todo lo que no reacciona: los cristales finales salen muy puros.</p>
+  <p>En un tubo cerrado con dos zonas a distinta temperatura (<b>T₁ &lt; T₂</b>), el sólido A reacciona con un <b>agente de transporte</b> gaseoso B para formar un gas AB. El gas difunde a la otra zona y allí, como el equilibrio es distinto, AB se descompone y deposita A:</p>
+  <span class="f">A(s) + B(g) ⇄ AB(g)      K<sub>p</sub> = p<sub>AB</sub>/p<sub>B</sub></span>
+  <p>Hacia dónde va el sólido lo decide el signo de ΔH° (ley de van 't Hoff: d ln K/dT = ΔH°/RT²):</p>
+  <table>
+    <tr><th>Reacción de formación de AB</th><th>Dónde se forma el gas AB</th><th>Dónde se deposita el sólido</th><th>Ejemplo de los apuntes</th></tr>
+    <tr><td><b>Endotérmica</b> (K crece con T)</td><td>Zona <b>caliente</b> (T₂)</td><td>Zona <b>fría</b> (T₁)</td><td>Pt(s) + O₂(g) ⇄ PtO₂(g)</td></tr>
+    <tr><td><b>Exotérmica</b> (K baja con T)</td><td>Zona <b>fría</b> (T₁)</td><td>Zona <b>caliente</b> (T₂)</td><td>Cr(s) + I₂(g) ⇄ CrI₂(g)</td></tr>
+  </table>
+  <svg class="fig" viewBox="0 0 640 200" width="640" role="img" aria-label="Tubos de transporte para Pt y para Cr">
+    <g style="font-size:13px">
+      <text x="160" y="18" text-anchor="middle" style="fill:var(--ink);font-weight:600">Pt + O₂ ⇄ PtO₂ (endotérmica)</text>
+      <rect x="20" y="30" width="280" height="56" rx="28" style="fill:var(--hl);stroke:var(--accent)"/>
+      <text x="40" y="52" style="fill:var(--accent)">T₁ (fría)</text><text x="230" y="52" style="fill:var(--accent2)">T₂ (caliente)</text>
+      <text x="230" y="74" style="fill:var(--ink)">Pt impuro</text><text x="40" y="74" style="fill:var(--ink)">Pt puro ↓</text>
+      <text x="160" y="108" text-anchor="middle" style="fill:var(--soft)">← PtO₂(g) viaja de T₂ a T₁</text>
+      <text x="480" y="18" text-anchor="middle" style="fill:var(--ink);font-weight:600">Cr + I₂ ⇄ CrI₂ (exotérmica)</text>
+      <rect x="340" y="30" width="280" height="56" rx="28" style="fill:var(--hl);stroke:var(--accent)"/>
+      <text x="360" y="52" style="fill:var(--accent)">T₁ (fría)</text><text x="550" y="52" style="fill:var(--accent2)">T₂ (caliente)</text>
+      <text x="360" y="74" style="fill:var(--ink)">Cr impuro</text><text x="550" y="74" style="fill:var(--ink)">Cr puro ↓</text>
+      <text x="480" y="108" text-anchor="middle" style="fill:var(--soft)">CrI₂(g) viaja de T₁ a T₂ →</text>
+      <text x="320" y="150" text-anchor="middle" style="fill:var(--ink)">Regla: endotérmica → volátil en la zona caliente, sólido en la fría.</text>
+      <text x="320" y="172" text-anchor="middle" style="fill:var(--ink)">Exotérmica → volátil en la zona fría, sólido en la caliente.</text>
+    </g>
+  </svg>
+  <p>En los esquemas de los apuntes aparecen dos montajes para cada reacción: si el sólido de partida se pone en la zona equivocada, el producto vuelve a depositarse junto al reactivo («poco eficiente»); si se pone en la zona correcta, el sólido viaja a la otra punta y <b>se separan</b> el sólido de partida (con sus impurezas) y el purificado.</p>
+  <p><b>También para sintetizar:</b> el gas AB puede llevar A hasta otro sólido C con el que reacciona: <span class="fi">A + B ⇄ AB(g); AB(g) + C → AC + B</span>. Por ejemplo, el Cr₂O₃ se transporta como CrO₃(g) con O₂ y reacciona con NiO para dar la espinela NiCr₂O₄ (West). El agente B se regenera: basta una cantidad pequeña.</p>
+
+  <div class="lab">
+    <h3>Simulación · ¿hacia dónde viaja el sólido?</h3>
+    <canvas id="cvTr" height="300"></canvas>
+    <div class="ctrl">
+      <label>ΔH° (kJ/mol) <input id="trH" type="range" min="-200" max="200" step="1" value="120"></label>
+      <label>ΔS° (J/mol·K) <input id="trS" type="range" min="-200" max="200" step="1" value="100"></label>
+      <label>T₁ (K) <input id="trT1" type="range" min="400" max="1500" step="5" value="900"></label>
+      <label>T₂ (K) <input id="trT2" type="range" min="400" max="1500" step="5" value="1100"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>fracción de AB en el gas, p<sub>AB</sub>/P = K/(1+K)</span><span><i style="background:var(--ideal)"></i>T₁</span><span><i style="background:var(--third)"></i>T₂</span></div>
+    <div class="read" id="trR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo: A(s) + B(g) ⇄ AB(g), presión total P = p<sub>B</sub> + p<sub>AB</sub> constante, K = exp(−ΔH°/RT + ΔS°/R). El gas AB difunde de donde su presión es mayor a donde es menor, y allí deja el sólido.</p>
+  </div>
+
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> que «la constante de equilibrio es pequeña». Para que el transporte funcione, la reacción tiene que ser <b>reversible</b>: K ni muy grande ni muy pequeña (ΔG° ≈ 0, K del orden de 1 en el intervalo T₁–T₂). Si K es muy pequeña casi no se forma AB y no se transporta nada; si es muy grande, AB no se descompone en la otra zona (criterio de Schäfer, recogido en West). Prueba ambos extremos en la simulación.</div>
+  <div class="app"><h4>Aplicación</h4>Proceso de <b>van Arkel–de Boer</b>: Ti, Zr o Hf impuros reaccionan con I₂ a temperatura moderada y el yoduro volátil se descompone sobre un filamento muy caliente, donde se deposita el metal ultrapuro. Es el caso exotérmico: sólido en la zona caliente.</div>
+
+  <div class="key"><b>Idea clave.</b> Transporte químico: A(s) + B(g) ⇄ AB(g) reversible entre dos temperaturas. Endotérmica → AB se forma en caliente y el sólido se deposita en frío (Pt/PtO₂). Exotérmica → AB se forma en frío y el sólido se deposita en caliente (Cr/CrI₂). Purifica (lo no volátil se queda) y permite sintetizar llevando A hasta otro sólido.</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Van 't Hoff:</b> ln(K₂/K₁) = −(ΔH°/R)(1/T₂ − 1/T₁). ΔH° &gt; 0 → K₂ &gt; K₁ si T₂ &gt; T₁.</li>
+      <li><b>Por qué purifica:</b> solo se transporta lo que forma un gas con B; las impurezas que no reaccionan (o que se transportan en otro sentido) se quedan en el extremo de partida.</li>
+      <li><b>Cristales:</b> como el depósito es lento y desde el gas, se obtienen monocristales bien formados.</li>
+      <li><b>Agentes habituales:</b> I₂, Cl₂, HCl, O₂, H₂O.</li>
+      <li><b>Condición de reversibilidad:</b> |ΔG°| pequeño en el intervalo de temperatura; ΔG° = ΔH° − TΔS° ≈ 0 cerca de T = ΔH°/ΔS°.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>A(s) + B(g) ⇄ AB(g) entre T₁ &lt; T₂.</li><li>Endo: gas en caliente, sólido en frío (Pt + O₂ ⇄ PtO₂).</li><li>Exo: gas en frío, sólido en caliente (Cr + I₂ ⇄ CrI₂).</li><li>Purifica y da monocristales; también sintetiza (AB + C → AC + B).</li><li><mark class="ojo">⚠️ Trampa: hace falta K ≈ 1 (reversible), no K pequeña.</mark></li></ul></div>
+</section>
+
+<!-- 5 -->
+<section id="h5">
+  <h2><span class="num">5</span>Métodos electroquímicos: deposición catódica, deposición sin corriente y oxidación anódica</h2>
+  <p class="lead">Con electrones se pueden fabricar recubrimientos: metales que se depositan reduciendo sus cationes, o capas de óxido que crecen oxidando el propio metal.</p>
+
+  <h3>Deposición catódica (electrodeposición)</h3>
+  <p>Una fuente externa obliga a circular corriente. La pieza que se quiere recubrir es el <b>cátodo</b>: allí se reducen los cationes del metal, <span class="fi">Mⁿ⁺ + n e⁻ → M</span>. En el <b>ánodo</b> se oxida el mismo metal, <span class="fi">M → Mⁿ⁺ + n e⁻</span> (ánodo soluble, que repone los cationes), o bien otra especie si el ánodo es inerte. Como dicen los apuntes, el metal se introduce poniéndolo en el ánodo o en la disolución. La cantidad depositada sigue la <b>ley de Faraday</b>:</p>
+  <span class="f">m = η·I·t·M / (n·F)      espesor d = m / (ρ·A)      F = 96 485 C/mol</span>
+  <p>con η el rendimiento de corriente (fracción de la carga que realmente deposita metal; el resto suele desprender H₂).</p>
+  <svg class="fig" viewBox="0 0 600 190" width="600" role="img" aria-label="Celda de deposición catódica y celda de oxidación anódica">
+    <g style="font-size:13px">
+      <text x="140" y="16" text-anchor="middle" style="fill:var(--ink);font-weight:600">Deposición catódica</text>
+      <rect x="30" y="60" width="220" height="110" style="fill:var(--hl);stroke:var(--ink)"/>
+      <rect x="60" y="45" width="24" height="100" style="fill:#fff;stroke:var(--accent)"/><text x="72" y="160" text-anchor="middle" style="fill:var(--accent)">cátodo (−)</text>
+      <rect x="196" y="45" width="24" height="100" style="fill:var(--line);stroke:var(--accent2)"/><text x="208" y="160" text-anchor="middle" style="fill:var(--accent2)">ánodo M (+)</text>
+      <polyline points="72,45 72,30 208,30 208,45" style="fill:none;stroke:var(--ink)"/><circle cx="140" cy="30" r="9" style="fill:#fff;stroke:var(--ink)"/><text x="140" y="34" text-anchor="middle" style="fill:var(--ink)">⎓</text>
+      <text x="140" y="95" text-anchor="middle" style="fill:var(--ink)">← Mⁿ⁺</text>
+      <text x="140" y="120" text-anchor="middle" style="fill:var(--soft)">Mⁿ⁺ + ne⁻ → M</text>
+      <text x="450" y="16" text-anchor="middle" style="fill:var(--ink);font-weight:600">Oxidación anódica (Al)</text>
+      <rect x="340" y="60" width="220" height="110" style="fill:var(--hl);stroke:var(--ink)"/>
+      <rect x="370" y="45" width="24" height="100" style="fill:#fff;stroke:var(--accent)"/><text x="382" y="160" text-anchor="middle" style="fill:var(--accent)">cátodo (−)</text>
+      <rect x="506" y="45" width="24" height="100" style="fill:var(--line);stroke:var(--accent2);stroke-width:3"/><text x="518" y="160" text-anchor="middle" style="fill:var(--accent2)">Al (+)</text>
+      <polyline points="382,45 382,30 518,30 518,45" style="fill:none;stroke:var(--ink)"/><circle cx="450" cy="30" r="9" style="fill:#fff;stroke:var(--ink)"/><text x="450" y="34" text-anchor="middle" style="fill:var(--ink)">⎓</text>
+      <text x="450" y="95" text-anchor="middle" style="fill:var(--soft)">capa de Al₂O₃</text>
+      <text x="450" y="120" text-anchor="middle" style="fill:var(--soft)">sobre el ánodo →</text>
+    </g>
+  </svg>
+
+  <div class="lab">
+    <h3>Simulación · ley de Faraday: masa y espesor del recubrimiento</h3>
+    <canvas id="cvFa" height="280"></canvas>
+    <div class="ctrl">
+      <label>Metal <select id="faM"></select></label>
+      <label>I (A) <input id="faI" type="range" min="0.05" max="10" step="0.05" value="2"></label>
+      <label>t (min) <input id="faT" type="range" min="1" max="240" step="1" value="30"></label>
+      <label>área (cm²) <input id="faA" type="range" min="1" max="500" step="1" value="50"></label>
+      <label>rendimiento η (%) <input id="faE" type="range" min="5" max="100" step="1" value="100"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>espesor frente al tiempo</span><span><i style="background:var(--third)"></i>instante elegido</span></div>
+    <div class="read" id="faR"></div>
+  </div>
+
+  <h3>Deposición sin corriente (<i>electroless</i>)</h3>
+  <p>El metal se deposita <b>sin fuente externa</b>: los electrones los da un <b>reductor</b> disuelto en el baño. La reacción redox es <b>autocatalítica</b>: el metal ya depositado cataliza la reducción, así que el depósito sigue creciendo sobre sí mismo (los apuntes: «voy a usar una redox autocatalítica»). El caso más típico es el níquel con hipofosfito:</p>
+  <span class="rx">Ni²⁺ + H₂PO₂⁻ + H₂O → Ni + H₂PO₃⁻ + 2 H⁺      (el depósito real es una aleación Ni–P)</span>
+  <p>Ventajas: <b>espesor uniforme</b> incluso en piezas de forma complicada (no depende de cómo se reparte la corriente) y se puede recubrir un <b>no conductor</b> (plásticos, cerámica) si antes se activa su superficie con un catalizador (Pd). El cobre sin corriente con formaldehído se usa en las placas de circuito impreso.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes</b> la deposición sin corriente está dibujada con un cátodo, un ánodo y un circuito, igual que la catódica. Precisamente <b>no hay circuito ni electrodos externos</b>: la pieza se sumerge en un baño con el catión y el reductor, y la oxidación (del reductor) y la reducción (del metal) ocurren las dos sobre la superficie catalítica de la pieza.</div>
+
+  <h3>Oxidación anódica (anodizado)</h3>
+  <p>Ahora la pieza es el <b>ánodo</b> (los apuntes: «sustrato = metal que quiero recubrir»). Al oxidarse en un electrolito adecuado (por ejemplo, H₂SO₄ diluido para el aluminio), el metal no pasa a la disolución sino que forma una <b>capa de óxido</b> adherente y protectora:</p>
+  <span class="rx">ánodo:   2 Al + 3 H₂O → Al₂O₃ + 6 H⁺ + 6 e⁻</span>
+  <span class="rx">cátodo:  6 H⁺ + 6 e⁻ → 3 H₂          global: 2 Al + 3 H₂O → Al₂O₃ + 3 H₂</span>
+  <p>La capa anódica de Al₂O₃ es porosa: se puede <b>teñir</b> y después <b>sellar</b> (en agua caliente, que hidrata el óxido y cierra los poros). Protege frente a la corrosión y el desgaste.</p>
+  <div class="warn">⚠️ <b>Ojo, en los apuntes pone</b> como reacción del ánodo «2H₂O → 4H⁺ + O₂ + 4e⁻» y como global «2H₂O → 2H₂ + O₂». Eso es la <b>electrólisis del agua</b>, y no explica de dónde sale el Al₂O₃. La reacción que forma la capa es la oxidación del propio aluminio: <b>2 Al + 3 H₂O → Al₂O₃ + 6 H⁺ + 6 e⁻</b>; el desprendimiento de O₂ es solo una reacción secundaria que gasta corriente (Callister; Askeland). La del cátodo (desprendimiento de H₂) sí está bien.</div>
+
+  <div class="key"><b>Idea clave.</b> Catódica: la pieza es el cátodo y se reducen Mⁿ⁺ (fuente externa, ley de Faraday). Sin corriente: un reductor disuelto y una reacción autocatalítica (sin electrodos externos, recubrimiento uniforme, sirve para no conductores). Anódica: la pieza es el ánodo y crece su propio óxido (Al → Al₂O₃).</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Faraday:</b> n<sub>metal</sub> = Q/(nF) con Q = I·t. Para Cr desde Cr(VI) (ácido crómico) n = 6 y el rendimiento es bajo: la mayor parte de la corriente desprende H₂.</li>
+      <li><b>Uniformidad:</b> en la electrodeposición la densidad de corriente es mayor en aristas y salientes → depósitos más gruesos allí. La deposición sin corriente no tiene ese problema.</li>
+      <li><b>Activación de no conductores:</b> SnCl₂ + PdCl₂ dejan núcleos de Pd que catalizan el comienzo del depósito.</li>
+      <li><b>Anodizado:</b> la pieza al polo positivo; capa de Al₂O₃ de micrómetros, porosa, teñible y sellable.</li>
+      <li><b>Cuidado con los signos:</b> en una celda electrolítica el ánodo es el polo + (oxidación) y el cátodo el − (reducción).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Catódica: Mⁿ⁺ + ne⁻ → M sobre la pieza (cátodo); m = ηItM/(nF).</li><li>Sin corriente: reductor (hipofosfito, formaldehído), autocatalítica, uniforme, también sobre plástico.</li><li>Anódica: 2Al + 3H₂O → Al₂O₃ + 6H⁺ + 6e⁻; capa porosa, teñible, sellable.</li><li><mark class="ojo">⚠️ Trampa: anodizar no es electrolizar agua, y electroless no lleva circuito.</mark></li></ul></div>
+</section>
+
+<!-- 6 -->
+<section id="h6">
+  <h2><span class="num">6</span>Deposición química de vapor (CVD) y síntesis de cerámicos no óxidos</h2>
+  <p class="lead">Unos gases reaccionan sobre una superficie caliente y dejan en ella una capa sólida. Es la forma de fabricar películas finas de semiconductores, nitruros o carburos.</p>
+  <p>En la <b>CVD</b> los reactivos volátiles, diluidos en un <b>gas de arrastre</b> (H₂, N₂, Ar), entran en el reactor y reaccionan sobre el <b>sustrato</b> caliente:</p>
+  <span class="rx">SiH₄(g) → Si(s) + 2 H₂(g)          SiCl₄ + 2 H₂ → Si + 4 HCl          CH₃SiCl₃ → SiC + 3 HCl          3 SiH₄ + 4 NH₃ → Si₃N₄ + 12 H₂</span>
+  <p>Etapas (como en los apuntes): el gas fluye en <b>régimen laminar</b>; junto al sustrato hay una <b>capa límite</b> en la que el gas casi no se mueve, y los reactivos la atraviesan por <b>difusión</b>; llegan al sustrato y se <b>adsorben</b>; reaccionan en la superficie; y los subproductos gaseosos se <b>desorben</b> y vuelven al flujo de gas, que se los lleva.</p>
+  <svg class="fig" viewBox="0 0 620 170" width="620" role="img" aria-label="Capa límite en un reactor CVD">
+    <g style="font-size:13px">
+      <rect x="20" y="130" width="580" height="22" style="fill:var(--line);stroke:var(--ink)"/><text x="310" y="146" text-anchor="middle" style="fill:var(--ink)">sustrato caliente (T<tspan baseline-shift="sub" font-size="10">sust</tspan>)</text>
+      <path d="M20,128 C150,118 300,95 600,80" style="fill:none;stroke:var(--accent2);stroke-dasharray:6 4;stroke-width:2"/>
+      <text x="470" y="104" style="fill:var(--accent2)">capa límite δ</text>
+      <line x1="30" y1="40" x2="580" y2="40" style="stroke:var(--accent);stroke-width:2"/><polygon points="580,35 592,40 580,45" style="fill:var(--accent)"/>
+      <line x1="30" y1="62" x2="560" y2="62" style="stroke:var(--accent);stroke-width:1.5"/><polygon points="560,58 570,62 560,66" style="fill:var(--accent)"/>
+      <text x="40" y="30" style="fill:var(--accent)">gas de arrastre + reactivos (flujo laminar)</text>
+      <line x1="200" y1="70" x2="200" y2="122" style="stroke:var(--ink)"/><polygon points="195,118 200,128 205,118" style="fill:var(--ink)"/><text x="210" y="100" style="fill:var(--ink)">difusión</text>
+      <line x1="330" y1="125" x2="330" y2="75" style="stroke:var(--soft)"/><polygon points="325,79 330,69 335,79" style="fill:var(--soft)"/><text x="340" y="100" style="fill:var(--soft)">desorción</text>
+      <text x="90" y="122" style="fill:var(--ink)">adsorción + reacción</text>
+    </g>
+  </svg>
+  <p>La velocidad de crecimiento la controla la etapa más lenta:</p>
+  <ul>
+    <li><b>Control por la reacción de superficie</b> (T baja): la velocidad sube mucho con la <b>temperatura del sustrato</b> (Arrhenius). Los apuntes: «T<sub>sust</sub> ↑ → velocidad de reacción ↑».</li>
+    <li><b>Control por el transporte de materia</b> (T alta): la reacción ya es rápida y lo que limita es la difusión a través de la capa límite. Si aumenta la <b>velocidad del gas de arrastre</b>, la capa límite se hace <b>más fina</b>, la difusión es más rápida y crece la velocidad (los apuntes: «velocidad gas arrastre ↑ → más fina la capa límite → difusión ↑ → velocidad ↑»).</li>
+  </ul>
+  <span class="f">v ∝ k<sub>s</sub>·h<sub>g</sub> / (k<sub>s</sub> + h<sub>g</sub>)      k<sub>s</sub> = k₀·e<sup>−E<sub>a</sub>/RT</sup>      h<sub>g</sub> = D/δ ,  δ ∝ 1/√(velocidad del gas)</span>
+  <div class="lab">
+    <h3>Simulación · regímenes de crecimiento en CVD (modelo de Grove)</h3>
+    <canvas id="cvCvd" height="300"></canvas>
+    <div class="ctrl">
+      <label>E<sub>a</sub> (kJ/mol) <input id="cvEa" type="range" min="50" max="300" step="1" value="150"></label>
+      <label>velocidad del gas (relativa) <input id="cvV" type="range" min="0.25" max="4" step="0.05" value="1"></label>
+      <label>T del sustrato (°C) <input id="cvT" type="range" min="400" max="1200" step="5" value="800"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>velocidad de crecimiento</span><span><i style="background:var(--ideal)"></i>k<sub>s</sub> (reacción)</span><span><i style="background:var(--third)"></i>h<sub>g</sub> (difusión)</span></div>
+    <div class="read" id="cvR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Unidades relativas: k<sub>s</sub> = 1 a 800 °C y h<sub>g</sub> = √(velocidad relativa); se desprecia la débil dependencia de h<sub>g</sub> con T. Modelo de Grove (OCW de microelectrónica; Callister).</p>
+  </div>
+  <p><b>Ventajas de la CVD:</b> películas densas, puras y que recubren bien superficies con relieve; se controla el espesor a escala de nanómetros. Variantes: a presión atmosférica, a baja presión (LPCVD) o asistida por plasma (PECVD, a menor temperatura).</p>
+
+  <h3>Síntesis de cerámicos no óxidos (hoja «Síntesis cerámicos no óxidos»)</h3>
+  <table>
+    <tr><th>Material</th><th>Reacción</th><th>Condiciones</th></tr>
+    <tr><td>Carburo de silicio (proceso Acheson)</td><td>SiO₂ + 3 C → SiC + 2 CO</td><td>2400 °C, 18 h</td></tr>
+    <tr><td>Nitruro de silicio</td><td>3 Si + 2 N₂ → Si₃N₄<br>3 SiO₂ + 6 C + 2 N₂ → Si₃N₄ + 6 CO</td><td>1400 °C<br>1500 °C (reducción carbotérmica)</td></tr>
+    <tr><td>Carburo de boro</td><td>2 B₂O₃ + 7 C → B₄C + 6 CO<br>4 H₃BO₃ + 7 C → B₄C + 6 CO + 6 H₂O</td><td>2400 °C</td></tr>
+    <tr><td>Nitruro de boro</td><td>B₂O₃ + 2 NH₃ → 2 BN + 3 H₂O<br>BN hexagonal → BN cúbico</td><td>1200 °C<br>2200 °C y 90 kbar</td></tr>
+    <tr><td>Nitruro de aluminio</td><td>2 Al + N₂ → 2 AlN<br>Al₂O₃ + 3 C + N₂ → 2 AlN + 3 CO</td><td>nitruración directa<br>reducción carbotérmica</td></tr>
+  </table>
+  <div class="warn">⚠️ <b>Ojo, en la hoja pone</b> «SiO₂ + C → SiC + 2CO», que no está ajustada (a la derecha hay 3 C). Lo correcto es <b>SiO₂ + 3 C → SiC + 2 CO</b>: un carbono queda en el carburo y dos salen como CO. Las demás reacciones de la hoja sí están ajustadas.</div>
+  <p>Patrones que conviene ver: los no óxidos se obtienen por <b>reacción directa</b> del elemento con N₂ o C, o por <b>reducción carbotérmica</b> del óxido con carbono (sale CO), siempre a temperaturas muy altas porque son compuestos muy covalentes y refractarios. El paso <b>BN hexagonal → cúbico</b> exige alta presión y temperatura, igual que grafito → diamante: la fase cúbica es más densa. Por CVD se obtienen como películas (SiC, Si₃N₄, BN, TiN…).</p>
+  <div class="app"><h4>Aplicaciones</h4>SiC: abrasivo, resistencias de hornos, semiconductor de potencia. Si₃N₄: piezas de motor, rodamientos, herramientas de corte (tenaz y resistente al choque térmico). B₄C: blindajes ligeros y abrasivo (uno de los materiales más duros). BN hexagonal: lubricante sólido y aislante; BN cúbico: abrasivo casi tan duro como el diamante. AlN: sustrato electrónico de alta conductividad térmica. (Se amplía en el Tema 12.)</div>
+
+  <div class="key"><b>Idea clave.</b> CVD: reactivos gaseosos → difusión por la capa límite → adsorción → reacción en el sustrato → desorción de subproductos. A T baja manda la reacción (sube con T); a T alta manda la difusión (sube con la velocidad del gas, que adelgaza la capa límite). Los cerámicos no óxidos se hacen por reacción directa o reducción carbotérmica a 1200–2400 °C.</div>
+  <details><summary>Completa la teoría: detalles de examen</summary>
+    <ul>
+      <li><b>Modelo de Grove:</b> flujo en serie a través de la capa límite (h<sub>g</sub>) y reacción superficial (k<sub>s</sub>): v ∝ C<sub>g</sub>·k<sub>s</sub>h<sub>g</sub>/(k<sub>s</sub> + h<sub>g</sub>). Si k<sub>s</sub> ≪ h<sub>g</sub>, v ∝ k<sub>s</sub>; si k<sub>s</sub> ≫ h<sub>g</sub>, v ∝ h<sub>g</sub>.</li>
+      <li><b>Uniformidad:</b> en régimen de reacción (T baja) el espesor es más uniforme (no depende del flujo); por eso la LPCVD trabaja a temperaturas moderadas con muchas obleas a la vez.</li>
+      <li><b>CVD frente a transporte en fase vapor:</b> en la CVD la reacción en el sustrato es irreversible y entran reactivos nuevos; en el transporte el mismo agente se recicla en un tubo cerrado.</li>
+      <li><b>Reducción carbotérmica:</b> óxido + C (+ N₂) → carburo o nitruro + CO; el CO gaseoso desplaza el equilibrio.</li>
+      <li><b>Ajuste rápido:</b> cuenta los O del óxido: cada O sale como un CO.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>CVD: gas de arrastre laminar, capa límite, difusión, adsorción, reacción, desorción.</li><li>T ↑ → reacción ↑ (régimen de reacción). Gas más rápido → capa límite más fina → difusión ↑.</li><li>v ∝ k<sub>s</sub>h<sub>g</sub>/(k<sub>s</sub>+h<sub>g</sub>).</li><li>SiC: SiO₂ + 3C; Si₃N₄: 3Si + 2N₂; B₄C: 2B₂O₃ + 7C; BN: B₂O₃ + 2NH₃; AlN: Al₂O₃ + 3C + N₂.</li><li><mark class="ojo">⚠️ Trampa: SiO₂ + 3C → SiC + 2CO (la hoja pone solo C).</mark></li></ul></div>
+</section>
+
+<!-- Ejemplo -->
+<section id="ejemplo">
+  <h2><span class="num">✎</span>Ejemplo resuelto: tres caminos para la ferrita de cinc ZnFe₂O₄</h2>
+  <p class="lead">El mismo producto, tres métodos. Todo el tema en un problema.</p>
+  <p><b>Enunciado:</b> se quiere preparar 10,0 g de ZnFe₂O₄ (espinela). a) Por el método cerámico, ZnO + Fe₂O₃ → ZnFe₂O₄: en un par de difusión la capa de producto mide 5,0 µm al cabo de 2,0 h; ¿cuánto se tarda en llegar a 20 µm? b) ¿Qué masa de precursor ZnFe₂(C₂O₄)₃·6H₂O hace falta y qué porcentaje de su masa se pierde al calcinarlo? c) Si con el precursor la distancia de difusión es de 1 nm en lugar de 20 µm, ¿por qué factor se reduce el tiempo (a igual D)? d) Si se quisiera una película fina de la ferrita sobre un sustrato, ¿qué métodos del tema serían adecuados? Masas molares: ZnFe₂O₄ 241,07; precursor 549,21 g/mol.</p>
+  <div class="step"><b class="n">1</b><div><b>a) Ley parabólica:</b> x² = kt → k = 5,0²/2,0 = <b>12,5 µm²/h</b>. Para x = 20 µm: t = 20²/12,5 = <b>32 h</b>. Cuatro veces más espesor → dieciséis veces más tiempo. Por eso hay que moler y volver a calentar.</div></div>
+  <div class="step"><b class="n">2</b><div><b>b) Precursor:</b> n(ZnFe₂O₄) = 10,0/241,07 = 0,04148 mol = n(precursor) → m = 0,04148 · 549,21 = <b>22,8 g</b>. Residuo = 241,07/549,21 = 43,9 % → se pierde un <b>56,1 %</b> de la masa (4 CO + 2 CO₂ + 6 H₂O por fórmula).</div></div>
+  <div class="step"><b class="n">3</b><div><b>c) Escala de difusión:</b> t ∝ x² → (20 µm / 1 nm)² = (2·10⁴)² = <b>4·10⁸</b> veces menos tiempo. Lo que en el método cerámico cuesta días, en el precursor se hace en mucho menos tiempo y a menor temperatura.</div></div>
+  <div class="step"><b class="n">4</b><div><b>d) Película fina:</b> el método <b>sol-gel</b> (recubrimiento por inmersión o centrifugado de un sol con Zn y Fe, y calcinación) o la <b>CVD</b> con precursores volátiles de Zn y Fe sobre el sustrato caliente. El método cerámico no da películas y la electrodeposición da metales, no óxidos mixtos (habría que oxidarlos después).</div></div>
+  <div class="key"><b>Qué te enseña.</b> 1) x² = kt: el tiempo crece con el cuadrado del espesor; 2) la química suave ataca la raíz del problema, la distancia de difusión; 3) un precursor pierde mucha masa (y volumen) al calcinarse; 4) la forma del producto (polvo, monocristal, película) decide el método.</div>
+</section>
+
+<!-- Simulacro -->
+<section id="simul">
+  <h2><span class="num">?</span>Simulacro del tema</h2>
+  <p class="lead">Diez preguntas al azar de las 60 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
+  <div id="quiz"></div>
+</section>
+
+<!-- Examen final -->
+<section id="exam">
+  <h2><span class="num">🎓</span>Examen final del Tema 4</h2>
+  <p class="lead">Como el de verdad: 18 preguntas (3 de cada apartado), 45 minutos y ninguna pista hasta que entregues. Después te doy la nota sobre 10, la explicación de cada pregunta y qué apartados repasar.</p>
+  <p style="font-size:15px;color:var(--soft)">Ten a mano papel y calculadora. F = 96 485 C/mol; R = 8,314 J/(mol·K). En los resultados numéricos puedes usar coma decimal.</p>
+  <div class="check" id="examen"></div>
+</section>
+
+</main>
+<footer>Material de estudio · Materiales (3.º de Química, UVa) · Tema 4 · Síntesis de sólidos · 6 apartados, 60 preguntas, problemas resueltos y examen final · basado en los apuntes del tema y en la hoja de síntesis de cerámicos no óxidos, con los huecos completados con West, Smart y Moore y Callister</footer>
+<script>
+"use strict";
+function fmtR(v){if(!isFinite(v))return String(v);if(v!==0&&Math.abs(v)<1e-3){var e=Math.floor(Math.log10(Math.abs(v)));return (+(v/Math.pow(10,e)).toPrecision(3)).toLocaleString('es-ES')+'·10<sup>'+e+'</sup>';}return (+v.toPrecision(4)).toLocaleString('es-ES',{maximumFractionDigits:6});}
+const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css = (()=>{ const m={}; return v => (v in m) ? m[v] : (m[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()); })(); /*movil-v2*/
+const $ = id => document.getElementById(id);
+const sci = (x,d=2) => { if(x===0||!isFinite(x)) return String(x); const e=Math.floor(Math.log10(Math.abs(x))); if(e>=-2&&e<5) return fmt(x, Math.max(0,Math.min(4,d+1-Math.max(e,0)))); return fmt(x/Math.pow(10,e),d)+'·10<sup>'+e+'</sup>'; };
+/* ---------- gráfica genérica ---------- */
+function setup(cv){ /*movil-v2*/ const r=window.devicePixelRatio||1, w=cv.clientWidth||cv._w||600, h=+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+  if(cv._w!==w||cv._h!==h||cv._r!==r){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); cv.style.height=h+'px'; cv._w=w; cv._h=h; cv._r=r; }
+  const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h); c.setLineDash([]); c.globalAlpha=1; return {c,w,h}; }
+function nice(span){ const p=Math.pow(10,Math.floor(Math.log10(span/5))); const m=span/5/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function plot(cv,o){
+  const {c,w,h}=setup(cv), L=62,Rt=18,T=16,B=46, W=w-L-Rt, H=h-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*W, Y=y=>T+(1-(y-o.ymin)/(o.ymax-o.ymin))*H;
+  c.font='13px Segoe UI, sans-serif'; c.fillStyle=css('--soft'); c.strokeStyle=css('--line'); c.lineWidth=1;
+  const sx=nice(o.xmax-o.xmin), sy=nice(o.ymax-o.ymin);
+  if(o.xcat) o.xcat.forEach((t,i)=>{const x=i+1;c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(t,X(x),T+H+18);});
+  else for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(fmt(x,sx<1?(sx<0.1?2:1):0),X(x),T+H+18);}
+  for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax+1e-9;y+=sy){c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+W,Y(y));c.stroke();c.textAlign='right';c.fillText(fmt(y,sy<1?(sy<0.1?2:1):0),L-8,Y(y)+4);}
+  c.strokeStyle=css('--ideal'); c.strokeRect(L,T,W,H);
+  if(o.ymin<0&&o.ymax>0){c.strokeStyle=css('--ideal');c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+W,Y(0));c.stroke();}
+  c.fillStyle=css('--ink'); c.textAlign='center'; c.fillText(o.xlabel,L+W/2,h-8);
+  c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillText(o.ylabel,0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,W,H); c.clip();
+  for(const b of (o.bands||[])){ c.fillStyle=b.color; c.globalAlpha=b.alpha||0.15; c.fillRect(X(b.x1),T,X(b.x2)-X(b.x1),H); c.globalAlpha=1; }
+  for(const s of o.series){ c.strokeStyle=s.color; c.lineWidth=s.width||2.5; c.setLineDash(s.dash||[]); c.beginPath(); let first=true;
+    for(const [x,y] of s.pts){ if(!isFinite(y)){first=true;continue;} if(first){c.moveTo(X(x),Y(y));first=false;} else c.lineTo(X(x),Y(y)); } c.stroke(); }
+  c.setLineDash([]);
+  for(const m of (o.marks||[])){ c.fillStyle=m.color; c.beginPath(); c.arc(X(m.x),Y(m.y),m.r||6,0,7); c.fill(); if(m.label){c.fillStyle=css('--ink');c.textAlign='left';c.fillText(m.label,X(m.x)+9,Y(m.y)-8);} }
+  for(const v of (o.vlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(X(v.x),T); c.lineTo(X(v.x),T+H); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,X(v.x)+6,T+16);} }
+  for(const v of (o.hlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(L,Y(v.y)); c.lineTo(L+W,Y(v.y)); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,L+6,Y(v.y)-5);} }
+  c.restore();
+}
+const linsp=(a,b,n)=>{const r=[];for(let i=0;i<=n;i++)r.push(a+(b-a)*i/n);return r;};
+
+/* ===================== 1a. Nucleación ===================== */
+(function(){
+  const cv=$('cvNuc'), sG=$('nucG'), sV=$('nucV'), sR=$('nucR'), rd=$('nucR2');
+  function draw(){ const g=+sG.value, dv=+sV.value*1e8, r0=+sR.value;
+    const rc=2*g/dv*1e9, Gc=16*Math.PI*g*g*g/(3*dv*dv)*1e18; // nm, aJ
+    const xmax=Math.max(3.2*rc, r0*1.15, 1), rs=linsp(0,xmax,400);
+    const S=r=>4*Math.PI*Math.pow(r*1e-9,2)*g*1e18, V=r=>-4/3*Math.PI*Math.pow(r*1e-9,3)*dv*1e18;
+    const G0=S(r0)+V(r0), slope=(S(r0+1e-3)+V(r0+1e-3)-G0)/1e-3;
+    plot(cv,{xmin:0,xmax,ymin:-2.2*Gc,ymax:2.4*Gc,xlabel:'radio del núcleo r (nm)',ylabel:'ΔG (×10⁻¹⁸ J)',
+      series:[{pts:rs.map(r=>[r,S(r)]),color:css('--third'),width:1.8},{pts:rs.map(r=>[r,V(r)]),color:css('--ideal'),width:1.8},{pts:rs.map(r=>[r,S(r)+V(r)]),color:css('--real')}],
+      vlines:[{x:rc,color:css('--accent'),label:'r* = '+fmt(rc,2)+' nm'},{x:1.5*rc,color:css('--ideal'),label:'1,5r*'}],
+      marks:[{x:r0,y:G0,color:css('--accent2'),label:'embrión'}]});
+    rd.innerHTML='r* = 2γ/ΔG<sub>v</sub> = <b>'+fmt(rc,2)+' nm</b> · barrera ΔG* = 16πγ³/(3ΔG<sub>v</sub>²) = <b>'+fmt(Gc,2)+'·10⁻¹⁸ J</b>. Embrión de '+fmt(r0,2)+' nm: ΔG = '+fmt(G0,2)+'·10⁻¹⁸ J y '+(slope>0?'<b>la pendiente es positiva → se redisuelve</b>.':'<b>la pendiente es negativa → crece</b>'+(G0>0?' (aunque ΔG todavía es positivo: está entre r* y 1,5r*).':'.'))+' Si baja γ (interfase coherente), r* baja en proporción y ΔG* con γ³.'; }
+  [sG,sV,sR].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 1b. Crecimiento parabólico ===================== */
+(function(){
+  const cv=$('cvSpi'), cb=$('cvSpiB'), sK=$('spiK'), sT=$('spiT'), rd=$('spiR');
+  function draw(){ const k=+sK.value, t=+sT.value, x=Math.sqrt(k*t), ts=linsp(0,100,300), ymax=Math.max(20,Math.sqrt(k*100)*1.05);
+    plot(cv,{xmin:0,xmax:100,ymin:0,ymax,xlabel:'tiempo (h)',ylabel:'espesor de espinela (µm)',
+      series:[{pts:ts.map(u=>[u,Math.sqrt(k*u)]),color:css('--real')},{pts:ts.map(u=>[u,0.75*Math.sqrt(k*u)]),color:css('--third'),width:1.8},{pts:ts.map(u=>[u,0.25*Math.sqrt(k*u)]),color:css('--ideal'),width:1.8}],
+      marks:[{x:t,y:x,color:css('--accent2'),label:fmt(x,1)+' µm'}]});
+    const {c,w,h}=setup(cb), mid=w*0.42, sc=(w*0.5)/Math.max(ymax,1), y0=22, hh=56;
+    c.font='13px Segoe UI, sans-serif';
+    c.fillStyle=css('--hl'); c.fillRect(10,y0,mid-0.25*x*sc-10,hh); c.fillRect(mid+0.75*x*sc,y0,w-10-(mid+0.75*x*sc),hh);
+    c.fillStyle=css('--line'); c.fillRect(mid-0.25*x*sc,y0,x*sc,hh);
+    c.strokeStyle=css('--accent'); c.strokeRect(10,y0,w-20,hh);
+    c.strokeStyle=css('--ink'); c.setLineDash([4,4]); c.beginPath(); c.moveTo(mid,y0-8); c.lineTo(mid,y0+hh+8); c.stroke(); c.setLineDash([]);
+    c.fillStyle=css('--ink'); c.textAlign='left'; c.fillText('MgO',18,y0+hh/2+4); c.textAlign='right'; c.fillText('Al₂O₃',w-18,y0+hh/2+4);
+    c.textAlign='center'; c.fillStyle=css('--accent2'); if(x*sc>60) c.fillText('MgAl₂O₄',mid+0.25*x*sc,y0+hh/2+4);
+    c.fillStyle=css('--soft'); c.fillText('interfase inicial',mid,y0+hh+22);
+    rd.innerHTML='x = √(k·t) = √('+fmt(k,1)+'·'+fmt(t,1)+') = <b>'+fmt(x,2)+' µm</b>: '+fmt(0.25*x,2)+' µm hacia el MgO y '+fmt(0.75*x,2)+' µm hacia el Al₂O₃ (1 : 3). Para duplicar el espesor harían falta '+fmt(4*t,1)+' h.'; }
+  [sK,sT].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 2. Difusión y escala de mezcla ===================== */
+(function(){
+  const cv=$('cvDif'), sX=$('difX'), sD=$('difD'), rd=$('difR');
+  const hum=s=>s<60?fmt(s,s<1?3:1)+' s':s<3600?fmt(s/60,1)+' min':s<86400?fmt(s/3600,1)+' h':s<3.156e7?fmt(s/86400,1)+' días':fmt(s/3.156e7,1)+' años';
+  function draw(){ const lx=+sX.value, lD=+sD.value, xs=linsp(-9,-4,200), lt=l=>2*(l+2)-lD;
+    const t=Math.pow(10,lt(lx)), ta=Math.pow(10,lt(-9));
+    plot(cv,{xmin:-9,xmax:-4,ymin:-8,ymax:12,xlabel:'log₁₀(x / m)',ylabel:'log₁₀(t / s)',
+      series:[{pts:xs.map(l=>[l,lt(l)]),color:css('--real')}],
+      hlines:[{y:Math.log10(3600),color:css('--third'),label:'1 h'},{y:Math.log10(86400),color:css('--third'),label:'1 día'},{y:Math.log10(3.156e7),color:css('--third'),label:'1 año'}],
+      marks:[{x:lx,y:lt(lx),color:css('--accent2'),label:hum(t)}]});
+    rd.innerHTML='x = '+sci(Math.pow(10,lx),2)+' m, D = '+sci(Math.pow(10,lD),1)+' cm²/s → t ≈ x²/D ≈ <b>'+hum(t)+'</b>. Con mezcla a escala atómica (x ≈ 1 nm) bastaría ≈ '+hum(ta)+': '+sci(t/ta,1)+' veces menos. Por eso el sol-gel y los precursores reaccionan a menor temperatura.'; }
+  [sX,sD].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 3. Agua en el autoclave ===================== */
+const H2O=(function(){ const Tc=647.096,pc=22.064,rc=322;
+  const tau=T=>1-T/Tc;
+  const ps=T=>{const t=tau(T);return pc*Math.exp(Tc/T*(-7.85951783*t+1.84408259*Math.pow(t,1.5)-11.7866497*Math.pow(t,3)+22.6807411*Math.pow(t,3.5)-15.9618719*Math.pow(t,4)+1.80122502*Math.pow(t,7.5)));};
+  const rl=T=>{const t=tau(T);return rc*(1+1.99274064*Math.pow(t,1/3)+1.09965342*Math.pow(t,2/3)-0.510839303*Math.pow(t,5/3)-1.75493479*Math.pow(t,16/3)-45.5170352*Math.pow(t,43/3)-6.74694450e5*Math.pow(t,110/3));};
+  const rv=T=>{const t=tau(T);return rc*Math.exp(-2.03150240*Math.pow(t,2/6)-2.68302940*Math.pow(t,4/6)-5.38626492*Math.pow(t,8/6)-17.2991605*Math.pow(t,3)-44.7586581*Math.pow(t,37/6)-63.9201063*Math.pow(t,71/6));};
+  return {Tc,pc,rc,ps,rl,rv};})();
+(function(){
+  const cv=$('cvH2O'), sT=$('h2oT'), sF=$('h2oF'), rd=$('h2oR');
+  function bis(f,target,lo,hi,up){ for(let i=0;i<80;i++){const m=(lo+hi)/2; if((f(m)>target)===up) lo=m; else hi=m;} return (lo+hi)/2; }
+  function draw(){ const TC=+sT.value, f=+sF.value, rho=f*10, T=TC+273.15, Ts=linsp(100,373.9,300);
+    let Tx=null, tipo='';
+    if(rho>H2O.rc){ Tx=bis(H2O.rl,rho,300,H2O.Tc-1e-6,true)-273.15; tipo='liq'; } else if(rho<H2O.rc){ Tx=bis(H2O.rv,rho,300,H2O.Tc-1e-6,false)-273.15; tipo='vap'; }
+    if(Tx!==null&&Tx<100) Tx=100;
+    const dos=Tx===null?true:TC<Tx, P=H2O.ps(T);
+    const vl=[{x:374,color:css('--ideal'),label:'Tc'}]; if(Tx!==null) vl.push({x:Tx,color:css('--third'),label:(tipo==='liq'?'se llena de líquido: ':'se evapora todo: ')+fmt(Tx,0)+' °C'});
+    plot(cv,{xmin:100,xmax:380,ymin:0,ymax:24,xlabel:'T (°C)',ylabel:'p (MPa)',series:[{pts:Ts.map(t=>[t,H2O.ps(t+273.15)]),color:css('--real')}],
+      vlines:vl, marks:[{x:374,y:22.06,color:css('--ideal'),r:5},...(dos?[{x:TC,y:P,color:css('--accent2'),label:fmt(P,2)+' MPa'}]:[])]});
+    rd.innerHTML='Llenado '+f+' % → ρ̄ ≈ '+fmt(rho/1000,2)+' g/cm³ ('+(rho>H2O.rc?'mayor':'menor')+' que ρ<sub>c</sub> = 0,322). '+
+      (dos?'A '+fmt(TC,1)+' °C conviven líquido y vapor: p = presión de vapor = <b>'+fmt(P,2)+' MPa</b> ('+fmt(P*10,1)+' bar). ':'<b>A '+fmt(TC,1)+' °C ya hay una sola fase</b>. ')+
+      (tipo==='liq'?'El líquido se dilata y llena el autoclave a unos <b>'+fmt(Tx,0)+' °C</b> (p ≈ '+fmt(H2O.ps(Tx+273.15),1)+' MPa); por encima, la presión se dispara: peligro.':tipo==='vap'?'El líquido se evapora del todo a unos <b>'+fmt(Tx,0)+' °C</b>; por encima, la presión sube despacio, como en un gas.':'Llenado crítico: se llega al punto crítico.'); }
+  [sT,sF].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 4. Transporte en fase vapor ===================== */
+(function(){
+  const cv=$('cvTr'), sH=$('trH'), sS=$('trS'), s1=$('trT1'), s2=$('trT2'), rd=$('trR'), R=8.314;
+  function draw(){ const dH=+sH.value*1000, dS=+sS.value, T1=+s1.value, T2=+s2.value;
+    const K=T=>Math.exp(-dH/(R*T)+dS/R), y=T=>{const k=K(T);return isFinite(k)?k/(1+k):1;}, Ts=linsp(300,1600,400);
+    plot(cv,{xmin:300,xmax:1600,ymin:0,ymax:1.05,xlabel:'T (K)',ylabel:'p(AB)/P',series:[{pts:Ts.map(t=>[t,y(t)]),color:css('--real')}],
+      vlines:[{x:T1,color:css('--ideal'),label:'T₁'},{x:T2,color:css('--third'),label:'T₂'}],marks:[{x:T1,y:y(T1),color:css('--ideal')},{x:T2,y:y(T2),color:css('--third')}]});
+    if(T1>=T2){ rd.innerHTML='Pon T₁ &lt; T₂ (T₁ es la zona fría).'; return; }
+    const y1=y(T1), y2=y(T2), d=y2-y1;
+    let txt='K(T₁) = '+sci(K(T1),2)+', K(T₂) = '+sci(K(T2),2)+' → p<sub>AB</sub>/P = '+fmt(y1,3)+' en la zona fría y '+fmt(y2,3)+' en la caliente. ';
+    if(Math.abs(d)<0.01) txt+='<b>Casi no hay diferencia: apenas hay transporte.</b> '+(y1>0.95?'K es demasiado grande: AB no se descompone en ninguna zona.':y1<0.05?'K es demasiado pequeña: casi no se forma AB.':'');
+    else txt+=d>0?'<b>Endotérmica:</b> AB se forma en la zona caliente y viaja a la fría, donde <b>se deposita el sólido (T₁)</b>.':'<b>Exotérmica:</b> AB se forma en la zona fría y viaja a la caliente, donde <b>se deposita el sólido (T₂)</b>.';
+    rd.innerHTML=txt+' K = 1 a T = ΔH°/ΔS° = '+(dS!==0?fmt(dH/dS,0)+' K':'—')+'.'; }
+  [sH,sS,s1,s2].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 5. Faraday ===================== */
+(function(){
+  const M=[['Cu','Cu²⁺ (cobre)',63.546,2,8.96],['Ni','Ni²⁺ (níquel)',58.693,2,8.90],['Zn','Zn²⁺ (cinc)',65.38,2,7.14],['Ag','Ag⁺ (plata)',107.868,1,10.49],['Au','Au⁺ (oro, baño de cianuro)',196.967,1,19.3],['Cr','Cr(VI) → Cr (cromo duro)',51.996,6,7.19]];
+  const sel=$('faM'), sI=$('faI'), sT=$('faT'), sA=$('faA'), sE=$('faE'), cv=$('cvFa'), rd=$('faR'), F=96485;
+  M.forEach(([k,t])=>{const e=document.createElement('option');e.value=k;e.textContent=t;sel.appendChild(e);});
+  function draw(){ const m=M.find(x=>x[0]===sel.value), I=+sI.value, t=+sT.value, A=+sA.value, eta=+sE.value/100;
+    const mass=tt=>eta*I*tt*60*m[2]/(m[3]*F), th=tt=>mass(tt)/(m[4]*A)*1e4, ts=linsp(0,240,240), ymax=Math.max(th(240)*1.05,1);
+    plot(cv,{xmin:0,xmax:240,ymin:0,ymax,xlabel:'t (min)',ylabel:'espesor (µm)',series:[{pts:ts.map(u=>[u,th(u)]),color:css('--real')}],vlines:[{x:t,color:css('--third')}],marks:[{x:t,y:th(t),color:css('--accent2'),label:fmt(th(t),2)+' µm'}]});
+    const Q=I*t*60;
+    rd.innerHTML='Q = I·t = '+fmt(Q,0)+' C → n(e⁻) = '+sci(Q/F,3)+' mol; útiles (η = '+fmt(eta*100,0)+' %): '+sci(eta*Q/F,3)+' mol → n(M) = '+sci(eta*Q/F/m[3],3)+' mol · '+fmt(m[2],3)+' g/mol = <b>'+fmt(mass(t),4)+' g</b>. Espesor = m/(ρA) = <b>'+fmt(th(t),2)+' µm</b> sobre '+A+' cm²'+(m[0]==='Cr'?' (n = 6 y rendimiento real bajo, del orden del 10–25 %).':'.'); }
+  sel.onchange=draw; [sI,sT,sA,sE].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 6. CVD (Grove) ===================== */
+(function(){
+  const cv=$('cvCvd'), sE=$('cvEa'), sV=$('cvV'), sT=$('cvT'), rd=$('cvR'), R=8.314, Tr=1073.15;
+  function draw(){ const Ea=+sE.value*1000, v=+sV.value, TC=+sT.value;
+    const ks=T=>Math.exp(-Ea/R*(1/T-1/Tr)), hg=Math.sqrt(v), g=T=>{const k=ks(T);return k*hg/(k+hg);};
+    const xs=linsp(1000/1473.15,1000/673.15,300);
+    plot(cv,{xmin:0.65,xmax:1.5,ymin:-4,ymax:1.5,xlabel:'1000/T (K⁻¹)',ylabel:'log₁₀(velocidad relativa)',
+      series:[{pts:xs.map(x=>[x,Math.log10(ks(1000/x))]),color:css('--ideal'),dash:[6,5],width:1.6},{pts:xs.map(x=>[x,Math.log10(hg)]),color:css('--third'),dash:[6,5],width:1.6},{pts:xs.map(x=>[x,Math.log10(g(1000/x))]),color:css('--real')}],
+      marks:[{x:1000/(TC+273.15),y:Math.log10(g(TC+273.15)),color:css('--accent2'),label:TC+' °C'}]});
+    const T=TC+273.15, k=ks(T), r=k/hg;
+    rd.innerHTML='A '+TC+' °C: k<sub>s</sub> = '+sci(k,2)+', h<sub>g</sub> = '+fmt(hg,2)+' → velocidad = '+sci(g(T),2)+' (unidades relativas). '+
+      (r<0.2?'<b>Régimen de reacción superficial:</b> manda la temperatura (en log₁₀v frente a 1000/T la pendiente es −E<sub>a</sub>/(2,303·R·1000)); el flujo de gas casi no influye y el espesor sale uniforme.':r>5?'<b>Régimen de transporte de materia:</b> la reacción es rápida y manda la difusión por la capa límite; sube la velocidad del gas y crecerá más deprisa (√v), la T casi no influye.':'<b>Régimen mixto:</b> influyen la temperatura y el flujo de gas.'); }
+  [sE,sV,sT].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ---------- contenido por apartado: pistas de examen, 10 preguntas, problemas ---------- */
+const mc=(q,o,k,e)=>({type:'mc',q,o,k,e}), num=(q,v,tol,unit,e,hint,abs)=>({type:'num',q,v,tol,unit,e,hint,abs});
+const OJO=t=>'<mark class="ojo">⚠️ Trampa: '+t+'</mark>';
+const EXTRA = {
+ h1:{
+  tips:`<li><b>Fórmulas:</b> ΔG(r) = 4πr²γ − ⁴⁄₃πr³ΔG<sub>v</sub>; r* = 2γ/ΔG<sub>v</sub>; ΔG* = 16πγ³/(3ΔG<sub>v</sub>²); x² = kt.</li>
+   <li><b>Pregunta típica:</b> describir el método cerámico (pasos y por qué se muele, se prensa y se repite) y su principal limitación (difusión en estado sólido).</li>
+   <li><b>Pregunta típica:</b> mecanismo de Wagner de la espinela MgAl₂O₄: 3 Mg²⁺ frente a 2 Al³⁺, crecimiento 1 : 3.</li>
+   <li><b>Error típico:</b> decir que la espinela crece igual a ambos lados, o que duplicar el tiempo duplica el espesor (lo multiplica por √2).</li>
+   <li><b>Trampa:</b> por encima de r* el núcleo crece aunque ΔG aún sea positivo (hasta 1,5r*). Topotaxia = todo el volumen; epitaxia = solo la interfase.</li>`,
+  quiz:[
+   mc('¿Por qué hay que volver a moler la mezcla varias veces en el método cerámico?',['Para enfriar la muestra entre dos calentamientos','Para romper la capa de producto que separa a los reactivos y frena la difusión','Para eliminar el agua de hidratación de los reactivos','Para evitar que el crisol reaccione con la mezcla'],1,'La capa de producto que crece entre los granos alarga el camino de difusión (x² = kt). Al moler se rompe y se ponen en contacto superficies frescas.'),
+   mc('En la nucleación de un producto sólido, el término de superficie de ΔG…',['es negativo y proporcional a r³, y favorece la formación del núcleo','es positivo y proporcional a r², porque crear la interfase cuesta energía','es negativo y proporcional a r², porque la interfase estabiliza el núcleo pequeño','no depende del radio'],1,'Crear interfase cuesta energía: +4πr²γ. El de volumen es el negativo (−⁴⁄₃πr³ΔG<sub>v</sub>).'),
+   mc('Un embrión de radio menor que el radio crítico r*…',['crece sin límite, porque su ΔG total ya es negativo','tiende a redisolverse: añadir átomos sube G','permanece estable indefinidamente, sin crecer ni disolverse','se transforma en núcleo epitaxial'],1,'Para r &lt; r* la pendiente de ΔG(r) es positiva: añadir átomos sube G y el embrión se deshace.'),
+   mc('Si la energía de la interfase γ se reduce a la mitad (interfase coherente), la barrera ΔG*…',['se divide entre 2, igual que el radio crítico','se divide entre 8','se divide entre 4, porque va con γ²','no cambia, porque solo depende de ΔG<sub>v</sub>'],1,'ΔG* ∝ γ³ → (½)³ = ⅛. El radio crítico, en cambio, se divide solo entre 2. '+OJO('no confundas la dependencia de r* (γ) con la de ΔG* (γ³).')),
+   mc('En la reacción MgO + Al₂O₃ → MgAl₂O₄, según el mecanismo de Wagner…',['difunden los iones óxido a través de la espinela, que crece igual hacia ambos lados','por cada 3 Mg²⁺ que difunden hacia el Al₂O₃, 2 Al³⁺ difunden en sentido contrario, hacia el MgO','solo se mueve el Mg²⁺','solo se mueve el Al³⁺, hacia el MgO, y el Mg²⁺ se queda inmóvil en su sitio'],1,'Contradifusión de cationes conservando la carga: 3 Mg²⁺ (6+) por 2 Al³⁺ (6+). Los óxidos apenas se mueven.'),
+   mc('¿En qué proporción crece la espinela hacia el lado del MgO y hacia el del Al₂O₃?',['3 : 1, más hacia el MgO','1 : 1, simétrica','1 : 3, más hacia el Al₂O₃','2 : 1, más hacia el lado del MgO'],2,'En la interfase con MgO se forma 1 MgAl₂O₄ y en la del Al₂O₃, 3: el lado del Al₂O₃ crece tres veces más. '+OJO('es al revés de lo que parece: crece más hacia el Al₂O₃.')),
+   mc('¿Qué diferencia la topotaxia de la epitaxia?',['La topotaxia ocurre solo en materiales amorfos y la epitaxia solo en metales','Topotaxia: orientación en todo el cristal; epitaxia: solo en la interfase','La epitaxia exige interfases incoherentes','Ambas exigen interfases incoherentes'],1,'Topotaxia: relación tridimensional (todo el volumen). Epitaxia: bidimensional (solo la superficie de contacto). Las dos dan interfases coherentes.'),
+   mc('Con una ley de crecimiento parabólica, ¿qué pasa con el espesor de producto si se duplica el tiempo de reacción?',['Se duplica, como el tiempo','Aumenta √2 veces','Se multiplica por cuatro','Se reduce a la mitad, porque el producto se redisuelve'],1,'x = √(kt): al duplicar t, x se multiplica por √2 ≈ 1,41. Para duplicar x hay que cuadruplicar t.'),
+   num('Calcula el radio crítico de nucleación (en nm) para γ = 0,60 J/m² y ΔG<sub>v</sub> = 3,0·10⁸ J/m³.',4.0,0.02,'nm','r* = 2γ/ΔG<sub>v</sub> = 2·0,60/3,0·10⁸ = 4,0·10⁻⁹ m = 4,0 nm.','Usa r* = 2γ/ΔG<sub>v</sub> en unidades SI y pasa de metros a nanómetros.'),
+   num('Una capa de producto mide 8,0 µm tras 2,0 h y crece de forma parabólica. ¿Cuántas horas hacen falta para que mida 20 µm?',12.5,0.02,'h','k = 8,0²/2,0 = 32 µm²/h; t = 20²/32 = 12,5 h. Equivale a t₂ = t₁(x₂/x₁)² = 2,0·(2,5)².','Con x² = kt, el tiempo crece con el cuadrado del espesor.')
+  ],
+  probs:[
+   {t:'Radio crítico y barrera de nucleación',
+    enun:'Para la nucleación de un producto en un sólido, γ = 0,45 J/m² y ΔG<sub>v</sub> = 1,5·10⁸ J/m³. a) Calcula r* y ΔG*. b) Si una interfase coherente (topotáctica) rebaja γ a 0,15 J/m², ¿cómo cambian? c) ¿A qué radio se hace negativo ΔG en el caso a)?',
+    steps:['a) r* = 2γ/ΔG<sub>v</sub> = 2·0,45/1,5·10⁸ = <b>6,0·10⁻⁹ m = 6,0 nm</b>.',
+     'ΔG* = 16πγ³/(3ΔG<sub>v</sub>²) = 16π·0,45³/(3·(1,5·10⁸)²) = <b>6,79·10⁻¹⁷ J</b> por núcleo.',
+     'b) Con γ = 0,15 J/m² (un tercio): r* = <b>2,0 nm</b> (÷3) y ΔG* = <b>2,51·10⁻¹⁸ J</b> (÷27, porque va con γ³).',
+     'c) ΔG = 0 cuando 4πr²γ = ⁴⁄₃πr³ΔG<sub>v</sub> → r = 3γ/ΔG<sub>v</sub> = 1,5·r* = <b>9,0 nm</b>. Entre 6 y 9 nm el núcleo ya crece aunque ΔG &gt; 0.']},
+   {t:'Crecimiento de la espinela MgAl₂O₄',
+    enun:'En un par de difusión MgO/Al₂O₃ a temperatura constante se forma una capa de espinela de 15 µm en 6,0 h. a) ¿Cuánto ha crecido hacia cada lado de la interfase inicial? b) Calcula k. c) ¿Cuánto tiempo hace falta para 45 µm?',
+    steps:['a) Mecanismo de Wagner: 1 MgAl₂O₄ en la interfase con MgO por cada 3 en la del Al₂O₃ → <b>3,75 µm</b> hacia el MgO y <b>11,25 µm</b> hacia el Al₂O₃.',
+     'b) Ley parabólica: k = x²/t = 15²/6,0 = <b>37,5 µm²/h</b>.',
+     'c) t = x²/k = 45²/37,5 = <b>54 h</b> (tres veces más espesor → nueve veces más tiempo).',
+     'Conclusión: por eso en el método cerámico se vuelve a moler; la capa de producto frena la reacción.']},
+   {t:'Diseño de una síntesis cerámica: BaTiO₃',
+    enun:'Se quieren preparar 10,00 g de BaTiO₃ (M = 233,19 g/mol) por el método cerámico a partir de BaCO₃ (197,34) y TiO₂ (79,87). a) Escribe la reacción. b) Calcula las masas de reactivos y la pérdida de masa. c) Describe el procedimiento.',
+    steps:['a) <span class="fi">BaCO₃ + TiO₂ → BaTiO₃ + CO₂</span>. El carbonato se descompone y da un BaO muy reactivo.',
+     'b) n = 10,00/233,19 = 0,04288 mol → BaCO₃: <b>8,463 g</b>; TiO₂: <b>3,425 g</b>. Se pierden <b>1,887 g</b> de CO₂.',
+     'c) Pesar, moler y mezclar en mortero de ágata (con acetona), prensar en pastillas, calentar a alta temperatura en un crisol inerte, enfriar, volver a moler y calentar hasta que la difracción de rayos X no muestre reactivos.',
+     'Control: la pérdida de masa (CO₂) permite seguir la reacción pesando la pastilla.']},
+   {t:'Topotaxia y epitaxia en la espinela',
+    enun:'Explica, con la estructura de los tres óxidos, qué interfase de la reacción MgO + Al₂O₃ → MgAl₂O₄ es topotáctica y cuál epitáctica, y por qué eso facilita la nucleación.',
+    steps:['MgO (sal gema) y MgAl₂O₄ (espinela) tienen los O²⁻ en <b>ccp (ABC)</b>; el Al₂O₃ (corindón), en <b>hcp (ABAB)</b>.',
+     'Interfase MgO/espinela: el subretículo de óxidos continúa sin cambios (ABC ABC); solo se reordenan los cationes. La relación de orientación se mantiene en todo el cristal: <b>topotaxia</b>.',
+     'Interfase espinela/Al₂O₃: se pasa de ccp a hcp (ABC | ABAB); solo encajan los planos compactos de la interfase: <b>epitaxia</b>.',
+     'En ambos casos la interfase es <b>coherente</b>: γ pequeña → r* y ΔG* menores → nucleación más fácil.']}
+  ]},
+ h2:{
+  tips:`<li><b>Definiciones:</b> sol (sólido disperso en líquido) y gel (red sólida continua que atrapa el líquido). Las piden casi literales.</li>
+   <li><b>Reacciones:</b> hidrólisis Si(OR)₄ + H₂O → Si(OR)₃OH + ROH; condensación 2Si(OR)₃OH → (RO)₃Si–O–Si(OR)₃ + H₂O; global Si(OR)₄ + 2H₂O → SiO₂ + 4ROH.</li>
+   <li><b>Pregunta típica:</b> ventajas del sol-gel y del precursor frente al cerámico (homogeneidad, temperatura baja, películas). Argumento: t ∝ x².</li>
+   <li><b>Error típico:</b> llamar «precursor» a una mezcla de dos sólidos: es <b>un solo compuesto</b> con los cationes en proporción exacta.</li>
+   <li><b>Trampa:</b> xerogel = secado normal (se contrae); aerogel = secado supercrítico (muy poroso).</li>`,
+  quiz:[
+   mc('¿Qué es un sol?',['Un sistema coloidal con partículas sólidas dispersas en un líquido','Una red sólida continua que atrapa un líquido en sus poros','Una disolución verdadera de iones','Un sólido amorfo seco'],0,'Sol: sólido disperso en líquido (coloide). El gel es la red sólida continua que atrapa al líquido.'),
+   mc('En el método sol-gel con TEOS, ¿qué se forma en la etapa de condensación?',['Grupos Si–OH nuevos a partir de los grupos Si–OR','Puentes Si–O–Si, liberando agua o alcohol','Sílice cristalina directamente','Iones Si⁴⁺ libres en disolución'],1,'Condensación: dos silanoles (o un silanol y un alcóxido) se unen por un puente Si–O–Si y sale H₂O (o ROH). Los Si–OH salen de la hidrólisis.'),
+   mc('¿Cuántos moles de agua consume, en total, la conversión completa de 1 mol de Si(OR)₄ en SiO₂?',['4, uno por cada grupo OR','1, solo para empezar la hidrólisis','2 en total','0,5'],2,'Global: Si(OR)₄ + 2H₂O → SiO₂ + 4ROH. Se gastan 4 H₂O en la hidrólisis, pero la condensación devuelve 2. '+OJO('no son 4: la condensación libera agua.')),
+   mc('¿Qué diferencia un aerogel de un xerogel?',['El aerogel se seca en condiciones supercríticas','El aerogel conserva más agua que el gel recién formado','El xerogel se obtiene sin etapa de hidrólisis previa','El xerogel es siempre cristalino y el aerogel, amorfo'],0,'En el secado supercrítico no hay interfase líquido–vapor ni tensión capilar: la red no se contrae (aerogel). Con secado normal se contrae (xerogel).'),
+   mc('¿Qué caracteriza al método del precursor?',['Se mezclan a mano dos óxidos muy finos y se calientan mucho tiempo','Un único compuesto contiene los cationes en la proporción del producto, mezclados a nivel atómico','Se usa un gas que transporta uno de los reactivos','El producto se forma sobre un electrodo'],1,'Un solo sólido (oxalato mixto, sal doble, complejo) con la estequiometría exacta; al descomponerse da el óxido mixto con distancias de difusión mínimas.'),
+   mc('¿Qué papel tiene el catecolato en la síntesis por precursores?',['Es un disolvente orgánico que se evapora durante el secado del gel antes de calcinar','Es un ligando quelatante que fija los metales en proporción definida','Es el agente de transporte en fase vapor','Es un catalizador ácido de la hidrólisis'],1,'El anión del catecol (1,2-dihidroxibenceno) se coordina por sus dos oxígenos; permite construir precursores con los metales en proporción fija.'),
+   mc('¿Por qué los métodos de química suave permiten trabajar a menor temperatura que el método cerámico?',['Porque los reactivos y el producto son líquidos en todo momento','Porque la distancia de difusión es mínima y t ∝ x²','Porque no necesitan una etapa de calentamiento final','Porque usan catalizadores metálicos'],1,'t ≈ x²/D: pasar de micrómetros a nanómetros reduce el tiempo en factores enormes, así que basta un D menor (temperatura menor).'),
+   mc('Al calcinar el precursor ZnFe₂(C₂O₄)₃·6H₂O se obtiene…',['ZnO y Fe₂O₃ por separado, que luego hay que hacer reaccionar','ZnFe₂O₄ más CO, CO₂ y H₂O','Fe metálico y ZnCO₃ mezclados','ZnFe₂O₄ con carbono sólido retenido en el producto'],1,'ZnFe₂(C₂O₄)₃·6H₂O → ZnFe₂O₄ + 4CO + 2CO₂ + 6H₂O. La ferrita se forma directamente porque Zn y Fe ya estaban mezclados a nivel atómico.'),
+   num('¿Qué porcentaje de la masa de TEOS, Si(OC₂H₅)₄ (M = 208,33 g/mol), queda como SiO₂ (M = 60,08 g/mol) tras la calcinación?',28.84,0.01,'%','m(SiO₂)/m(TEOS) = 60,08/208,33 = 0,2884 → 28,84 %. Se pierde más del 70 % de la masa, de ahí la gran contracción.','Un mol de TEOS da un mol de SiO₂: divide las masas molares.'),
+   num('Si la escala de mezcla de los reactivos pasa de 5 µm a 50 nm, ¿por qué factor se divide el tiempo de difusión (a igual D)?',10000,0.01,'','t ∝ x²: (5 µm/50 nm)² = (100)² = 10⁴. '+OJO('no es 100: el tiempo va con el cuadrado de la distancia.'),'Divide las distancias en las mismas unidades y eleva al cuadrado.')
+  ],
+  probs:[
+   {t:'Balance de materia en un sol-gel de sílice',
+    enun:'Se hidrolizan por completo 50,0 mL de TEOS (ρ = 0,933 g/mL; M = 208,33 g/mol). Calcula: a) los moles de TEOS; b) el agua estequiométrica; c) la masa de SiO₂ tras calcinar; d) la masa de etanol liberada.',
+    steps:['a) m = 50,0·0,933 = 46,65 g → n = 46,65/208,33 = <b>0,2239 mol</b>.',
+     'b) Global Si(OC₂H₅)₄ + 2H₂O → SiO₂ + 4C₂H₅OH → n(H₂O) = 2·0,2239 = <b>0,448 mol = 8,07 g</b>.',
+     'c) n(SiO₂) = 0,2239 mol · 60,08 = <b>13,45 g</b> (28,8 % de la masa inicial).',
+     'd) n(EtOH) = 4·0,2239 = 0,896 mol · 46,07 = <b>41,3 g</b>. Casi toda la masa se va como alcohol.']},
+   {t:'Precursor de una cromita: MgCr₂O₄',
+    enun:'La cromita MgCr₂O₄ (M = 192,29) se prepara calcinando (NH₄)₂Mg(CrO₄)₂·6H₂O (M = 400,46). a) Ajusta la descomposición e identifica qué se oxida y qué se reduce. b) ¿Qué masa de precursor hace falta para 5,00 g de cromita? c) ¿Qué porcentaje de masa queda?',
+    steps:['a) <span class="fi">(NH₄)₂Mg(CrO₄)₂·6H₂O → MgCr₂O₄ + N₂ + 10 H₂O</span>.',
+     'El Cr pasa de +6 a +3 (2 Cr ganan 6 e⁻) y el N de −3 a 0 (2 N pierden 6 e⁻): redox interna, como en el «volcán» de dicromato amónico.',
+     'b) n = 5,00/192,29 = 0,02600 mol → m = 0,02600·400,46 = <b>10,41 g</b>.',
+     'c) Residuo = 192,29/400,46 = <b>48,0 %</b>. Mg y Cr ya estaban en proporción 1 : 2 a escala atómica.']},
+   {t:'Sol-gel de titania',
+    enun:'Se quiere obtener 2,00 g de TiO₂ (M = 79,87) por sol-gel a partir de isopropóxido de titanio, Ti(OⁱPr)₄ (M = 284,22). a) Escribe la reacción global. b) Calcula la masa de alcóxido y el agua estequiométrica. c) ¿Por qué hay que trabajar en atmósfera seca hasta añadir el agua?',
+    steps:['a) <span class="fi">Ti(OⁱPr)₄ + 2 H₂O → TiO₂ + 4 ⁱPrOH</span> (hidrólisis + condensación).',
+     'b) n = 2,00/79,87 = 0,02504 mol → alcóxido: 0,02504·284,22 = <b>7,12 g</b>; agua: 2·0,02504 = 0,0501 mol = <b>0,902 g</b>.',
+     'c) Los alcóxidos de titanio se hidrolizan muy deprisa con la humedad del aire: precipitaría TiO₂ sin control en vez de formarse un sol homogéneo.',
+     'Rendimiento cerámico: 79,87/284,22 = 28,1 %.']},
+   {t:'¿Cerámico o precursor? Tiempos de difusión',
+    enun:'Con D = 10⁻¹² cm²/s a la temperatura de trabajo, estima el tiempo de difusión (t ≈ x²/D) para x = 10 µm (granos de un polvo cerámico) y para x = 2 nm (precursor). Comenta el resultado.',
+    steps:['x = 10 µm = 10⁻³ cm → t = 10⁻⁶/10⁻¹² = <b>10⁶ s ≈ 11,6 días</b>.',
+     'x = 2 nm = 2·10⁻⁷ cm → t = 4·10⁻¹⁴/10⁻¹² = <b>0,04 s</b>.',
+     'Relación: 2,5·10⁷. Con el precursor se puede bajar mucho la temperatura (menor D) y aun así reaccionar en un tiempo razonable.',
+     'Por eso los métodos de química suave dan productos más homogéneos, de grano más fino y permiten fases metaestables.']}
+  ]},
+ h3:{
+  tips:`<li><b>Datos:</b> punto crítico del agua 374 °C, 22,1 MPa (221 bar), 0,322 g/cm³.</li>
+   <li><b>Pregunta típica:</b> qué es la síntesis hidrotermal, qué hace el autoclave y por qué el agua caliente a presión disuelve lo que a 25 °C es insoluble.</li>
+   <li><b>Pregunta típica:</b> crecimiento de monocristales de cuarzo: nutriente en la zona caliente, semillas en la fría.</li>
+   <li><b>Error típico:</b> pensar que la presión la pone una bomba externa: es autógena (la de la propia agua).</li>
+   <li><b>Trampa:</b> con llenado &gt; 32 % el autoclave se llena de líquido antes de 374 °C y la presión se dispara. No toda síntesis hidrotermal es supercrítica.</li>`,
+  quiz:[
+   mc('¿Qué es la síntesis hidrotermal?',['Una síntesis con agua a más de 100 °C en un recipiente cerrado, bajo la presión que genera la propia agua','Una síntesis en la que el agua se electroliza para obtener oxígeno','Una fusión de óxidos en presencia de vapor a presión atmosférica','Una precipitación en agua a temperatura ambiente'],0,'Agua (con mineralizador) en un autoclave cerrado, por encima de 100 °C; la presión es autógena.'),
+   mc('¿Cuál es el punto crítico del agua?',['100 °C y 0,101 MPa','374 °C y 22,1 MPa','0,01 °C y 611 Pa','647 °C y 2,2 MPa'],1,'T<sub>c</sub> = 374 °C (647 K) y p<sub>c</sub> = 22,1 MPa. 0,01 °C y 611 Pa es el punto triple. '+OJO('647 es T<sub>c</sub> en kelvin, no en °C.')),
+   mc('Según los apuntes, el agua supercrítica «coge lo bueno del líquido y del vapor». ¿Qué significa?',['Que es a la vez sólido y líquido, según cómo se mire la presión','Que se expande como un gas pero disuelve como un líquido','Que hierve y condensa a la vez','Que no disuelve nada, aunque difunde muy deprisa por el autoclave'],1,'Fluido supercrítico: sin interfase líquido–vapor; difusividad y viscosidad de gas, poder disolvente de líquido.'),
+   mc('En el crecimiento hidrotermal de cuarzo, ¿dónde se colocan el nutriente y las semillas?',['Nutriente en caliente, semillas en frío','El nutriente en la zona fría y las semillas en la caliente','Los dos juntos, en la zona caliente del autoclave','Las semillas fuera del autoclave, al aire'],0,'La solubilidad del SiO₂ en medio básico crece con T: se disuelve abajo (caliente) y la disolución, sobresaturada al enfriarse, cristaliza en las semillas (arriba, más frías).'),
+   mc('¿Para qué sirve un mineralizador (NaOH, Na₂CO₃…) en una síntesis hidrotermal?',['Para bajar la presión del autoclave','Para aumentar la solubilidad del sólido formando especies solubles','Para evitar que el agua hierva','Para colorear los cristales'],1,'El mineralizador forma especies solubles (p. ej., silicatos en medio básico) y facilita disolución y recristalización.'),
+   mc('Un autoclave de 200 mL se llena con 120 mL de agua y se calienta. ¿Qué ocurre antes de llegar a 374 °C?',['El agua se evapora por completo y en el recipiente queda únicamente vapor sobrecalentado','El líquido se dilata hasta llenar todo el recipiente y la presión sube bruscamente','La presión se mantiene en 0,1 MPa','El agua se descompone en H₂ y O₂'],1,'ρ̄ ≈ 120/200 = 0,60 g/cm³ &gt; 0,322: el líquido llena el recipiente (hacia 343 °C) y a partir de ahí la presión se dispara. '+OJO('es el caso peligroso, no el de poco llenado.')),
+   mc('¿Qué ventaja tiene la síntesis hidrotermal frente al método cerámico?',['Trabaja siempre a presión atmosférica, sin ningún riesgo para el equipo','Da a T moderada fases metaestables, como zeolitas','No necesita ningún recipiente especial ni cierre hermético','Da siempre polvos amorfos'],1,'A temperaturas moderadas se forman fases que a alta T no son estables (zeolitas, hidratos) y cristales de buena calidad.'),
+   mc('Mientras en el autoclave conviven líquido y vapor, la presión…',['Es la presión de vapor a esa T','Depende solo de la cantidad de agua, no de la temperatura','Vale siempre 22,1 MPa, la presión crítica','Es la atmosférica mientras quede líquido'],0,'Con dos fases en equilibrio la presión es la de saturación p(T). El llenado decide a qué temperatura desaparece una de las fases.'),
+   num('Estima con la ecuación de los gases ideales la presión (en MPa) de 0,20 g de agua en un autoclave de 50 mL a 450 °C (todo vapor). R = 8,314 J/(mol·K).',1.335,0.02,'MPa','n = 0,20/18,015 = 0,0111 mol; p = nRT/V = 0,0111·8,314·723,15/50·10⁻⁶ = 1,33·10⁶ Pa ≈ 1,34 MPa.','Pasa el volumen a m³ (50 mL = 5·10⁻⁵ m³) y T a kelvin.'),
+   num('¿Qué masa máxima de agua (en g) se puede poner en un autoclave de 250 mL para que el líquido no llegue a llenarlo antes del punto crítico? (ρ<sub>c</sub> = 0,322 g/cm³)',80.5,0.01,'g','m<sub>máx</sub> = ρ<sub>c</sub>·V = 0,322·250 = 80,5 g (llenado ≈ 32 %).','La densidad media ρ̄ = m/V no debe superar la densidad crítica.')
+  ],
+  probs:[
+   {t:'Grado de llenado y seguridad',
+    enun:'Un autoclave de 100 mL se carga con 70 g de agua. Con la curva de saturación (simulación): a) ¿acabará lleno de líquido o de vapor? b) ¿A qué temperatura, aproximadamente, y a qué presión? c) ¿Qué pasa si se sigue calentando hasta 350 °C?',
+    steps:['a) ρ̄ = 70/100 = 0,70 g/cm³ &gt; ρ<sub>c</sub> = 0,322 g/cm³ → el líquido se dilata hasta <b>llenar el recipiente</b>.',
+     'b) Ocurre cuando la densidad del líquido saturado baja a 0,70 g/cm³: hacia <b>306 °C</b>, con p ≈ <b>9,3 MPa</b> (presión de vapor a esa T).',
+     'c) Por encima ya no hay vapor que «amortigüe»: el líquido comprimido hace subir la presión muy deprisa (decenas de MPa por pocas decenas de grados). Se puede superar el límite del autoclave.',
+     'Por eso se usan las gráficas presión–temperatura para cada porcentaje de llenado: para saber la presión que se va a alcanzar.']},
+   {t:'Poco llenado: estimación como gas',
+    enun:'En un autoclave de 25 mL se ponen 0,50 g de agua y se calienta a 400 °C. a) ¿Queda líquido? b) Estima la presión con la ecuación de los gases ideales. c) ¿Es fiable la estimación?',
+    steps:['a) ρ̄ = 0,50/25 = 0,020 g/cm³, muy por debajo de 0,322: el agua se ha evaporado del todo y además 400 °C &gt; T<sub>c</sub>. <b>No hay líquido</b>.',
+     'b) n = 0,50/18,015 = 0,0278 mol; p = nRT/V = 0,0278·8,314·673,15/2,5·10⁻⁵ = <b>6,2 MPa</b>.',
+     'c) Es una aproximación razonable a densidad baja; la presión real es algo menor por las interacciones entre moléculas (factor de compresibilidad &lt; 1).',
+     'A llenados altos el gas ideal no sirve: hay que usar las gráficas o tablas de vapor.']},
+   {t:'Monocristales de cuarzo',
+    enun:'Explica cómo se crecen monocristales de cuarzo por vía hidrotermal: papel del mineralizador, colocación del nutriente y de las semillas, y por qué no se cristaliza el cuarzo desde el fundido.',
+    steps:['Mineralizador: disolución básica (NaOH o Na₂CO₃), que disuelve el SiO₂ como silicatos.',
+     'Gradiente de temperatura: el nutriente (cuarzo en trozos) abajo, en la zona más caliente, donde es más soluble; las semillas arriba, más frías.',
+     'La convección lleva la disolución saturada hacia arriba; al enfriarse queda sobresaturada y el SiO₂ cristaliza sobre las semillas, lentamente y con calidad.',
+     'Desde el fundido no sirve: el cuarzo α se transforma en otras formas de SiO₂ a alta temperatura y el fundido es muy viscoso (tiende a dar vidrio).']},
+   {t:'Llenado bajo: ¿cuándo se evapora todo?',
+    enun:'Un autoclave se llena al 20 % (ρ̄ ≈ 0,20 g/cm³). Con la simulación, indica a qué temperatura desaparece el líquido y qué ocurre después. ¿Y si se llena exactamente al 32,2 %?',
+    steps:['ρ̄ = 0,20 &lt; 0,322 → al calentar, la densidad del vapor saturado sube hasta igualar ρ̄: el líquido <b>se evapora del todo hacia 370 °C</b>.',
+     'Después hay una sola fase (vapor y luego fluido supercrítico) y la presión sube de forma moderada, como en un gas.',
+     'Con ρ̄ = ρ<sub>c</sub> = 0,322 g/cm³ el menisco permanece hasta el final y desaparece justo en el <b>punto crítico</b> (374 °C, 22,1 MPa).',
+     'Resumen: llenado &lt; 32 % → vapor; &gt; 32 % → líquido (peligro); = 32 % → punto crítico.']}
+  ]},
+ h4:{
+  tips:`<li><b>Regla de oro:</b> endotérmica → el volátil se forma en la zona caliente y el sólido se deposita en la fría; exotérmica → al revés.</li>
+   <li><b>Fórmulas:</b> K = exp(−ΔH°/RT + ΔS°/R); ln(K₂/K₁) = −(ΔH°/R)(1/T₂ − 1/T₁); K = 1 a T = ΔH°/ΔS°.</li>
+   <li><b>Pregunta típica:</b> dibujar el tubo para Pt + O₂ ⇄ PtO₂ y para Cr + I₂ ⇄ CrI₂ y señalar dónde sale el sólido purificado.</li>
+   <li><b>Error típico:</b> poner el reactivo en la zona donde se deposita el producto: vuelve a depositarse junto al reactivo («poco eficiente»).</li>
+   <li><b>Trampa:</b> hace falta reversibilidad (K ≈ 1), no una K pequeña.</li>`,
+  quiz:[
+   mc('¿Por qué los cristales obtenidos por transporte en fase vapor son muy puros?',['Porque se calientan por encima de su punto de fusión','Porque solo viaja lo que forma un compuesto gaseoso con el agente; las impurezas se quedan atrás','Porque el agente de transporte reacciona con las impurezas y las convierte en el producto','Porque el tubo está a vacío'],1,'Solo se transporta lo que forma un gas con B; lo demás se queda en el extremo de partida.'),
+   mc('Para Pt(s) + O₂(g) ⇄ PtO₂(g), endotérmica, ¿dónde se deposita el platino purificado?',['En la zona fría (T₁), donde K es menor','En la zona caliente (T₂), donde se forma el PtO₂','En el centro del tubo','No se deposita'],0,'Endotérmica: el PtO₂ se forma en caliente (K grande) y se descompone en frío (K pequeña), donde queda el Pt.'),
+   mc('Para Cr(s) + I₂(g) ⇄ CrI₂(g), exotérmica, ¿qué montaje purifica el cromo?',['Cr impuro en la zona caliente; el metal puro se deposita en la fría','Cr impuro en la fría; se deposita en la caliente','Cr impuro repartido en las dos zonas a la vez','Cualquiera de los dos, porque el sentido del transporte no depende de ΔH°'],1,'Exotérmica: CrI₂ se forma en frío y se descompone en caliente. '+OJO('con el Cr en la zona caliente el montaje es «poco eficiente»: no hay transporte neto.')),
+   mc('Según la ley de van \'t Hoff, en una reacción exotérmica, al subir la temperatura la constante K…',['aumenta, como en toda reacción','disminuye','no cambia con la temperatura','se hace igual a 1'],1,'d ln K/dT = ΔH°/RT²; con ΔH° &lt; 0, K baja al subir T.'),
+   mc('¿Qué condición debe cumplir el equilibrio A(s) + B(g) ⇄ AB(g) para que el transporte sea eficaz?',['K muy grande a cualquier temperatura','K muy pequeña a cualquier temperatura','K del orden de 1 (ΔG° ≈ 0) en el intervalo T₁–T₂, para que sea reversible','K independiente de la temperatura'],2,'Hay que formar AB en una zona y descomponerlo en la otra: reacción reversible, K ≈ 1. Si K no cambia con T, tampoco hay transporte.'),
+   mc('¿Cómo se usa el transporte en fase vapor para sintetizar NiCr₂O₄?',['Se funde NiO con Cr₂O₃','El Cr₂O₃ viaja como CrO₃(g) con O₂ y reacciona con el NiO','El NiO se reduce con H₂ y el Ni metálico reacciona con Cr₂O₃ en estado sólido','El Ni viaja como Ni(CO)₄'],1,'2Cr₂O₃ + 3O₂ ⇄ 4CrO₃(g); el CrO₃ llega al NiO y forma la espinela, regenerando O₂ (West).'),
+   mc('En el proceso de van Arkel–de Boer, el metal ultrapuro (Ti, Zr) se deposita…',['en la pared fría del recipiente, lejos del yodo','sobre un filamento muy caliente','en el fondo del baño de yodo líquido','sobre un cátodo de cobre'],1,'El yoduro se forma a temperatura moderada (formación exotérmica) y se descompone sobre el filamento caliente: caso exotérmico, sólido en la zona caliente.'),
+   mc('Si una reacción de transporte tiene ΔH° ≈ 0, ¿qué ocurre?',['El transporte es máximo, porque K vale 1 en todas partes','Apenas hay transporte neto','El sólido se deposita en las dos zonas por igual y muy deprisa','El gas AB condensa en las paredes'],1,'Sin ΔH°, K es la misma en T₁ y T₂: la presión de AB es igual en ambas zonas y no hay gradiente que mueva el gas.'),
+   num('Para A(s) + B(g) ⇄ AB(g), ΔH° = +100 kJ/mol y ΔS° = +80 J/(mol·K). ¿A qué temperatura (en K) vale K = 1?',1250,0.005,'K','K = 1 ↔ ΔG° = 0 ↔ T = ΔH°/ΔS° = 100 000/80 = 1250 K. Cerca de esa T el transporte es más eficaz.','Iguala ΔG° = ΔH° − TΔS° a cero (con las mismas unidades de energía).'),
+   num('Una reacción de transporte tiene ΔH° = −60 kJ/mol. ¿Cuánto vale el cociente K(1000 K)/K(800 K)?',0.165,0.02,'','ln(K₂/K₁) = −(ΔH°/R)(1/T₂ − 1/T₁) = (60 000/8,314)(1/1000 − 1/800) = −1,80 → K₂/K₁ = 0,165. Exotérmica: K baja al calentar.','Usa la ecuación de van \'t Hoff integrada con R = 8,314 J/(mol·K).')
+  ],
+  probs:[
+   {t:'Purificación de platino',
+    enun:'Pt(s) + O₂(g) ⇄ PtO₂(g) es endotérmica. Se dispone de un tubo con una zona a T₁ y otra a T₂ (T₁ &lt; T₂). a) ¿Dónde se coloca el Pt impuro y dónde aparece el puro? b) ¿Qué pasa si se coloca al revés?',
+    steps:['Endotérmica → K aumenta con T: en la zona caliente (T₂) se forma más PtO₂(g).',
+     'a) El <b>Pt impuro en T₂</b>: allí se forma PtO₂, que difunde a T₁, donde K es menor y se descompone: <b>el Pt puro se deposita en la zona fría</b>.',
+     'b) Si se pone el Pt en T₁, apenas hay transporte neto: el poco PtO₂ que se forma se descompone de nuevo en la misma zona fría y el Pt queda junto al reactivo, sin separarse de las impurezas («poco eficiente», como en los apuntes).',
+     'El O₂ se regenera al descomponerse el PtO₂ y vuelve a por más Pt: basta poca cantidad.']},
+   {t:'Purificación de cromo con yodo',
+    enun:'Cr(s) + I₂(g) ⇄ CrI₂(g) es exotérmica. Dibuja el montaje que purifica el cromo y justifica el sentido del transporte. ¿Qué regla general se deduce?',
+    steps:['Exotérmica → K disminuye con T: el CrI₂ se forma preferentemente en la zona <b>fría</b>.',
+     'Montaje: <b>Cr impuro en T₁</b> (fría) → CrI₂(g) difunde a T₂ (caliente), donde K es pequeña y se descompone → <b>Cr puro en la zona caliente</b>.',
+     'El I₂ liberado vuelve a la zona fría y repite el ciclo.',
+     'Regla: endotérmica → volátil en caliente, sólido en frío; exotérmica → volátil en frío, sólido en caliente.']},
+   {t:'Transporte cuantitativo (endotérmico)',
+    enun:'Para A(s) + B(g) ⇄ AB(g): ΔH° = +120 kJ/mol, ΔS° = +100 J/(mol·K), presión total 1 bar. Calcula K y p<sub>AB</sub> en T₁ = 900 K y T₂ = 1100 K e indica el sentido del transporte.',
+    steps:['K = exp(−ΔH°/RT + ΔS°/R). A 900 K: exp(−16,04 + 12,03) = <b>0,0181</b>. A 1100 K: exp(−13,12 + 12,03) = <b>0,335</b>.',
+     'p<sub>B</sub> + p<sub>AB</sub> = 1 bar y p<sub>AB</sub> = K·p<sub>B</sub> → p<sub>AB</sub> = K/(1+K): <b>0,018 bar</b> a 900 K y <b>0,251 bar</b> a 1100 K.',
+     'AB difunde de donde su presión es mayor (T₂) a donde es menor (T₁): se forma en caliente y <b>A se deposita en la zona fría</b>, como corresponde a ΔH° &gt; 0.',
+     'K = 1 a T = 120 000/100 = 1200 K: el intervalo elegido está cerca, por eso el transporte es apreciable.']},
+   {t:'Transporte cuantitativo (exotérmico)',
+    enun:'Para A(s) + B(g) ⇄ AB(g): ΔH° = −80 kJ/mol, ΔS° = −90 J/(mol·K), P = 1 bar, T₁ = 700 K y T₂ = 900 K. ¿Dónde se deposita A? ¿Qué pasaría si ΔS° fuera −60 J/(mol·K)?',
+    steps:['K(700) = exp(13,75 − 10,83) = <b>18,6</b> → p<sub>AB</sub> = 18,6/19,6 = <b>0,949 bar</b>. K(900) = exp(10,69 − 10,83) = <b>0,875</b> → p<sub>AB</sub> = <b>0,467 bar</b>.',
+     'AB se forma en la zona fría y difunde a la caliente, donde se descompone: <b>A se deposita en T₂</b>.',
+     'Con ΔS° = −60: K(700) = 685 y K(900) = 32,3 → p<sub>AB</sub> = 0,9985 y 0,970 bar. La diferencia es mínima: K demasiado grande, casi no hay transporte.',
+     'Moraleja: lo que importa es que K sea del orden de 1 en el intervalo de trabajo (criterio de reversibilidad).']},
+   {t:'Síntesis por transporte: NiCr₂O₄',
+    enun:'Explica cómo se puede obtener la espinela NiCr₂O₄ a partir de NiO y Cr₂O₃ sin que estén en contacto, usando O₂ como agente de transporte. ¿Qué ventaja tiene frente al método cerámico?',
+    steps:['El Cr₂O₃ reacciona con O₂ dando un óxido volátil: <span class="fi">2 Cr₂O₃(s) + 3 O₂(g) ⇄ 4 CrO₃(g)</span>.',
+     'El CrO₃(g) llega al NiO y reacciona: <span class="fi">2 CrO₃(g) + NiO(s) → NiCr₂O₄(s) + ³⁄₂ O₂(g)</span>; el O₂ se regenera.',
+     'Es el esquema general de los apuntes: A + B ⇄ AB(g); AB(g) + C → AC + B.',
+     'Ventaja: el reactivo llega por el gas a toda la superficie del NiO; no hace falta difusión entre granos en contacto.']}
+  ]},
+ h5:{
+  tips:`<li><b>Fórmula:</b> m = η·I·t·M/(nF); espesor d = m/(ρA); F = 96 485 C/mol.</li>
+   <li><b>Pregunta típica:</b> comparar deposición catódica, sin corriente y oxidación anódica: qué electrodo es la pieza, de dónde salen los electrones y qué se forma.</li>
+   <li><b>Pregunta típica:</b> reacciones del anodizado del aluminio: 2Al + 3H₂O → Al₂O₃ + 6H⁺ + 6e⁻ en el ánodo; 6H⁺ + 6e⁻ → 3H₂ en el cátodo.</li>
+   <li><b>Error típico:</b> olvidar n (carga del ion) o el rendimiento de corriente en Faraday; para el cromo desde Cr(VI), n = 6.</li>
+   <li><b>Trampa:</b> la deposición sin corriente no tiene circuito ni electrodos; el anodizado no es electrolizar agua.</li>`,
+  quiz:[
+   mc('En la deposición catódica, la pieza que se quiere recubrir…',['es el cátodo, donde se reducen los cationes del metal','es el ánodo, donde se oxida','no está conectada a la fuente','es el electrolito'],0,'Mⁿ⁺ + ne⁻ → M sobre la pieza, que actúa de cátodo (polo − en una celda electrolítica).'),
+   mc('¿Qué función tiene un ánodo soluble del mismo metal en la electrodeposición?',['Desprender oxígeno para oxidar las impurezas orgánicas del baño de forma continua','Reponer en la disolución los cationes que se depositan en el cátodo','Reducir los cationes del metal','Aislar eléctricamente la celda'],1,'M → Mⁿ⁺ + ne⁻ en el ánodo: la concentración del baño se mantiene. Los apuntes: el metal se pone en el ánodo o en la disolución.'),
+   mc('¿De dónde salen los electrones en la deposición sin corriente (electroless)?',['De una fuente de corriente continua conectada a la pieza','De un reductor disuelto que se oxida sobre la pieza','De un ánodo de sacrificio unido a la pieza por un cable','Del disolvente al congelarse'],1,'Un reductor (hipofosfito, formaldehído…) da los electrones; la reacción es autocatalítica sobre el metal depositado.'),
+   mc('¿Por qué se dice que la deposición sin corriente es autocatalítica?',['Porque la corriente que circula aumenta sola con el tiempo','Porque el metal depositado cataliza la reacción','Porque hay que añadir catalizador nuevo en cada etapa','Porque funciona sin ningún tipo de reductor en el baño'],1,'Una vez iniciada (a veces con núcleos de Pd), la propia capa metálica cataliza la reducción. '+OJO('no hay electrodos ni circuito, aunque los apuntes los dibujen.')),
+   mc('¿Qué ventaja tiene la deposición sin corriente frente a la catódica?',['Es siempre más barata','Da un espesor uniforme en piezas complejas y permite recubrir no conductores','Deposita metales mucho más gruesos en las aristas','No necesita ningún reactivo'],1,'Como no depende de cómo se reparte la corriente, el espesor es uniforme; y con activación (Pd) recubre plásticos o cerámicas.'),
+   mc('¿Qué reacción forma la capa de óxido en el anodizado del aluminio?',['2H₂O → 4H⁺ + O₂ + 4e⁻ en el ánodo, que forma la capa','2Al + 3H₂O → Al₂O₃ + 6H⁺ + 6e⁻ en el ánodo','Al³⁺ + 3e⁻ → Al en el cátodo','2H₂O + 2e⁻ → H₂ + 2OH⁻ en el ánodo'],1,'El propio aluminio se oxida y forma Al₂O₃ adherente. '+OJO('la oxidación del agua (O₂) es secundaria; así lo ponen los apuntes, pero no explica la capa.')),
+   mc('En el anodizado, la pieza de aluminio se conecta…',['al polo positivo: es el ánodo','al polo negativo: es el cátodo','a tierra, sin corriente','alternativamente a los dos polos'],0,'Oxidación anódica: la pieza es el ánodo (polo + en electrólisis) y en ella crece el óxido.'),
+   mc('¿Por qué se «sella» una capa de aluminio anodizado?',['Para eliminar la capa de óxido antes de usar la pieza','Para cerrar los poros del óxido','Para hacerla conductora de la electricidad','Para reducir el Al₂O₃ otra vez a aluminio'],1,'La capa anódica es porosa (por eso se tiñe); al sellarla en agua caliente el óxido se hidrata y cierra los poros.'),
+   num('¿Qué masa de plata (en g) deposita una corriente de 0,50 A durante 20 min con rendimiento del 100 %? (M = 107,87 g/mol; F = 96 485 C/mol)',0.6708,0.01,'g','Q = 0,50·1200 = 600 C → n(e⁻) = 600/96 485 = 6,22·10⁻³ mol = n(Ag) (n = 1) → m = 0,671 g.','Q = I·t con t en segundos; para Ag⁺, un electrón por átomo.'),
+   num('¿Cuántos segundos hacen falta para depositar 10 µm de níquel sobre 20 cm² con 1,0 A y un rendimiento del 95 %? (Ni: M = 58,69 g/mol, n = 2, ρ = 8,90 g/cm³)',616,0.02,'s','m = 10·10⁻⁴ cm · 20 cm² · 8,90 = 0,178 g → n = 3,03·10⁻³ mol → Q útil = 2·F·n = 585 C → t = 585/(1,0·0,95) = 616 s. '+OJO('el rendimiento divide, no multiplica, al calcular el tiempo.'),'Primero la masa con el volumen (espesor × área) y la densidad; luego Faraday con el rendimiento.')
+  ],
+  probs:[
+   {t:'Cobreado electrolítico',
+    enun:'Se cobrea una pieza de 50 cm² con 2,0 A durante 30 min (rendimiento 100 %) en un baño de Cu²⁺. Calcula la masa y el espesor del depósito (Cu: 63,55 g/mol; 8,96 g/cm³). Escribe las reacciones con ánodo de cobre.',
+    steps:['Cátodo (pieza): Cu²⁺ + 2e⁻ → Cu. Ánodo de cobre: Cu → Cu²⁺ + 2e⁻ (repone el baño).',
+     'Q = 2,0·1800 = 3600 C → n(e⁻) = 3600/96 485 = 0,03731 mol → n(Cu) = 0,01866 mol.',
+     'm = 0,01866·63,55 = <b>1,186 g</b>.',
+     'd = m/(ρA) = 1,186/(8,96·50) = 2,65·10⁻³ cm = <b>26,5 µm</b>.']},
+   {t:'Cromo duro: rendimiento bajo',
+    enun:'Se deposita cromo desde un baño de ácido crómico (Cr(VI)) sobre 100 cm² con 10 A durante 1 h. El rendimiento de corriente es del 15 %. Calcula masa y espesor (Cr: 52,00 g/mol; 7,19 g/cm³). ¿A qué se dedica el resto de la corriente?',
+    steps:['Cr(VI) + 6e⁻ → Cr: <b>n = 6</b>.',
+     'Q = 10·3600 = 36 000 C; útil: 0,15·36 000 = 5400 C → n(Cr) = 5400/(6·96 485) = 9,33·10⁻³ mol → m = <b>0,485 g</b>.',
+     'd = 0,485/(7,19·100) = 6,75·10⁻⁴ cm = <b>6,7 µm</b>.',
+     'El 85 % restante de la carga se gasta sobre todo en desprender H₂ en el cátodo (2H⁺ + 2e⁻ → H₂).']},
+   {t:'Espesor de una capa anódica',
+    enun:'Se anodiza una placa de aluminio de 100 cm² con 1,5 A durante 30 min. Suponiendo que toda la carga forma óxido y una densidad de la capa de 3,0 g/cm³ (dato del problema), calcula la masa de Al₂O₃ (101,96 g/mol), su espesor y la masa de Al consumida.',
+    steps:['Ánodo: 2Al + 3H₂O → Al₂O₃ + 6H⁺ + 6e⁻ → 6 mol de e⁻ por mol de Al₂O₃.',
+     'Q = 1,5·1800 = 2700 C → n(Al₂O₃) = 2700/(6·96 485) = 4,66·10⁻³ mol → m = <b>0,476 g</b>.',
+     'd = 0,476/(3,0·100) = 1,59·10⁻³ cm = <b>15,9 µm</b>.',
+     'Al consumido: 2·4,66·10⁻³·26,98 = <b>0,252 g</b>. La capa crece hacia dentro del metal y hacia fuera.']},
+   {t:'Níquel sin corriente',
+    enun:'Para un recubrimiento de níquel sin corriente se usa hipofosfito sódico, NaH₂PO₂·H₂O (M = 105,99). a) Escribe la reacción. b) ¿Qué masa mínima de reductor hace falta para depositar 1,00 g de Ni? c) ¿Por qué en la práctica se gasta más?',
+    steps:['a) <span class="fi">Ni²⁺ + H₂PO₂⁻ + H₂O → Ni + H₂PO₃⁻ + 2H⁺</span>: el P pasa de +1 a +3 (2 e⁻) y el Ni de +2 a 0.',
+     'b) n(Ni) = 1,00/58,69 = 0,01704 mol = n(hipofosfito) → m = 0,01704·105,99 = <b>1,81 g</b>.',
+     'c) Parte del hipofosfito se descompone desprendiendo H₂ y parte del P se incorpora al depósito (aleación Ni–P): el consumo real es mayor que el estequiométrico.',
+     'Además el baño se acidifica (2H⁺): se trabaja con tampón.']}
+  ]},
+ h6:{
+  tips:`<li><b>Etapas de la CVD:</b> flujo laminar del gas de arrastre → difusión por la capa límite → adsorción → reacción superficial → desorción de subproductos.</li>
+   <li><b>Regímenes:</b> T baja → manda la reacción (sube con T); T alta → manda la difusión (sube con la velocidad del gas, que adelgaza la capa límite). v ∝ k<sub>s</sub>h<sub>g</sub>/(k<sub>s</sub>+h<sub>g</sub>).</li>
+   <li><b>Reacciones:</b> SiO₂ + 3C → SiC + 2CO; 3Si + 2N₂ → Si₃N₄; 2B₂O₃ + 7C → B₄C + 6CO; B₂O₃ + 2NH₃ → 2BN + 3H₂O; Al₂O₃ + 3C + N₂ → 2AlN + 3CO.</li>
+   <li><b>Error típico:</b> copiar la reacción del SiC sin ajustar.</li>
+   <li><b>Trampa:</b> BN hexagonal → cúbico necesita alta P y T (como grafito → diamante).</li>`,
+  quiz:[
+   mc('¿Qué es la capa límite en un reactor de CVD?',['Una película sólida de producto sobre el sustrato','Una zona de gas junto al sustrato que casi no fluye y que los reactivos atraviesan por difusión','El límite de temperatura del sustrato','La pared del reactor'],1,'Junto a la superficie el gas está casi quieto (flujo laminar); los reactivos la cruzan por difusión.'),
+   mc('Si en régimen controlado por el transporte de materia se aumenta la velocidad del gas de arrastre, la velocidad de crecimiento…',['baja, porque los reactivos pasan demasiado deprisa y no les da tiempo a adsorberse','sube, porque la capa límite se hace más fina y la difusión es más rápida','no cambia','se anula'],1,'δ ∝ 1/√v → h<sub>g</sub> = D/δ aumenta → crece más deprisa. Es lo que dicen los apuntes.'),
+   mc('A baja temperatura, ¿qué etapa controla la velocidad de la CVD?',['La difusión a través de la capa límite','La reacción en la superficie','La desorción del gas de arrastre','El flujo laminar'],1,'A T baja k<sub>s</sub> ≪ h<sub>g</sub>: manda la reacción (Arrhenius), que sube mucho con T.'),
+   mc('¿Qué papel tiene la desorción en la CVD?',['Fijar los reactivos sobre el sustrato caliente','Liberar los subproductos gaseosos','Formar y mantener la capa límite del gas','Calentar el sustrato hasta la temperatura de reacción'],1,'Los subproductos (H₂, HCl…) se desorben y vuelven al flujo de gas («el gas se vuelve a ir por desorción»).'),
+   mc('¿Cuál es la reacción ajustada del proceso Acheson para el SiC?',['SiO₂ + C → SiC + 2CO','SiO₂ + 3C → SiC + 2CO','SiO₂ + 2C → SiC + CO₂','Si + CO → SiC + ½O₂'],1,'Un C queda en el SiC y dos salen como CO (uno por cada O). '+OJO('la hoja de los apuntes pone «SiO₂ + C», sin ajustar.')),
+   mc('¿Qué hace falta para transformar el BN hexagonal en BN cúbico?',['Calentarlo a 1200 °C a presión atmosférica durante varios días en NH₃','Alta presión y alta temperatura (unos 90 kbar y 2200 °C)','Disolverlo en agua','Tratarlo con NH₃ a 300 °C'],1,'Como grafito → diamante: la fase cúbica es más densa y estable a alta presión.'),
+   mc('¿Qué tienen en común las síntesis de SiC, B₄C y AlN desde sus óxidos?',['Son reducciones carbotérmicas con desprendimiento de CO','Se hacen todas a temperatura ambiente, con catalizadores metálicos','Usan agua supercrítica como medio de reacción en un autoclave','Son electrodeposiciones'],0,'Óxido + C (+ N₂ para nitruros) → carburo/nitruro + CO, a temperaturas muy altas.'),
+   mc('¿Qué diferencia esencial hay entre la CVD y el transporte en fase vapor?',['En la CVD el agente de transporte se recicla dentro de un tubo cerrado','En la CVD la reacción es irreversible y en sistema abierto','Son el mismo proceso con distinto nombre','El transporte en fase vapor solo sirve para purificar metales'],1,'CVD: sistema abierto, reacción irreversible en el sustrato. Transporte: tubo cerrado, equilibrio reversible entre dos temperaturas.'),
+   num('¿Cuántos kg de B₂O₃ (M = 69,62 g/mol) hacen falta para obtener 1,000 kg de B₄C (M = 55,25 g/mol) según 2B₂O₃ + 7C → B₄C + 6CO?',2.520,0.01,'kg','2 mol de B₂O₃ por mol de B₄C: 2·69,62/55,25 = 2,520 kg por kg de B₄C.','Relación molar 2 : 1; multiplica por el cociente de masas molares.'),
+   num('¿En qué porcentaje aumenta la masa del silicio al nitrurarlo por completo (3Si + 2N₂ → Si₃N₄)? (Si: 28,085; Si₃N₄: 140,28 g/mol)',66.5,0.01,'%','m(Si₃N₄)/m(3Si) = 140,28/84,26 = 1,665 → aumenta un 66,5 %. Por eso se puede seguir la nitruración pesando la pieza.','Compara la masa del nitruro con la de los tres Si que contiene.')
+  ],
+  probs:[
+   {t:'Proceso Acheson: balance de materia',
+    enun:'a) Ajusta la síntesis del SiC a partir de sílice y carbono (en la hoja aparece como «SiO₂ + C → SiC + 2CO»). b) Calcula las masas de SiO₂ y C necesarias para 1,000 kg de SiC y la masa de CO que se desprende (SiC 40,10; SiO₂ 60,08; C 12,01 g/mol).',
+    steps:['a) Hay 1 Si y 2 O: los 2 O salen como 2 CO y queda 1 C en el carburo → <b>SiO₂ + 3 C → SiC + 2 CO</b>.',
+     'b) n(SiC) = 1000/40,10 = 24,94 mol → SiO₂: 24,94·60,08 = <b>1,498 kg</b>; C: 3·24,94·12,01 = <b>0,899 kg</b>.',
+     'CO: 2·24,94·28,01 = <b>1,397 kg</b>. Comprobación: 1,498 + 0,899 = 2,397 = 1,000 + 1,397 kg ✓.',
+     'Condiciones: 2400 °C durante 18 h (hoja de los apuntes): reacción carbotérmica muy endotérmica.']},
+   {t:'Película de silicio por CVD',
+    enun:'Se deposita 1,0 µm de silicio (ρ = 2,33 g/cm³) sobre una oblea de 100 cm² a partir de silano. a) Reacción. b) Moles de Si y volumen de SiH₄ (en condiciones normales, 22,4 L/mol) consumido si todo reacciona. c) ¿Qué régimen conviene para que el espesor sea uniforme?',
+    steps:['a) <span class="fi">SiH₄(g) → Si(s) + 2 H₂(g)</span> sobre el sustrato caliente.',
+     'b) V = 10⁻⁴ cm · 100 cm² = 0,010 cm³ → m = 0,0233 g → n = 0,0233/28,09 = <b>8,29·10⁻⁴ mol</b> → V(SiH₄) = 8,29·10⁻⁴·22 414 mL = <b>18,6 mL</b> (y se liberan 1,66·10⁻³ mol de H₂).',
+     'c) El <b>régimen de reacción superficial</b> (T moderada): la velocidad depende de la temperatura, que es uniforme en el sustrato, y no del flujo de gas, que cambia de un punto a otro.',
+     'En la práctica se consume más silano: parte sale del reactor sin reaccionar.']},
+   {t:'Nitruro de silicio por CVD',
+    enun:'Se quiere depositar una película de Si₃N₄ de 0,50 µm (ρ = 3,17 g/cm³) sobre 50 cm² mediante 3SiH₄ + 4NH₃ → Si₃N₄ + 12H₂. Calcula los moles de SiH₄ y NH₃ necesarios (Si₃N₄: 140,28 g/mol). Comprueba el ajuste.',
+    steps:['Ajuste: Si 3 = 3; N 4 = 4; H 12 + 12 = 24 = 12·2 ✓.',
+     'V = 0,50·10⁻⁴·50 = 2,5·10⁻³ cm³ → m = 7,93·10⁻³ g → n(Si₃N₄) = <b>5,65·10⁻⁵ mol</b>.',
+     'SiH₄: 3·5,65·10⁻⁵ = <b>1,69·10⁻⁴ mol</b>; NH₃: 4·5,65·10⁻⁵ = <b>2,26·10⁻⁴ mol</b>.',
+     'En la práctica el NH₃ se pone en gran exceso para asegurar la estequiometría del nitruro.']},
+   {t:'Regímenes de crecimiento (Grove)',
+    enun:'En un proceso CVD, v ∝ k<sub>s</sub>h<sub>g</sub>/(k<sub>s</sub> + h<sub>g</sub>). a) ¿Cuánto vale v si k<sub>s</sub> = h<sub>g</sub>? b) En régimen de difusión, ¿cuánto aumenta v si se duplica la velocidad del gas? c) ¿Y en régimen de reacción?',
+    steps:['a) k<sub>s</sub> = h<sub>g</sub> = h → v ∝ h²/(2h) = <b>h/2</b>: la mitad de lo que daría cualquiera de las dos etapas por separado.',
+     'b) Régimen de difusión (k<sub>s</sub> ≫ h<sub>g</sub>): v ≈ h<sub>g</sub> ∝ 1/δ ∝ √(velocidad) → ×√2 = <b>×1,41</b>.',
+     'c) Régimen de reacción (k<sub>s</sub> ≪ h<sub>g</sub>): v ≈ k<sub>s</sub>, que no depende del flujo → <b>prácticamente no cambia</b>; solo sube con la temperatura (Arrhenius).',
+     'Diagnóstico experimental: si v cambia con el flujo, el control es difusivo; si cambia mucho con T, es la reacción.']},
+   {t:'Nitruros de boro y de aluminio',
+    enun:'a) ¿Qué masas de B₂O₃ y NH₃ hacen falta para 1,000 kg de BN (B₂O₃ + 2NH₃ → 2BN + 3H₂O)? b) Escribe las dos vías de síntesis del AlN de la hoja y clasifícalas. (BN 24,82; B₂O₃ 69,62; NH₃ 17,03 g/mol)',
+    steps:['a) n(BN) = 1000/24,82 = 40,29 mol → B₂O₃: 40,29/2·69,62 = <b>1,403 kg</b>; NH₃: 40,29·17,03 = <b>0,686 kg</b> (1 NH₃ por BN). A 1200 °C.',
+     'b) <span class="fi">2Al + N₂ → 2AlN</span>: <b>nitruración directa</b> del metal.',
+     '<span class="fi">Al₂O₃ + 3C + N₂ → 2AlN + 3CO</span>: <b>reducción carbotérmica</b> con nitruración.',
+     'Ajuste rápido de la segunda: 3 O del óxido → 3 CO → 3 C. El BN hexagonal obtenido puede pasar a cúbico a 2200 °C y 90 kbar.']}
+  ]}
+};
+/* ---------- baraja las opciones de cada pregunta de test (la correcta cambia de letra) ---------- */
+/* reparto equilibrado: en cada apartado la correcta cae el mismo número de veces en cada letra (2/2/2/2 con 8 de test) */
+for(const id in EXTRA){ const mcs=EXTRA[id].quiz.filter(c=>c.type==='mc');
+  const slots=mcs.map((_,i)=>i%4).map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  mcs.forEach((c,i)=>{ const t=Math.min(slots[i],c.o.length-1);
+    const rest=c.o.map((_,j)=>j).filter(j=>j!==c.k).map(j=>[Math.random(),j]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    rest.splice(t,0,c.k); c.o=rest.map(j=>c.o[j]); c.k=t; }); }
+
+/* ---------- componentes ---------- */
+/* ---------- componentes ---------- */
+function mkQ(c,onRes){
+  const d=document.createElement('div'); d.className='qitem';
+  d.innerHTML='<p class="qq">'+c.q+'</p>'; const fb=document.createElement('div'); fb.className='cfb';
+  if(c.type==='mc'){
+    c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1; const ok=j===c.k;
+      if(ok){b.classList.add('ok');fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e;}
+      else{b.classList.add('no');d.querySelectorAll('.opt')[c.k].classList.add('ok');fb.className='cfb no';fb.innerHTML='✘ No es esa. '+c.e;}
+      onRes&&onRes(ok); };
+      d.appendChild(b); });
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+c.unit+'</span> <button class="go">Comprobar</button> <button class="go">Ver solución</button>';
+    const inp=row.children[0], bOk=row.children[2], bSol=row.children[3]; let tries=0;
+    const check=()=>{ const x=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
+      tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
+      if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa las unidades y vuelve a probar.');} };
+    bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
+    d.appendChild(row);
+  }
+  d.appendChild(fb); return d;
+}
+function mkQuiz(list,title){
+  const box=document.createElement('div'); box.className='check';
+  box.innerHTML='<div class="qhead"><h4>'+title+'</h4><span class="qscore"></span></div><div class="dots"></div><div class="qbody"></div><div class="pbar"><button>◂ Anterior</button><button>Siguiente ▸</button><button>Empezar de nuevo</button></div>';
+  const dots=box.querySelector('.dots'), body=box.querySelector('.qbody'), sc=box.querySelector('.qscore'), [bP,bN,bR]=box.querySelectorAll('.pbar button');
+  let items=[], res=[], cur=0;
+  function build(){ body.innerHTML=''; dots.innerHTML=''; res=list.map(()=>null);
+    items=list.map((c,i)=>{ const it=mkQ(c,ok=>{res[i]=ok;paint();}); body.appendChild(it);
+      const dt=document.createElement('button'); dt.className='dot'; dt.textContent=i+1; dt.onclick=()=>go(i); dots.appendChild(dt); return it; });
+    go(0); }
+  function paint(){ const a=res.filter(x=>x!==null).length, o=res.filter(x=>x===true).length;
+    sc.textContent='Aciertos: '+o+' / '+a+' respondidas de '+list.length;
+    [...dots.children].forEach((d,i)=>{d.className='dot'+(i===cur?' cur':'')+(res[i]===true?' ok':res[i]===false?' no':'');});
+    if(a===list.length) sc.textContent+=o===list.length?' · ¡Perfecto!':o>=list.length*0.7?' · ¡Bien!':' · Repasa este apartado'; }
+  function go(i){ cur=Math.max(0,Math.min(list.length-1,i)); items.forEach((it,j)=>it.style.display=j===cur?'block':'none'); bP.disabled=cur===0; bN.disabled=cur===list.length-1; paint(); }
+  bP.onclick=()=>go(cur-1); bN.onclick=()=>go(cur+1); bR.onclick=build; build(); return box;
+}
+function mkProbs(sec,probs){
+  const h2=sec.querySelector('h2'), head=document.createElement('div'); head.className='shead';
+  h2.parentNode.insertBefore(head,h2); head.appendChild(h2);
+  const btn=document.createElement('button'); btn.className='pbtn'; btn.textContent='📘 Problemas tipo examen ('+probs.length+')'; head.appendChild(btn);
+  const box=document.createElement('div'); box.className='prob'; head.after(box);
+  const tabs=document.createElement('div'); tabs.className='ptabs'; box.appendChild(tabs); const panes=[];
+  probs.forEach((p,k)=>{ const tb=document.createElement('button'); tb.textContent='Problema '+(k+1); tabs.appendChild(tb);
+    const pane=document.createElement('div'); pane.innerHTML='<h4>'+p.t+'</h4><p class="enun">'+p.enun+'</p><p style="font-size:15px;color:var(--soft);margin:0">Inténtalo primero en papel. Luego ve abriendo la solución paso a paso.</p>'+
+      p.steps.map((s,i)=>'<div class="pstep"><b class="n">'+(i+1)+'</b><div>'+s+'</div></div>').join('')+'<div class="pbar"><button>Siguiente paso ▸</button><button>Ver todo</button><button>Ocultar solución</button></div>';
+    box.appendChild(pane); panes.push([tb,pane]);
+    const st=[...pane.querySelectorAll('.pstep')], [bN,bA,bH]=pane.querySelectorAll('.pbar button'); let n=0;
+    const upd=()=>{st.forEach((x,i)=>x.classList.toggle('show',i<n)); bN.disabled=n>=st.length; bN.textContent=n>=st.length?'Solución completa ✓':'Siguiente paso ▸';};
+    bN.onclick=()=>{n=Math.min(n+1,st.length);upd();}; bA.onclick=()=>{n=st.length;upd();}; bH.onclick=()=>{n=0;upd();}; upd();
+    tb.onclick=()=>panes.forEach(([t,pn],j)=>{t.classList.toggle('on',j===k); pn.style.display=j===k?'block':'none';}); });
+  panes[0][0].onclick(); btn.onclick=()=>{box.classList.toggle('open'); btn.classList.toggle('on');};
+}
+for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
+  mkProbs(sec,e.probs);
+  const t=document.createElement('div'); t.className='exam'; t.innerHTML='<h4>🎯 Para el examen</h4><ul>'+e.tips+'</ul>'; sec.appendChild(t);
+  sec.appendChild(mkQuiz(e.quiz,'✓ Comprueba que lo has entendido · '+e.quiz.length+' preguntas')); }
+
+/* ---------- simulacro: 10 preguntas al azar de todo el tema ---------- */
+(function(){
+  const all=[].concat(...Object.values(EXTRA).map(e=>e.quiz)), host=document.getElementById('quiz');
+  function nuevo(){ const pick=all.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    host.innerHTML=''; host.appendChild(mkQuiz(pick,'Simulacro · 10 preguntas al azar')); }
+  document.getElementById('nuevoSim').onclick=nuevo; nuevo();
+})();
+
+/* ---------- examen final del tema ---------- */
+(function(){
+  const host=document.getElementById('examen'), MIN=45;
+  const NOMBRE={}; document.querySelectorAll('nav a').forEach(a=>NOMBRE[a.getAttribute('href').slice(1)]=a.textContent);
+  let timer=null;
+  function ok(c,a){ if(a==null||a==='') return false; if(c.type==='mc') return a===c.k;
+    const x=parseFloat(String(a).replace(/\s/g,'').replace(',','.')); return isFinite(x)&&Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol); }
+  function nuevo(){
+    clearInterval(timer);
+    let pick=[]; for(const id in EXTRA){ pick.push(...EXTRA[id].quiz.map(c=>[Math.random(),{id,c}]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])); }
+    pick=pick.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    host.innerHTML='<div class="exhead"><span class="extime" id="exTime"></span><button class="pbtn" id="exNew">🔀 Nuevo examen</button></div><div class="nota" id="exNota" style="display:none"></div>';
+    const items=pick.map((p,i)=>{
+      const d=document.createElement('div'); d.className='exq'; d.innerHTML='<p class="qq"><b>'+(i+1)+'.</b> '+p.c.q+'</p>'; let ans=null;
+      if(p.c.type==='mc') p.c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t;
+        b.onclick=()=>{ if(d.dataset.done)return; ans=j; d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; d.appendChild(b); });
+      else { const row=document.createElement('div'); row.className='numrow'; row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+p.c.unit+'</span>';
+        row.firstChild.oninput=e=>{ans=e.target.value;}; d.appendChild(row); }
+      host.appendChild(d); return {p,d,get:()=>ans};
+    });
+    const bar=document.createElement('div'); bar.className='pbar'; bar.innerHTML='<button class="go entregar">✅ Entregar examen</button>'; host.appendChild(bar);
+    let left=MIN*60; const tEl=document.getElementById('exTime');
+    const tick=()=>{ tEl.textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' · '+pick.length+' preguntas · sin pistas hasta entregar'; if(left--<=0) entregar(); };
+    tick(); timer=setInterval(tick,1000);
+    function entregar(){
+      clearInterval(timer); let n=0; const mal={};
+      items.forEach(({p,d,get})=>{ d.dataset.done=1; const a=get(), good=ok(p.c,a); if(good) n++; else mal[p.id]=(mal[p.id]||0)+1;
+        d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
+        if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
+        const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmtR(p.c.v)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        d.appendChild(fb); });
+      const nota=n/items.length*10, nb=document.getElementById('exNota');
+      const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');
+      nb.innerHTML='Nota: '+fmt(nota,1)+' / 10 <small>('+n+' de '+items.length+' correctas)</small><br><small>'+(nota>=9?'¡Sobresaliente! ':nota>=7?'¡Notable! ':nota>=5?'Aprobado, pero hay que afinar. ':'Suspenso: repasa antes de volver a intentarlo. ')+(rep.length?'Repasa: '+rep.join(' · ')+'.':'Sin fallos.')+'</small>';
+      nb.style.display='block'; bar.innerHTML=''; tEl.textContent='Examen corregido · abajo tienes la explicación de cada pregunta'; nb.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    bar.querySelector('button').onclick=()=>{ const sin=items.filter(x=>x.get()==null||x.get()==='').length; if(!sin||confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?')) entregar(); };
+    document.getElementById('exNew').onclick=nuevo;
+  }
+  nuevo();
+})();
+
+/* ---------- casillas para escribir un valor exacto en cada deslizador ---------- */
+document.querySelectorAll('.ctrl input[type=range]').forEach(r=>{
+  const n=document.createElement('input'); n.className='exact'; n.inputMode='decimal'; n.value=String(+r.value).replace('.',','); n.title='Escribe un valor exacto y pulsa Intro';
+  r.after(n);
+  const aplica=()=>{ let v=parseFloat(n.value.replace(/\s/g,'').replace(',','.')); if(!isFinite(v)){n.value=String(+r.value).replace('.',',');return;}
+    v=Math.min(+r.max,Math.max(+r.min,v)); r.value=v; r.oninput&&r.oninput(); n.value=String(+r.value).replace('.',','); };
+  n.onchange=aplica; n.onkeydown=e=>{if(e.key==='Enter')aplica();};
+  r.addEventListener('input',()=>{n.value=String(+r.value).replace('.',',');});
+  const sel=r.closest('.ctrl').querySelector('select'); if(sel) sel.addEventListener('change',()=>{n.value=String(+r.value).replace('.',',');});
+});
+</script>
+</body>
+</html>
