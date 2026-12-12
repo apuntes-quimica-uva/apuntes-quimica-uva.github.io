@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materiales · Tema 2 · El cristal real: defectos y no estequiometría</title>
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{
+  --bg:#f8f2fb; --card:#ffffff; --ink:#2b1636; --soft:#6b5876; --line:#ead9f2;
+  --accent:#8e24aa; --accent2:#0f766e; --ok:#15803d; --bad:#b91c1c; --hl:#f3e5f8;
+  --ideal:#64748b; --real:#8e24aa; --third:#0f766e;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+header{background:linear-gradient(135deg,#3b0a4f 0%,#8e24aa 100%);color:#fff;padding:42px 20px 34px}
+header .wrap{max-width:980px;margin:0 auto}
+header .kicker{letter-spacing:.14em;text-transform:uppercase;font-size:13px;opacity:.75}
+header h1{margin:6px 0 8px;font-size:34px;line-height:1.2}
+header p{margin:0;opacity:.85;max-width:720px}
+nav{position:sticky;top:0;z-index:5;background:rgba(248,242,251,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{max-width:980px;margin:0 auto;display:flex;gap:6px;overflow-x:auto;padding:10px 16px}
+nav a{white-space:nowrap;text-decoration:none;color:var(--soft);font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card)}
+nav a:hover{color:var(--accent);border-color:var(--accent)}
+main{max-width:980px;margin:0 auto;padding:24px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px;margin:22px 0;box-shadow:0 1px 2px rgba(0,0,0,.03)}
+section h2{margin:0 0 4px;font-size:25px}
+section .num{display:inline-block;background:var(--accent);color:#fff;border-radius:8px;font-size:14px;padding:2px 9px;margin-right:8px;vertical-align:3px}
+.lead{color:var(--soft);margin:2px 0 14px}
+.key{background:var(--hl);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0}
+.warn{background:#faff3c;border-left:5px solid #d6c600;color:#1f2600;box-shadow:0 0 0 1px #e8de00 inset;padding:10px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:15.5px}
+.warn *,mark.ojo *{color:#1f2600 !important}
+mark.ojo{background:#faff3c;color:#1f2600;padding:0 3px;border-radius:3px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.f{display:block;text-align:center;font-family:"Cambria Math","Times New Roman",serif;font-size:22px;margin:14px 0;padding:12px;background:var(--bg);border-radius:12px;border:1px dashed var(--line)}
+.fi{font-family:"Cambria Math","Times New Roman",serif;font-size:1.08em;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media (max-width:760px){.grid2{grid-template-columns:1fr} header h1{font-size:27px} section{padding:20px 16px}}
+.lab{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px;margin:14px 0}
+.lab h3{margin:0 0 8px;font-size:16px;color:var(--accent2);text-transform:uppercase;letter-spacing:.06em}
+canvas{width:100%;display:block;background:#fff;border-radius:10px;border:1px solid var(--line)}
+.ctrl{display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;margin-top:10px;font-size:15px}
+.ctrl label{display:flex;align-items:center;gap:8px}
+.ctrl input[type=range]{width:180px;accent-color:var(--accent)}
+.ctrl select,.ctrl button{font:inherit;font-size:15px;padding:5px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.out{font-variant-numeric:tabular-nums;font-weight:600;color:var(--accent)}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--soft);margin-top:8px}
+.legend i{display:inline-block;width:22px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.read{font-size:15.5px;color:var(--soft);margin-top:8px;min-height:24px}
+details{border:1px solid var(--line);border-radius:12px;padding:10px 16px;margin:12px 0;background:var(--bg)}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:15px}
+td,th{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left}
+.step{display:flex;gap:12px;margin:10px 0}
+.step b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.q p{margin:0 0 8px;font-weight:600}
+.score{font-weight:700;font-size:18px;margin-top:10px}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:10px 0 40px}
+.shead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.pbtn{font:inherit;font-size:14px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid var(--accent2);color:var(--accent2);background:#fff;cursor:pointer;white-space:nowrap}
+.pbtn:hover,.pbtn.on{background:var(--accent2);color:#fff}
+.prob{display:none;border:2px solid var(--accent2);border-radius:14px;padding:16px 18px;margin:14px 0;background:var(--bg)}
+.prob.open{display:block}
+.prob h4{margin:0 0 6px;color:var(--accent2);font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.prob .enun{font-weight:600;margin:0 0 10px}
+.prob .pstep{display:none;gap:12px;margin:10px 0}
+.prob .pstep.show{display:flex}
+.prob .pstep b.n{flex:0 0 28px;height:28px;border-radius:50%;background:var(--accent2);color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px}
+.prob .pbar{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.prob .pbar button,.check button.go{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check{border:1px dashed var(--accent);border-radius:14px;padding:14px 16px;margin:18px 0 4px;background:var(--bg)}
+.check h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.check p.qq{margin:0 0 8px;font-weight:600}
+.check .opt{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;margin:6px 0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check .opt.ok{background:#e9f7ee;border-color:var(--ok)} .check .opt.no{background:#fdecec;border-color:var(--bad)}
+.check .numrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.check input.num{font:inherit;width:140px;padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.check .cfb{margin-top:8px;font-size:15px}
+.check .cfb.ok{color:var(--ok)} .check .cfb.no{color:var(--bad)}
+.check .qhead{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.check .qscore{font-size:14px;font-weight:700;color:var(--soft)}
+.check .dots{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0 10px}
+.check .dot{font:inherit;font-size:13px;width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0}
+.check .dot.cur{outline:2px solid var(--accent)} .check .dot.ok{background:#e9f7ee;border-color:var(--ok)} .check .dot.no{background:#fdecec;border-color:var(--bad)}
+.check .pbar{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.check .pbar button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer}
+.check button:disabled,.prob button:disabled{opacity:.45;cursor:default}
+.ptabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.ptabs button{font:inherit;font-size:14px;padding:6px 14px;border-radius:999px;border:1px solid var(--accent2);background:#fff;color:var(--accent2);cursor:pointer}
+.ptabs button.on{background:var(--accent2);color:#fff}
+.exam{border-left:5px solid var(--accent);background:var(--hl);border-radius:10px;padding:12px 16px;margin:18px 0 4px}
+.exam h4{margin:0 0 6px;color:var(--accent);font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.exam ul{margin:0;padding-left:20px} .exam li{margin:5px 0;font-size:15.5px}
+.exhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.extime{font-weight:700;color:var(--accent2)}
+.exq{border-top:1px solid var(--line);padding:12px 0}
+.check .opt.sel{border-color:var(--accent2);background:var(--hl);font-weight:600}
+.exq.ok{background:#f3fbf6} .exq.no{background:#fef6f6}
+.nota{font-size:24px;font-weight:800;color:var(--ink);background:#fff;border:2px solid var(--accent);border-radius:12px;padding:12px 16px;margin:10px 0}
+.nota small{font-size:15px;font-weight:500}
+.check button.entregar{font-weight:700;border-color:var(--accent);color:var(--accent)}
+input.exact{font:inherit;font-size:14px;width:72px;padding:3px 6px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink);margin-left:6px}
+
+.rx{display:block;font-family:Consolas,"Cambria Math",monospace;font-size:15px;background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:8px 12px;margin:8px 0;overflow-x:auto;white-space:nowrap}
+.selout{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:15.5px;min-height:44px}
+.seg{flex-wrap:wrap} .seg button{margin:2px 0}
+h3{color:var(--accent2)}
+.res1{background:var(--hl);border:1px solid var(--line);border-left:4px solid var(--accent2);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0} .res1 h4{margin:0 0 4px;color:var(--accent2);font-size:14px;text-transform:uppercase;letter-spacing:.06em} .res1 ul{margin:0;padding-left:20px} .res1 li{margin:3px 0;font-size:15.5px}
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px}
+.frac>span:first-child{border-bottom:1px solid currentColor;padding:0 3px}
+.frac>span:last-child{padding:0 3px}
+.app{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--third);border-radius:0 10px 10px 0;padding:10px 16px;margin:14px 0;font-size:15.5px}
+.app b.t{color:var(--third)}
+svg text{font-family:"Segoe UI",system-ui,sans-serif}
+
+/* ---------- arreglo para móvil: nada puede ser más ancho que la pantalla ---------- */
+html,body{max-width:100%;overflow-x:hidden}
+main,section,.lab,.card,.box,.exam,.key,.tip,.warn,details{min-width:0;max-width:100%}
+img,svg,canvas,video{max-width:100%}
+svg{height:auto}
+.ctrl label{flex-wrap:wrap;max-width:100%;min-width:0}
+.ctrl input[type=range]{flex:1 1 120px;min-width:100px;max-width:100%}
+.ctrl select{max-width:100%}
+table{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f,.rx,.fi,code,pre{white-space:normal;overflow-wrap:anywhere}
+pre{overflow-x:auto}
+canvas{touch-action:pan-y}
+@media (max-width:640px){
+  html{scroll-behavior:auto}
+  body{font-size:16px}
+  .lab{padding:10px}
+  .ctrl{gap:10px 14px}
+  input.exact{width:64px}
+}
+</style>
+<script>/*movil-resize*/(function(){var add=window.addEventListener.bind(window),w=innerWidth;window.addEventListener=function(t,f,o){if(t==='resize'&&typeof f==='function'){var g=f;f=function(e){if(innerWidth!==w)g(e);};}return add(t,f,o);};add('resize',function(){setTimeout(function(){w=innerWidth;},0);});})();</script>
+
+</head>
+<body>
+
+<header><div class="wrap">
+  <div class="kicker">3.º de Química · Universidad de Valladolid · Material interactivo</div>
+  <h1>Materiales · Tema 2 · El cristal real: defectos y no estequiometría</h1>
+  <p>Por qué ningún cristal es perfecto (termodinámica de los defectos), cómo se nombran los defectos (Kröger-Vink), qué pasa al dopar (vacantes por compensación de carga, centros de color), los compuestos de composición variable (Fe₁₋ₓO, TiOₓ, ZrO₂ estabilizada), las disoluciones sólidas, los defectos extendidos (planos de cizalla, bordes de grano) y las dislocaciones con su vector de Burgers. Con simulaciones, problemas resueltos y examen final.</p>
+</div></header>
+
+<nav><div class="wrap">
+  <a href="#h1">1 · Termodinámica</a>
+  <a href="#h2">2 · Kröger-Vink</a>
+  <a href="#h3">3 · Extrínsecos</a>
+  <a href="#h4">4 · No estequiometría</a>
+  <a href="#h5">5 · Disoluciones sólidas</a>
+  <a href="#h6">6 · Defectos extendidos</a>
+  <a href="#h7">7 · Dislocaciones</a>
+  <a href="#ejemplo">Ejemplo</a>
+  <a href="#simul">Simulacro</a>
+  <a href="#exam">🎓 Examen final</a>
+</div></nav>
+
+<main>
+
+<div class="warn">⚠️ <b>Ojo, en las diapositivas pone «Tema 1»</b> en la portada. En el índice de la asignatura este es el <b>Tema 2</b> («El cristal real: defectos y no estequiometría»). El contenido es el mismo. La parte <b>eléctrica</b> de los defectos (conductividad iónica, log σ frente a 1/T, electrolitos sólidos, difusión y leyes de Fick) está en el <a href="MAT-Tema7.html">Tema 7</a>; aquí se estudia el defecto en sí.</div>
+
+<!-- 1 -->
+<section id="h1">
+  <h2><span class="num">1</span>Por qué todo cristal tiene defectos: termodinámica y defectos intrínsecos</h2>
+  <p class="lead">Un cristal perfecto solo existe a 0 K. A cualquier otra temperatura, crear unos pocos defectos baja la energía libre.</p>
+  <p>Un <b>defecto</b> es cualquier alteración del orden periódico ideal. Según su tamaño hay <b>defectos puntuales</b> (afectan a una posición: vacantes, átomos intersticiales, impurezas), <b>lineales</b> (dislocaciones) y <b>planares</b> (bordes de grano, planos de cizalla, maclas, defectos de apilamiento). Los puntuales pueden ser <b>intrínsecos</b> (existen en el compuesto puro) o <b>extrínsecos</b> (los introduce una impureza o un dopante).</p>
+
+  <h3>El balance energía-entropía</h3>
+  <p>Crear un defecto <b>cuesta energía</b> (hay que romper enlaces o sacar un ion de su sitio): la entalpía H crece de forma lineal con el número de defectos n. Pero el defecto se puede colocar en muchísimos sitios distintos, y eso <b>aumenta la entropía configuracional</b>:</p>
+  <span class="f">G = H − TS &nbsp;&nbsp;&nbsp;&nbsp; S = k ln W</span>
+  <p>W es el número de formas distintas de colocar los n defectos en las N posiciones. En un mol hay del orden de 10²³ posiciones (6,022·10²³), así que W es astronómicamente grande. La entropía <b>crece muy deprisa con los primeros defectos</b> y después cada vez más despacio, mientras que H crece siempre al mismo ritmo. Por eso la curva G = H − TS tiene un <b>mínimo con n &gt; 0</b>: hay una <b>concentración de defectos de equilibrio distinta de cero</b>, que aumenta con la temperatura (el término −TS pesa más).</p>
+  <div class="warn">⚠️ <b>Ojo, en las diapositivas pone</b> «para 1 mol hay 10²³ posibles defectos» y «W es proporcional a 10²³». No: 10²³ (6,022·10²³) es el número de <b>posiciones</b> N; W = N!/[(N−n)! n!] es muchísimo mayor, y lo que crece con N es ln W (y S = k ln W). También pone «Defectos Frenkel: átomos intersticiales»: se queda corto, el Frenkel es la <b>pareja vacante + intersticial</b>.</div>
+
+  <svg viewBox="0 0 640 260" role="img" aria-label="H, TS y G frente a la concentración de defectos">
+    <line x1="60" y1="225" x2="610" y2="225" stroke="var(--ink)" stroke-width="1.5"/>
+    <line x1="60" y1="225" x2="60" y2="20" stroke="var(--ink)" stroke-width="1.5"/>
+    <path d="M60 170 L 560 30" fill="none" stroke="var(--ideal)" stroke-width="3"/>
+    <path d="M60 170 C 90 110, 160 80, 560 62" fill="none" stroke="var(--third)" stroke-width="3"/>
+    <path d="M60 170 C 100 200, 150 205, 200 196 S 430 120, 560 60" fill="none" stroke="var(--real)" stroke-width="3"/>
+    <line x1="150" y1="203" x2="150" y2="225" stroke="var(--soft)" stroke-dasharray="4 4"/>
+    <text x="118" y="244" font-size="13" fill="var(--soft)">n de equilibrio</text>
+    <text x="520" y="26" font-size="14" fill="var(--ideal)">H</text>
+    <text x="520" y="80" font-size="14" fill="var(--third)">TS</text>
+    <text x="440" y="130" font-size="14" fill="var(--real)">G = H − TS</text>
+    <text x="300" y="256" font-size="14" fill="var(--soft)">concentración de defectos</text>
+    <text x="14" y="120" font-size="14" fill="var(--soft)">E</text>
+  </svg>
+
+  <h3>Defectos intrínsecos en sólidos iónicos</h3>
+  <div class="grid2">
+    <div class="step"><b class="n">S</b><div><b>Defecto Schottky:</b> pareja de <b>vacantes</b>, una catiónica y una aniónica (en MX, en proporción 1:1; en MX₂, una de M y dos de X), para que el cristal siga neutro. Los iones que faltan se han ido a la superficie. Típico de haluros alcalinos (NaCl, KCl) y óxidos como MgO y CaO. La densidad <b>baja</b> un poco.</div></div>
+    <div class="step"><b class="n">F</b><div><b>Defecto Frenkel:</b> un ion sale de su sitio y se mete en un <b>hueco intersticial</b>: queda una vacante y un intersticial. Lo forma el ion pequeño (normalmente el catión: Ag⁺ en AgCl y AgBr) o, en la estructura fluorita, el anión (F⁻ en CaF₂, O²⁻ en UO₂ y ZrO₂: «anti-Frenkel»). La densidad <b>no cambia</b>.</div></div>
+  </div>
+
+  <svg viewBox="0 0 640 230" role="img" aria-label="Defecto Schottky en NaCl y defecto Frenkel en AgCl">
+    <g font-size="12" text-anchor="middle">
+      <text x="160" y="18" font-size="14" fill="var(--accent)">Schottky (NaCl)</text>
+      <text x="480" y="18" font-size="14" fill="var(--third)">Frenkel (AgCl)</text>
+    </g>
+    <g id="sch">
+      <!-- red 5x4 de iones -->
+      <g fill="none" stroke="var(--soft)">
+        <circle cx="60" cy="50" r="16"/><circle cx="100" cy="50" r="10" fill="var(--hl)"/><circle cx="140" cy="50" r="16"/><circle cx="180" cy="50" r="10" fill="var(--hl)"/><circle cx="220" cy="50" r="16"/><circle cx="260" cy="50" r="10" fill="var(--hl)"/>
+        <circle cx="60" cy="90" r="10" fill="var(--hl)"/><circle cx="100" cy="90" r="16"/><circle cx="140" cy="90" r="10" fill="var(--hl)"/><circle cx="220" cy="90" r="10" fill="var(--hl)"/><circle cx="260" cy="90" r="16"/>
+        <circle cx="60" cy="130" r="16"/><circle cx="100" cy="130" r="10" fill="var(--hl)"/><circle cx="140" cy="130" r="16"/><circle cx="180" cy="130" r="10" fill="var(--hl)"/><circle cx="260" cy="130" r="10" fill="var(--hl)"/>
+        <circle cx="60" cy="170" r="10" fill="var(--hl)"/><circle cx="100" cy="170" r="16"/><circle cx="140" cy="170" r="10" fill="var(--hl)"/><circle cx="180" cy="170" r="16"/><circle cx="220" cy="170" r="10" fill="var(--hl)"/><circle cx="260" cy="170" r="16"/>
+      </g>
+      <rect x="166" y="76" width="28" height="28" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/>
+      <rect x="206" y="116" width="28" height="28" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/>
+      <text x="180" y="206" font-size="12" fill="var(--accent)" text-anchor="middle">vacante de Cl⁻ + vacante de Na⁺</text>
+    </g>
+    <g>
+      <g fill="none" stroke="var(--soft)">
+        <circle cx="380" cy="50" r="16"/><circle cx="420" cy="50" r="10" fill="var(--hl)"/><circle cx="460" cy="50" r="16"/><circle cx="500" cy="50" r="10" fill="var(--hl)"/><circle cx="540" cy="50" r="16"/><circle cx="580" cy="50" r="10" fill="var(--hl)"/>
+        <circle cx="380" cy="90" r="10" fill="var(--hl)"/><circle cx="420" cy="90" r="16"/><circle cx="500" cy="90" r="16"/><circle cx="540" cy="90" r="10" fill="var(--hl)"/><circle cx="580" cy="90" r="16"/>
+        <circle cx="380" cy="130" r="16"/><circle cx="420" cy="130" r="10" fill="var(--hl)"/><circle cx="460" cy="130" r="16"/><circle cx="500" cy="130" r="10" fill="var(--hl)"/><circle cx="540" cy="130" r="16"/><circle cx="580" cy="130" r="10" fill="var(--hl)"/>
+        <circle cx="380" cy="170" r="10" fill="var(--hl)"/><circle cx="420" cy="170" r="16"/><circle cx="460" cy="170" r="10" fill="var(--hl)"/><circle cx="500" cy="170" r="16"/><circle cx="540" cy="170" r="10" fill="var(--hl)"/><circle cx="580" cy="170" r="16"/>
+      </g>
+      <rect x="446" y="76" width="28" height="28" fill="none" stroke="var(--third)" stroke-width="2" stroke-dasharray="4 3"/>
+      <circle cx="480" cy="110" r="9" fill="var(--third)"/>
+      <path d="M462 96 L474 106" stroke="var(--third)" stroke-width="2"/>
+      <text x="480" y="206" font-size="12" fill="var(--third)" text-anchor="middle">Ag⁺ intersticial + su vacante</text>
+    </g>
+    <text x="320" y="226" font-size="12" fill="var(--soft)" text-anchor="middle">círculos grandes: anión (Cl⁻) · pequeños: catión (Na⁺, Ag⁺)</text>
+  </svg>
+
+  <h3>Cuántos defectos hay: la fórmula de equilibrio</h3>
+  <p>Contando las formas de repartir las vacantes (con la aproximación de Stirling, ln N! ≈ N ln N − N) y minimizando G, se obtiene (Smart y Moore, West):</p>
+  <div class="grid2">
+    <div><b>Schottky en MX</b><span class="f">n<sub>S</sub> ≈ N · e<sup>−ΔH<sub>S</sub>/2kT</sup></span></div>
+    <div><b>Frenkel</b><span class="f">n<sub>F</sub> ≈ √(N·N<sub>i</sub>) · e<sup>−ΔH<sub>F</sub>/2kT</sup></span></div>
+  </div>
+  <p>N es el número de posiciones de la red (de pares MX) y N<sub>i</sub> el de huecos intersticiales disponibles. ΔH es la entalpía de formación de <b>un defecto completo</b> (la pareja), y por eso aparece el <b>2</b>: cada defecto son dos «piezas» que se reparten de forma independiente. En un metal (una sola vacante), <span class="fi">n<sub>v</sub>/N = e<sup>−Q<sub>v</sub>/kT</sup></span>, sin el 2 (Callister). Con energías por mol se usa R en vez de k.</p>
+  <table>
+    <tr><th>Schottky (MX)</th><th>ΔH<sub>S</sub> (eV)</th><th>Frenkel</th><th>ΔH<sub>F</sub> (eV)</th></tr>
+    <tr><td>MgO</td><td>≈ 6,6</td><td>UO₂ (anión)</td><td>≈ 3,0</td></tr>
+    <tr><td>CaO</td><td>≈ 6,1</td><td>ZrO₂ (anión)</td><td>≈ 4,1</td></tr>
+    <tr><td>LiF</td><td>≈ 2,3</td><td>CaF₂ (anión)</td><td>≈ 2,7</td></tr>
+    <tr><td>NaCl</td><td>≈ 2,30</td><td>AgCl (catión)</td><td>≈ 1,4</td></tr>
+    <tr><td>KCl</td><td>≈ 2,26</td><td>AgBr (catión)</td><td>≈ 1,1</td></tr>
+  </table>
+  <p style="font-size:14px;color:var(--soft)">Valores orientativos de la literatura (West; Smart y Moore). Sirven para comparar órdenes de magnitud.</p>
+
+  <div class="lab">
+    <h3>Simulación · El mínimo de G: por qué hay defectos en equilibrio</h3>
+    <canvas id="cvG" height="320"></canvas>
+    <div class="ctrl">
+      <label>Δh por defecto (eV) <input id="gH" type="range" min="0.3" max="2" step="0.01" value="0.9"></label>
+      <label>T (K) <input id="gT" type="range" min="300" max="2000" step="1" value="1273"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>ΔG = H − TS<sub>conf</sub> (respecto al cristal perfecto)</span><span><i style="background:var(--ideal)"></i>cristal perfecto (ΔG = 0)</span></div>
+    <div class="read" id="gR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo de vacantes en un metal, por posición de red: S<sub>conf</sub> = −k[c ln c + (1−c) ln(1−c)], con c = n/N. El mínimo cae en c/(1−c) = e<sup>−Δh/kT</sup>. Por defecto, cobre (0,9 eV, Callister) a 1000 °C.</p>
+  </div>
+
+  <div class="lab">
+    <h3>Simulación · Número de defectos frente a la temperatura</h3>
+    <canvas id="cvN" height="320"></canvas>
+    <div class="ctrl">
+      <label>Compuesto <select id="nM"></select></label>
+      <label>ΔH (eV) <input id="nH" type="range" min="0.5" max="7" step="0.01" value="2.3"></label>
+      <label>T (K) <input id="nT" type="range" min="200" max="2500" step="1" value="1000"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>log₁₀(n/N) = log₁₀ e<sup>−ΔH/2kT</sup> (pareja Schottky o Frenkel)</span><span><i style="background:var(--third)"></i>vacante de metal, e<sup>−Q/kT</sup></span></div>
+    <div class="read" id="nR"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> G = H − TS con S = k ln W: los primeros defectos aumentan muchísimo la entropía y compensan su coste energético, así que a T &gt; 0 K hay siempre una concentración de defectos de equilibrio, que crece de forma exponencial con T. Schottky = pareja de vacantes (densidad baja); Frenkel = vacante + intersticial del mismo ion (densidad igual). n<sub>S</sub> ≈ N e<sup>−ΔH/2kT</sup>.</div>
+  <details><summary>Completa la teoría: lo que entra en el examen</summary>
+    <ul>
+      <li><b>Por qué crece S tan deprisa al principio:</b> con N ≈ 10²³ posiciones, el primer defecto puede ir a 10²³ sitios; ln W sube con pendiente infinita en n → 0 (la derivada de −c ln c diverge). Por eso nunca compensa un cristal perfecto a T &gt; 0.</li>
+      <li><b>Deducción de Schottky:</b> W = [N!/((N−n)! n!)]² (vacantes de M y de X por separado). ∂G/∂n = 0 con Stirling da n² /(N−n)² = e<sup>−ΔH/kT</sup> → n ≈ N e<sup>−ΔH/2kT</sup> si n ≪ N.</li>
+      <li><b>Qué defecto predomina:</b> el de <b>menor ΔH</b>. Schottky en cristales con cationes y aniones de tamaño parecido y números de coordinación altos (NaCl, MgO). Frenkel cuando un ion es pequeño y polarizable y hay huecos grandes (Ag⁺ en AgCl) o en la fluorita (aniones en CaF₂, UO₂).</li>
+      <li><b>Órdenes de magnitud:</b> NaCl (ΔH ≈ 2,3 eV): n/N ≈ 5·10⁻²⁰ a 300 K, pero ≈ 1,6·10⁻⁶ a 1000 K. Cu (0,9 eV): 6·10⁻¹⁶ a 25 °C y 2,7·10⁻⁴ a 1000 °C.</li>
+      <li>Los defectos intrínsecos son <b>de equilibrio</b>: dependen solo de T (y de ΔH). Al templar (enfriar de golpe) se pueden «congelar» más defectos de los de equilibrio a temperatura ambiente.</li>
+      <li>La entropía de formación ΔS (vibraciones alrededor del defecto) añade un factor e<sup>ΔS/2k</sup> de orden 1–100 delante de la exponencial; en los apuntes y en los problemas se suele despreciar.</li>
+      <li>Defectos <b>intrínsecos</b>: Schottky y Frenkel (y las vacantes de los metales). <b>Extrínsecos</b>: los creados por impurezas o dopantes (apartado 3).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>G = H − TS; S = k ln W; los primeros defectos suben mucho S → mínimo de G con n &gt; 0.</li><li>Más T → más defectos (exponencial).</li><li>Schottky: vacante M + vacante X (densidad ↓). Frenkel: vacante + intersticial (densidad igual).</li><li>n<sub>S</sub> ≈ N e<sup>−ΔH/2kT</sup>; n<sub>F</sub> ≈ √(NN<sub>i</sub>) e<sup>−ΔH/2kT</sup>; metal: e<sup>−Q/kT</sup>.</li><li><mark class="ojo">⚠️ Trampa: el 2 del exponente es porque ΔH es de la pareja; en una vacante de metal no va.</mark></li></ul></div>
+</section>
+
+<!-- 2 -->
+<section id="h2">
+  <h2><span class="num">2</span>Notación de Kröger-Vink y ecuaciones de defectos</h2>
+  <div class="app"><b class="t">Ampliación (no está en las diapositivas).</b> La notación de Kröger-Vink viene de West y de Smart y Moore. Es la forma estándar de escribir defectos y ayuda mucho en los apartados 3 y 4, pero lo seguro de examen son las fórmulas y los defectos de las diapositivas.</div>
+  <p class="lead">Un lenguaje para escribir los defectos como si fueran especies químicas y ajustar sus «reacciones».</p>
+  <p>Cada defecto se escribe como <span class="f">M<sub>S</sub><sup>C</sup></span> donde:</p>
+  <ul>
+    <li><b>M</b> es lo que ocupa la posición: un átomo o ion (Na, Ca, O…), una <b>V</b> si es una vacante, <b>e</b> para un electrón y <b>h</b> para un hueco.</li>
+    <li><b>S</b> es la posición de la red perfecta que ocupa (el símbolo del átomo que debería estar ahí), o <b>i</b> si es un hueco intersticial.</li>
+    <li><b>C</b> es la <b>carga efectiva</b>: la carga de lo que hay <b>menos</b> la carga que habría en el cristal perfecto. Se escribe <b>•</b> por cada carga efectiva positiva, <b>′</b> por cada negativa y <b>×</b> si es neutra.</li>
+  </ul>
+  <table>
+    <tr><th>Defecto</th><th>Kröger-Vink</th><th>Por qué</th></tr>
+    <tr><td>Vacante de Na⁺ en NaCl</td><td>V<sub>Na</sub>′</td><td>0 − (+1) = −1</td></tr>
+    <tr><td>Vacante de Cl⁻ en NaCl</td><td>V<sub>Cl</sub>•</td><td>0 − (−1) = +1</td></tr>
+    <tr><td>Ag⁺ intersticial en AgCl</td><td>Ag<sub>i</sub>•</td><td>+1 − 0 = +1</td></tr>
+    <tr><td>Ca²⁺ en sitio de Na⁺</td><td>Ca<sub>Na</sub>•</td><td>+2 − (+1) = +1</td></tr>
+    <tr><td>Ca²⁺ en sitio de Zr⁴⁺ (ZrO₂)</td><td>Ca<sub>Zr</sub>′′</td><td>+2 − (+4) = −2</td></tr>
+    <tr><td>Vacante de O²⁻</td><td>V<sub>O</sub>••</td><td>0 − (−2) = +2</td></tr>
+    <tr><td>Fe³⁺ en sitio de Fe²⁺ (Fe₁₋ₓO)</td><td>Fe<sub>Fe</sub>•</td><td>+3 − (+2) = +1</td></tr>
+    <tr><td>Ion en su sitio normal</td><td>Na<sub>Na</sub>×, O<sub>O</sub>×</td><td>sin carga efectiva</td></tr>
+    <tr><td>Electrón atrapado en vacante de Cl⁻ (centro F)</td><td>V<sub>Cl</sub>×</td><td>(−1) − (−1) = 0</td></tr>
+  </table>
+  <h3>Reglas para ajustar una ecuación de defectos</h3>
+  <div class="step"><b class="n">1</b><div><b>Masa:</b> los mismos átomos a los dos lados (las vacantes no tienen masa).</div></div>
+  <div class="step"><b class="n">2</b><div><b>Carga efectiva:</b> la suma de cargas efectivas es igual a ambos lados (normalmente cero): el cristal sigue neutro.</div></div>
+  <div class="step"><b class="n">3</b><div><b>Relación de posiciones:</b> se mantiene la proporción de sitios del cristal huésped (en MX, tantos sitios de M como de X; en MX₂, el doble de X), contando también las vacantes.</div></div>
+  <span class="rx">Schottky (NaCl): &nbsp; nulo ⇌ V<sub>Na</sub>′ + V<sub>Cl</sub>•</span>
+  <span class="rx">Schottky (MgO): &nbsp; nulo ⇌ V<sub>Mg</sub>′′ + V<sub>O</sub>••</span>
+  <span class="rx">Frenkel (AgCl): &nbsp; Ag<sub>Ag</sub>× ⇌ Ag<sub>i</sub>• + V<sub>Ag</sub>′</span>
+  <span class="rx">anti-Frenkel (CaF₂): &nbsp; F<sub>F</sub>× ⇌ F<sub>i</sub>′ + V<sub>F</sub>•</span>
+  <span class="rx">Dopado (NaCl + CaCl₂): &nbsp; CaCl₂ → Ca<sub>Na</sub>• + V<sub>Na</sub>′ + 2 Cl<sub>Cl</sub>×</span>
+  <span class="rx">Dopado (ZrO₂ + CaO): &nbsp; CaO → Ca<sub>Zr</sub>′′ + V<sub>O</sub>•• + O<sub>O</sub>×</span>
+  <p>Como cualquier equilibrio, los intrínsecos tienen constante: para Schottky en NaCl, <span class="fi">[V<sub>Na</sub>′][V<sub>Cl</sub>•] = K<sub>S</sub> ∝ e<sup>−ΔH<sub>S</sub>/kT</sup></span> (en fracciones de posición). Es la misma idea que el producto iónico del agua, y es lo que permite ver qué pasa al dopar (apartado 3).</p>
+
+  <div class="lab">
+    <h3>Simulación · Escribe el defecto en Kröger-Vink</h3>
+    <canvas id="cvKV" height="200"></canvas>
+    <div class="ctrl">
+      <label>Qué hay <select id="kvS"></select></label>
+      <label>Dónde (sitio del cristal perfecto) <select id="kvP"></select></label>
+    </div>
+    <div class="read" id="kvR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Elige la especie y el sitio: la herramienta calcula la carga efectiva (carga real − carga del sitio) y dibuja el símbolo.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> M<sub>S</sub><sup>C</sup>: qué hay, en qué sitio, con qué carga efectiva (• positiva, ′ negativa, × neutra). Carga efectiva = carga real − carga que habría en el cristal perfecto. Una ecuación de defectos se ajusta en masa, en carga efectiva y en relación de posiciones.</div>
+  <details><summary>Completa la teoría: lo que entra en el examen</summary>
+    <ul>
+      <li><b>Vacante</b>: su carga efectiva es la <b>opuesta</b> a la del ion que falta: V<sub>Na</sub>′, V<sub>Cl</sub>•, V<sub>O</sub>••, V<sub>Zr</sub>′′′′.</li>
+      <li><b>Intersticial</b>: su carga efectiva es su carga real (en el cristal perfecto el hueco está vacío): Ag<sub>i</sub>•, F<sub>i</sub>′, O<sub>i</sub>′′.</li>
+      <li><b>Sustitucional aliovalente</b> (de carga distinta): diferencia de cargas. Mismo valor de carga → ×: K<sub>Na</sub>× (KCl en NaCl) no crea vacantes.</li>
+      <li>Electrón libre: e′; hueco electrónico: h•. Un ion de valencia variable que cambia de estado también se escribe así: Fe<sub>Fe</sub>• (Fe³⁺ en sitio de Fe²⁺) equivale a Fe<sub>Fe</sub>× + h•.</li>
+      <li>Los corchetes [ ] indican concentración (fracción de posiciones o número por cm³).</li>
+      <li><b>Electroneutralidad</b>: Σ(cargas efectivas positivas) = Σ(negativas). Ejemplo, NaCl dopado con Ca²⁺: [V<sub>Na</sub>′] = [V<sub>Cl</sub>•] + [Ca<sub>Na</sub>•].</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>M<sub>S</sub><sup>C</sup>: especie, sitio (i = intersticial), carga efectiva.</li><li>• = +1, ′ = −1, × = 0 (relativo al cristal perfecto).</li><li>Schottky NaCl: nulo ⇌ V<sub>Na</sub>′ + V<sub>Cl</sub>•. Frenkel AgCl: Ag<sub>Ag</sub> ⇌ Ag<sub>i</sub>• + V<sub>Ag</sub>′.</li><li>Ajusta masa, carga y relación de sitios.</li><li><mark class="ojo">⚠️ Trampa: V<sub>O</sub>•• es positiva aunque al O²⁻ le toque carga negativa: falta una carga −2.</mark></li></ul></div>
+</section>
+
+<!-- 3 -->
+<section id="h3">
+  <h2><span class="num">3</span>Defectos puntuales extrínsecos: dopado aliovalente y centros de color</h2>
+  <p class="lead">Un poco de impureza de distinta carga obliga al cristal a crear vacantes (o intersticiales) para seguir neutro.</p>
+  <h3>Dopado aliovalente: vacantes por compensación de carga</h3>
+  <p>Si se sustituye un ion por otro de <b>la misma carga</b> (K⁺ por Na⁺, Br⁻ por Cl⁻) no hace falta compensar nada. Pero si la carga es <b>distinta</b> (dopado <b>aliovalente</b>), el cristal tiene que crear otro defecto de carga efectiva contraria. El ejemplo de los apuntes es el NaCl dopado con CaCl₂: cada Ca²⁺ ocupa un sitio de Na⁺ y deja una <b>vacante de Na⁺</b>:</p>
+  <span class="rx">(1−2x) NaCl + x CaCl₂ → Na<sub>1−2x</sub>Ca<sub>x</sub>V<sub>x</sub>Cl &nbsp;&nbsp;&nbsp; (KV: CaCl₂ → Ca<sub>Na</sub>• + V<sub>Na</sub>′ + 2 Cl<sub>Cl</sub>×)</span>
+  <p>Estas vacantes <b>no dependen de la temperatura</b> (las fija la cantidad de dopante), mientras que las intrínsecas crecen de forma exponencial con T. A temperatura baja mandan las extrínsecas (<b>zona extrínseca</b>) y a temperatura alta las intrínsecas (<b>zona intrínseca</b>). Por el equilibrio de Schottky, las vacantes de Na⁺ añadidas <b>disminuyen</b> las de Cl⁻: [V<sub>Cl</sub>•] = K<sub>S</sub>/[V<sub>Na</sub>′]. La consecuencia en la conductividad iónica (la rodilla de log σ frente a 1/T) se ve en el <a href="MAT-Tema7.html">Tema 7</a>.</p>
+  <p>El otro gran ejemplo de las diapositivas es la <b>circona estabilizada</b>: el ZrO₂ puro es monoclínico a temperatura ambiente, pasa a tetragonal hacia 1170 °C y a cúbico (fluorita) hacia 2370 °C. Los cambios de volumen de esas transiciones lo agrietan. Al añadir CaO (o Y₂O₃), cada Ca²⁺ en un sitio de Zr⁴⁺ crea una vacante de O²⁻ y la fase <b>cúbica queda estable</b> hasta temperatura ambiente:</p>
+  <span class="rx">(1−x) ZrO₂ + x CaO → Zr<sub>1−x</sub>Ca<sub>x</sub>O<sub>2−x</sub>V<sub>x</sub> &nbsp;&nbsp; (0,1 &lt; x &lt; 0,2) &nbsp;&nbsp;&nbsp; Y₂O₃ → 2 Y<sub>Zr</sub>′ + V<sub>O</sub>•• + 3 O<sub>O</sub>×</span>
+  <div class="warn">⚠️ <b>Ojo, en las diapositivas</b> estas fórmulas van abreviadas («NaCl + CaCl₂ → …», «ZrO₂ + CaO → …»), sin coeficientes, y así no están ajustadas en masa. Ajustadas llevan <b>(1−2x) NaCl + x CaCl₂</b> y <b>(1−x) ZrO₂ + x CaO</b>. En el examen escríbelas con los coeficientes.</div>
+  <p>Hay cuatro formas de compensar la carga de un dopante aliovalente (West): <b>dopante de más carga</b> → vacantes catiónicas o aniones intersticiales; <b>dopante de menos carga</b> → vacantes aniónicas o cationes intersticiales. Cuál ocurre se decide con medidas de densidad (apartado 4) y depende de la estructura y de la temperatura.</p>
+
+  <h3>Centros de color</h3>
+  <p>Si se calienta NaCl en vapor de sodio (o se irradia con rayos X), el cristal se vuelve <b>amarillo-anaranjado</b> (el KCl, violeta). El Na extra se coloca en sitios de Na⁺ y crea <b>vacantes de Cl⁻</b>; cada Na cede un electrón, que queda <b>atrapado en una vacante de Cl⁻</b>. Ese electrón atrapado es un <b>centro F</b> (de <i>Farbe</i>, color en alemán): se comporta como una «partícula en una caja» con niveles discretos y absorbe luz visible. El color depende del cristal huésped, no de dónde venga el electrón.</p>
+  <span class="rx">Na(g) → Na<sub>Na</sub>× + V<sub>Cl</sub>• + e′ &nbsp;&nbsp;→&nbsp;&nbsp; V<sub>Cl</sub>• + e′ → V<sub>Cl</sub>× (centro F)</span>
+  <svg viewBox="0 0 640 170" role="img" aria-label="Centro F: electrón atrapado en una vacante de cloruro">
+    <g fill="none" stroke="var(--soft)">
+      <circle cx="160" cy="40" r="18"/><circle cx="210" cy="40" r="11" fill="var(--hl)"/><circle cx="260" cy="40" r="18"/><circle cx="310" cy="40" r="11" fill="var(--hl)"/><circle cx="360" cy="40" r="18"/><circle cx="410" cy="40" r="11" fill="var(--hl)"/><circle cx="460" cy="40" r="18"/>
+      <circle cx="160" cy="90" r="11" fill="var(--hl)"/><circle cx="210" cy="90" r="18"/><circle cx="260" cy="90" r="11" fill="var(--hl)"/><circle cx="360" cy="90" r="11" fill="var(--hl)"/><circle cx="410" cy="90" r="18"/><circle cx="460" cy="90" r="11" fill="var(--hl)"/>
+      <circle cx="160" cy="140" r="18"/><circle cx="210" cy="140" r="11" fill="var(--hl)"/><circle cx="260" cy="140" r="18"/><circle cx="310" cy="140" r="11" fill="var(--hl)"/><circle cx="360" cy="140" r="18"/><circle cx="410" cy="140" r="11" fill="var(--hl)"/><circle cx="460" cy="140" r="18"/>
+    </g>
+    <circle cx="310" cy="90" r="17" fill="var(--accent)" opacity=".25" stroke="var(--accent)" stroke-dasharray="4 3"/>
+    <text x="310" y="95" font-size="15" fill="var(--accent)" text-anchor="middle">e⁻</text>
+    <text x="500" y="95" font-size="13" fill="var(--accent)">centro F: e⁻ en una vacante de Cl⁻</text>
+  </svg>
+  <p>Hay otros centros: el <b>centro H</b> (un ion Cl₂⁻ que ocupa un solo sitio aniónico) y el <b>centro V</b> o V<sub>k</sub> (Cl₂⁻ en dos sitios, es decir, un hueco atrapado). Los centros de color se usan en dosimetría de radiación y son la base de las gafas fotocromáticas (en estas el color lo dan agregados de Ag, un mecanismo relacionado).</p>
+
+  <div class="lab">
+    <h3>Simulación · Vacantes intrínsecas frente a extrínsecas (NaCl dopado con Ca²⁺)</h3>
+    <canvas id="cvX" height="320"></canvas>
+    <div class="ctrl">
+      <label>Dopante [Ca<sub>Na</sub>•] (ppm) <input id="xC" type="range" min="0.1" max="100" step="0.1" value="5"></label>
+      <label>ΔH<sub>S</sub> (eV) <input id="xH" type="range" min="1.8" max="2.8" step="0.01" value="2.3"></label>
+      <label>T (K) <input id="xT" type="range" min="400" max="1070" step="1" value="800"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>[V<sub>Na</sub>′] total</span><span><i style="background:var(--third)"></i>[V<sub>Cl</sub>•]</span><span><i style="background:var(--ideal)"></i>intrínseco puro e<sup>−ΔH/2kT</sup></span></div>
+    <div class="read" id="xR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Modelo: [V<sub>Na</sub>′][V<sub>Cl</sub>•] = e<sup>−ΔH<sub>S</sub>/kT</sup> y [V<sub>Na</sub>′] = [V<sub>Cl</sub>•] + [Ca<sub>Na</sub>•] (fracciones de posición, sin el factor de entropía). Eje x: 1000/T, como en las gráficas de conductividad. El NaCl funde a 1074 K.</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Dopante aliovalente → defecto compensador de carga contraria. Ca²⁺ en NaCl → V<sub>Na</sub>′; Ca²⁺ o Y³⁺ en ZrO₂ → V<sub>O</sub>•• (y la fase cúbica se estabiliza). Las vacantes extrínsecas las fija el dopante (no dependen de T); las intrínsecas crecen con T. Centro F = electrón atrapado en una vacante aniónica: da color.</div>
+  <details><summary>Completa la teoría: lo que entra en el examen</summary>
+    <ul>
+      <li><b>Temperatura de cruce</b> (cambio de zona): cuando la concentración intrínseca iguala a la del dopante, e<sup>−ΔH/2kT</sup> ≈ c → T ≈ ΔH/(2k ln(1/c)).</li>
+      <li>Por debajo del cruce, [V<sub>Na</sub>′] ≈ c (constante) y [V<sub>Cl</sub>•] ≈ K<sub>S</sub>/c (mucho menor que en el cristal puro): <b>el dopado suprime el otro tipo de vacante</b>.</li>
+      <li>Impurezas <b>isovalentes</b> (KCl, NaBr, AgCl en NaCl) no crean vacantes. <b>Na₂O</b> en NaCl: O²⁻ en sitio de Cl⁻ (O<sub>Cl</sub>′) compensado con V<sub>Cl</sub>•, aumenta las vacantes aniónicas.</li>
+      <li><b>Zirconia estabilizada</b> (CSZ con CaO, YSZ con Y₂O₃): cúbica, con muchas vacantes de O²⁻; se usa en sensores de O₂ y pilas de combustible (ver Tema 7), y como cerámica tenaz.</li>
+      <li><b>Centro F</b>: se forma calentando en vapor del metal alcalino, con radiación ionizante o por electrólisis. Al calentar el cristal coloreado, los electrones se liberan y el color desaparece.</li>
+      <li>Los defectos puntuales extrínsecos de los semiconductores (P en Si, B en Si) son la base del dopado tipo n y tipo p (Tema 7).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Aliovalente → compensación: vacantes o intersticiales.</li><li>CaCl₂ en NaCl → Na<sub>1−2x</sub>Ca<sub>x</sub>V<sub>x</sub>Cl.</li><li>CaO en ZrO₂ → Zr<sub>1−x</sub>Ca<sub>x</sub>O<sub>2−x</sub>: cúbica estable.</li><li>Extrínseco: fijo con T; intrínseco: crece con T. Cruce: e<sup>−ΔH/2kT</sup> = c.</li><li><mark class="ojo">⚠️ Trampa: el dopado con Ca²⁺ aumenta V<sub>Na</sub>′ pero disminuye V<sub>Cl</sub>• (equilibrio de Schottky).</mark></li></ul></div>
+</section>
+
+<!-- 4 -->
+<section id="h4">
+  <h2><span class="num">4</span>Compuestos no estequiométricos</h2>
+  <p class="lead">Composición variable con la misma estructura: la fórmula no es de números enteros y se escribe con una x.</p>
+  <p>Un <b>compuesto no estequiométrico</b> tiene una <b>composición variable dentro de un intervalo sin cambiar de estructura</b>. Aparece sobre todo cuando uno de los elementos tiene <b>dos estados de oxidación</b> accesibles (metales de transición, lantánidos, actínidos): el cristal compensa la carga cambiando la valencia de parte de sus iones.</p>
+  <h3>El ejemplo de clase: la wustita, Fe₁₋ₓO</h3>
+  <p>El «FeO» estequiométrico <b>no existe</b> a presión ordinaria. La wustita (estructura NaCl) va de <b>Fe<sub>0,89</sub>O a Fe<sub>0,96</sub>O</b> (diapositivas; Smart y Moore dan un intervalo algo más amplio a temperatura alta). Le <b>faltan cationes</b>: por cada vacante de Fe²⁺, dos Fe²⁺ se oxidan a Fe³⁺ para mantener la neutralidad:</p>
+  <span class="f">Fe<sup>2+</sup><sub>1−3x</sub> Fe<sup>3+</sup><sub>2x</sub> V<sub>x</sub> O</span>
+  <p>Comprobación: 2(1 − 3x) + 3(2x) = 2 ✓. En Kröger-Vink: <span class="fi">½ O₂(g) + 2 Fe<sub>Fe</sub>× → O<sub>O</sub>× + V<sub>Fe</sub>′′ + 2 Fe<sub>Fe</sub>•</span>. Parte del Fe³⁺ pasa a huecos <b>tetraédricos</b> (la mayoría sigue en octaédricos) y se agrupa con las vacantes formando agrupaciones de vacantes (agregados de Koch-Cohen), un anticipo de la estructura de la Fe₃O₄. Igual se comportan Ni₁₋ₓO y Co₁₋ₓO, con intervalos mucho más estrechos; el Mn₁₋ₓO, en cambio, tiene un intervalo amplio (x hasta ≈ 0,15).</p>
+  <h3>Otros casos</h3>
+  <table>
+    <tr><th>Compuesto</th><th>Qué pasa</th><th>Defecto mayoritario</th></tr>
+    <tr><td>Fe₁₋ₓO, Ni₁₋ₓO</td><td>déficit de metal; M²⁺ → M³⁺</td><td>vacantes catiónicas</td></tr>
+    <tr><td>TiOₓ (≈ 0,65 &lt; x &lt; 1,25), VOₓ</td><td>estructura NaCl con muchas vacantes en las dos subredes (≈ 1/6 de sitios vacíos en el TiO «estequiométrico»)</td><td>vacantes catiónicas o aniónicas según x</td></tr>
+    <tr><td>ZnO (exceso de Zn), CdO</td><td>exceso de metal</td><td>cationes intersticiales + electrones</td></tr>
+    <tr><td>TiO₂₋ₓ, CeO₂₋ₓ, WO₃₋ₓ</td><td>pérdida de O; M⁴⁺ (M⁶⁺) se reduce</td><td>vacantes de O²⁻, o planos de cizalla (apartado 6)</td></tr>
+    <tr><td>UO₂₊ₓ</td><td>exceso de O; U⁴⁺ → U⁵⁺, U⁶⁺</td><td>aniones intersticiales (fluorita)</td></tr>
+    <tr><td>Zr<sub>1−x</sub>Ca<sub>x</sub>O<sub>2−x</sub></td><td>por dopado (no por cambio de valencia)</td><td>vacantes de O²⁻</td></tr>
+  </table>
+  <p>La no estequiometría tiene consecuencias: estos óxidos suelen ser <b>semiconductores</b> (Fe₁₋ₓO y Ni₁₋ₓO tipo p por saltos de huecos entre M²⁺ y M³⁺; Zn<sub>1+x</sub>O tipo n) y su composición depende de la presión de O₂ y de la temperatura de preparación.</p>
+  <h3>Cómo se sabe qué defecto hay: la densidad</h3>
+  <p>Se mide el parámetro de red (rayos X) y la densidad (picnometría). Se calcula la densidad que tendría el cristal con cada modelo (vacantes o intersticiales) y se compara: el modelo que coincide con la medida es el correcto. Es el método clásico para Fe₁₋ₓO (vacantes de Fe) y para la circona cálcica (vacantes de O a la temperatura habitual de preparación).</p>
+
+  <div class="lab">
+    <h3>Simulación · La composición de la wustita Fe₁₋ₓO</h3>
+    <canvas id="cvFe" height="320"></canvas>
+    <div class="ctrl">
+      <label>x (vacantes por fórmula) <input id="feX" type="range" min="0" max="0.17" step="0.001" value="0.05"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>Fe³⁺ / Fe total (%)</span><span><i style="background:var(--third)"></i>% en masa de O</span><span><i style="background:var(--ideal)"></i>intervalo de las diapositivas (0,04–0,11)</span></div>
+    <div class="read" id="feR"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> No estequiometría = composición variable sin cambio de estructura, posible cuando un elemento tiene dos estados de oxidación. Fe₁₋ₓO = Fe²⁺<sub>1−3x</sub>Fe³⁺<sub>2x</sub>V<sub>x</sub>O: cada vacante de Fe se compensa con 2 Fe³⁺. El defecto real se identifica comparando la densidad medida con la calculada para cada modelo.</div>
+  <details><summary>Completa la teoría: lo que entra en el examen</summary>
+    <ul>
+      <li><b>Estado de oxidación medio</b> del Fe en Fe₁₋ₓO: 2/(1 − x). Fe<sub>0,95</sub>O: 2,105. Fracción de Fe³⁺: 2x/(1 − x).</li>
+      <li><b>Déficit de metal</b> (Fe₁₋ₓO) ≡ «exceso de oxígeno» en la fórmula, pero el defecto está en la subred del metal: el O está completo.</li>
+      <li><b>Dos modelos de densidad</b> para una fórmula dada: si la subred del anión está completa (vacantes catiónicas o cationes intersticiales) se normaliza a los aniones por celda; si la del catión está completa (vacantes aniónicas), a los cationes.</li>
+      <li><b>Más vacantes → menor densidad</b>; los intersticiales la aumentan respecto al modelo de vacantes.</li>
+      <li>En la CSZ (ZrO₂-CaO) templada desde 1600 °C hay vacantes de O; templada desde 1800 °C, la densidad indica parte de Ca²⁺ intersticial (West): el mecanismo puede cambiar con T.</li>
+      <li>Los compuestos no estequiométricos son <b>fases</b> en el sentido de los diagramas de fases: en el diagrama Fe-O la wustita es una región de una fase con anchura de composición (Tema 3).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Composición variable, misma estructura, dos valencias.</li><li>Fe₁₋ₓO (0,04 ≤ x ≤ 0,11): Fe²⁺<sub>1−3x</sub>Fe³⁺<sub>2x</sub>V<sub>x</sub>O.</li><li>Déficit de metal → vacantes catiónicas (Fe₁₋ₓO); exceso de O → O intersticial (UO₂₊ₓ); pérdida de O → vacantes de O o planos CS (TiO₂₋ₓ, WO₃₋ₓ).</li><li>Se distingue con la densidad.</li><li><mark class="ojo">⚠️ Trampa: en Fe₁₋ₓO no sobra O; faltan Fe y hay Fe³⁺.</mark></li></ul></div>
+</section>
+
+<!-- 5 -->
+<section id="h5">
+  <h2><span class="num">5</span>Disoluciones sólidas</h2>
+  <p class="lead">Cuando una impureza deja de ser «traza» y la composición puede variar de forma continua sin que cambie la estructura.</p>
+  <p>Una <b>disolución sólida</b> es una fase cristalina cuya composición varía de forma continua <b>sin cambio estructural</b>. En las diapositivas se habla de disolución sólida cuando la impureza supera el ~1 %; por debajo se trata como dopado (apartado 3). Hay dos tipos básicos:</p>
+  <div class="grid2">
+    <div class="step"><b class="n">S</b><div><b>Sustitucional:</b> el átomo o ion introducido <b>reemplaza</b> a otro de la estructura original.</div></div>
+    <div class="step"><b class="n">I</b><div><b>Intersticial:</b> el átomo introducido se coloca en un <b>hueco</b> de la red, que suele ser pequeño (H, C, N, B, Li⁺).</div></div>
+  </div>
+  <h3>Disoluciones sustitucionales</h3>
+  <p>El ejemplo de clase es el <b>rubí</b>. Al₂O₃ y Cr₂O₃ tienen la misma estructura (corindón) y forman una disolución sólida completa, Al<sub>2−x</sub>Cr<sub>x</sub>O<sub>3</sub> (0 ≤ x ≤ 2). Según las diapositivas: x = 0 es incoloro (corindón, zafiro blanco), x &lt; 0,02 es <b>rojo (rubí, el del primer láser)</b> y con x mayor pasa a <b>verde</b>, como el Cr₂O₃. El Cr³⁺ es el mismo ion; lo que cambia es el campo cristalino que nota, más intenso dentro de la red pequeña del Al₂O₃.</p>
+  <p>Condiciones para que haya sustitución (iones):</p>
+  <ul>
+    <li><b>Tamaño parecido:</b> diferencia máxima del <b>15 %</b> (un poco más a temperatura alta).</li>
+    <li><b>Misma carga</b>; si no es así, se crean vacantes o intersticiales (apartado 3): Zr<sub>1−x</sub>Ca<sub>x</sub>O<sub>2−x</sub>, Mg<sub>1−3x</sub>Al<sub>2x</sub>V<sub>x</sub>O (Al₂O₃ en MgO, 3 Mg²⁺ → 2 Al³⁺ + vacante).</li>
+    <li>Para una disolución <b>completa</b>, además, la <b>misma estructura</b> en los dos extremos.</li>
+  </ul>
+  <p><b>Aleaciones:</b> disoluciones sólidas cuyo disolvente es un metal (puede haber solutos no metálicos, como el C del acero). Sus condiciones son las <b>reglas de Hume-Rothery</b>: (1) diferencia de radios atómicos ≤ 15 %; (2) misma estructura cristalina; (3) valencias parecidas; (4) electronegatividades parecidas (si son muy distintas, se forman compuestos intermetálicos). Cu-Ni (2 %) cumple todo y es miscible en todas las proporciones. Las reglas son <b>necesarias, no suficientes</b>: el Cu-Ag (12,5 %, las dos FCC) solo tiene solubilidad parcial y forma un eutéctico.</p>
+  <p><b>Ley de Vegard:</b> en muchas disoluciones sólidas el parámetro de red varía de forma <b>lineal</b> con la composición, a(x) = (1−x)a<sub>A</sub> + x a<sub>B</sub>. Sirve para saber la composición midiendo a por difracción (KCl-KBr la cumple bien; muchas aleaciones se desvían).</p>
+  <h3>Intercambio de átomos: orden-desorden</h3>
+  <p>En una disolución sustitucional, los dos tipos de átomos pueden estar <b>al azar</b> en los sitios (desorden) o <b>alternados</b> (orden, una superestructura). Es lo que pasa en el latón β, CuZn (estructura tipo CsCl): los átomos de Cu y Zn están <b>ordenados por debajo de unos 450 °C</b> y pierden el orden de largo alcance en T<sub>c</sub> ≈ 450–470 °C; por encima solo queda un orden de corto alcance, que desaparece del todo al acercarse a la fusión. También el Cu-Au (Cu₃Au, CuAu). El paso orden → desorden con la temperatura es una transición de fase y se ve en la difracción (aparecen o desaparecen reflexiones de superestructura).</p>
+  <h3>Disoluciones intersticiales</h3>
+  <ul>
+    <li><b>Hidruros metálicos</b>: PdH<sub>x</sub> (0 ≤ x ≤ 0,7). El H ocupa huecos octaédricos del Pd (FCC). Se almacenan grandes cantidades de H₂: unas 900 veces el volumen del metal.</li>
+    <li><b>Acero</b>: el C se coloca en los huecos octaédricos del hierro; en la austenita (γ-Fe, FCC) se disuelve hasta un 2,1 % en masa y en la ferrita (α-Fe, BCC) solo un 0,022 %. Los átomos de C distorsionan la red y frenan las dislocaciones: <b>aumentan la resistencia mecánica</b> del hierro.</li>
+    <li><b>Bronces de wolframio</b>: WO₃ + x Li → Li<sub>x</sub>W<sup>6+</sup><sub>1−x</sub>W<sup>5+</sup><sub>x</sub>O₃. El Li⁺ (o Na⁺) entra en los huecos de la red tipo ReO₃ y cada uno reduce un W⁶⁺ a W⁵⁺. Tienen brillo metálico y colores intensos (de ahí el nombre); con x alto conducen como metales. Es la base de las ventanas electrocrómicas.</li>
+  </ul>
+  <div class="app"><b class="t">Nuevas aleaciones (de las diapositivas).</b> La torre Taipei 101 (desde la planta 62) y el Burj Khalifa (desde la planta 156) están hechos de solo cinco tipos de <b>acero de alta resistencia y algo de ductilidad</b>, obtenidos con el proceso <b>TMCP</b> (<i>Thermo-Mechanical Control Process</i>: laminado con temperatura controlada que afina el grano). Cuando el peso importa, se usan <b>aleaciones de aluminio</b> (densidad 2,7 g/cm³ frente a 7,8 del acero): el Airbus A380 lleva alrededor de un 61 % de aleaciones de aluminio (2024, Al-Cu, y 7075, Al-Zn, de buena resistencia y tolerancia al daño); el resto es sobre todo material compuesto, titanio, acero y Glare.</div>
+
+  <div class="lab">
+    <h3>Simulación · Ley de Vegard (KCl-KBr) y reglas de Hume-Rothery</h3>
+    <canvas id="cvV" height="320"></canvas>
+    <div class="ctrl">
+      <label>x en KCl<sub>1−x</sub>Br<sub>x</sub> <input id="vX" type="range" min="0" max="1" step="0.001" value="0.4"></label>
+      <label>a medido (Å) <input id="vA" type="range" min="6.29" max="6.6" step="0.001" value="6.40"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>a(x) = 6,292 + 0,305·x (Å)</span><span><i style="background:var(--third)"></i>composición deducida del a medido</span></div>
+    <div class="read" id="vR"></div>
+  </div>
+  <div class="lab">
+    <h3>Simulación · ¿Se disuelve en el cobre? (regla del 15 %)</h3>
+    <canvas id="cvHR" height="300"></canvas>
+    <div class="ctrl">
+      <label>Disolvente <select id="hrS"></select></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--third)"></i>misma estructura (FCC)</span><span><i style="background:var(--real)"></i>otra estructura</span><span><i style="background:var(--ideal)"></i>límite ±15 %</span></div>
+    <div class="read" id="hrR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Radios atómicos de Callister (nm): Cu 0,128; Ni 0,125; Zn 0,133 (HC); Ag 0,144; Au 0,144; Al 0,143; Pd 0,137; Pt 0,139; Fe 0,124 (BCC); Cr 0,125 (BCC); Sn 0,151 (tetragonal).</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Disolución sólida = composición continua sin cambio de estructura. Sustitucional (Al<sub>2−x</sub>Cr<sub>x</sub>O<sub>3</sub>, Cu-Ni, CuZn) si los tamaños difieren ≤ 15 % y, para ser completa, misma estructura (Hume-Rothery para metales). Intersticial (PdH<sub>x</sub>, C en Fe, Li<sub>x</sub>WO₃) con átomos pequeños en huecos. Carga distinta → vacantes o intersticiales compensadores.</div>
+  <details><summary>Completa la teoría: lo que entra en el examen</summary>
+    <ul>
+      <li><b>Diferencia de tamaño</b>: Δr (%) = |r<sub>soluto</sub> − r<sub>disolvente</sub>|/r<sub>disolvente</sub> · 100.</li>
+      <li><b>Iones</b>: el criterio se aplica a radios iónicos con el mismo número de coordinación. Al³⁺ 0,535 Å y Cr³⁺ 0,615 Å (Shannon, NC 6): ≈ 15 %, en el límite; a temperatura alta la disolución es completa.</li>
+      <li><b>Disolución completa</b> exige misma estructura: Al₂O₃-Cr₂O₃, MgO-NiO, KCl-KBr, Cu-Ni, Au-Ag. Si las estructuras son distintas, la solubilidad es parcial (diagramas de fase con solvus, Tema 3).</li>
+      <li><b>Intersticiales en metales</b>: H, C, N, B (radios pequeños). El hueco octaédrico de la FCC es mayor que los de la BCC, por eso el C se disuelve mucho más en γ-Fe.</li>
+      <li><b>Efecto mecánico</b>: los átomos de soluto (sustitucionales o intersticiales) distorsionan la red y dificultan el deslizamiento de las dislocaciones: <b>endurecimiento por disolución sólida</b> (apartado 7).</li>
+      <li><b>Orden-desorden</b>: β-latón CuZn ordenado por debajo de ~450 °C; al subir T, la entropía favorece el desorden.</li>
+      <li><b>Bronces</b>: M<sub>x</sub>WO₃ (M = Li, Na, K…), con x W⁵⁺ por fórmula; estado de oxidación medio del W: 6 − x.</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Sustitucional: reemplaza (rubí, Cu-Ni, CuZn). Intersticial: en huecos (PdH<sub>x</sub>, acero, bronces de W).</li><li>Tamaño ≤ 15 %; misma estructura para ser completa; Hume-Rothery añade valencia y electronegatividad.</li><li>Carga distinta → vacantes.</li><li>Vegard: a lineal con x.</li><li><mark class="ojo">⚠️ Trampa: cumplir el 15 % no garantiza solubilidad total (Cu-Ag).</mark></li></ul></div>
+</section>
+
+<!-- 6 -->
+<section id="h6">
+  <h2><span class="num">6</span>Defectos extendidos: planos de cizalla, bordes de grano y otros defectos planares</h2>
+  <div class="app"><b class="t">Ampliación.</b> Las fases de Magnéli y la separación D = b/θ de los bordes de ángulo pequeño completan las diapositivas con West, Smart y Moore y Callister.</div>
+  <p class="lead">Cuando los defectos se ordenan o se acumulan, dejan de ser puntuales y forman líneas o planos.</p>
+  <p>Los defectos extendidos son de dos tipos: <b>lineales</b> (las dislocaciones, apartado 7) y <b>planares</b>: planos cristalográficos de cizalladura, estructuras de intercrecimiento, bordes de grano, planos de macla y defectos de apilamiento.</p>
+  <h3>Planos cristalográficos de cizalladura (CS)</h3>
+  <p>En óxidos como <b>WO₃, MoO₃ y TiO₂</b>, al perder oxígeno no se acumulan vacantes de O sueltas. En su lugar, la estructura «se pliega» a lo largo de ciertos planos: en el WO₃ los octaedros WO₆ comparten <b>vértices</b>; en un plano CS pasan a compartir <b>aristas</b> (en el TiO₂, rutilo, ya comparten aristas y en los planos CS pasan a compartir aristas y caras). Compartir más elementos significa que hay <b>menos O por W</b>, así que la vacante desaparece y la estructura sigue ordenada. Si los planos CS están a intervalos regulares, se obtienen fases de composición fija (series homólogas, fases de Magnéli):</p>
+  <div class="warn">⚠️ <b>Ojo, en las diapositivas</b> aparece el <b>ReO₃</b> entre los óxidos con planos CS. No los forma: es el tipo estructural de referencia (el WO₃ es un ReO₃ distorsionado) y es estequiométrico.</div>
+  <span class="f">Ti<sub>n</sub>O<sub>2n−1</sub> (4 ≤ n ≤ 10) &nbsp;&nbsp;&nbsp; W<sub>n</sub>O<sub>3n−2</sub> (W₂₀O₅₈, W₂₅O₇₃…) &nbsp;&nbsp;&nbsp; Mo<sub>n</sub>O<sub>3n−1</sub> (Mo₈O₂₃, Mo₉O₂₆)</span>
+  <svg viewBox="0 0 640 210" role="img" aria-label="Octaedros que comparten vértices y, en el plano de cizalla, aristas">
+    <g stroke="var(--accent)" stroke-width="2" fill="var(--hl)">
+      <rect x="40" y="40" width="34" height="34" transform="rotate(45 57 57)"/><rect x="90" y="40" width="34" height="34" transform="rotate(45 107 57)"/><rect x="140" y="40" width="34" height="34" transform="rotate(45 157 57)"/><rect x="190" y="40" width="34" height="34" transform="rotate(45 207 57)"/>
+      <rect x="65" y="90" width="34" height="34" transform="rotate(45 82 107)"/><rect x="115" y="90" width="34" height="34" transform="rotate(45 132 107)"/><rect x="165" y="90" width="34" height="34" transform="rotate(45 182 107)"/>
+      <rect x="40" y="140" width="34" height="34" transform="rotate(45 57 157)"/><rect x="90" y="140" width="34" height="34" transform="rotate(45 107 157)"/><rect x="140" y="140" width="34" height="34" transform="rotate(45 157 157)"/><rect x="190" y="140" width="34" height="34" transform="rotate(45 207 157)"/>
+    </g>
+    <text x="135" y="203" font-size="13" fill="var(--accent)" text-anchor="middle">WO₃: octaedros que comparten vértices</text>
+    <g stroke="var(--accent)" stroke-width="2" fill="var(--hl)">
+      <rect x="370" y="40" width="34" height="34" transform="rotate(45 387 57)"/><rect x="420" y="40" width="34" height="34" transform="rotate(45 437 57)"/>
+      <rect x="395" y="90" width="34" height="34" transform="rotate(45 412 107)"/>
+      <rect x="370" y="140" width="34" height="34" transform="rotate(45 387 157)"/><rect x="420" y="140" width="34" height="34" transform="rotate(45 437 157)"/>
+    </g>
+    <g stroke="var(--third)" stroke-width="2" fill="var(--third)" fill-opacity=".25">
+      <rect x="466" y="66" width="34" height="34" transform="rotate(45 483 83)"/><rect x="490" y="90" width="34" height="34" transform="rotate(45 507 107)"/><rect x="514" y="114" width="34" height="34" transform="rotate(45 531 131)"/>
+    </g>
+    <line x1="460" y1="40" x2="580" y2="175" stroke="var(--third)" stroke-dasharray="5 4" stroke-width="2"/>
+    <text x="470" y="203" font-size="13" fill="var(--third)" text-anchor="middle">plano CS: comparten aristas → menos O</text>
+  </svg>
+  <p><b>Estructuras de intercrecimiento:</b> láminas de dos estructuras relacionadas que se alternan de forma ordenada (por ejemplo, capas tipo perovskita y tipo NaCl en las fases de Ruddlesden-Popper, o los bronces de wolframio hexagonales y tetragonales).</p>
+
+  <h3>Bordes de grano</h3>
+  <p>Un sólido real casi nunca es un monocristal: es un <b>policristal</b>, formado por muchos granos. Un <b>borde de grano</b> es la <b>interfase entre dos cristales de distinta orientación</b>, una discontinuidad en la orientación atómica. Se forman al solidificar: aparecen <b>muchos núcleos a la vez</b>, cada uno crece con su propia orientación y, cuando se encuentran, queda un borde entre ellos (núcleo → cristales → granos con sus bordes). En el borde los átomos están peor empaquetados: tiene <b>más energía</b> que el interior del grano, y por ella difunden los átomos más deprisa.</p>
+  <ul>
+    <li><b>Bordes de ángulo pequeño</b> (pocos grados): los de <b>inclinación</b> (<i>tilt</i>) son una fila de dislocaciones de borde, una encima de otra, que inclinan una red respecto a la otra un ángulo θ; los de <b>torsión</b> (<i>twist</i>) son una red de dislocaciones helicoidales. Su separación es <span class="fi">D ≈ b/θ</span> (θ en radianes).</li>
+    <li><b>Bordes de ángulo grande</b>: desorden atómico real en una franja de pocas distancias atómicas.</li>
+  </ul>
+  <p>Los bordes de grano <b>frenan las dislocaciones</b>: cuanto más fino es el grano, más resistente es el metal (ley de Hall-Petch, σ<sub>y</sub> = σ₀ + k<sub>y</sub>d<sup>−1/2</sup>). Por eso el TMCP del apartado 5 busca granos finos.</p>
+  <h3>Maclas y defectos de apilamiento</h3>
+  <ul>
+    <li><b>Plano de macla:</b> un plano espejo; a un lado, la red es la imagen especular del otro. Se forma por deformación (maclas mecánicas, típicas en BCC y HC) o en el recocido (FCC, latón).</li>
+    <li><b>Defecto de apilamiento:</b> un error en la secuencia de capas compactas: en una FCC (…ABCABC…) aparece …ABCAB<b>AB</b>CABC…, una lámina con apilamiento hexagonal.</li>
+  </ul>
+
+  <div class="lab">
+    <h3>Simulación · Fases de Magnéli: composición de las series homólogas</h3>
+    <canvas id="cvMag" height="300"></canvas>
+    <div class="ctrl">
+      <label>Serie <select id="mgS"></select></label>
+      <label>n <input id="mgN" type="range" min="4" max="10" step="1" value="4"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>estado de oxidación medio del metal</span><span><i style="background:var(--ideal)"></i>óxido estequiométrico de partida</span></div>
+    <div class="read" id="mgR"></div>
+  </div>
+  <div class="lab">
+    <h3>Simulación · Borde de grano de ángulo pequeño: D = b/θ</h3>
+    <canvas id="cvGB" height="300"></canvas>
+    <div class="ctrl">
+      <label>Metal <select id="gbM"></select></label>
+      <label>θ (°) <input id="gbT" type="range" min="0.1" max="10" step="0.05" value="1"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>separación entre dislocaciones D (nm)</span></div>
+    <div class="read" id="gbR"></div>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Plano CS: en vez de vacantes de O sueltas, los octaedros pasan de compartir vértices a compartir aristas en planos ordenados → fases Ti<sub>n</sub>O<sub>2n−1</sub>, W<sub>n</sub>O<sub>3n−2</sub>. Borde de grano: interfase entre granos de orientación distinta, de mayor energía, nacida en la solidificación; de ángulo pequeño (fila de dislocaciones, D = b/θ) o grande. Maclas (espejo) y defectos de apilamiento (error ABC).</div>
+  <details><summary>Completa la teoría: lo que entra en el examen</summary>
+    <ul>
+      <li>En Ti<sub>n</sub>O<sub>2n−1</sub> hay siempre <b>2 Ti³⁺</b> por fórmula y n − 2 Ti⁴⁺ (carga: 2·3 + (n−2)·4 = 2(2n−1)). Estado medio: 2(2n−1)/n. Ti₄O₇: 3,5.</li>
+      <li>Al crecer n, los planos CS están más separados y la composición se acerca a la del óxido de partida (TiO₂, WO₃).</li>
+      <li>Los planos CS <b>eliminan</b> las vacantes de O: la no estequiometría se acomoda con un cambio de conectividad de los poliedros, no con defectos puntuales.</li>
+      <li><b>Bordes de grano</b>: más energía, más reactividad química (se atacan antes: así se revelan al microscopio), difusión más rápida, segregación de impurezas, frenan las dislocaciones (granos finos → más duro y resistente).</li>
+      <li>Borde de ángulo pequeño: fila de dislocaciones de borde separadas D = b/θ. Si θ crece, D baja hasta unas pocas distancias atómicas y el borde pasa a ser de ángulo grande.</li>
+      <li>Defectos de apilamiento: frecuentes en FCC con baja energía de defecto de apilamiento (latón, acero inoxidable austenítico; el Cu la tiene intermedia, ≈ 45 mJ/m²).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Planares: planos CS, intercrecimiento, bordes de grano, maclas, defectos de apilamiento.</li><li>Plano CS: vértices → aristas; Ti<sub>n</sub>O<sub>2n−1</sub>, W<sub>n</sub>O<sub>3n−2</sub>.</li><li>Borde de grano: interfase de orientaciones distintas; nace al solidificar desde muchos núcleos.</li><li>Ángulo pequeño = fila de dislocaciones (D = b/θ); ángulo grande = desorden.</li><li><mark class="ojo">⚠️ Trampa: un plano CS no es una fila de vacantes; las vacantes de O desaparecen al compartir aristas.</mark></li></ul></div>
+</section>
+
+<!-- 7 -->
+<section id="h7">
+  <h2><span class="num">7</span>Dislocaciones: de borde y helicoidal, vector de Burgers y deslizamiento</h2>
+  <div class="app"><b class="t">Ampliación.</b> La ley de Schmid, Hall-Petch y la densidad de dislocaciones vienen de Callister, no de las diapositivas: sirven para entenderlo, pero lo seguro de examen son los tipos de dislocación, el vector de Burgers y el deslizamiento.</div>
+  <p class="lead">Un fallo en el orden de los átomos a lo largo de una línea, y la razón por la que los metales se pueden deformar.</p>
+  <p>Una <b>dislocación</b> es un defecto <b>lineal</b>: un fallo en el orden de los átomos a lo largo de una línea que atraviesa el cristal, la <b>línea de dislocación</b>. Hay dos tipos puros (y las mixtas, que combinan ambos):</p>
+  <div class="grid2">
+    <div class="step"><b class="n">⊥</b><div><b>De borde (de arista):</b> es como si se hubiera metido una <b>media lámina</b> extra de átomos en el cristal. La línea de dislocación es el borde inferior de esa media lámina. Encima hay compresión y debajo tracción. Se representa con ⊥.</div></div>
+    <div class="step"><b class="n">↻</b><div><b>Helicoidal (de tornillo, de alabeo):</b> es como si se cortara el cristal hasta la mitad y se desplazara una parte respecto a la otra, paralelamente al corte. Los planos atómicos forman una rampa en espiral alrededor de la línea de dislocación.</div></div>
+  </div>
+  <svg viewBox="0 0 640 250" role="img" aria-label="Circuito de Burgers alrededor de una dislocación de borde">
+    <g fill="var(--ink)">
+      <circle cx="60" cy="200" r="4"/><circle cx="100" cy="200" r="4"/><circle cx="140" cy="200" r="4"/><circle cx="180" cy="200" r="4"/><circle cx="220" cy="200" r="4"/><circle cx="260" cy="200" r="4"/><circle cx="300" cy="200" r="4"/>
+      <circle cx="60" cy="160" r="4"/><circle cx="100" cy="160" r="4"/><circle cx="140" cy="160" r="4"/><circle cx="180" cy="160" r="4"/><circle cx="220" cy="160" r="4"/><circle cx="260" cy="160" r="4"/><circle cx="300" cy="160" r="4"/>
+      <circle cx="60" cy="120" r="4"/><circle cx="96" cy="120" r="4"/><circle cx="132" cy="120" r="4"/><circle cx="166" cy="120" r="4"/><circle cx="200" cy="120" r="4"/><circle cx="234" cy="120" r="4"/><circle cx="268" cy="120" r="4"/><circle cx="300" cy="120" r="4"/>
+      <circle cx="60" cy="80" r="4"/><circle cx="95" cy="80" r="4"/><circle cx="130" cy="80" r="4"/><circle cx="165" cy="80" r="4"/><circle cx="200" cy="80" r="4"/><circle cx="235" cy="80" r="4"/><circle cx="270" cy="80" r="4"/><circle cx="300" cy="80" r="4"/>
+      <circle cx="60" cy="40" r="4"/><circle cx="95" cy="40" r="4"/><circle cx="130" cy="40" r="4"/><circle cx="165" cy="40" r="4"/><circle cx="200" cy="40" r="4"/><circle cx="235" cy="40" r="4"/><circle cx="270" cy="40" r="4"/><circle cx="300" cy="40" r="4"/>
+    </g>
+    <line x1="166" y1="30" x2="166" y2="125" stroke="var(--accent)" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="172" y="142" font-size="20" fill="var(--accent)">⊥</text>
+    <path d="M60 200 H300 V40 H95 V194" fill="none" stroke="var(--third)" stroke-width="2"/>
+    <line x1="92" y1="214" x2="64" y2="214" stroke="var(--accent)" stroke-width="3"/><path d="M60 214 l10 -6 v12 z" fill="var(--accent)"/>
+    <text x="68" y="236" font-size="14" fill="var(--accent)">b</text>
+    <text x="320" y="44" font-size="13" fill="var(--third)">circuito de Burgers: 6 saltos a la derecha,</text>
+    <text x="320" y="62" font-size="13" fill="var(--third)">4 arriba, 6 a la izquierda, 4 abajo</text>
+    <text x="320" y="80" font-size="13" fill="var(--third)">→ no se cierra: falta un salto, b</text>
+    <line x1="400" y1="140" x2="440" y2="140" stroke="var(--accent)" stroke-width="3"/><path d="M440 140 l-10 -6 v12 z" fill="var(--accent)"/>
+    <text x="450" y="145" font-size="14" fill="var(--accent)">b ⊥ línea (borde)</text>
+    <text x="320" y="190" font-size="13" fill="var(--soft)">media lámina extra (discontinua)</text>
+    <text x="320" y="208" font-size="13" fill="var(--soft)">⊥ = línea de dislocación</text>
+  </svg>
+  <h3>El vector de Burgers, b</h3>
+  <p>Se dibuja un <b>circuito</b> átomo a átomo alrededor de la dislocación (por ejemplo, n saltos a la derecha, m arriba, n a la izquierda y m abajo). En un cristal perfecto se cerraría; alrededor de una dislocación <b>no se cierra</b>. El vector que falta para cerrarlo es el <b>vector de Burgers b</b>: mide <b>cuánto y en qué dirección</b> está desplazada la red por la dislocación. Su módulo suele ser una distancia interatómica en una dirección compacta.</p>
+  <table>
+    <tr><th></th><th>De borde</th><th>Helicoidal</th></tr>
+    <tr><td>b frente a la línea</td><td><b>perpendicular</b></td><td><b>paralelo</b></td></tr>
+    <tr><td>Movimiento de la línea</td><td>paralelo a b</td><td>perpendicular a b</td></tr>
+    <tr><td>Plano de deslizamiento</td><td>único (el que contiene b y la línea)</td><td>cualquiera que contenga la línea → puede hacer <b>deslizamiento cruzado</b></td></tr>
+  </table>
+  <h3>Movimiento de las dislocaciones: el deslizamiento</h3>
+  <p>Romper a la vez todos los enlaces de un plano para que deslice sobre el de abajo exigiría tensiones miles de veces mayores que las que se miden. Lo que pasa en realidad es que la <b>dislocación avanza fila a fila</b>: bajo una tensión de cizalla, la media lámina se une a la fila de abajo de la columna vecina y deja libre otra media lámina un paso más allá, como una oruga o como desplazar una alfombra con una arruga. Cuando la dislocación sale del cristal, deja un <b>escalón de una distancia atómica (b)</b>. Ese movimiento ocurre en el <b>plano de deslizamiento</b>.</p>
+  <h3>Qué controla el movimiento</h3>
+  <ul>
+    <li>La <b>energía</b> necesaria para mover (y crear) una dislocación es proporcional a <b>|b|²</b> (E ≈ Gb²/2 por unidad de longitud). Por eso se desliza con el b más corto, es decir, en las <b>direcciones compactas</b>.</li>
+    <li><b>A) Tipo de estructura:</b> el deslizamiento se produce <b>paralelo a los planos compactos</b> (los más separados entre sí, que se «enganchan» menos). Las estructuras compactas son más dúctiles y maleables.</li>
+    <li><b>B) Número de sistemas de deslizamiento</b> = nº de planos de deslizamiento × nº de direcciones en cada plano. Cuantos más sistemas, más fácil encontrar uno bien orientado y más dúctil.</li>
+    <li><b>C) Deslizamiento cruzado:</b> una dislocación <b>helicoidal</b> puede pasar de un plano de deslizamiento a otro que también contenga su b; así esquiva obstáculos y el material se deforma con más facilidad.</li>
+  </ul>
+  <table>
+    <tr><th>Estructura</th><th>Sistemas de deslizamiento</th><th>Ejemplos</th><th>Comportamiento</th></tr>
+    <tr><td>FCC (cúbica centrada en las caras)</td><td>{111}⟨110⟩: 4 × 3 = <b>12</b></td><td>Cu, Ag, Pt, Au, Pb, Ni, Al</td><td>muy dúctiles</td></tr>
+    <tr><td>BCC (cúbica centrada en el cuerpo)</td><td>{110}⟨111⟩: 6 × 2 = <b>12</b></td><td>α-Fe, Mo, W</td><td>dúctiles, pero sin planos tan compactos: necesitan más tensión</td></tr>
+    <tr><td>HC (hexagonal compacta)</td><td>{0001}⟨112̄0⟩: 1 × 3 = <b>3</b></td><td>Mg, Zn, Be (Ti, Zr)</td><td>Mg, Zn: poco dúctiles (solo basal). Ti y Zr activan planos prismáticos y piramidales: bastante dúctiles</td></tr>
+  </table>
+  <p><b>Factores que dificultan el deslizamiento</b> (y endurecen el material): los <b>defectos puntuales</b> (vacantes, átomos sustitucionales e intersticiales: endurecimiento por disolución sólida), y los <b>defectos extendidos</b> (bordes de grano y <b>otras dislocaciones</b>: al deformar en frío se multiplican, se enredan y se frenan unas a otras, endurecimiento por deformación o acritud).</p>
+  <div class="warn">⚠️ <b>Ojo, en la nota «Dudas parcial» de los apuntes pone</b> «deslizamiento cruzado (2 dislocaciones a direcciones opuestas)». No es así: el deslizamiento cruzado es <b>una sola dislocación helicoidal</b> que <b>cambia de plano de deslizamiento</b> (pasa a otro plano que contiene su b). Lo que sí es correcto de la nota es la consecuencia: pueden cambiar de dirección y el material es más deformable. Además, en la misma nota «deslizamiento» aparece en la lista como si fuera un tercer tipo de dislocación; no lo es: los tipos son <b>borde</b> y <b>helicoidal</b> (más las mixtas), y el deslizamiento es <b>cómo se mueven</b>. Y el vector de Burgers no es una «diferencia» vaga: es el vector que <b>cierra el circuito de Burgers</b>.</div>
+
+  <div class="lab">
+    <h3>Simulación · Una dislocación de borde atravesando el cristal</h3>
+    <canvas id="cvDis" height="320"></canvas>
+    <div class="ctrl">
+      <label>Posición de la dislocación <input id="dsX" type="range" min="-2" max="14" step="0.05" value="4"></label>
+    </div>
+    <div class="read" id="dsR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Esquema cualitativo: las filas de encima del plano de deslizamiento se desplazan media distancia atómica a cada lado de la dislocación (perfil en arcotangente). Mueve el deslizador de izquierda a derecha: al salir la dislocación, la mitad superior queda desplazada un vector b.</p>
+  </div>
+  <div class="lab">
+    <h3>Simulación · Ley de Schmid: ¿cuándo empieza a deslizar?</h3>
+    <canvas id="cvSc" height="320"></canvas>
+    <div class="ctrl">
+      <label>φ (normal al plano – eje) (°) <input id="scP" type="range" min="0" max="90" step="0.1" value="45"></label>
+      <label>λ (dirección de deslizamiento – eje) (°) <input id="scL" type="range" min="0" max="90" step="0.1" value="54.7"></label>
+      <label>τ<sub>crít</sub> (MPa) <input id="scC" type="range" min="0.1" max="100" step="0.1" value="30"></label>
+    </div>
+    <div class="legend"><span><i style="background:var(--real)"></i>factor de Schmid m = cos φ · cos λ, con λ fijo, frente a φ (solo la zona geométricamente posible, φ ≥ 90° − λ)</span><span><i style="background:var(--ideal)"></i>máximo posible 0,5</span></div>
+    <div class="read" id="scR"></div>
+    <p style="font-size:14px;color:var(--soft);margin:6px 0 0">Callister: τ<sub>R</sub> = σ cos φ cos λ; el monocristal empieza a deformarse cuando τ<sub>R</sub> alcanza la tensión de cizalla crítica resuelta, σ<sub>y</sub> = τ<sub>crít</sub>/(cos φ cos λ). Valores por defecto: Fe BCC con σ en [010], plano (110) y dirección [1̄11].</p>
+  </div>
+
+  <div class="key"><b>Idea clave.</b> Dislocación = defecto lineal. De borde: media lámina extra, b ⊥ línea. Helicoidal: rampa en espiral, b ∥ línea, puede hacer deslizamiento cruzado. b cierra el circuito de Burgers. Las dislocaciones se mueven por deslizamiento en planos compactos y direcciones compactas (E ∝ b²); sistemas = planos × direcciones: FCC 12, BCC 12, HC 3. Defectos puntuales, bordes de grano y otras dislocaciones las frenan.</div>
+  <details><summary>Completa la teoría: lo que entra en el examen</summary>
+    <ul>
+      <li><b>|b|</b>: FCC a/√2 (dirección ⟨110⟩); BCC a√3/2 (⟨111⟩); HC a. Cu (a = 3,615 Å): 2,56 Å; Fe-α (2,866 Å): 2,48 Å.</li>
+      <li><b>Línea de dislocación</b>: la línea a partir de la cual empieza la dislocación (el borde de la media lámina en la de borde; el eje de la espiral en la helicoidal).</li>
+      <li>Una dislocación <b>no puede terminar dentro del cristal</b>: acaba en la superficie, en un borde de grano o cierra un lazo.</li>
+      <li><b>Densidad de dislocaciones</b> (longitud por volumen): ≈ 10³ mm⁻² en cristales cuidadosamente solidificados, 10⁵–10⁶ mm⁻² tras un recocido y 10⁹–10¹⁰ mm⁻² en un metal muy deformado (Callister).</li>
+      <li><b>Por qué los cerámicos iónicos no deslizan</b>: al mover un plano media distancia, se enfrentan iones del mismo signo (repulsión) y hay pocos sistemas de deslizamiento: son frágiles.</li>
+      <li><b>Ley de Schmid</b>: τ<sub>R</sub> = σ cos φ cos λ; máximo (m = 0,5) con φ = λ = 45°. Si el plano o la dirección son paralelos o perpendiculares al eje, m = 0 y no desliza.</li>
+      <li><b>Trepado</b>: la dislocación de borde puede salir de su plano de deslizamiento si gana o pierde átomos por difusión de vacantes (solo a temperatura alta).</li>
+    </ul>
+  </details>
+  <div class="res1"><h4>⏱ Resumen en 1 minuto</h4><ul><li>Borde: media lámina, b ⊥ línea. Helicoidal: b ∥ línea.</li><li>b = lo que falta para cerrar el circuito de Burgers.</li><li>Deslizamiento: la dislocación avanza fila a fila; escalón final = b.</li><li>E ∝ b² → planos y direcciones compactos. FCC 4×3 = 12; BCC 6×2 = 12; HC 1×3 = 3.</li><li><mark class="ojo">⚠️ Trampa: el deslizamiento cruzado lo hace una sola dislocación helicoidal; la de borde no puede.</mark></li></ul></div>
+</section>
+
+<!-- Ejemplo -->
+<section id="ejemplo">
+  <h2><span class="num">✎</span>Ejemplo resuelto integrador: la circona estabilizada con itria (8YSZ)</h2>
+  <p class="lead">Un mismo material recorre casi todo el tema: dopado aliovalente, Kröger-Vink, no estequiometría, disolución sólida, densidad y bordes de grano.</p>
+  <p><b>Enunciado:</b> se prepara circona con un 8 % en moles de Y₂O₃, (ZrO₂)<sub>0,92</sub>(Y₂O₃)<sub>0,08</sub>, de estructura fluorita cúbica con a = 5,139 Å. a) Escribe la ecuación de defectos en Kröger-Vink. b) Escribe la fórmula por catión y calcula qué fracción de posiciones de O está vacante. c) Calcula la densidad suponiendo vacantes de O (subred catiónica completa). d) ¿Por qué el Y³⁺ puede sustituir al Zr⁴⁺ y por qué el material queda cúbico? e) La cerámica es un policristal: ¿qué defecto extendido tiene seguro y por qué importa?</p>
+  <div class="step"><b class="n">1</b><div><b>a)</b> Y₂O₃ → 2 Y<sub>Zr</sub>′ + V<sub>O</sub>•• + 3 O<sub>O</sub>×. Masa: 2 Y y 3 O a cada lado. Carga: 2(−1) + 2 = 0. Sitios: 2 de Zr y 4 de O (3 ocupados + 1 vacante), relación 1:2 como en ZrO₂ ✓.</div></div>
+  <div class="step"><b class="n">2</b><div><b>b)</b> Cationes: 0,92 + 0,16 = 1,08; O: 1,84 + 0,24 = 2,08. Por catión: Zr<sub>0,852</sub>Y<sub>0,148</sub>O<sub>1,926</sub>, es decir, 0,074 vacantes por cada 2 sitios de O: <b>3,7 % de las posiciones de O vacías</b> (una vacante por cada 2 Y³⁺).</div></div>
+  <div class="step"><b class="n">3</b><div><b>c)</b> Fluorita: 4 fórmulas por celda. M = 0,852·91,22 + 0,148·88,91 + 1,926·16,00 = 121,7 g/mol. V = (5,139·10⁻⁸ cm)³ = 1,357·10⁻²² cm³. ρ = 4·121,7/(6,022·10²³ · 1,357·10⁻²²) = <b>5,96 g/cm³</b>. Hay ≈ 2,2·10²¹ vacantes de O por cm³.</div></div>
+  <div class="step"><b class="n">4</b><div><b>d)</b> Y³⁺ (1,019 Å) y Zr⁴⁺ (0,84 Å) en coordinación 8 difieren un ~21 %, algo por encima del 15 %, pero el Y₂O₃ (bixbita, derivada de la fluorita con ¼ de los O vacantes) y la ZrO₂ cúbica de alta temperatura están estructuralmente emparentados; por eso la disolución es amplia, aunque no completa. Las vacantes de O y el catión grande estabilizan la fluorita cúbica, que ya no pasa a tetragonal ni a monoclínica al enfriar: no se agrieta.</div></div>
+  <div class="step"><b class="n">5</b><div><b>e)</b> Bordes de grano (se forman al sinterizar, a partir de muchos granos con orientaciones distintas). En ellos segregan impurezas y se acumula carga, y frenan el paso de los iones O²⁻: en un sensor o en una pila de combustible interesa controlar el tamaño de grano (ver Tema 7).</div></div>
+  <div class="key"><b>Qué te enseña.</b> 1) La carga del dopante decide el defecto compensador (Y³⁺ → V<sub>O</sub>••, una por cada dos Y). 2) La fórmula se escribe normalizando a la subred completa. 3) La densidad calculada con un modelo se compara con la medida para confirmarlo. 4) El límite del 15 % es orientativo. 5) Los defectos extendidos (bordes de grano) coexisten con los puntuales y también condicionan las propiedades.</div>
+</section>
+
+<!-- Simulacro -->
+<section id="simul">
+  <h2><span class="num">?</span>Simulacro del tema</h2>
+  <p class="lead">Diez preguntas al azar de las 70 del tema. Cuando acabes, saca otras diez: nunca salen igual.</p>
+  <button class="pbtn" id="nuevoSim">🔀 Otras 10 preguntas</button>
+  <div id="quiz"></div>
+</section>
+
+<!-- Examen final -->
+<section id="exam">
+  <h2><span class="num">🎓</span>Examen final del Tema 2</h2>
+  <p class="lead">Como el de verdad: 21 preguntas (3 de cada apartado), 45 minutos y ninguna pista hasta que entregues. Después te doy la nota sobre 10, la explicación de cada pregunta y qué apartados repasar.</p>
+  <p style="font-size:15px;color:var(--soft)">Ten a mano papel y calculadora. k = 8,617·10⁻⁵ eV K⁻¹ = 1,381·10⁻²³ J K⁻¹; N<sub>A</sub> = 6,022·10²³ mol⁻¹. En los resultados numéricos puedes usar coma decimal.</p>
+  <div class="check" id="examen"></div>
+</section>
+
+</main>
+<footer>Material de estudio · Materiales (UVa) · Tema 2 completo · 7 apartados, 70 preguntas, problemas resueltos y examen final · basado en las diapositivas «El cristal real: defectos y no estequiometría», la parte de defectos de las hojas del 26-10 y la nota «Dudas parcial», con los huecos completados con West, Smart y Moore y Callister</footer>
+<script>
+"use strict";
+function fmtR(v){if(!isFinite(v))return String(v);if(v!==0&&Math.abs(v)<1e-3){var e=Math.floor(Math.log10(Math.abs(v)));return (+(v/Math.pow(10,e)).toPrecision(3)).toLocaleString('es-ES')+'·10<sup>'+e+'</sup>';}return (+v.toPrecision(4)).toLocaleString('es-ES',{maximumFractionDigits:6});}
+const fmt = (x,d=1) => x.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const css = (()=>{ const m={}; return v => (v in m) ? m[v] : (m[v]=getComputedStyle(document.documentElement).getPropertyValue(v).trim()); })(); /*movil-v2*/
+const $ = id => document.getElementById(id);
+const sci = (x,d=2) => { if(x===0||!isFinite(x)) return String(x); const e=Math.floor(Math.log10(Math.abs(x))); if(e>=-2&&e<5) return fmt(x, Math.max(0,Math.min(4,d+1-Math.max(e,0)))); return fmt(x/Math.pow(10,e),d)+'·10<sup>'+e+'</sup>'; };
+/* ---------- gráfica genérica ---------- */
+function setup(cv){ /*movil-v2*/ const r=window.devicePixelRatio||1, w=cv.clientWidth||cv._w||600, h=+(cv.dataset.h||(cv.dataset.h=cv.getAttribute('height')));
+  if(cv._w!==w||cv._h!==h||cv._r!==r){ cv.width=Math.round(w*r); cv.height=Math.round(h*r); cv.style.height=h+'px'; cv._w=w; cv._h=h; cv._r=r; }
+  const c=cv.getContext('2d'); c.setTransform(r,0,0,r,0,0); c.clearRect(0,0,w,h); c.setLineDash([]); c.globalAlpha=1; return {c,w,h}; }
+function nice(span){ const p=Math.pow(10,Math.floor(Math.log10(span/5))); const m=span/5/p; return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p; }
+function plot(cv,o){
+  const {c,w,h}=setup(cv), L=62,Rt=18,T=16,B=46, W=w-L-Rt, H=h-T-B;
+  const X=x=>L+(x-o.xmin)/(o.xmax-o.xmin)*W, Y=y=>T+(1-(y-o.ymin)/(o.ymax-o.ymin))*H;
+  c.font='13px Segoe UI, sans-serif'; c.fillStyle=css('--soft'); c.strokeStyle=css('--line'); c.lineWidth=1;
+  const sx=nice(o.xmax-o.xmin), sy=nice(o.ymax-o.ymin);
+  if(o.xcat) o.xcat.forEach((t,i)=>{const x=i+1;c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(t,X(x),T+H+18);});
+  else for(let x=Math.ceil(o.xmin/sx)*sx;x<=o.xmax+1e-9;x+=sx){c.beginPath();c.moveTo(X(x),T);c.lineTo(X(x),T+H);c.stroke();c.textAlign='center';c.fillText(fmt(x,sx<1?(sx<0.1?2:1):0),X(x),T+H+18);}
+  for(let y=Math.ceil(o.ymin/sy)*sy;y<=o.ymax+1e-9;y+=sy){c.beginPath();c.moveTo(L,Y(y));c.lineTo(L+W,Y(y));c.stroke();c.textAlign='right';c.fillText(fmt(y,sy<1?(sy<0.1?2:1):0),L-8,Y(y)+4);}
+  c.strokeStyle=css('--ideal'); c.strokeRect(L,T,W,H);
+  if(o.ymin<0&&o.ymax>0){c.strokeStyle=css('--ideal');c.beginPath();c.moveTo(L,Y(0));c.lineTo(L+W,Y(0));c.stroke();}
+  c.fillStyle=css('--ink'); c.textAlign='center'; c.fillText(o.xlabel,L+W/2,h-8);
+  c.save(); c.translate(16,T+H/2); c.rotate(-Math.PI/2); c.fillText(o.ylabel,0,0); c.restore();
+  c.save(); c.beginPath(); c.rect(L,T,W,H); c.clip();
+  for(const b of (o.bands||[])){ c.fillStyle=b.color; c.globalAlpha=b.alpha||0.15; c.fillRect(X(b.x1),T,X(b.x2)-X(b.x1),H); c.globalAlpha=1; }
+  for(const s of o.series){ c.strokeStyle=s.color; c.lineWidth=s.width||2.5; c.setLineDash(s.dash||[]); c.beginPath(); let first=true;
+    for(const [x,y] of s.pts){ if(!isFinite(y)){first=true;continue;} if(first){c.moveTo(X(x),Y(y));first=false;} else c.lineTo(X(x),Y(y)); } c.stroke(); }
+  c.setLineDash([]);
+  for(const m of (o.marks||[])){ c.fillStyle=m.color; c.beginPath(); c.arc(X(m.x),Y(m.y),m.r||6,0,7); c.fill(); if(m.label){c.fillStyle=css('--ink');c.textAlign='left';c.fillText(m.label,X(m.x)+9,Y(m.y)-8);} }
+  for(const v of (o.vlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(X(v.x),T); c.lineTo(X(v.x),T+H); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,X(v.x)+6,T+16);} }
+  for(const v of (o.hlines||[])){ c.strokeStyle=v.color; c.setLineDash([5,4]); c.lineWidth=1.5; c.beginPath(); c.moveTo(L,Y(v.y)); c.lineTo(L+W,Y(v.y)); c.stroke(); c.setLineDash([]); if(v.label){c.fillStyle=v.color;c.textAlign='left';c.fillText(v.label,L+6,Y(v.y)-5);} }
+  c.restore();
+}
+
+const kB=8.617333e-5, NA=6.02214076e23;
+
+/* ===================== 1a. Mínimo de G ===================== */
+(function(){
+  const cv=$('cvG'), sH=$('gH'), sT=$('gT'), rd=$('gR');
+  const SUP={'-':'⁻','0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹'}, pw=e=>'10'+String(e).split('').map(ch=>SUP[ch]).join('');
+  function draw(){ const dh=+sH.value, T=+sT.value, kT=kB*T, K=Math.exp(-dh/kT), ce=K/(1+K), F=96485.33, G=[];
+    const S=c=>-(c*Math.log(c)+(1-c)*Math.log1p(-c)), Gf=c=>F*(c*dh-kT*S(c));
+    const ex=Math.floor(Math.log10(3*ce)), sc=Math.pow(10,ex), Gmin=Gf(ce), ey=Math.floor(Math.log10(-Gmin)), ys=Math.pow(10,ey);
+    for(let i=1;i<=240;i++){ const c=3*ce*i/240; G.push([c/sc,Gf(c)/ys]); }
+    plot(cv,{xmin:0,xmax:3*ce/sc,ymin:1.4*Gmin/ys,ymax:-0.8*Gmin/ys,xlabel:'c = n/N (×'+pw(ex)+')',ylabel:'ΔG (×'+pw(ey)+' J por mol de posiciones)',
+      series:[{pts:[[0,0],[3*ce/sc,0]],color:css('--ideal'),dash:[6,5]},{pts:[[0,0]].concat(G),color:css('--real'),width:3}],
+      marks:[{x:ce/sc,y:Gmin/ys,color:css('--accent2'),label:'mínimo'}],vlines:[{x:ce/sc,color:css('--ideal')}]});
+    rd.innerHTML='Con Δh = '+fmt(dh,2)+' eV y T = '+T+' K ('+fmt(T-273.15,0)+' °C): kT = '+fmt(kT*1000,1)+' meV. Concentración de equilibrio c = n/N = <b>'+sci(ce,2)+'</b> (una vacante cada '+sci(1/ce,2)+' posiciones). En el mínimo, ΔG = <b>'+sci(Gmin,2)+' J</b> por mol de posiciones (≈ −RT·c): el cristal con defectos es más estable que el perfecto (ΔG = 0, línea discontinua). A la izquierda del mínimo domina −TS; a la derecha, H. Sube T o baja Δh: c crece de forma exponencial y el pozo se hace más profundo.'; }
+  [sH,sT].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 1b. n/N frente a T ===================== */
+(function(){
+  const cv=$('cvN'), sM=$('nM'), sH=$('nH'), sT=$('nT'), rd=$('nR');
+  const M=[['NaCl · Schottky',2.30,2],['KCl · Schottky',2.26,2],['LiF · Schottky',2.34,2],['MgO · Schottky',6.6,2],['CaO · Schottky',6.1,2],['AgCl · Frenkel',1.4,2],['AgBr · Frenkel',1.1,2],['CaF₂ · Frenkel aniónico',2.7,2],['UO₂ · Frenkel aniónico',3.0,2],['Cu · vacante (Q = 0,9 eV)',0.9,1],['otro (elige ΔH, pareja)',0,2]];
+  M.forEach(([n],i)=>{const e=document.createElement('option');e.value=i;e.textContent=n;sM.appendChild(e);}); sM.value=0;
+  sM.onchange=()=>{ const m=M[+sM.value]; if(m[1]){ sH.value=m[1]; sH.dispatchEvent(new Event('input')); } else draw(); };
+  function draw(){ const m=M[+sM.value], H=+sH.value, T=+sT.value, f=m[2]===1?1:2; if(m[1]&&Math.abs(m[1]-H)>1e-9) sM.value=M.length-1;
+    const mm=M[+sM.value], ff=mm[2]===1?1:2, p1=[], p2=[];
+    for(let i=0;i<=230;i++){ const t=200+2300*i/230; p1.push([t,-H/(2*kB*t)/Math.LN10]); p2.push([t,-H/(kB*t)/Math.LN10]); }
+    const y=-H/(ff*kB*T)/Math.LN10, fr=Math.pow(10,y);
+    plot(cv,{xmin:200,xmax:2500,ymin:-40,ymax:0,xlabel:'T (K)',ylabel:'log₁₀(n/N)',series:[{pts:p1,color:css('--real')},{pts:p2,color:css('--third'),dash:[6,4]}],
+      marks:[{x:T,y:Math.max(-40,y),color:css('--accent2'),label:fmt(y,2)}],vlines:[{x:298,color:css('--ideal'),label:'25 °C'}]});
+    rd.innerHTML=(mm[0].indexOf('otro')<0?mm[0]+': ':'')+'ΔH = '+fmt(H,2)+' eV, T = '+T+' K → n/N = '+(ff===1?'e<sup>−Q/kT</sup>':'e<sup>−ΔH/2kT</sup>')+' = <b>'+sci(fr,2)+'</b>. En un mol (6,022·10²³ posiciones) son <b>'+sci(fr*NA,2)+'</b> defectos. '+
+      (fr<1e-15?'Prácticamente un cristal perfecto a esta T.':fr<1e-6?'Pocos, pero ya medibles por sus efectos (difusión, conductividad).':'Muchos: el cristal está cerca de fundir o el defecto es barato.'); }
+  [sH,sT].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 2. Kröger-Vink ===================== */
+(function(){
+  const cv=$('cvKV'), sS=$('kvS'), sP=$('kvP'), rd=$('kvR');
+  const SP=[['vacante (V)','V',0],['Na⁺','Na',1],['K⁺','K',1],['Ag⁺','Ag',1],['Li⁺','Li',1],['Ca²⁺','Ca',2],['Mg²⁺','Mg',2],['Fe²⁺','Fe',2],['Fe³⁺','Fe',3],['Al³⁺','Al',3],['Y³⁺','Y',3],['Zr⁴⁺','Zr',4],['Ti⁴⁺','Ti',4],['Cl⁻','Cl',-1],['Br⁻','Br',-1],['F⁻','F',-1],['O²⁻','O',-2],['electrón (e)','e',-1],['hueco electrónico (h)','h',1]];
+  const SI=[['sitio de Na⁺ (NaCl)','Na',1],['sitio de Cl⁻ (NaCl)','Cl',-1],['sitio de Ag⁺ (AgCl)','Ag',1],['sitio de Mg²⁺ (MgO)','Mg',2],['sitio de Fe²⁺ (FeO)','Fe',2],['sitio de Zr⁴⁺ (ZrO₂)','Zr',4],['sitio de Al³⁺ (Al₂O₃)','Al',3],['sitio de O²⁻ (óxidos)','O',-2],['sitio de F⁻ (CaF₂)','F',-1],['hueco intersticial (i)','i',0]];
+  SP.forEach(([n],i)=>{const e=document.createElement('option');e.value=i;e.textContent=n;sS.appendChild(e);});
+  SI.forEach(([n],i)=>{const e=document.createElement('option');e.value=i;e.textContent=n;sP.appendChild(e);});
+  sS.value=5; sP.value=0;
+  function draw(){ const s=SP[+sS.value], p=SI[+sP.value], q=s[2]-p[2];
+    const sym=q>0?'•'.repeat(q):q<0?'′'.repeat(-q):'×';
+    const {c,w,h}=setup(cv); c.fillStyle=css('--ink'); c.textBaseline='alphabetic';
+    c.font='bold 64px Cambria Math, Times New Roman, serif'; const mw=c.measureText(s[1]).width; const x0=w/2-60;
+    c.fillText(s[1],x0-mw/2,120);
+    c.font='34px Cambria Math, Times New Roman, serif'; c.fillStyle=css('--accent2'); c.fillText(p[1],x0+mw/2+4,140);
+    c.fillStyle=css('--accent'); c.font='bold 40px Cambria Math, Times New Roman, serif'; c.fillText(sym,x0+mw/2+4,70);
+    c.font='14px Segoe UI, sans-serif'; c.fillStyle=css('--soft'); c.fillText('especie',x0-mw/2,175); c.fillStyle=css('--accent2'); c.fillText('sitio',x0+mw/2+4,175); c.fillStyle=css('--accent'); c.fillText('carga efectiva',x0+mw/2+4,30);
+    let txt='Carga efectiva = carga real − carga del sitio = ('+(s[2]>0?'+':'')+s[2]+') − ('+(p[2]>0?'+':'')+p[2]+') = <b>'+(q>0?'+':'')+q+'</b> → símbolo <b>'+s[1]+'<sub>'+p[1]+'</sub>'+sym+'</b>. ';
+    if(s[1]==='e'||s[1]==='h') txt='Los electrones y huecos libres no ocupan un sitio fijo: se escriben sin subíndice, <b>'+(s[1]==='e'?'e′':'h•')+'</b>. Si un electrón queda atrapado en una vacante de Cl⁻ es un centro F: V<sub>Cl</sub>×.';
+    else if(s[1]==='V'&&p[1]==='i') txt='Un hueco intersticial vacío es lo normal en el cristal perfecto: no es un defecto.';
+    else if(s[1]===p[1]&&s[2]===p[2]) txt+='Es el ion en su propio sitio: el cristal perfecto.';
+    else if(s[1]===p[1]&&s[1]==='Fe') txt+='Fe³⁺ en sitio de Fe²⁺: es el «hueco» localizado de Fe₁₋ₓO (equivale a Fe<sub>Fe</sub>× + h•).';
+    else if(s[1]==='V') txt+='Vacante: la carga efectiva es la opuesta a la del ion que falta.';
+    else if(p[1]==='i') txt+='Intersticial: su carga efectiva es su carga real.';
+    else if((s[2]>0)!==(p[2]>0)&&s[2]!==0&&p[2]!==0) txt+='<mark class="ojo">⚠️ Catión en sitio de anión (o al revés): defecto «antisitio», muy desfavorable en sólidos iónicos.</mark>';
+    else if(q!==0) txt+='Sustitucional aliovalente: obliga a crear un defecto compensador de carga '+(q>0?'negativa (p. ej., vacante catiónica)':'positiva (p. ej., vacante aniónica)')+'.';
+    else txt+='Sustitucional isovalente: no necesita compensación.';
+    rd.innerHTML=txt; }
+  sS.onchange=draw; sP.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 3. Intrínseco frente a extrínseco ===================== */
+(function(){
+  const cv=$('cvX'), sC=$('xC'), sH=$('xH'), sT=$('xT'), rd=$('xR');
+  const vN=(c,T,H)=>{ const K=Math.exp(-H/(kB*T)); return (c+Math.sqrt(c*c+4*K))/2; };
+  function draw(){ const c=+sC.value*1e-6, H=+sH.value, T=+sT.value, pa=[], pb=[], pi=[];
+    for(let i=0;i<=240;i++){ const x=0.9+(2.6-0.9)*i/240, t=1000/x, v=vN(c,t,H), K=Math.exp(-H/(kB*t)); pa.push([x,Math.log10(v)]); pb.push([x,Math.log10(K/v)]); pi.push([x,-H/(2*kB*t)/Math.LN10]); }
+    const v=vN(c,T,H), K=Math.exp(-H/(kB*T)), Tc=H/(2*kB*Math.log(1/c));
+    plot(cv,{xmin:0.9,xmax:2.6,ymin:-20,ymax:-2,xlabel:'1000/T (K⁻¹)',ylabel:'log₁₀ [vacantes] (fracción)',series:[{pts:pi,color:css('--ideal'),dash:[6,4]},{pts:pb,color:css('--third')},{pts:pa,color:css('--real'),width:3}],
+      marks:[{x:1000/T,y:Math.log10(v),color:css('--accent2')}],vlines:(1000/Tc>0.9?[{x:1000/Tc,color:css('--accent'),label:'cruce'}]:[]).concat([{x:1000/1074,color:css('--soft'),label:'fusión'}])});
+    rd.innerHTML='A '+T+' K: [V<sub>Na</sub>′] = <b>'+sci(v,2)+'</b>, [V<sub>Cl</sub>•] = <b>'+sci(K/v,2)+'</b> (en el NaCl puro serían ambas '+sci(Math.sqrt(K),2)+'). '+
+      'Cruce intrínseco/extrínseco: e<sup>−ΔH/2kT</sup> = c → T = '+fmt(Tc,0)+' K ('+fmt(Tc-273.15,0)+' °C)'+(Tc>1074?': <mark class="ojo">por encima del punto de fusión, así que con este dopado el NaCl es extrínseco hasta que funde</mark>.':'. Por debajo manda el dopante; por encima, el desorden térmico.'); }
+  [sC,sH,sT].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 4. Wustita ===================== */
+(function(){
+  const cv=$('cvFe'), sX=$('feX'), rd=$('feR'), MFe=55.845, MO=15.999;
+  function draw(){ const x=+sX.value, f3=[], wO=[];
+    for(let i=0;i<=170;i++){ const t=0.17*i/170; f3.push([t,100*2*t/(1-t)]); wO.push([t,100*MO/(MO+MFe*(1-t))]); }
+    plot(cv,{xmin:0,xmax:0.17,ymin:0,ymax:45,xlabel:'x en Fe₁₋ₓO',ylabel:'%',series:[{pts:f3,color:css('--real')},{pts:wO,color:css('--third')}],bands:[{x1:0.04,x2:0.11,color:css('--ideal'),alpha:0.15}],
+      marks:[{x:x,y:100*2*x/(1-x),color:css('--real')},{x:x,y:100*MO/(MO+MFe*(1-x)),color:css('--third')}]});
+    rd.innerHTML='Fe<sub>'+fmt(1-x,3)+'</sub>O = Fe²⁺<sub>'+fmt(1-3*x,3)+'</sub>Fe³⁺<sub>'+fmt(2*x,3)+'</sub>V<sub>'+fmt(x,3)+'</sub>O. Fe³⁺/Fe = <b>'+fmt(100*2*x/(1-x),1)+' %</b>; estado de oxidación medio del Fe = <b>'+fmt(2/(1-x),3)+'</b>; vacantes en la subred de Fe: '+fmt(100*x,1)+' %; O en masa: <b>'+fmt(100*MO/(MO+MFe*(1-x)),2)+' %</b>. '+
+      (x<0.04?'<mark class="ojo">Fuera del intervalo de las diapositivas: el «FeO» casi estequiométrico no es estable a presión ordinaria.</mark>':x>0.11?'Fuera del intervalo de las diapositivas (0,89–0,96). A temperatura alta la wustita llega hasta x ≈ 0,17 (Smart y Moore); con más oxígeno se separa Fe₃O₄.':'Dentro del intervalo de existencia de la wustita.'); }
+  sX.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 5a. Vegard ===================== */
+(function(){
+  const cv=$('cvV'), sX=$('vX'), sA=$('vA'), rd=$('vR'), aK=6.2917, aB=6.5966;
+  function draw(){ const x=+sX.value, am=+sA.value, ax=aK+x*(aB-aK), xm=(am-aK)/(aB-aK);
+    plot(cv,{xmin:0,xmax:1,ymin:6.25,ymax:6.65,xlabel:'x (fracción de Br⁻)',ylabel:'a (Å)',series:[{pts:[[0,aK],[1,aB]],color:css('--real')}],
+      marks:[{x:x,y:ax,color:css('--real'),label:fmt(ax,3)+' Å'},{x:Math.min(1,Math.max(0,xm)),y:am,color:css('--third'),label:'x = '+fmt(xm,3)}],hlines:[{y:am,color:css('--third')}]});
+    rd.innerHTML='KCl<sub>'+fmt(1-x,3)+'</sub>Br<sub>'+fmt(x,3)+'</sub>: a = (1−x)·6,2917 + x·6,5966 = <b>'+fmt(ax,4)+' Å</b>. Al revés: un a medido de '+fmt(am,3)+' Å corresponde a x = (a − a<sub>KCl</sub>)/(a<sub>KBr</sub> − a<sub>KCl</sub>) = <b>'+fmt(xm,3)+'</b>. Funciona porque Cl⁻ y Br⁻ tienen la misma carga, tamaño parecido (≈ 8 %) y KCl y KBr la misma estructura.'; }
+  [sX,sA].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 5b. Hume-Rothery ===================== */
+(function(){
+  const cv=$('cvHR'), sS=$('hrS'), rd=$('hrR');
+  const R={Cu:[128,'FCC'],Ni:[125,'FCC'],Zn:[133,'HC'],Ag:[144,'FCC'],Au:[144,'FCC'],Al:[143,'FCC'],Pd:[137,'FCC'],Pt:[139,'FCC'],Fe:[124,'BCC'],Cr:[125,'BCC'],Sn:[151,'tetragonal']};
+  const names=Object.keys(R); ['Cu','Ni','Ag','Al'].forEach((n,i)=>{const e=document.createElement('option');e.value=n;e.textContent=n+' ('+R[n][1]+')';sS.appendChild(e);});
+  function draw(){ const d=sS.value, rs=R[d][0], others=names.filter(n=>n!==d), ds=others.map(n=>100*(R[n][0]-rs)/rs);
+    plot(cv,{xmin:0.5,xmax:others.length+0.5,ymin:-25,ymax:25,xcat:others,xlabel:'soluto',ylabel:'Δr (%)',series:[],hlines:[{y:15,color:css('--ideal'),label:'+15 %'},{y:-15,color:css('--ideal'),label:'−15 %'}],
+      marks:others.map((n,i)=>({x:i+1,y:ds[i],color:R[n][1]===R[d][1]?css('--third'):css('--real'),r:7}))});
+    rd.innerHTML='Disolvente '+d+' ('+R[d][1]+', r = '+fmt(rs/1000,3)+' nm). '+others.map((n,i)=>n+': '+(ds[i]>0?'+':'')+fmt(ds[i],1)+' %').join(' · ')+'. Dentro de ±15 % y con la misma estructura (verde) es posible una disolución amplia o completa; si además coinciden valencia y electronegatividad, completa (Cu-Ni). <mark class="ojo">⚠️ Necesario, no suficiente: Cu-Ag entra en el 15 % y solo es parcial.</mark>'; }
+  sS.onchange=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 6a. Magnéli ===================== */
+(function(){
+  const cv=$('cvMag'), sS=$('mgS'), sN=$('mgN'), rd=$('mgR');
+  const S=[['TiₙO₂ₙ₋₁ (desde TiO₂)','Ti',n=>2*n-1,4,10,4],['WₙO₃ₙ₋₂ (desde WO₃)','W',n=>3*n-2,20,40,6],['MoₙO₃ₙ₋₁ (desde MoO₃)','Mo',n=>3*n-1,4,40,6]];
+  S.forEach(([n],i)=>{const e=document.createElement('option');e.value=i;e.innerHTML=n;sS.appendChild(e);}); sS.value=0;
+  const sub=s=>s.replace(/\d+/g,m=>'<sub>'+m+'</sub>');
+  sS.onchange=()=>{ const s=S[+sS.value]; sN.min=s[3]; sN.max=s[4]; sN.value=Math.min(s[4],Math.max(s[3],+sN.value)); sN.dispatchEvent(new Event('input')); };
+  function draw(){ const s=S[+sS.value], n=+sN.value, O=s[2](n), ox=2*O/n, pts=[];
+    for(let m=s[3];m<=s[4];m++) pts.push([m,2*s[2](m)/m]);
+    plot(cv,{xmin:s[3]-0.5,xmax:s[4]+0.5,ymin:s[5]-1,ymax:s[5]+0.2,xlabel:'n',ylabel:'estado de oxidación medio',series:[{pts,color:css('--real')}],hlines:[{y:s[5],color:css('--ideal'),label:'óxido de partida (+'+s[5]+')'}],marks:[{x:n,y:ox,color:css('--accent2'),label:fmt(ox,3)}]});
+    const low=s[5]-1, nlow=Math.round(n*s[5]-2*O);
+    rd.innerHTML='n = '+n+': <b>'+s[1]+'<sub>'+n+'</sub>O<sub>'+O+'</sub></b> = '+s[1]+'O<sub>'+fmt(O/n,4)+'</sub>. Estado de oxidación medio +'+fmt(ox,3)+' → '+nlow+' '+s[1]+'<sup>'+low+'+</sup> y '+(n-nlow)+' '+s[1]+'<sup>'+s[5]+'+</sup> por fórmula. Cuanto mayor es n, más separados están los planos CS y más se parece al óxido de partida.'; }
+  sN.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 6b. Borde de ángulo pequeño ===================== */
+(function(){
+  const cv=$('cvGB'), sM=$('gbM'), sT=$('gbT'), rd=$('gbR');
+  const M=[['Cu (FCC, a = 3,615 Å)',3.615/Math.SQRT2],['Al (FCC, a = 4,049 Å)',4.049/Math.SQRT2],['Fe-α (BCC, a = 2,866 Å)',2.866*Math.sqrt(3)/2]];
+  M.forEach(([n],i)=>{const e=document.createElement('option');e.value=i;e.textContent=n;sM.appendChild(e);});
+  function draw(){ const b=M[+sM.value][1]/10, th=+sT.value, D=b/(th*Math.PI/180), pts=[];
+    for(let i=1;i<=200;i++){ const t=0.1+9.9*i/200; pts.push([t,b/(t*Math.PI/180)]); }
+    plot(cv,{xmin:0,xmax:10,ymin:0,ymax:60,xlabel:'θ (grados)',ylabel:'D (nm)',series:[{pts,color:css('--real')}],marks:[{x:th,y:Math.min(D,60),color:css('--accent2'),label:fmt(D,2)+' nm'}]});
+    rd.innerHTML='|b| = '+fmt(b*10,3)+' Å. Con θ = '+fmt(th,2)+'° = '+fmt(th*Math.PI/180,4)+' rad: D = b/θ = <b>'+fmt(D,2)+' nm</b>, unas '+fmt(D/b,0)+' distancias b entre dislocación y dislocación. '+(D/b<5?'<mark class="ojo">Las dislocaciones están tan juntas que el modelo deja de valer: ya es un borde de ángulo grande.</mark>':'Borde de ángulo pequeño: dislocaciones bien separadas.'); }
+  sM.onchange=draw; sT.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 7a. Dislocación de borde ===================== */
+(function(){
+  const cv=$('cvDis'), sX=$('dsX'), rd=$('dsR');
+  function draw(){ const {c,w,h}=setup(cv), x0=+sX.value, cols=13, rows=8, a=Math.min((w-60)/(cols+1),(h-40)/rows), ox=(w-a*cols)/2, oy=20;
+    c.strokeStyle=css('--accent'); c.setLineDash([6,5]); c.lineWidth=1.5; const ys=oy+a*(rows/2-0.5); c.beginPath(); c.moveTo(10,ys); c.lineTo(w-10,ys); c.stroke(); c.setLineDash([]);
+    c.fillStyle=css('--soft'); c.font='12px Segoe UI, sans-serif'; c.fillText('plano de deslizamiento',14,ys-6);
+    for(let r=0;r<rows;r++){ const up=r<rows/2, dist=up?(rows/2-r-0.5):(r-rows/2+0.5), wdt=0.6+0.5*dist;
+      for(let i=0;i<cols;i++){ const u=up?0.5-Math.atan((i-x0)/wdt)/Math.PI:0;
+        const X=ox+(i+u+0.5)*a, Y=oy+r*a+a/2;
+        c.fillStyle=up?css('--real'):css('--third'); c.beginPath(); c.arc(X,Y,Math.max(3,a*0.18),0,7); c.fill(); } }
+    if(x0>-0.5&&x0<cols-0.5){ const X=ox+(x0+1)*a; c.strokeStyle=css('--ink'); c.lineWidth=2.5; c.beginPath(); c.moveTo(X,ys-4); c.lineTo(X,ys-a*0.9); c.moveTo(X-a*0.35,ys-4); c.lineTo(X+a*0.35,ys-4); c.stroke(); }
+    // flechas de cizalla
+    c.fillStyle=css('--accent2'); c.font='bold 18px Segoe UI, sans-serif'; c.fillText('→ τ',w-60,oy+12); c.fillText('τ ←',8,h-8);
+    rd.innerHTML=x0<=-0.5?'La dislocación aún no ha entrado: cristal perfecto. Mueve el deslizador a la derecha para verla pasar.':x0>=cols-0.5?'<b>La dislocación ha salido por la derecha</b>: la mitad superior ha quedado desplazada <b>un vector b</b> (una distancia atómica) y en la superficie queda un escalón. Ningún plano se ha roto entero de golpe.':'La dislocación (⊥) está en la columna '+fmt(x0,1)+'. Encima del plano de deslizamiento hay una columna de más (la media lámina): los átomos se comprimen a su alrededor por arriba. Al avanzar, solo se rompen y rehacen los enlaces de una fila cada vez.'; }
+  sX.oninput=draw; addEventListener('resize',draw); draw();
+})();
+
+/* ===================== 7b. Schmid ===================== */
+(function(){
+  const cv=$('cvSc'), sP=$('scP'), sL=$('scL'), sC=$('scC'), rd=$('scR'), d2r=Math.PI/180;
+  function draw(){ const ph=+sP.value, la=+sL.value, tc=+sC.value, m=Math.cos(ph*d2r)*Math.cos(la*d2r), pts=[];
+    for(let i=0;i<=180;i++){ const p=90*i/180; pts.push([p,p+la>=90-1e-9?Math.cos(p*d2r)*Math.cos(la*d2r):NaN]); }
+    plot(cv,{xmin:0,xmax:90,ymin:0,ymax:1,xlabel:'φ (°)',ylabel:'m = cos φ cos λ',series:[{pts,color:css('--real')}],hlines:[{y:0.5,color:css('--ideal'),label:'0,5 (φ = λ = 45°)'}],vlines:[{x:90-la,color:css('--soft'),label:'φ mínimo = 90° − λ'}],marks:[{x:ph,y:m,color:css('--accent2'),label:fmt(m,3)}]});
+    rd.innerHTML=(ph+la<90-1e-6?'<mark class="ojo">⚠️ Con estos ángulos la geometría no es posible: la normal al plano y la dirección de deslizamiento forman 90°, así que φ + λ ≥ 90°.</mark> ':'')+'m = cos '+fmt(ph,1)+'° · cos '+fmt(la,1)+'° = <b>'+fmt(m,3)+'</b>. Para τ<sub>crít</sub> = '+fmt(tc,1)+' MPa, el cristal cede cuando σ = τ<sub>crít</sub>/m = <b>'+(m>1e-4?fmt(tc/m,1)+' MPa':'∞ (no desliza)')+'</b>. Con 52 MPa aplicados, τ<sub>R</sub> = '+fmt(52*m,1)+' MPa.'; }
+  [sP,sL,sC].forEach(s=>s.oninput=draw); addEventListener('resize',draw); draw();
+})();
+
+const mc=(q,o,k,e)=>({type:'mc',q,o,k,e}), num=(q,v,tol,unit,e,hint,abs)=>({type:'num',q,v,tol,unit,e,hint,abs});
+const EXTRA = {
+ h1:{
+  tips:`<li><b>Fórmulas:</b> G = H − TS; S = k ln W; Schottky n<sub>S</sub> ≈ N e<sup>−ΔH<sub>S</sub>/2kT</sup>; Frenkel n<sub>F</sub> ≈ √(NN<sub>i</sub>) e<sup>−ΔH<sub>F</sub>/2kT</sup>; vacante de metal n<sub>v</sub> = N e<sup>−Q<sub>v</sub>/kT</sup>; k = 8,617·10⁻⁵ eV K⁻¹.</li>
+   <li><b>Pregunta típica:</b> dibujar H, TS y G frente al número de defectos y explicar por qué hay un mínimo con n &gt; 0.</li>
+   <li><b>Pregunta típica:</b> calcular la fracción de defectos a una T o la T a la que se alcanza una fracción dada.</li>
+   <li><b>Error típico:</b> olvidar el 2 del exponente en Schottky y Frenkel, o ponerlo en las vacantes de un metal.</li>
+   <li><b>Trampa:</b> <mark class="ojo">el defecto Schottky baja la densidad; el Frenkel no la cambia (el ion solo se mueve dentro del cristal).</mark></li>`,
+  quiz:[
+   mc('¿Por qué un cristal a T &gt; 0 K tiene siempre una concentración de defectos de equilibrio distinta de cero?',['Porque los primeros defectos suben tanto la entropía configuracional que G baja aunque H suba','Porque crear un defecto libera energía y la entalpía del cristal disminuye siempre al aumentar n','Porque las impurezas son inevitables durante la síntesis','Porque a T &gt; 0 K el cristal está siempre fuera del equilibrio termodinámico y no puede ordenarse'],0,'G = H − TS: H crece de forma lineal con n, pero S = k ln W crece muy deprisa con los primeros defectos. El mínimo de G cae en n &gt; 0. <mark class="ojo">⚠️ Trampa: crear un defecto cuesta energía (ΔH &gt; 0); lo que lo hace favorable es la entropía.</mark>'),
+   mc('¿Qué es un defecto Schottky en un cristal MX?',['Un ion M que abandona su sitio y pasa a un hueco intersticial cercano, dejando su vacante','Una pareja de vacantes, una de M y otra de X, que mantiene la neutralidad','Un electrón atrapado en una vacante aniónica','Un ion M sustituido por otro de distinta carga'],1,'Faltan un catión y un anión (que se han ido a la superficie): el cristal sigue neutro y su densidad baja un poco. Lo de pasar a un hueco intersticial es Frenkel; el electrón atrapado, un centro F.'),
+   mc('¿Qué le ocurre a la densidad de un cristal cuando se forman defectos Frenkel?',['Disminuye, porque aparecen vacantes','Aumenta, porque aparecen intersticiales','Apenas cambia: los iones no salen','Depende de si el ion desplazado es el catión o el anión del cristal'],2,'En Frenkel el ion se mueve dentro del cristal: la masa y el volumen se mantienen. En Schottky los iones salen a la superficie y crece el volumen: la densidad baja.'),
+   mc('¿Cuál de estos compuestos presenta sobre todo defectos Frenkel catiónicos?',['NaCl (sal gema)','MgO','KCl','AgCl'],3,'El Ag⁺ es pequeño y polarizable y cabe en los huecos intersticiales de la red de Cl⁻: ΔH<sub>F</sub> (≈ 1,4 eV) es menor que la de Schottky. NaCl, KCl y MgO prefieren Schottky.'),
+   mc('En la expresión n<sub>S</sub> ≈ N e<sup>−ΔH<sub>S</sub>/2kT</sup>, ¿de dónde sale el factor 2?',['De que cada defecto son dos vacantes independientes','De que hay dos iones por celda','De que la entropía vale 2k por defecto en cualquier sólido iónico','De que la energía de enlace iónico se reparte entre dos vecinos'],0,'W = [N!/((N−n)! n!)]²: el cuadrado (dos subredes) da el 2 al minimizar G. <mark class="ojo">⚠️ Trampa: en una vacante de un metal no hay pareja y la fórmula es e<sup>−Q/kT</sup>, sin 2.</mark>'),
+   mc('¿Qué tipo de defecto predomina en un compuesto iónico?',['Siempre el Schottky, porque es el más sencillo','El de menor entalpía de formación ΔH','Siempre el Frenkel, porque no cambia la densidad','El que tenga más iones implicados'],1,'La concentración depende de e<sup>−ΔH/2kT</sup>: gana el defecto más barato. En NaCl (iones de tamaño parecido) es Schottky; en AgCl o en la fluorita, Frenkel.'),
+   num('Calcula la fracción de defectos Schottky n/N en KCl a 900 K (ΔH<sub>S</sub> = 2,26 eV, k = 8,617·10⁻⁵ eV K⁻¹). Da el resultado multiplicado por 10⁷.',4.70,0.03,'×10⁻⁷','n/N = e<sup>−2,26/(2·8,617·10⁻⁵·900)</sup> = e<sup>−14,57</sup> = 4,70·10⁻⁷.','Usa el exponente −ΔH/2kT con ΔH en eV y k en eV/K.'),
+   num('En un metal, la energía de formación de vacantes es 1,0 eV. ¿A qué temperatura (en K) la fracción de posiciones vacías llega a 1,0·10⁻⁴?',1260,0.02,'K','n<sub>v</sub>/N = e<sup>−Q/kT</sup> → T = Q/(k ln 10⁴) = 1,0/(8,617·10⁻⁵ · 9,21) = 1260 K (987 °C).','Despeja T de ln(n/N) = −Q/kT; aquí no hay factor 2 (vacante de un metal).'),
+   mc('Al aumentar la temperatura, ¿cómo cambia el mínimo de la curva G frente al número de defectos?',['Se desplaza hacia menos defectos, porque al dilatarse la red cuesta más crearlos','No se mueve: la concentración de equilibrio no depende de T','Se desplaza hacia más defectos, porque el término −TS pesa más','Desaparece y el cristal queda perfecto'],2,'Con T mayor, el término entrópico −TS es más negativo y compensa más defectos: la concentración de equilibrio crece de forma exponencial con T.'),
+   mc('Para el MgO (ΔH<sub>S</sub> ≈ 6,6 eV), ¿qué orden de magnitud tiene la fracción de defectos Schottky a 1000 K?',['10⁻² (uno de cada cien)','10⁻⁶ (uno por millón)','10⁻¹⁰ (uno cada diez mil millones)','10⁻¹⁷'],3,'e<sup>−6,6/(2·0,08617)</sup> = e<sup>−38,3</sup> ≈ 2·10⁻¹⁷: aun a 1000 K, el MgO casi no tiene defectos intrínsecos porque su ΔH es muy alta (iones de carga 2). <mark class="ojo">⚠️ Trampa: 10⁻⁶ es lo que tiene el NaCl a 1000 K, con ΔH tres veces menor.</mark>')
+  ],
+  probs:[
+   {t:'Vacantes en cobre a 1000 °C (Callister)',
+    enun:'Calcula el número de vacantes por m³ en el cobre a 1000 °C. Datos: energía de formación de vacantes 0,9 eV, masa atómica 63,5 g/mol, densidad a 1000 °C 8,4 g/cm³, k = 8,617·10⁻⁵ eV K⁻¹.',
+    steps:['Posiciones atómicas por m³: N = N<sub>A</sub>ρ/A = 6,022·10²³ · 8,4·10⁶ g m⁻³ / 63,5 g mol⁻¹ = <b>7,97·10²⁸ átomos/m³</b>.',
+     'T = 1273 K → Q/kT = 0,9/(8,617·10⁻⁵ · 1273) = 8,20.',
+     'N<sub>v</sub> = N e<sup>−Q/kT</sup> = 7,97·10²⁸ · e<sup>−8,20</sup> = 7,97·10²⁸ · 2,73·10⁻⁴ = <b>2,2·10²⁵ vacantes/m³</b>.',
+     'Una de cada 3700 posiciones está vacía. Es una vacante de un metal: exponente sin el 2.']},
+   {t:'Defectos Schottky en NaCl',
+    enun:'Con ΔH<sub>S</sub> = 2,30 eV, calcula la fracción de defectos Schottky en el NaCl a 300 K y a 1000 K, y el número de parejas de vacantes en un mol a 1000 K.',
+    steps:['300 K: ΔH/2kT = 2,30/(2 · 8,617·10⁻⁵ · 300) = 44,5 → n/N = e<sup>−44,5</sup> = <b>4,8·10⁻²⁰</b>.',
+     '1000 K: ΔH/2kT = 13,35 → n/N = <b>1,6·10⁻⁶</b>.',
+     'Por mol: n = 6,022·10²³ · 1,6·10⁻⁶ = <b>9,6·10¹⁷ parejas</b>.',
+     'Al pasar de 300 a 1000 K la fracción sube unos 13–14 órdenes de magnitud (≈10<sup>13,5</sup>): la dependencia es exponencial.']},
+   {t:'Entalpía de formación a partir de dos temperaturas',
+    enun:'En un haluro alcalino la fracción de defectos Schottky es 28,1 veces mayor a 1000 K que a 800 K. Calcula ΔH<sub>S</sub> en eV.',
+    steps:['n₁/n₂ = exp[−(ΔH/2k)(1/T₁ − 1/T₂)] → ln(28,1) = (ΔH/2k)(1/800 − 1/1000).',
+     '1/800 − 1/1000 = 2,5·10⁻⁴ K⁻¹; ln 28,1 = 3,336.',
+     'ΔH = 2k · 3,336 / 2,5·10⁻⁴ = 2 · 8,617·10⁻⁵ · 13 344 = <b>2,30 eV</b> (el del NaCl).',
+     'Es el mismo método que se usa con una recta de Arrhenius: la pendiente de ln(n/N) frente a 1/T vale −ΔH/2k.']},
+   {t:'La gráfica de las diapositivas: G = H − TS',
+    enun:'Explica la figura de las diapositivas (H, TS y G frente a la concentración de defectos, a T baja y a T alta) y la frase «para 1 mol hay 10²³ posibles defectos: S crece mucho al principio y después más lentamente».',
+    steps:['H = n·ΔH: recta que sube (crear defectos cuesta energía).',
+     'TS = Tk ln W: con ~10²³ posiciones (<mark class="ojo">ojo: 10²³ son las posiciones N, no W; W es muchísimo mayor</mark>), los primeros defectos tienen muchísimas formas de colocarse; S sube casi en vertical al principio y luego se aplana.',
+     'G = H − TS baja al principio (domina −TS) y luego sube (domina H): <b>mínimo con n &gt; 0</b> = concentración de equilibrio.',
+     'A T alta, el término TS es mayor (curva TS más alta) y el mínimo de G está más abajo y más a la derecha: <b>más defectos</b>.']}
+  ]},
+ h2:{
+  tips:`<li><b>Notación:</b> M<sub>S</sub><sup>C</sup>; carga efectiva = carga real − carga del sitio; • positiva, ′ negativa, × neutra; i = intersticial; V = vacante.</li>
+   <li><b>Pregunta típica:</b> escribir en Kröger-Vink los defectos Schottky y Frenkel de un compuesto, o la ecuación de incorporación de un dopante.</li>
+   <li><b>Pregunta típica:</b> ajustar una ecuación de defectos (masa, carga efectiva y relación de sitios).</li>
+   <li><b>Error típico:</b> poner la carga real del ion en vez de la efectiva (escribir V<sub>O</sub>′′ en lugar de V<sub>O</sub>••).</li>
+   <li><b>Trampa:</b> <mark class="ojo">un ion en su propio sitio es neutro (×), aunque tenga carga real.</mark></li>`,
+  quiz:[
+   mc('¿Cómo se escribe en Kröger-Vink una vacante de oxígeno en un óxido?',['V<sub>O</sub>••','V<sub>O</sub>′′','O<sub>V</sub>••','V<sub>O</sub>×'],0,'Falta un O²⁻: carga efectiva 0 − (−2) = +2 → dos puntos. <mark class="ojo">⚠️ Trampa: V<sub>O</sub>′′ pondría la carga del ion que falta, no la efectiva.</mark>'),
+   mc('Un ion Ca²⁺ que ocupa un sitio de Zr⁴⁺ en ZrO₂ se escribe…',['Ca<sub>Zr</sub>••','Ca<sub>Zr</sub>′′','Zr<sub>Ca</sub>′′','Ca<sub>i</sub>••'],1,'Carga efectiva: +2 − (+4) = −2 → dos primas. Primero la especie (Ca) y de subíndice el sitio (Zr).'),
+   mc('¿Cuál es la ecuación del defecto Frenkel en AgCl?',['nulo ⇌ V<sub>Ag</sub>′ + V<sub>Cl</sub>•','Ag<sub>Ag</sub>× ⇌ Ag<sub>Cl</sub>•• + V<sub>Ag</sub>′','Ag<sub>Ag</sub>× ⇌ Ag<sub>i</sub>• + V<sub>Ag</sub>′','Cl<sub>Cl</sub>× ⇌ Cl<sub>i</sub>′ + V<sub>Cl</sub>•'],2,'El Ag⁺ sale de su sitio (queda V<sub>Ag</sub>′) y pasa a un intersticial (Ag<sub>i</sub>•). La pareja de vacantes es Schottky; el de Cl⁻ intersticial sería anti-Frenkel, propio de la fluorita.'),
+   mc('¿Qué carga efectiva tiene un ion Na⁺ en su propio sitio en NaCl?',['+1, la carga real del ion sodio','−1, por compensar al cloruro','+2, por estar rodeado de seis Cl⁻','Cero: es neutro (×)'],3,'La carga efectiva se mide respecto al cristal perfecto: en el sitio de Na⁺ «toca» un Na⁺, así que la diferencia es cero: Na<sub>Na</sub>×.'),
+   mc('¿Cuál de estas ecuaciones describe bien la incorporación de CaCl₂ al NaCl?',['CaCl₂ → Ca<sub>Na</sub>• + V<sub>Na</sub>′ + 2 Cl<sub>Cl</sub>×','CaCl₂ → Ca<sub>Na</sub>• + V<sub>Cl</sub>• + 2 Cl<sub>Cl</sub>×','CaCl₂ → Ca<sub>Na</sub>′ + V<sub>Na</sub>• + 2 Cl<sub>Cl</sub>×','CaCl₂ → Ca<sub>i</sub>•• + 2 Cl<sub>Cl</sub>×'],0,'Masa: 1 Ca y 2 Cl a cada lado. Carga: +1 −1 = 0. Sitios: 2 de Na (Ca + vacante) y 2 de Cl. La opción con V<sub>Cl</sub>• no está ajustada en carga (+2) y Ca<sub>i</sub>•• rompe la relación de sitios.'),
+   mc('¿Qué regla NO forma parte del ajuste de una ecuación de defectos?',['Conservar la masa (los átomos)','Conservar el número total de vacantes','Conservar la carga efectiva total','Mantener la relación de sitios del cristal huésped'],1,'Las vacantes se pueden crear o destruir (por ejemplo, en Schottky aparecen de la nada). Lo que se conserva es la masa, la carga y la proporción de sitios.'),
+   num('¿Cuál es la carga efectiva (con su signo) de un Al³⁺ que ocupa un sitio de Mg²⁺ en MgO?',1,0,'(nº de cargas)','+3 − (+2) = +1: Al<sub>Mg</sub>•.','Resta a la carga real la que tendría el ion del sitio en el cristal perfecto.',0.01),
+   num('La ceria dopada con gadolinio, Ce<sub>1−x</sub>Gd<sub>x</sub>O<sub>2−x/2</sub>, se usa como electrolito sólido. Con x = 0,10, ¿qué porcentaje de las posiciones de oxígeno queda vacío?',2.5,0,'%','Gd₂O₃ → 2 Gd<sub>Ce</sub>′ + V<sub>O</sub>•• + 3 O<sub>O</sub>×: una vacante cada dos Gd³⁺. Con x = 0,10 hay 0,05 vacantes por cada 2 posiciones de O: 0,05/2 · 100 = 2,5 %.','Escribe la ecuación con Gd₂O₃, cuenta vacantes por fórmula y divide entre las 2 posiciones de O.',0.05),
+   mc('Un electrón atrapado en una vacante de Cl⁻ (centro F) se escribe…',['e<sub>Cl</sub>′','V<sub>Cl</sub>•','V<sub>Cl</sub>×','Cl<sub>V</sub>′'],2,'La vacante sola es V<sub>Cl</sub>• (+1); al captar un electrón (−1) la carga efectiva total es 0: V<sub>Cl</sub>×.'),
+   mc('¿Cuál es la ecuación del defecto Schottky en CaF₂?',['nulo ⇌ V<sub>Ca</sub>′′ + V<sub>F</sub>•','F<sub>F</sub>× ⇌ F<sub>i</sub>′ + V<sub>F</sub>• (anti-Frenkel)','nulo ⇌ V<sub>Ca</sub>•• + 2 V<sub>F</sub>′','nulo ⇌ V<sub>Ca</sub>′′ + 2 V<sub>F</sub>•'],3,'Por cada vacante de Ca²⁺ (−2) hacen falta dos de F⁻ (+1 cada una), y así se mantiene la relación de sitios 1:2. La de F intersticial es el anti-Frenkel, el defecto que de verdad predomina en CaF₂.')
+  ],
+  probs:[
+   {t:'Defectos intrínsecos en Kröger-Vink',
+    enun:'Escribe los equilibrios de los defectos intrínsecos de: a) NaCl (Schottky); b) MgO (Schottky); c) AgBr (Frenkel catiónico); d) UO₂ (anti-Frenkel); e) CaF₂ (Schottky, aunque no sea el mayoritario).',
+    steps:['a) nulo ⇌ V<sub>Na</sub>′ + V<sub>Cl</sub>•.',
+     'b) nulo ⇌ V<sub>Mg</sub>′′ + V<sub>O</sub>••.',
+     'c) Ag<sub>Ag</sub>× ⇌ Ag<sub>i</sub>• + V<sub>Ag</sub>′.',
+     'd) O<sub>O</sub>× ⇌ O<sub>i</sub>′′ + V<sub>O</sub>••.',
+     'e) nulo ⇌ V<sub>Ca</sub>′′ + 2 V<sub>F</sub>•. Comprueba en cada una: carga efectiva total 0 y relación de sitios del compuesto.']},
+   {t:'Incorporación de dopantes',
+    enun:'Escribe y ajusta la ecuación de incorporación de: a) CaCl₂ en NaCl; b) Y₂O₃ en ZrO₂; c) Al₂O₃ en MgO (con vacantes catiónicas); d) Li₂O en NiO (el Li⁺ ocupa sitios de Ni²⁺ y se compensa con vacantes de O).',
+    steps:['a) CaCl₂ → Ca<sub>Na</sub>• + V<sub>Na</sub>′ + 2 Cl<sub>Cl</sub>×.',
+     'b) Y₂O₃ → 2 Y<sub>Zr</sub>′ + V<sub>O</sub>•• + 3 O<sub>O</sub>×.',
+     'c) Al₂O₃ → 2 Al<sub>Mg</sub>• + V<sub>Mg</sub>′′ + 3 O<sub>O</sub>× (3 sitios de Mg: 2 Al + 1 vacante; 3 de O ✓).',
+     'd) Li₂O → 2 Li<sub>Ni</sub>′ + V<sub>O</sub>•• + O<sub>O</sub>× (2 sitios de Ni y 2 de O, uno vacío ✓). <mark class="ojo">⚠️ Ojo: así se ajusta en el papel, pero en aire el NiO compensa el Li⁺ oxidando Ni²⁺ a Ni³⁺: Li<sub>x</sub>Ni²⁺<sub>1−2x</sub>Ni³⁺<sub>x</sub>O, semiconductor tipo p. Es el ejemplo clásico de compensación por valencia.</mark>',
+     'Regla práctica: dopante de más carga → vacante catiónica; de menos carga → vacante aniónica (o los intersticiales equivalentes).']},
+   {t:'La oxidación de la wustita',
+    enun:'Escribe en Kröger-Vink cómo el FeO capta oxígeno del aire y se convierte en Fe₁₋ₓO, y explica por qué es un semiconductor tipo p.',
+    steps:['El O del gas ocupa un sitio de O; para mantener la relación 1:1 aparece una vacante de Fe: ½ O₂(g) → O<sub>O</sub>× + V<sub>Fe</sub>′′.',
+     'La vacante (−2) se compensa oxidando dos Fe²⁺ a Fe³⁺: 2 Fe<sub>Fe</sub>× → 2 Fe<sub>Fe</sub>•.',
+     'Total: <b>½ O₂(g) + 2 Fe<sub>Fe</sub>× → O<sub>O</sub>× + V<sub>Fe</sub>′′ + 2 Fe<sub>Fe</sub>•</b>.',
+     'Fe<sub>Fe</sub>• equivale a Fe<sub>Fe</sub>× + h•: hay huecos electrónicos que saltan de Fe³⁺ a Fe²⁺ → conducción tipo p, que aumenta con la presión de O₂.']}
+  ]},
+ h3:{
+  tips:`<li><b>Fórmulas:</b> (1−2x) NaCl + x CaCl₂ → Na<sub>1−2x</sub>Ca<sub>x</sub>V<sub>x</sub>Cl; (1−x) ZrO₂ + x CaO → Zr<sub>1−x</sub>Ca<sub>x</sub>O<sub>2−x</sub>V<sub>x</sub>; [V<sub>Na</sub>′][V<sub>Cl</sub>•] = K<sub>S</sub>; cruce: e<sup>−ΔH/2kT</sup> = c.</li>
+   <li><b>Pregunta típica:</b> qué defecto crea cada impureza en NaCl (KCl, NaBr, CaCl₂, AgCl, Na₂O) y qué zona domina a cada T.</li>
+   <li><b>Pregunta típica:</b> por qué el CaO o el Y₂O₃ estabilizan la circona cúbica.</li>
+   <li><b>Error típico:</b> pensar que una impureza isovalente (K⁺, Br⁻) crea vacantes.</li>
+   <li><b>Trampa:</b> <mark class="ojo">el color de un centro F depende del cristal huésped, no del metal con el que se ha tratado (NaCl con vapor de K sigue siendo amarillo-anaranjado).</mark></li>`,
+  quiz:[
+   mc('Al añadir un 0,01 % de CaCl₂ al NaCl, ¿qué defecto aumenta?',['Las vacantes de Na⁺','Las vacantes de Cl⁻','Los Na⁺ intersticiales','No crea defectos: el Ca²⁺ es isovalente'],0,'Cada Ca²⁺ en un sitio de Na⁺ tiene carga efectiva +1 y se compensa con una vacante de Na⁺ (−1). <mark class="ojo">⚠️ Trampa: las vacantes de Cl⁻ disminuyen, por el equilibrio de Schottky.</mark>'),
+   mc('¿Qué defecto crea el KCl disuelto en NaCl?',['Vacantes de Na⁺, porque el K⁺ es más grande y no cabe en su sitio','No hace falta compensar: el K⁺ tiene la misma carga que el Na⁺','Vacantes de Cl⁻','Electrones libres'],1,'Sustitución isovalente: K<sub>Na</sub>×. No hace falta compensar carga; solo distorsiona un poco la red por su tamaño.'),
+   mc('¿Por qué el CaO estabiliza la fase cúbica de la circona?',['Porque forma CaZrO₃ en los bordes de grano','Porque el Ca²⁺ es más pequeño que el Zr⁴⁺ y contrae la red','Por las vacantes de O que crea el Ca²⁺ en sitios de Zr⁴⁺','Porque eleva la temperatura de fusión del óxido'],2,'Zr<sub>1−x</sub>Ca<sub>x</sub>O<sub>2−x</sub>V<sub>x</sub>: las vacantes de O²⁻ y el catión grande (Ca²⁺ ≈ 1,12 Å frente a Zr⁴⁺ 0,84 Å, NC 8) hacen estable la fluorita cúbica hasta temperatura ambiente.'),
+   mc('¿Qué es un centro F?',['Una vacante de catión con un hueco atrapado','Un ion F⁻ en un hueco intersticial','Un ion Cl₂⁻ que ocupa un solo sitio aniónico','Un e⁻ atrapado en una vacante aniónica'],3,'F de <i>Farbe</i> (color). El electrón en la vacante tiene niveles discretos y absorbe luz visible. El Cl₂⁻ en un sitio es el centro H.'),
+   mc('Si se calienta NaCl en vapor de potasio, ¿de qué color se vuelve?',['Amarillo-anaranjado, como con Na','Violeta, como el KCl con centros F','Incoloro, porque el K no crea centros F','Verde, por los iones K⁺ intersticiales'],0,'El color lo da el electrón atrapado en la vacante de Cl⁻ del NaCl: depende del cristal huésped, no del metal que aporta el electrón. <mark class="ojo">⚠️ Trampa: el violeta es del KCl coloreado, no del NaCl.</mark>'),
+   mc('En NaCl dopado con Ca²⁺, a temperatura baja, la concentración de vacantes de Na⁺…',['crece de forma exponencial con T, como en el cristal puro','es casi constante e igual a la de Ca²⁺','es igual a la de vacantes de Cl⁻','es nula, porque el dopante ocupa todas las vacantes'],1,'Zona extrínseca: las vacantes las fija el dopante ([V<sub>Na</sub>′] ≈ [Ca<sub>Na</sub>•]) y apenas cambian con T. A T alta dominan las intrínsecas, que sí crecen de forma exponencial.'),
+   num('Se dopa NaCl (ρ = 2,165 g/cm³, M = 58,44 g/mol) con 25 ppm de Ca²⁺ (por fórmula). ¿Cuántas vacantes extrínsecas de Na⁺ hay por cm³? Da el resultado en unidades de 10¹⁷ cm⁻³.',5.58,0.03,'×10¹⁷ cm⁻³','Fórmulas NaCl por cm³: 2,165/58,44 · 6,022·10²³ = 2,23·10²²; por 2,5·10⁻⁵ → 5,58·10¹⁷ vacantes/cm³ (una por cada Ca²⁺).','Calcula los moles de NaCl en 1 cm³, pásalos a fórmulas y multiplica por 25 ppm = 2,5·10⁻⁵.'),
+   num('Con ΔH<sub>S</sub> = 2,30 eV y 1 ppm de dopante aliovalente, ¿a qué temperatura (K) la concentración intrínseca de vacantes iguala a la extrínseca? (sin factor de entropía)',966,0.02,'K','e<sup>−ΔH/2kT</sup> = 10⁻⁶ → T = 2,30/(2 · 8,617·10⁻⁵ · ln 10⁶) = 2,30/(2 · 8,617·10⁻⁵ · 13,82) = 966 K.','Iguala e<sup>−ΔH/2kT</sup> a la fracción de dopante y despeja T.'),
+   mc('¿Qué defecto compensa la carga cuando se disuelve Na₂O en NaCl (el O²⁻ en sitios de Cl⁻)?',['Vacantes de Na⁺','Na⁺ intersticiales en exceso','Vacantes de Cl⁻','Electrones atrapados en el O²⁻'],2,'O<sub>Cl</sub>′ tiene carga efectiva −1; se compensa con V<sub>Cl</sub>• (+1): Na₂O → 2 Na<sub>Na</sub>× + O<sub>Cl</sub>′ + V<sub>Cl</sub>•.'),
+   mc('Según las diapositivas, ¿en qué intervalo de x se estabiliza la circona cálcica Zr<sub>1−x</sub>Ca<sub>x</sub>O<sub>2−x</sub>?',['0 &lt; x &lt; 0,01','0,5 &lt; x &lt; 0,8','x = 1 exactamente','entre 0,1 y 0,2'],3,'Entre un 10 y un 20 % de Ca. Con menos, la fluorita no es estable a temperatura ambiente; con mucho más se forma otra fase (CaZrO₃).')
+  ],
+  probs:[
+   {t:'Impurezas en NaCl (Problemas 7-8-9, n.º 1, desde los defectos)',
+    enun:'Discute qué defecto crea en el NaCl sólido cada una de estas impurezas: KCl, NaBr, CaCl₂, AgCl y Na₂O. (El efecto sobre la conductividad está resuelto en el Tema 7.)',
+    steps:['<b>KCl</b> y <b>NaBr</b>: isovalentes (K<sub>Na</sub>×, Br<sub>Cl</sub>×). No crean vacantes; solo distorsionan la red.',
+     '<b>AgCl</b>: Ag⁺ en sitio de Na⁺, isovalente (Ag<sub>Na</sub>×). Tampoco crea vacantes.',
+     '<b>CaCl₂</b>: CaCl₂ → Ca<sub>Na</sub>• + V<sub>Na</sub>′ + 2 Cl<sub>Cl</sub>×. Una vacante de Na⁺ por cada Ca²⁺; las de Cl⁻ disminuyen.',
+     '<b>Na₂O</b>: Na₂O → 2 Na<sub>Na</sub>× + O<sub>Cl</sub>′ + V<sub>Cl</sub>•. Aumentan las vacantes de Cl⁻ y disminuyen las de Na⁺.',
+     'Por eso solo CaCl₂ y Na₂O cambian la conductividad iónica de forma notable (Tema 7), pero en sentidos opuestos: CaCl₂ crea V<sub>Na</sub>′ (las vacantes que conducen) y <b>aumenta σ</b>; Na₂O crea V<sub>Cl</sub>• y, como K<sub>S</sub> = [V<sub>Na</sub>′][V<sub>Cl</sub>•] es constante, bajan las V<sub>Na</sub>′ y <b>σ disminuye</b>. <mark class="ojo">⚠️ Trampa: un dopante aliovalente no siempre aumenta σ; depende de si crea las vacantes que se mueven.</mark>']},
+   {t:'Coloración del NaCl con vapor de sodio',
+    enun:'Un cristal de NaCl se calienta en vapor de Na y se vuelve amarillo-anaranjado. a) Escribe el proceso en Kröger-Vink. b) ¿Cambia la composición? c) ¿Qué pasa si después se calienta mucho el cristal?',
+    steps:['a) Na(g) → Na<sub>Na</sub>× + V<sub>Cl</sub>• + e′ ; V<sub>Cl</sub>• + e′ → V<sub>Cl</sub>× (centro F).',
+     'b) Sí: queda Na<sub>1+δ</sub>Cl, un ligero exceso de metal (una no estequiometría muy pequeña).',
+     'c) Los electrones se liberan (o se recombinan) y el color desaparece: el blanqueo térmico.',
+     'El color (absorción hacia 465 nm en NaCl) depende de la red huésped: KCl con centros F es violeta.']},
+   {t:'¿Hasta qué temperatura manda el dopante?',
+    enun:'Un NaCl contiene 10 ppm de Ca²⁺. Con ΔH<sub>S</sub> = 2,30 eV (sin factor de entropía), estima la temperatura a la que la concentración intrínseca de vacantes iguala a la extrínseca. ¿Tiene sentido físico el resultado? (T<sub>f</sub>(NaCl) = 1074 K)',
+    steps:['Condición de cruce: e<sup>−ΔH/2kT</sup> = 10⁻⁵.',
+     'T = ΔH/(2k ln 10⁵) = 2,30/(2 · 8,617·10⁻⁵ · 11,51) = <b>1159 K</b>.',
+     'Es mayor que el punto de fusión: según este modelo, con 10 ppm el NaCl sería extrínseco <b>hasta que funde</b>.',
+     'En la realidad el codo aparece antes (hacia 800–900 K) porque la entropía de formación multiplica la concentración intrínseca por un factor grande. El modelo sirve para ver la tendencia: más dopante → cruce a T más alta.']},
+   {t:'Circona cálcica: fórmula y vacantes',
+    enun:'Se disuelve un 15 % de CaO (por catión) en ZrO₂. a) Escribe la fórmula y la ecuación en Kröger-Vink. b) ¿Qué fracción de las posiciones de O está vacía?',
+    steps:['a) Zr<sub>0,85</sub>Ca<sub>0,15</sub>O<sub>1,85</sub>V<sub>0,15</sub>; CaO → Ca<sub>Zr</sub>′′ + V<sub>O</sub>•• + O<sub>O</sub>×.',
+     'b) Hay 0,15 vacantes por cada 2 sitios de O: 0,15/2 = <b>7,5 %</b>.',
+     'Con Y₂O₃ hace falta el doble de dopante por vacante (una V<sub>O</sub>•• por cada 2 Y³⁺).',
+     'Esas vacantes son las que, a temperatura alta, permiten que el O²⁻ se mueva (sensor λ, pilas SOFC: Tema 7).']}
+  ]},
+ h4:{
+  tips:`<li><b>Fórmulas:</b> Fe₁₋ₓO = Fe²⁺<sub>1−3x</sub>Fe³⁺<sub>2x</sub>V<sub>x</sub>O; estado medio 2/(1−x); Fe³⁺/Fe = 2x/(1−x); ρ = Z·M/(N<sub>A</sub>·a³).</li>
+   <li><b>Pregunta típica:</b> escribir la fórmula de un óxido no estequiométrico con los dos estados de oxidación y las vacantes.</li>
+   <li><b>Pregunta típica:</b> decidir entre modelo de vacantes e intersticiales comparando densidades.</li>
+   <li><b>Error típico:</b> pensar que Fe₁₋ₓO tiene «exceso de oxígeno» en la red; la subred de O está completa.</li>
+   <li><b>Trampa:</b> <mark class="ojo">la no estequiometría necesita un elemento con dos estados de oxidación (o un dopante aliovalente); NaCl o MgO puros apenas la presentan.</mark></li>`,
+  quiz:[
+   mc('¿Qué define a un compuesto no estequiométrico?',['Composición variable en un intervalo sin cambiar de estructura','Una mezcla de dos fases de distinta composición','Un compuesto con impurezas de otros elementos','Un sólido amorfo sin fórmula definida'],0,'Es una sola fase cuya composición puede variar de forma continua (Fe<sub>0,89</sub>O–Fe<sub>0,96</sub>O) manteniendo la estructura (NaCl en la wustita).'),
+   mc('¿Cómo se compensa la carga en Fe₁₋ₓO?',['Con O²⁻ intersticiales que ocupan los huecos de la red','Por cada vacante de Fe²⁺, dos Fe²⁺ pasan a Fe³⁺','Con electrones libres en la banda de conducción del óxido','Con vacantes de O²⁻ en la misma proporción que las de Fe'],1,'Fe²⁺<sub>1−3x</sub>Fe³⁺<sub>2x</sub>V<sub>x</sub>O: 2(1−3x) + 3·2x = 2. <mark class="ojo">⚠️ Trampa: la subred de O está completa; los defectos están en la del Fe.</mark>'),
+   mc('¿Qué condición química hace posible la no estequiometría en óxidos como Fe₁₋ₓO o TiOₓ?',['Que el óxido sea muy covalente','Que el anión sea grande y polarizable','Que el metal tenga dos estados de oxidación accesibles','Que la estructura sea hexagonal compacta y no cúbica como la del NaCl'],2,'El cambio de valencia (Fe²⁺/Fe³⁺, Ti²⁺/Ti³⁺) compensa la carga de las vacantes o intersticiales. Por eso es típica de metales de transición, lantánidos y actínidos.'),
+   mc('¿Qué defecto mayoritario explica la composición UO₂₊ₓ?',['Vacantes de U⁴⁺ en la subred catiónica de la fluorita','Vacantes de O²⁻ compensadas con U³⁺ en toda la fluorita','U intersticial','O²⁻ intersticiales en la fluorita, con U⁴⁺ oxidado'],3,'La fluorita tiene huecos cúbicos grandes vacíos donde caben O²⁻ adicionales; el U⁴⁺ pasa a U⁵⁺/U⁶⁺ para compensar.'),
+   mc('¿Cuál es el estado de oxidación medio del hierro en Fe<sub>0,90</sub>O?',['2,22','2,10','2,90','2,00'],0,'2/(1 − x) = 2/0,90 = 2,22. Por fórmula: Fe²⁺<sub>0,70</sub>Fe³⁺<sub>0,20</sub>.'),
+   mc('Para decidir si una disolución Zr<sub>1−x</sub>Ca<sub>x</sub>O<sub>2−x</sub> tiene vacantes de O o Ca²⁺ intersticial, se usa…',['El color del cristal','La comparación de la densidad medida con la calculada para cada modelo','El punto de fusión de la muestra','La conductividad eléctrica medida a temperatura ambiente y a temperatura alta'],1,'Con el parámetro de red (rayos X) se calcula la densidad de cada modelo; la medida (picnometría) dice cuál es el real. Más átomos por celda (intersticiales) → mayor densidad.'),
+   num('¿Qué porcentaje del hierro está como Fe³⁺ en Fe<sub>0,92</sub>O?',17.4,0.02,'%','Fe³⁺/Fe = 2x/(1 − x) = 0,16/0,92 = 0,174 → 17,4 %.','x = 0,08. Hay 2x Fe³⁺ por fórmula y (1 − x) Fe en total.'),
+   num('Un óxido de hierro tipo wustita contiene un 23,27 % en masa de O. Calcula x en Fe₁₋ₓO (Fe = 55,845; O = 15,999).',0.0553,0,'','Por 100 g: 23,27/15,999 = 1,4545 mol O y 76,73/55,845 = 1,3740 mol Fe. Fe/O = 0,9447 → x = 0,055.','Calcula moles de Fe y de O en 100 g y divide.',0.003),
+   mc('¿Qué óxido NO pierde oxígeno principalmente con vacantes de O aisladas, sino con planos de cizalla?',['MgO','Fe₁₋ₓO','WO₃₋ₓ','UO₂₊ₓ'],2,'En WO₃ (y TiO₂, MoO₃) la pérdida de O se acomoda con planos de cizalla cristalográfica (apartado 6), no con vacantes sueltas.'),
+   mc('Según las diapositivas, ¿en qué intervalo existe la wustita?',['De FeO a Fe<sub>0,5</sub>O','De Fe<sub>0,98</sub>O a FeO<sub>1,10</sub>','Solo con la fórmula exacta FeO','De Fe<sub>0,89</sub>O a Fe<sub>0,96</sub>O'],3,'Fe₁₋ₓO con 0,04 ≤ x ≤ 0,11. El FeO estequiométrico no es estable a presión ordinaria. (Smart y Moore dan un intervalo algo más amplio a temperatura alta.)')
+  ],
+  probs:[
+   {t:'Fórmula de la wustita (diapositivas)',
+    enun:'Escribe la fórmula de Fe<sub>0,95</sub>O indicando Fe²⁺, Fe³⁺ y vacantes, y calcula la fracción de Fe³⁺ y el estado de oxidación medio del Fe.',
+    steps:['x = 0,05 → Fe²⁺<sub>1−3x</sub> = Fe²⁺<sub>0,85</sub>; Fe³⁺<sub>2x</sub> = Fe³⁺<sub>0,10</sub>; V<sub>0,05</sub>.',
+     '<b>Fe²⁺<sub>0,85</sub>Fe³⁺<sub>0,10</sub>V<sub>0,05</sub>O</b>. Carga: 0,85·2 + 0,10·3 = 2,00 ✓.',
+     'Fe³⁺/Fe = 0,10/0,95 = <b>10,5 %</b>.',
+     'Estado medio: 2/0,95 = <b>2,105</b>.']},
+   {t:'Circona cálcica: ¿vacantes o intersticiales?',
+    enun:'Zr<sub>0,85</sub>Ca<sub>0,15</sub>O<sub>1,85</sub> tiene estructura fluorita (Z = 4) con a = 5,13 Å. Calcula la densidad con el modelo de vacantes de O y con el de Ca²⁺ intersticial (Zr 91,22; Ca 40,08; O 16,00).',
+    steps:['V = (5,13·10⁻⁸ cm)³ = 1,350·10⁻²² cm³. M de la fórmula: 0,85·91,22 + 0,15·40,08 + 1,85·16,00 = 113,1 g/mol.',
+     '<b>Vacantes de O</b> (subred catiónica completa: 4 cationes por celda): ρ = 4·113,1/(6,022·10²³ · 1,350·10⁻²²) = <b>5,57 g/cm³</b>.',
+     '<b>Ca intersticial</b> (subred aniónica completa: 8 O por celda): se normaliza a O₂ multiplicando por 2/1,85 = 1,081 → 4,32 cationes por celda (0,32 Ca intersticiales): ρ = <b>6,02 g/cm³</b>.',
+     'Si la densidad medida está cerca de 5,6 g/cm³, el defecto son vacantes de O (lo habitual al templar desde ~1600 °C, según West).']},
+   {t:'Composición a partir del análisis',
+    enun:'El análisis de una wustita da un 23,00 % en masa de O. Calcula x en Fe₁₋ₓO y comprueba si está en el intervalo de las diapositivas.',
+    steps:['En 100 g: O = 23,00/15,999 = 1,4376 mol; Fe = 77,00/55,845 = 1,3788 mol.',
+     'Fe/O = 0,9591 → Fe<sub>0,959</sub>O → <b>x = 0,041</b>.',
+     'Está justo en el borde rico en Fe del intervalo (0,04–0,11).',
+     'Fórmula: Fe²⁺<sub>0,877</sub>Fe³⁺<sub>0,082</sub>V<sub>0,041</sub>O.']},
+   {t:'Clasifica el defecto',
+    enun:'Indica el defecto mayoritario y cómo se compensa la carga en: a) Ni₁₋ₓO; b) ZnO con exceso de Zn; c) UO₂₊ₓ; d) CeO₂₋ₓ.',
+    steps:['a) Vacantes de Ni²⁺ + Ni³⁺ (huecos): semiconductor tipo p.',
+     'b) Zn intersticial (Zn<sub>i</sub>• o Zn<sub>i</sub>••) + electrones: tipo n.',
+     'c) O²⁻ intersticial + U⁵⁺/U⁶⁺.',
+     'd) Vacantes de O²⁻ + Ce³⁺ (electrones localizados): tipo n. Regla: déficit de metal → huecos (p); exceso de metal o déficit de O → electrones (n).']}
+  ]},
+ h5:{
+  tips:`<li><b>Fórmulas:</b> Δr (%) = |r<sub>B</sub> − r<sub>A</sub>|/r<sub>A</sub>·100 ≤ 15 %; Vegard a(x) = (1−x)a<sub>A</sub> + x a<sub>B</sub>; Al<sub>2−x</sub>Cr<sub>x</sub>O<sub>3</sub>; PdH<sub>x</sub> (x ≤ 0,7); Li<sub>x</sub>W<sup>6+</sup><sub>1−x</sub>W<sup>5+</sup><sub>x</sub>O₃.</li>
+   <li><b>Pregunta típica:</b> sustitucional o intersticial, y ejemplos (rubí, latón, acero, PdH<sub>x</sub>, bronces de W).</li>
+   <li><b>Pregunta típica:</b> aplicar las reglas de Hume-Rothery a un par de metales.</li>
+   <li><b>Error típico:</b> creer que el 15 % basta para que la disolución sea completa (también hace falta la misma estructura, valencia y electronegatividad parecidas).</li>
+   <li><b>Trampa:</b> <mark class="ojo">en el acero el C es intersticial, no sustitucional; y el rubí es Cr³⁺ sustituyendo a Al³⁺, no Cr intersticial.</mark></li>`,
+  quiz:[
+   mc('¿Qué tipo de disolución sólida es el rubí, Al<sub>2−x</sub>Cr<sub>x</sub>O<sub>3</sub>?',['Sustitucional: el Cr³⁺ ocupa sitios de Al³⁺','Intersticial: el Cr³⁺ entra en huecos octaédricos vacíos','Sustitucional aliovalente con vacantes de O','No es una disolución sólida, sino una mezcla de dos fases'],0,'Al₂O₃ y Cr₂O₃ son isoestructurales (corindón) y sus cationes tienen la misma carga: el Cr³⁺ reemplaza al Al³⁺ sin defectos compensadores.'),
+   mc('¿Qué tipo de disolución sólida forma el carbono en el hierro (acero)?',['Sustitucional, en sitios de Fe de la red','Intersticial, en huecos octaédricos','Sustitucional con vacantes de Fe compensadoras','Ordenada tipo CsCl'],1,'El C es pequeño (r ≈ 0,071 nm) y se coloca en los huecos octaédricos; en la austenita (FCC) hasta un 2,1 % en masa. Distorsiona la red y endurece el hierro.'),
+   mc('¿Cuál de estas NO es una regla de Hume-Rothery?',['Radios atómicos que no difieran más de un 15 %','Misma estructura cristalina','Puntos de fusión parecidos','Electronegatividades parecidas'],2,'Las reglas son tamaño, estructura, valencia y electronegatividad. El punto de fusión no es una de ellas.'),
+   mc('El Cu-Ag cumple la regla del 15 % (diferencia ≈ 12,5 %) y los dos son FCC. Aun así su solubilidad es parcial. ¿Qué indica esto?',['Que las medidas de radios del Cu y la Ag están mal hechas o son antiguas','Que el Ag es BCC a temperatura ambiente','Que la regla del 15 % solo vale para cerámicos','Que las reglas de Hume-Rothery son necesarias, no suficientes'],3,'Cumplirlas permite la disolución amplia, pero no la garantiza: con un 12,5 % la deformación de red ya es grande y el Cu-Ag forma un eutéctico (Tema 3).'),
+   mc('En los bronces de wolframio Li<sub>x</sub>WO₃, ¿qué ocurre al entrar el Li?',['El Li⁺ entra en huecos y reduce W⁶⁺ a W⁵⁺','El Li sustituye al W y se forman vacantes de O','El Li reduce el O²⁻ a O⁻','El Li queda como átomo neutro en los huecos'],0,'Li<sub>x</sub>W<sup>6+</sup><sub>1−x</sub>W<sup>5+</sup><sub>x</sub>O₃: disolución intersticial con reducción del metal. Los electrones de W⁵⁺ dan color, brillo metálico y conductividad.'),
+   mc('¿Qué describe la ley de Vegard?',['La solubilidad máxima de un soluto en función de su radio','La variación lineal del parámetro de red con la composición de una disolución sólida','La relación entre la densidad y el número de vacantes','La temperatura de orden-desorden de una aleación'],1,'a(x) = (1−x)a<sub>A</sub> + x a<sub>B</sub>. Permite deducir la composición midiendo a por difracción (KCl-KBr la cumple bien).'),
+   num('Una disolución sólida KCl<sub>1−x</sub>Br<sub>x</sub> tiene a = 6,450 Å. Con a(KCl) = 6,292 Å y a(KBr) = 6,597 Å, calcula x según Vegard.',0.519,0.02,'','x = (6,450 − 6,292)/(6,597 − 6,292) = 0,158/0,305 = 0,52.','Despeja x de a = (1−x)a<sub>KCl</sub> + x a<sub>KBr</sub>.'),
+   num('El paladio absorbe hidrógeno hasta PdH<sub>0,6</sub>. ¿Qué porcentaje en masa de hidrógeno tiene? (Pd: 106,42 g/mol; H: 1,008 g/mol)',0.565,0.03,'% en masa','Masa de H por mol de Pd: 0,6 · 1,008 = 0,605 g. Masa total: 106,42 + 0,605 = 107,03 g. % H = 0,605/107,03 · 100 = 0,565 %.','Masa de H entre masa total de PdH<sub>0,6</sub>, por 100.'),
+   mc('¿Qué le pasa al latón β (CuZn) al calentarlo por encima de unos 450 °C?',['Funde de forma congruente','Pasa de FCC a BCC','Se desordena','Pierde Zn por evaporación y queda Cu puro'],2,'Transición orden-desorden: por debajo, Cu y Zn alternan en los sitios de la red tipo CsCl; por encima, la entropía favorece el reparto al azar.'),
+   mc('Según las diapositivas, ¿qué color tiene Al<sub>2−x</sub>Cr<sub>x</sub>O<sub>3</sub> con x &lt; 0,02?',['Incoloro','Verde','Azul','Rojo (rubí)'],3,'Incoloro con x = 0, rojo (rubí, el del primer láser) con poco Cr y verde con mucho, como el Cr₂O₃. El ion es el mismo; cambia el campo cristalino.')
+  ],
+  probs:[
+   {t:'El rubí en números',
+    enun:'Para el rubí límite de las diapositivas, Al<sub>1,98</sub>Cr<sub>0,02</sub>O<sub>3</sub>: a) ¿qué fracción de los cationes es Cr? b) ¿Qué porcentaje en masa de Cr₂O₃ contiene? (Al 26,98; Cr 52,00; O 16,00) c) ¿Por qué no hacen falta vacantes?',
+    steps:['a) 0,02/2 = <b>1 %</b> de los cationes.',
+     'b) M = 1,98·26,98 + 0,02·52,00 + 3·16,00 = 102,46 g/mol. Cr₂O₃ en la fórmula: 0,01 mol · 152,0 = 1,520 g → <b>1,48 %</b>.',
+     'c) Cr³⁺ y Al³⁺ tienen la misma carga (sustitución isovalente) y tamaños parecidos (0,615 y 0,535 Å, ≈ 15 %).',
+     'Al₂O₃ y Cr₂O₃ son isoestructurales: forman una disolución completa a temperatura alta.']},
+   {t:'Reglas de Hume-Rothery con el cobre',
+    enun:'Con los radios de Callister (Cu 0,128 nm, FCC), discute la solubilidad en Cu de: Ni (0,125 nm, FCC), Zn (0,133, HC), Ag (0,144, FCC) y Sn (0,151, tetragonal).',
+    steps:['Ni: Δr = −2,3 %, FCC, misma valencia y electronegatividad parecida → <b>solubilidad completa</b> (Cu-Ni, como en el Tema 3).',
+     'Zn: +3,9 %, pero estructura HC y valencia 2 → solubilidad <b>amplia pero parcial</b> (latón α, hasta ~35 % de Zn).',
+     'Ag: +12,5 %, FCC, pero solubilidad <b>parcial</b> (eutéctico): las reglas no bastan.',
+     'Sn: +18 % y otra estructura → solubilidad <b>baja</b>.']},
+   {t:'Almacenar hidrógeno en paladio',
+    enun:'Para PdH<sub>0,7</sub> (Pd: 106,42 g/mol; 12,02 g/cm³), calcula: a) el volumen de H₂ en condiciones normales que absorbe 1 cm³ de Pd; b) el porcentaje en masa de H.',
+    steps:['1 cm³ de Pd = 12,02/106,42 = 0,1130 mol de Pd → 0,0791 mol de H → 0,0395 mol de H₂.',
+     'a) 0,0395 · 22 414 cm³ = <b>886 cm³</b>: casi 900 veces su volumen.',
+     'b) %H = 0,7·1,008/(106,42 + 0,706) = <b>0,66 %</b>: poco en masa, mucho en volumen.',
+     'El H entra en los huecos octaédricos: disolución intersticial, y reversible al calentar o bajar la presión.']},
+   {t:'Bronces y disoluciones aliovalentes',
+    enun:'a) En Li<sub>0,3</sub>WO₃, ¿cuántos W⁵⁺ hay por fórmula y cuál es el estado de oxidación medio? b) Escribe la fórmula de MgO con un 4 % de los sitios catiónicos ocupados por Al³⁺ (compensación por vacantes).',
+    steps:['a) Li<sub>0,3</sub>W<sup>6+</sup><sub>0,7</sub>W<sup>5+</sup><sub>0,3</sub>O₃: <b>0,3 W⁵⁺</b> por fórmula; estado medio 6 − 0,3 = <b>+5,7</b>.',
+     'b) 3 Mg²⁺ → 2 Al³⁺ + 1 vacante: Mg<sub>1−3x</sub>Al<sub>2x</sub>V<sub>x</sub>O.',
+     '2x = 0,04 → x = 0,02: <b>Mg<sub>0,94</sub>Al<sub>0,04</sub>V<sub>0,02</sub>O</b>.',
+     'Carga: 0,94·2 + 0,04·3 = 2,00 ✓.']}
+  ]},
+ h6:{
+  tips:`<li><b>Fórmulas:</b> Ti<sub>n</sub>O<sub>2n−1</sub>, W<sub>n</sub>O<sub>3n−2</sub>, Mo<sub>n</sub>O<sub>3n−1</sub>; estado medio = 2·(nº de O)/n; borde de ángulo pequeño D = b/θ (θ en rad).</li>
+   <li><b>Pregunta típica:</b> explicar un plano de cizalla en WO₃ (vértices → aristas) y por qué elimina las vacantes de O.</li>
+   <li><b>Pregunta típica:</b> cómo se forman los bordes de grano al solidificar y por qué tienen más energía.</li>
+   <li><b>Error típico:</b> confundir borde de grano (orientaciones distintas) con plano de macla (imagen especular) o con defecto de apilamiento (error ABC).</li>
+   <li><b>Trampa:</b> <mark class="ojo">un borde de ángulo pequeño es una fila de dislocaciones; uno de ángulo grande no se puede describir así.</mark></li>`,
+  quiz:[
+   mc('En un plano de cizalla cristalográfica del WO₃, los octaedros WO₆…',['pasan a compartir aristas','pasan de compartir aristas a compartir caras','se separan y dejan vacantes de O ordenadas','giran 90° sin cambiar su conectividad'],0,'Compartir aristas en lugar de vértices reduce el número de O por W: la estructura pierde O sin acumular vacantes.'),
+   mc('¿Qué composición tiene la fase de Magnéli Ti<sub>n</sub>O<sub>2n−1</sub> con n = 5?',['Ti₅O₁₀','Ti₅O₉','Ti₅O₁₁','Ti₄O₇'],1,'2n − 1 = 9: Ti₅O₉ (TiO<sub>1,8</sub>). Ti₄O₇ es la de n = 4.'),
+   mc('¿Cómo se forman los bordes de grano en un metal que solidifica?',['Por la llegada de impurezas a la superficie','Por deformación plástica en frío','Por crecimiento simultáneo de muchos núcleos con orientaciones distintas que acaban encontrándose','Por la difusión de vacantes hacia el centro'],2,'Núcleo → cristales que crecen → granos. Donde se tocan dos granos de orientación distinta queda el borde (figura de las diapositivas).'),
+   mc('¿Por qué los bordes de grano tienen más energía que el interior del grano?',['Porque contienen más electrones libres','Porque en ellos los átomos están mucho más comprimidos que dentro del grano y se repelen','Porque están a mayor temperatura','Porque los átomos están peor empaquetados y con enlaces rotos o distorsionados'],3,'El empaquetamiento es menos eficiente; por eso los bordes se atacan antes químicamente, la difusión por ellos es más rápida y las impurezas segregan allí.'),
+   mc('Un borde de grano de ángulo pequeño puede describirse como…',['una fila de dislocaciones de borde','una lámina de vacantes ordenadas paralela al borde','un plano espejo','una capa de fase amorfa'],0,'Las dislocaciones apiladas inclinan una red respecto a la otra un ángulo θ, con separación D = b/θ.'),
+   mc('¿Qué es un defecto de apilamiento en una red FCC?',['Una vacante en una capa compacta','Un error en la secuencia de capas, por ejemplo …ABCABABCABC…','Un plano en el que la red es la imagen especular de la del otro lado','Una capa de átomos intersticiales'],1,'La secuencia ABC se rompe y aparece una zona con apilamiento AB (hexagonal). El plano espejo es una macla.'),
+   num('¿Cuál es el estado de oxidación medio del Ti en la fase de Magnéli Ti₆O₁₁?',3.667,0.01,'','2·11/6 = 3,667: dos Ti³⁺ y cuatro Ti⁴⁺ por fórmula (2·3 + 4·4 = 22).','Reparte la carga de 11 O²⁻ entre 6 Ti.'),
+   num('En un borde de ángulo pequeño del cobre (|b| = 0,2556 nm) las redes forman θ = 2,0°. ¿Cuál es la separación D entre dislocaciones, en nm?',7.32,0.02,'nm','θ = 2,0° = 0,0349 rad → D = b/θ = 0,2556/0,0349 = 7,3 nm.','Pasa θ a radianes antes de dividir.'),
+   mc('¿Qué es una estructura de intercrecimiento?',['Un monocristal con muchos bordes de grano de ángulo pequeño y grande','Un material con granos de dos fases sin relación cristalográfica entre sí','Láminas de dos estructuras relacionadas, alternadas con orden','Una macla que se repite cada pocos planos'],2,'Por ejemplo, capas tipo perovskita y tipo NaCl alternadas (Ruddlesden-Popper): un defecto planar que, si es periódico, da una fase nueva.'),
+   mc('Al aumentar n en Ti<sub>n</sub>O<sub>2n−1</sub>, ¿qué ocurre?',['Los planos CS se acercan y el óxido se reduce más','Aparecen vacantes de O aisladas','El Ti pasa a Ti²⁺','Los planos CS se separan y la composición se acerca a TiO₂'],3,'x = (2n−1)/n = 2 − 1/n → 2. Con n grande hay pocos planos CS y el estado medio tiende a +4.')
+  ],
+  probs:[
+   {t:'Fases de Magnéli del titanio y del wolframio',
+    enun:'a) Para Ti₄O₇, calcula x en TiOₓ, el estado de oxidación medio y cuántos Ti³⁺ y Ti⁴⁺ hay por fórmula. b) Lo mismo para W₂₀O₅₈ (serie W<sub>n</sub>O<sub>3n−2</sub>).',
+    steps:['a) x = 7/4 = <b>1,75</b>; estado medio 14/4 = <b>+3,5</b>.',
+     'Si hay y Ti³⁺: 3y + 4(4 − y) = 14 → y = 2: <b>2 Ti³⁺ y 2 Ti⁴⁺</b>. (En toda la serie hay 2 Ti³⁺ por fórmula.)',
+     'b) W₂₀O₅₈: x = 2,90; estado medio 116/20 = <b>+5,8</b> → 4 W⁵⁺ y 16 W⁶⁺.',
+     'Ambos se forman reduciendo TiO₂ o WO₃: la pérdida de O se ordena en planos CS.']},
+   {t:'Borde de ángulo pequeño en aluminio',
+    enun:'El aluminio es FCC con a = 4,049 Å. a) Calcula |b|. b) En un borde de ángulo pequeño con θ = 0,5°, ¿cada cuánto hay una dislocación? c) ¿Y si θ = 10°?',
+    steps:['a) FCC: b = a/√2 = 4,049/1,414 = <b>2,863 Å</b>.',
+     'b) θ = 0,5° = 8,73·10⁻³ rad → D = 0,2863/8,73·10⁻³ = <b>32,8 nm</b> (unas 115 distancias b).',
+     'c) θ = 10° = 0,1745 rad → D = 1,64 nm ≈ 6 b: las dislocaciones casi se tocan.',
+     'Por eso, por encima de unos 10–15°, el modelo deja de valer y se habla de borde de ángulo grande.']},
+   {t:'De líquido a policristal',
+    enun:'Describe las etapas de la figura de las diapositivas (solidificación de un metal) y explica dos consecuencias de los bordes de grano en las propiedades.',
+    steps:['(a) Aparecen núcleos sólidos en el líquido, cada uno con su orientación.',
+     '(b) Los núcleos crecen y forman cristales rodeados de líquido.',
+     '(c) Los cristales se encuentran: se forman los granos y entre ellos los bordes de grano.',
+     'Consecuencias: frenan las dislocaciones (grano fino → más resistencia, Hall-Petch; por eso el TMCP afina el grano) y son caminos rápidos de difusión y lugares de ataque químico y de segregación de impurezas.']}
+  ]},
+ h7:{
+  tips:`<li><b>Fórmulas:</b> nº de sistemas = planos × direcciones (FCC 4×3, BCC 6×2, HC 1×3); |b| FCC a/√2, BCC a√3/2, HC a; E ∝ Gb²; Schmid τ<sub>R</sub> = σ cos φ cos λ.</li>
+   <li><b>Pregunta típica:</b> dibujar una dislocación de borde y una helicoidal con su circuito y su vector de Burgers.</li>
+   <li><b>Pregunta típica:</b> por qué los metales FCC son más dúctiles que los HC.</li>
+   <li><b>Error típico:</b> decir que el deslizamiento cruzado son «dos dislocaciones en direcciones opuestas»: es una helicoidal que cambia de plano.</li>
+   <li><b>Trampa:</b> <mark class="ojo">en la de borde b ⊥ línea; en la helicoidal b ∥ línea. El deslizamiento no es un tipo de dislocación, sino su movimiento.</mark></li>`,
+  quiz:[
+   mc('En una dislocación de borde, ¿cómo es el vector de Burgers respecto a la línea de dislocación?',['Perpendicular','Paralelo','Forma 45°','Es nulo'],0,'En la de borde b ⊥ línea; en la helicoidal b ∥ línea. Si b fuera nulo no habría dislocación.'),
+   mc('¿Qué es el vector de Burgers?',['La dirección en la que se propaga una grieta','El vector que cierra el circuito de Burgers','La distancia entre dos dislocaciones vecinas','El vector normal al plano de deslizamiento'],1,'Un circuito que se cerraría en el cristal perfecto no se cierra alrededor de la dislocación; lo que falta es b, el desplazamiento de red que produce.'),
+   mc('¿Qué tipo de dislocación puede hacer deslizamiento cruzado?',['La de borde, porque tiene una media lámina extra','Cualquiera, si la temperatura es alta','La helicoidal: su b ∥ línea le permite pasar a otro plano','Solo dos dislocaciones que se cruzan en direcciones opuestas'],2,'La de borde tiene un único plano de deslizamiento (el que contiene b y la línea). <mark class="ojo">⚠️ Trampa: en los apuntes se describe como «2 dislocaciones en direcciones opuestas»; es una sola helicoidal que cambia de plano.</mark>'),
+   mc('¿Cuántos sistemas de deslizamiento tiene la estructura hexagonal compacta?',['12','6','48','3'],3,'Contando solo el plano basal: 1 plano × 3 direcciones compactas = 3. Por eso Mg, Zn o Be son poco dúctiles comparados con los FCC (12). <mark class="ojo">⚠️ Ojo: Ti y Zr activan además planos prismáticos y piramidales y son bastante dúctiles.</mark>'),
+   mc('¿Por qué el deslizamiento ocurre en planos compactos y direcciones compactas?',['Porque E ∝ b² y b es mínimo en ellas','Porque en ellos hay más vacantes que facilitan el salto de los átomos','Porque los planos compactos son los más próximos entre sí','Porque ahí la densidad electrónica es mínima'],0,'E ∝ |b|²: se usa el b más corto (dirección compacta). Los planos compactos son los <b>más separados</b> entre sí y se «enganchan» menos. <mark class="ojo">⚠️ Trampa: más compactos dentro del plano, pero más separados entre planos.</mark>'),
+   mc('¿Qué deja una dislocación de borde al salir del cristal?',['Una vacante en la superficie por donde sale','Un escalón de tamaño b en la superficie','Una grieta del tamaño del grano','Un plano de macla'],1,'Cuando la dislocación atraviesa todo el cristal, la parte de arriba queda desplazada un vector b respecto a la de abajo: escalón de deslizamiento.'),
+   num('El níquel es FCC con a = 3,524 Å. ¿Cuál es el módulo del vector de Burgers, en Å?',2.492,0.01,'Å','En FCC b va en ⟨110⟩ y mide la mitad de la diagonal de una cara: a/√2 = 3,524/1,4142 = 2,492 Å.','b es la distancia entre átomos vecinos en la dirección compacta ⟨110⟩.'),
+   num('En un monocristal, la normal al plano de deslizamiento forma φ = 60° y la dirección de deslizamiento λ = 35° con el eje de tracción. Si τ<sub>crít</sub> = 0,70 MPa, ¿a qué tensión (MPa) empieza a deformarse?',1.709,0.02,'MPa','m = cos 60° · cos 35° = 0,5 · 0,819 = 0,410 → σ<sub>y</sub> = 0,70/0,410 = 1,71 MPa.','Usa la ley de Schmid: σ<sub>y</sub> = τ<sub>crít</sub>/(cos φ cos λ).'),
+   mc('¿Qué dificulta el movimiento de las dislocaciones?',['La alta simetría de la red FCC','El aumento del número de sistemas de deslizamiento','Átomos de soluto y bordes de grano','La ausencia total de defectos puntuales'],2,'Son los obstáculos de las diapositivas: defectos puntuales (vacantes, sustitucionales, intersticiales) y extendidos (bordes de grano, otras dislocaciones). Así se endurecen los metales.'),
+   mc('Según los apuntes, la dislocación de borde es como…',['una rampa en espiral alrededor de una línea','un plano espejo','dos granos de orientación distinta','una media lámina de átomos insertada en el cristal'],3,'«Media lámina»: la línea de dislocación es su borde inferior. La rampa en espiral es la helicoidal (de alabeo o tornillo).')
+  ],
+  probs:[
+   {t:'Ley de Schmid en hierro (Callister)',
+    enun:'Un monocristal de Fe BCC se tracciona en la dirección [010] con σ = 52 MPa. a) Calcula la tensión de cizalla resuelta en el plano (110) y la dirección [1̄11]. b) Si τ<sub>crít</sub> = 30 MPa, ¿qué tensión hace falta para que deslice?',
+    steps:['φ: ángulo entre [010] y la normal [110]: cos φ = 1/(1·√2) → φ = <b>45°</b>.',
+     'λ: ángulo entre [010] y [1̄11]: cos λ = 1/(1·√3) → λ = <b>54,7°</b>.',
+     'a) τ<sub>R</sub> = 52 · cos 45° · cos 54,7° = 52 · 0,408 = <b>21,2 MPa</b>.',
+     'b) σ<sub>y</sub> = 30/0,408 = <b>73,5 MPa</b>.']},
+   {t:'Vector de Burgers y energía',
+    enun:'a) Calcula |b| en Cu (FCC, a = 3,615 Å) y en Fe-α (BCC, a = 2,866 Å). b) Estima la energía por unidad de longitud de una dislocación en Cu, E ≈ Gb²/2, con G = 46 GPa. c) ¿Cuánto costaría una dislocación con b = a (en lugar de a/√2)?',
+    steps:['a) Cu: a/√2 = <b>2,556 Å</b>. Fe-α: a√3/2 = <b>2,482 Å</b> (dirección ⟨111⟩).',
+     'b) E ≈ 46·10⁹ · (2,556·10⁻¹⁰)²/2 = <b>1,5·10⁻⁹ J/m</b> (≈ 2,4 eV por distancia atómica de línea).',
+     'c) E ∝ b²: (a)²/(a/√2)² = <b>2 veces más</b>.',
+     'Por eso las dislocaciones tienen el b más corto posible: el de la dirección compacta.']},
+   {t:'Sistemas de deslizamiento (tabla de las diapositivas)',
+    enun:'Calcula el número de sistemas de deslizamiento de las estructuras FCC, BCC y HC y relaciónalo con la ductilidad de Cu, α-Fe y Mg.',
+    steps:['FCC: planos {111} (4) × direcciones ⟨110⟩ en cada plano (3) = <b>12</b> → Cu, Ag, Au, Al, Ni, Pb, Pt: muy dúctiles.',
+     'BCC: planos {110} (6) × direcciones ⟨111⟩ (2) = <b>12</b> → α-Fe, Mo, W: dúctiles, pero sus planos no son tan compactos y hace falta más tensión.',
+     'HC: plano basal (1) × 3 direcciones = <b>3</b> → Mg, Zn, Be: poco dúctiles. <mark class="ojo">⚠️ Ojo: 3 es solo el sistema basal; Ti y Zr activan planos prismáticos y piramidales y son bastante dúctiles.</mark>',
+     'Con pocos sistemas, en un policristal muchos granos no tienen ninguno bien orientado y el material se rompe antes de deformarse.']},
+   {t:'Borde o helicoidal (nota «Dudas parcial»)',
+    enun:'a) Explica qué es la «línea de dislocación». b) Para cada tipo, di cómo es b respecto a la línea y en qué dirección se mueve la línea. c) Corrige: «deslizamiento cruzado: 2 dislocaciones en direcciones opuestas».',
+    steps:['a) La línea a partir de la cual empieza la dislocación: el borde de la media lámina (borde) o el eje de la espiral (helicoidal).',
+     'b) Borde: b ⊥ línea; la línea se mueve paralela a b. Helicoidal: b ∥ línea; la línea se mueve perpendicular a b.',
+     'c) El deslizamiento cruzado es el de <b>una dislocación helicoidal</b> que pasa de un plano de deslizamiento a otro que también contiene b; la de borde no puede hacerlo.',
+     'Consecuencia (bien en los apuntes): la dislocación puede esquivar obstáculos y cambiar de dirección → material más deformable.']},
+   {t:'Cuánta línea de dislocación cabe en un cubo',
+    enun:'La densidad de dislocaciones es la longitud de línea por unidad de volumen. ¿Qué longitud hay en 1 cm³ de un metal recocido (10⁵ mm⁻²) y en uno muy deformado en frío (10⁹ mm⁻²)?',
+    steps:['1 cm³ = 1000 mm³.',
+     'Recocido: 10⁵ mm/mm³ · 1000 mm³ = 10⁸ mm = <b>100 km</b>.',
+     'Deformado: 10⁹ · 1000 = 10¹² mm = <b>10⁶ km</b> (más que la distancia a la Luna, ida y vuelta).',
+     'Al deformar en frío las dislocaciones se multiplican y se enredan: se estorban y el metal se endurece (acritud).']}
+  ]}
+};
+/* ---------- baraja las opciones de cada pregunta de test (la correcta cambia de letra) ---------- */
+/* reparto equilibrado: en cada apartado la correcta cae el mismo número de veces en cada letra (2/2/2/2 con 8 de test) */
+for(const id in EXTRA){ const mcs=EXTRA[id].quiz.filter(c=>c.type==='mc');
+  const slots=mcs.map((_,i)=>i%4).map(t=>[Math.random(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  mcs.forEach((c,i)=>{ const t=Math.min(slots[i],c.o.length-1);
+    const rest=c.o.map((_,j)=>j).filter(j=>j!==c.k).map(j=>[Math.random(),j]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    rest.splice(t,0,c.k); c.o=rest.map(j=>c.o[j]); c.k=t; }); }
+
+/* ---------- componentes ---------- */
+function mkQ(c,onRes){
+  const d=document.createElement('div'); d.className='qitem';
+  d.innerHTML='<p class="qq">'+c.q+'</p>'; const fb=document.createElement('div'); fb.className='cfb';
+  if(c.type==='mc'){
+    c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t; b.onclick=()=>{
+      if(d.dataset.done)return; d.dataset.done=1; const ok=j===c.k;
+      if(ok){b.classList.add('ok');fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e;}
+      else{b.classList.add('no');d.querySelectorAll('.opt')[c.k].classList.add('ok');fb.className='cfb no';fb.innerHTML='✘ No es esa. '+c.e;}
+      onRes&&onRes(ok); };
+      d.appendChild(b); });
+  } else {
+    const row=document.createElement('div'); row.className='numrow';
+    row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+c.unit+'</span> <button class="go">Comprobar</button> <button class="go">Ver solución</button>';
+    const inp=row.children[0], bOk=row.children[2], bSol=row.children[3]; let tries=0;
+    const check=()=>{ const x=parseFloat(inp.value.replace(/\s/g,'').replace(',','.'));
+      if(!isFinite(x)){fb.className='cfb no';fb.innerHTML='Escribe un número (puedes usar coma decimal).';return;}
+      tries++; const ok=Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol);
+      if(ok){fb.className='cfb ok';fb.innerHTML='✔ ¡Correcto! '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(true);} }
+      else{fb.className='cfb no';fb.innerHTML='✘ Todavía no. '+(tries>=2?c.hint+' Si te atascas, pulsa «Ver solución».':'Revisa las unidades y vuelve a probar.');} };
+    bOk.onclick=check; inp.onkeydown=e=>{if(e.key==='Enter')check();};
+    bSol.onclick=()=>{fb.className='cfb';fb.innerHTML='<b>Solución:</b> '+c.e; if(!d.dataset.done){d.dataset.done=1;onRes&&onRes(false);} };
+    d.appendChild(row);
+  }
+  d.appendChild(fb); return d;
+}
+function mkQuiz(list,title){
+  const box=document.createElement('div'); box.className='check';
+  box.innerHTML='<div class="qhead"><h4>'+title+'</h4><span class="qscore"></span></div><div class="dots"></div><div class="qbody"></div><div class="pbar"><button>◂ Anterior</button><button>Siguiente ▸</button><button>Empezar de nuevo</button></div>';
+  const dots=box.querySelector('.dots'), body=box.querySelector('.qbody'), sc=box.querySelector('.qscore'), [bP,bN,bR]=box.querySelectorAll('.pbar button');
+  let items=[], res=[], cur=0;
+  function build(){ body.innerHTML=''; dots.innerHTML=''; res=list.map(()=>null);
+    items=list.map((c,i)=>{ const it=mkQ(c,ok=>{res[i]=ok;paint();}); body.appendChild(it);
+      const dt=document.createElement('button'); dt.className='dot'; dt.textContent=i+1; dt.onclick=()=>go(i); dots.appendChild(dt); return it; });
+    go(0); }
+  function paint(){ const a=res.filter(x=>x!==null).length, o=res.filter(x=>x===true).length;
+    sc.textContent='Aciertos: '+o+' / '+a+' respondidas de '+list.length;
+    [...dots.children].forEach((d,i)=>{d.className='dot'+(i===cur?' cur':'')+(res[i]===true?' ok':res[i]===false?' no':'');});
+    if(a===list.length) sc.textContent+=o===list.length?' · ¡Perfecto!':o>=list.length*0.7?' · ¡Bien!':' · Repasa este apartado'; }
+  function go(i){ cur=Math.max(0,Math.min(list.length-1,i)); items.forEach((it,j)=>it.style.display=j===cur?'block':'none'); bP.disabled=cur===0; bN.disabled=cur===list.length-1; paint(); }
+  bP.onclick=()=>go(cur-1); bN.onclick=()=>go(cur+1); bR.onclick=build; build(); return box;
+}
+function mkProbs(sec,probs){
+  const h2=sec.querySelector('h2'), head=document.createElement('div'); head.className='shead';
+  h2.parentNode.insertBefore(head,h2); head.appendChild(h2);
+  const btn=document.createElement('button'); btn.className='pbtn'; btn.textContent='📘 Problemas tipo examen ('+probs.length+')'; head.appendChild(btn);
+  const box=document.createElement('div'); box.className='prob'; head.after(box);
+  const tabs=document.createElement('div'); tabs.className='ptabs'; box.appendChild(tabs); const panes=[];
+  probs.forEach((p,k)=>{ const tb=document.createElement('button'); tb.textContent='Problema '+(k+1); tabs.appendChild(tb);
+    const pane=document.createElement('div'); pane.innerHTML='<h4>'+p.t+'</h4><p class="enun">'+p.enun+'</p><p style="font-size:15px;color:var(--soft);margin:0">Inténtalo primero en papel. Luego ve abriendo la solución paso a paso.</p>'+
+      p.steps.map((s,i)=>'<div class="pstep"><b class="n">'+(i+1)+'</b><div>'+s+'</div></div>').join('')+'<div class="pbar"><button>Siguiente paso ▸</button><button>Ver todo</button><button>Ocultar solución</button></div>';
+    box.appendChild(pane); panes.push([tb,pane]);
+    const st=[...pane.querySelectorAll('.pstep')], [bN,bA,bH]=pane.querySelectorAll('.pbar button'); let n=0;
+    const upd=()=>{st.forEach((x,i)=>x.classList.toggle('show',i<n)); bN.disabled=n>=st.length; bN.textContent=n>=st.length?'Solución completa ✓':'Siguiente paso ▸';};
+    bN.onclick=()=>{n=Math.min(n+1,st.length);upd();}; bA.onclick=()=>{n=st.length;upd();}; bH.onclick=()=>{n=0;upd();}; upd();
+    tb.onclick=()=>panes.forEach(([t,pn],j)=>{t.classList.toggle('on',j===k); pn.style.display=j===k?'block':'none';}); });
+  panes[0][0].onclick(); btn.onclick=()=>{box.classList.toggle('open'); btn.classList.toggle('on');};
+}
+for(const id in EXTRA){ const sec=document.getElementById(id), e=EXTRA[id];
+  mkProbs(sec,e.probs);
+  const t=document.createElement('div'); t.className='exam'; t.innerHTML='<h4>🎯 Para el examen</h4><ul>'+e.tips+'</ul>'; sec.appendChild(t);
+  sec.appendChild(mkQuiz(e.quiz,'✓ Comprueba que lo has entendido · '+e.quiz.length+' preguntas')); }
+
+/* ---------- simulacro: 10 preguntas al azar de todo el tema ---------- */
+(function(){
+  const all=[].concat(...Object.values(EXTRA).map(e=>e.quiz)), host=document.getElementById('quiz');
+  function nuevo(){ const pick=all.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,10).map(x=>x[1]);
+    host.innerHTML=''; host.appendChild(mkQuiz(pick,'Simulacro · 10 preguntas al azar')); }
+  document.getElementById('nuevoSim').onclick=nuevo; nuevo();
+})();
+
+/* ---------- examen final del tema ---------- */
+(function(){
+  const host=document.getElementById('examen'), MIN=45;
+  const NOMBRE={}; document.querySelectorAll('nav a').forEach(a=>NOMBRE[a.getAttribute('href').slice(1)]=a.textContent);
+  let timer=null;
+  function ok(c,a){ if(a==null||a==='') return false; if(c.type==='mc') return a===c.k;
+    const x=parseFloat(String(a).replace(/\s/g,'').replace(',','.')); return isFinite(x)&&Math.abs(x-c.v)<=(c.abs!=null?c.abs:Math.abs(c.v)*c.tol); }
+  function nuevo(){
+    clearInterval(timer);
+    let pick=[]; for(const id in EXTRA){ pick.push(...EXTRA[id].quiz.map(c=>[Math.random(),{id,c}]).sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])); }
+    pick=pick.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    host.innerHTML='<div class="exhead"><span class="extime" id="exTime"></span><button class="pbtn" id="exNew">🔀 Nuevo examen</button></div><div class="nota" id="exNota" style="display:none"></div>';
+    const items=pick.map((p,i)=>{
+      const d=document.createElement('div'); d.className='exq'; d.innerHTML='<p class="qq"><b>'+(i+1)+'.</b> '+p.c.q+'</p>'; let ans=null;
+      if(p.c.type==='mc') p.c.o.forEach((t,j)=>{ const b=document.createElement('button'); b.className='opt'; b.innerHTML=t;
+        b.onclick=()=>{ if(d.dataset.done)return; ans=j; d.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel')); b.classList.add('sel'); }; d.appendChild(b); });
+      else { const row=document.createElement('div'); row.className='numrow'; row.innerHTML='<input class="num" inputmode="decimal" placeholder="Tu resultado"> <span>'+p.c.unit+'</span>';
+        row.firstChild.oninput=e=>{ans=e.target.value;}; d.appendChild(row); }
+      host.appendChild(d); return {p,d,get:()=>ans};
+    });
+    const bar=document.createElement('div'); bar.className='pbar'; bar.innerHTML='<button class="go entregar">✅ Entregar examen</button>'; host.appendChild(bar);
+    let left=MIN*60; const tEl=document.getElementById('exTime');
+    const tick=()=>{ tEl.textContent='⏱ '+String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')+' · '+pick.length+' preguntas · sin pistas hasta entregar'; if(left--<=0) entregar(); };
+    tick(); timer=setInterval(tick,1000);
+    function entregar(){
+      clearInterval(timer); let n=0; const mal={};
+      items.forEach(({p,d,get})=>{ d.dataset.done=1; const a=get(), good=ok(p.c,a); if(good) n++; else mal[p.id]=(mal[p.id]||0)+1;
+        d.classList.add(good?'ok':'no'); d.querySelectorAll('input').forEach(x=>x.disabled=true);
+        if(p.c.type==='mc') d.querySelectorAll('.opt')[p.c.k].classList.add('ok'); if(!good&&p.c.type==='mc'&&a!=null) d.querySelectorAll('.opt')[a].classList.add('no');
+        const fb=document.createElement('div'); fb.className='cfb '+(good?'ok':'no');
+        fb.innerHTML=(good?'✔ Correcta. ':(a==null||a===''?'— Sin responder. ':'✘ Incorrecta. ')+(p.c.type==='num'?'Resultado: '+fmtR(p.c.v)+' '+p.c.unit+'. ':''))+p.c.e+' <i>('+(NOMBRE[p.id]||'')+')</i>';
+        d.appendChild(fb); });
+      const nota=n/items.length*10, nb=document.getElementById('exNota');
+      const rep=Object.keys(mal).sort((a,b)=>mal[b]-mal[a]).map(id=>NOMBRE[id]+' ('+mal[id]+' fallo'+(mal[id]>1?'s':'')+')');
+      nb.innerHTML='Nota: '+fmt(nota,1)+' / 10 <small>('+n+' de '+items.length+' correctas)</small><br><small>'+(nota>=9?'¡Sobresaliente! ':nota>=7?'¡Notable! ':nota>=5?'Aprobado, pero hay que afinar. ':'Suspenso: repasa antes de volver a intentarlo. ')+(rep.length?'Repasa: '+rep.join(' · ')+'.':'Sin fallos.')+'</small>';
+      nb.style.display='block'; bar.innerHTML=''; tEl.textContent='Examen corregido · abajo tienes la explicación de cada pregunta'; nb.scrollIntoView({behavior:'smooth',block:'center'});
+    }
+    bar.querySelector('button').onclick=()=>{ const sin=items.filter(x=>x.get()==null||x.get()==='').length; if(!sin||confirm('Te quedan '+sin+' preguntas sin responder. ¿Entregar igualmente?')) entregar(); };
+    document.getElementById('exNew').onclick=nuevo;
+  }
+  nuevo();
+})();
+
+/* ---------- casillas para escribir un valor exacto en cada deslizador ---------- */
+document.querySelectorAll('.ctrl input[type=range]').forEach(r=>{
+  const n=document.createElement('input'); n.className='exact'; n.inputMode='decimal'; n.value=String(+r.value).replace('.',','); n.title='Escribe un valor exacto y pulsa Intro';
+  r.after(n);
+  const aplica=()=>{ let v=parseFloat(n.value.replace(/\s/g,'').replace(',','.')); if(!isFinite(v)){n.value=String(+r.value).replace('.',',');return;}
+    v=Math.min(+r.max,Math.max(+r.min,v)); r.value=v; r.oninput&&r.oninput(); n.value=String(+r.value).replace('.',','); };
+  n.onchange=aplica; n.onkeydown=e=>{if(e.key==='Enter')aplica();};
+  r.addEventListener('input',()=>{n.value=String(+r.value).replace('.',',');});
+  const sel=r.closest('.ctrl').querySelector('select'); if(sel) sel.addEventListener('change',()=>{n.value=String(+r.value).replace('.',',');});
+});
+</script>
+</body>
+</html>
